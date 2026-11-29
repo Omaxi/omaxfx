@@ -2173,3 +2173,18 @@ html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tool:focus-visible s
 html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tool.is-active svg {
   color:#172033 !important;
 }
+
+
+/* Long/Short position controls: icon-only, transparent in every state. */
+.drawing-toolbar .drawing-trade-tools > .drawing-trade-tool,
+.drawing-toolbar .drawing-trade-tools > .drawing-trade-tool:hover,
+.drawing-toolbar .drawing-trade-tools > .drawing-trade-tool:active,
+.drawing-toolbar .drawing-trade-tools > .drawing-trade-tool:focus,
+.drawing-toolbar .drawing-trade-tools > .drawing-trade-tool:focus-visible,
+.drawing-toolbar .drawing-trade-tools > .drawing-trade-tool.is-active {
+  background:transparent !important;
+  background-color:transparent !important;
+  border-color:transparent !important;
+  outline:0 !important;
+  box-shadow:none !important;
+}
