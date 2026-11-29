@@ -33,9 +33,6 @@ const LongPositionIcon = ({ size = 28 }) => (
     <path d="M8 5.5H29" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/>
     <circle cx="4.5" cy="30" r="2.7" stroke="currentColor" strokeWidth="1.6"/>
     <path d="M8 30H29" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/>
-    <path d="M8 18H12.2M21 18H29" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/>
-    <text x="16.5" y="21.5" textAnchor="middle" fill="currentColor" stroke="none" fontSize="11" fontWeight="800" fontFamily="Arial, sans-serif">L</text>
-    <path d="M13 25.5H20" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" opacity=".55"/>
   </svg>
 );
 
@@ -45,9 +42,6 @@ const ShortPositionIcon = ({ size = 28 }) => (
     <path d="M8 5.5H29" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/>
     <circle cx="4.5" cy="30" r="2.7" stroke="currentColor" strokeWidth="1.6"/>
     <path d="M8 30H29" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/>
-    <path d="M8 18H12.2M21 18H29" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/>
-    <text x="16.5" y="21.5" textAnchor="middle" fill="currentColor" stroke="none" fontSize="11" fontWeight="800" fontFamily="Arial, sans-serif">S</text>
-    <path d="M13 25.5H20" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" opacity=".55"/>
   </svg>
 );
 
