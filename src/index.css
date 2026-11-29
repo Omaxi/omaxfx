@@ -2032,3 +2032,49 @@ html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-short.is-active {
 @media (max-width:760px) {
   .drawing-toolbar .drawing-trade-tool { width:36px !important;min-width:36px !important; }
 }
+
+
+/* TradingView-style position tool glyphs (horizontal risk/reward guides). */
+.drawing-toolbar .drawing-trade-tool,
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tool,
+html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-tool {
+  width:40px !important;
+  min-width:40px !important;
+  height:40px !important;
+  min-height:40px !important;
+  padding:5px !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  border:1px solid transparent !important;
+  border-radius:5px !important;
+  background:transparent !important;
+  box-shadow:none !important;
+}
+.drawing-toolbar .drawing-trade-tool svg {
+  width:27px !important;
+  height:30px !important;
+  flex:none !important;
+}
+.drawing-toolbar .drawing-trade-long,
+.drawing-toolbar .drawing-trade-long svg { color:#16865f !important; }
+.drawing-toolbar .drawing-trade-short,
+.drawing-toolbar .drawing-trade-short svg { color:#d94b55 !important; }
+.drawing-toolbar .drawing-trade-long:hover,
+.drawing-toolbar .drawing-trade-long.is-active {
+  background:rgba(22,134,95,.12) !important;
+  border-color:rgba(22,134,95,.35) !important;
+}
+.drawing-toolbar .drawing-trade-short:hover,
+.drawing-toolbar .drawing-trade-short.is-active {
+  background:rgba(217,75,85,.12) !important;
+  border-color:rgba(217,75,85,.35) !important;
+}
+html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-long,
+html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-long svg { color:#45c69a !important; }
+html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-short,
+html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-short svg { color:#ff737b !important; }
+html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-long:hover,
+html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-long.is-active { background:rgba(69,198,154,.16) !important; }
+html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-short:hover,
+html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-short.is-active { background:rgba(255,115,123,.16) !important; }
