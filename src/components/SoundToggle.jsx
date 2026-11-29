@@ -9,7 +9,7 @@ export default function SoundToggle() {
       <button
         onClick={toggleSound}
         title={soundEnabled ? 'Mute sound effects' : 'Enable sound effects'}
-        className={`w-7 h-7 rounded flex items-center justify-center border-0 bg-transparent transition-colors hover:bg-transparent ${soundEnabled ? 'text-green-400' : 'text-gray-600'}`}
+        className={`w-7 h-7 rounded flex items-center justify-center border-0 bg-transparent transition-colors hover:bg-transparent ${soundEnabled ? 'text-[#16a34a]' : 'text-gray-600'}`}
       >
         {soundEnabled ? <Volume2 size={13} /> : <VolumeX size={13} />}
       </button>
