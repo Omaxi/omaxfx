@@ -415,7 +415,7 @@ function App() {
           <button type="button" onClick={toggleUiMode} className="app-header-action ui-mode-toggle h-7 w-7 flex items-center justify-center rounded" title={uiMode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'} aria-label={uiMode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}>
             {uiMode === 'dark' ? <Sun size={15}/> : <Moon size={15}/>}
           </button>
-          <button type="button" onClick={() => useStore.getState().openPeriodModal()} className="app-header-action header-action-new-session h-7 px-2 rounded border border-cyan-900/50 bg-[#1e222d] text-cyan-400 hover:bg-cyan-900/30 flex items-center justify-center gap-1" title="New backtest" aria-label="Start a new backtest"><Plus size={14}/><span className="hidden xl:inline text-[10px] font-semibold">New Backtest</span></button>
+          <button type="button" onClick={() => useStore.getState().openPeriodModal()} className="app-header-action header-action-new-session h-9 px-3 rounded-lg border border-cyan-500/35 bg-gradient-to-b from-[#142b3b] to-[#10202e] text-cyan-300 hover:from-[#19394c] hover:to-[#142b3b] hover:border-cyan-400/60 shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_2px_8px_rgba(0,0,0,0.18)] transition-all duration-150 flex items-center justify-center gap-2" title="New backtest" aria-label="Start a new backtest"><Plus size={15} strokeWidth={2.2}/><span className="hidden xl:inline text-[11px] font-semibold tracking-wide">New Backtest</span></button>
           <SoundToggle />
           <button onClick={toggleFireworks}
             className={`app-header-action header-action-fireworks w-7 h-7 border rounded flex items-center justify-center transition-colors ${
