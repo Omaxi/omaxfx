@@ -243,7 +243,7 @@ export default function OrderModal() {
             </div>
             <div className="text-right">
               <p className="text-[11px] text-gray-400">Estimated Profit</p>
-              <p className="text-sm text-green-400 font-bold">${fmtMoney(estimatedProfit)}</p>
+              <p className="text-sm text-[#16a34a] font-bold">${fmtMoney(estimatedProfit)}</p>
             </div>
           </div>
 
@@ -265,7 +265,7 @@ export default function OrderModal() {
                   >{pct}%</button>
                 ))}
                 {isCustomPreset && (
-                  <label className={`w-full min-w-0 min-h-[34px] flex items-center gap-1 rounded px-2 bg-[#1e222d] border ${customRiskInput ? 'border-blue-500' : 'border-[#2a2e39]'}`}>
+                  <label className={`order-custom-risk-field w-full min-w-0 min-h-[34px] flex items-center gap-1 rounded px-2 bg-[#1e222d] border ${customRiskInput ? 'border-blue-500' : 'border-[#2a2e39]'}`}>
                     <input
                       type="number"
                       min="0.01"
@@ -275,7 +275,7 @@ export default function OrderModal() {
                       placeholder="Custom"
                       aria-label="Custom risk percentage"
                       onChange={(e) => { const value = e.target.value; setCustomRiskInput(value); if (value !== '') setRiskPercent(Number(value)); }}
-                      className="w-full min-w-0 bg-transparent py-1 text-xs text-white outline-none placeholder:text-gray-500"
+                      className="order-custom-risk-input w-full min-w-0 bg-transparent py-1 text-xs text-white outline-none placeholder:text-gray-500"
                     />
                     <span className="text-[10px] text-gray-400">%</span>
                   </label>
