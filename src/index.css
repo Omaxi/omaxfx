@@ -2488,3 +2488,16 @@ html[data-ui-theme="light"] body .drawing-toolbar .drawing-trade-tools > button.
 html[data-ui-theme="light"] body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool:focus-visible svg {
   color: #1e293b !important;
 }
+
+
+/* Dark theme: semantic Long/Short icon colors, without adding idle fills. */
+html:not([data-ui-theme="light"]) body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-long:not(:hover):not(:focus-visible) {
+  color: #22c55e !important;
+}
+html:not([data-ui-theme="light"]) body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-short:not(:hover):not(:focus-visible) {
+  color: #f05260 !important;
+}
+html:not([data-ui-theme="light"]) body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-long:not(:hover):not(:focus-visible) svg,
+html:not([data-ui-theme="light"]) body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-short:not(:hover):not(:focus-visible) svg {
+  color: currentColor !important;
+}
