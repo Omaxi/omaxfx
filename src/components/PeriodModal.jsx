@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useStore } from '../store';
-import { Calendar, Play, Shield, Target, TrendingDown, User, Sparkles, X, Upload } from 'lucide-react';
+import { Calendar, Play, Shield, Target, TrendingDown, User, Sparkles, Upload } from 'lucide-react';
 
 const toInputDate = (unixSeconds) => {
   const d = new Date((unixSeconds + 3 * 3600) * 1000);
@@ -133,15 +133,6 @@ export default function PeriodModal() {
               title="Import market CSV" aria-label="Import market CSV">
               <Upload size={15}/>
             </button>
-            {gameStarted && (
-              <button 
-                onClick={closePeriodModal}
-                className="period-modal-close-button p-1 rounded text-gray-400 transition-colors"
-                title="Cancel"
-              >
-                <X size={14} />
-              </button>
-            )}
           </div>
         </div>
 
