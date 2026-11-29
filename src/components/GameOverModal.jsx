@@ -1,14 +1,14 @@
 import { useStore } from '../store';
 import { fmtMoney } from '../utils/format';
-import { Trophy, TrendingDown, TrendingUp, Target, RotateCcw, ChartNoAxesCombined } from 'lucide-react';
+import { Trophy, TrendingDown, TrendingUp, Target, Plus, ChartNoAxesCombined } from 'lucide-react';
 
 export default function GameOverModal() {
   const { 
-    gameState, rules, balance, tradeHistory, restartGame, 
+    gameState, rules, balance, tradeHistory, openPeriodModal, isPeriodModalOpen,
     openHistory, openAnalytics 
   } = useStore();
 
-  if (!gameState.isOver) return null;
+  if (!gameState.isOver || isPeriodModalOpen) return null;
 
   const totalPnl = balance - rules.startingBalance;
   const pnlPercent = (totalPnl / rules.startingBalance) * 100;
@@ -111,7 +111,7 @@ export default function GameOverModal() {
             <Target size={16} /> View Trade History
           </button>
           <button 
-            onClick={restartGame}
+            onClick={openPeriodModal}
             className="flex-1 min-w-[140px] py-3 bg-blue-600 hover:bg-blue-700 rounded-xl font-bold text-sm flex items-center justify-center gap-2"
           >
             <RotateCcw size={16} /> Play Again
