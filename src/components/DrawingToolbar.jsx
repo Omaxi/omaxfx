@@ -73,16 +73,6 @@ export default function DrawingToolbar({ positionClassName = 'absolute inset-y-0
         <Pencil size={12} />
       </button>
 
-      <button
-        onClick={clearDrawings}
-        disabled={!drawings.length || locked}
-        title={drawings.length ? `Delete all drawings (${drawings.length})` : 'No drawings to delete'}
-        aria-label="Delete all drawings"
-        className="drawing-toolbar-clear flex shrink-0 items-center justify-center rounded p-1 md:p-1.5 text-red-500 hover:bg-red-50 transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
-      >
-        <Trash2 size={14} />
-      </button>
-
       <div className="border-t border-[#2a2e39] my-0.5" />
 
       {/* Undo / Redo */}
@@ -127,6 +117,15 @@ export default function DrawingToolbar({ positionClassName = 'absolute inset-y-0
         </button>
       ))}
       
+      <button
+        onClick={clearDrawings}
+        disabled={!drawings.length || locked}
+        title={drawings.length ? `Delete all drawings (${drawings.length})` : 'No drawings to delete'}
+        aria-label="Delete all drawings"
+        className="drawing-toolbar-clear mt-auto flex shrink-0 items-center justify-center rounded p-1 md:p-1.5 text-red-500 hover:bg-red-50 transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
+      >
+        <Trash2 size={14} />
+      </button>
     </div>
   );
 }
