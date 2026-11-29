@@ -74,7 +74,18 @@ export default function TradeDayModal({ date, trades, onClose, sessionId, candle
             <h2 className="text-base font-bold">Trade journal · {new Date(date + 'T12:00:00').toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</h2>
             <p className="text-xs text-gray-400">{trades.length} {trades.length === 1 ? 'trade' : 'trades'} closed</p>
           </div>
-          <button onClick={onClose} className="p-1.5 rounded hover:bg-[#2a2e39]" aria-label="Close trade journal"><X size={18}/></button>
+          <button
+            onClick={onClose}
+            className="trade-journal-close p-1.5 rounded transition-colors"
+            style={{
+              backgroundColor: uiTheme === 'light' ? '#f8fafc' : '#2a2e39',
+              color: uiTheme === 'light' ? '#64748b' : '#cbd5e1',
+              border: uiTheme === 'light' ? '1px solid #dbe3ee' : '1px solid #343a40',
+            }}
+            onMouseEnter={e => { e.currentTarget.style.backgroundColor = uiTheme === 'light' ? '#eaf0f8' : '#394253'; }}
+            onMouseLeave={e => { e.currentTarget.style.backgroundColor = uiTheme === 'light' ? '#f8fafc' : '#2a2e39'; }}
+            aria-label="Close trade journal"
+          ><X size={18}/></button>
         </header>
         <div className="flex-1 min-h-0 overflow-y-auto p-3 space-y-3">
           {!trades.length && <div className="py-12 text-center text-sm text-gray-500">No trades were closed on this day.</div>}
