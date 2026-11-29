@@ -2501,3 +2501,97 @@ html:not([data-ui-theme="light"]) body .drawing-toolbar .drawing-trade-tools > b
 html:not([data-ui-theme="light"]) body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-short:not(:hover):not(:focus-visible) svg {
   color: currentColor !important;
 }
+
+
+/* New Backtest dialog: follow the active application theme, including
+   form fields and validation feedback (the dialog's base classes are dark). */
+html[data-ui-theme="light"] .period-modal-overlay {
+  background: rgb(15 23 42 / 34%) !important;
+}
+html[data-ui-theme="light"] .period-modal-shell {
+  background: #ffffff !important;
+  color: #334155 !important;
+  border-color: #dbe2ea !important;
+  box-shadow: 0 24px 70px rgb(15 23 42 / 20%) !important;
+}
+html[data-ui-theme="light"] .period-modal-header,
+html[data-ui-theme="light"] .period-modal-footer {
+  background: #ffffff !important;
+  border-color: #e2e8f0 !important;
+}
+html[data-ui-theme="light"] .period-modal-shell h1,
+html[data-ui-theme="light"] .period-modal-shell h3,
+html[data-ui-theme="light"] .period-modal-shell label,
+html[data-ui-theme="light"] .period-modal-shell p,
+html[data-ui-theme="light"] .period-modal-shell span {
+  color: #475569;
+}
+html[data-ui-theme="light"] .period-modal-shell .text-white,
+html[data-ui-theme="light"] .period-modal-shell .text-gray-100,
+html[data-ui-theme="light"] .period-modal-shell .text-gray-200,
+html[data-ui-theme="light"] .period-modal-shell .text-gray-300 {
+  color: #334155 !important;
+}
+html[data-ui-theme="light"] .period-modal-shell .text-gray-400,
+html[data-ui-theme="light"] .period-modal-shell .text-gray-500 {
+  color: #64748b !important;
+}
+html[data-ui-theme="light"] .period-modal-shell input {
+  color-scheme: light !important;
+  background: #ffffff !important;
+  color: #334155 !important;
+  border-color: #cbd5e1 !important;
+}
+html[data-ui-theme="light"] .period-modal-shell input::placeholder {
+  color: #94a3b8 !important;
+}
+html[data-ui-theme="light"] .period-modal-shell input:focus {
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 0 2px rgb(59 130 246 / 12%);
+}
+html[data-ui-theme="light"] .period-modal-shell input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: none !important;
+  opacity: .65;
+}
+html[data-ui-theme="light"] .period-modal-shell .period-modal-content > div[class*="border-t"] {
+  border-color: #e2e8f0 !important;
+}
+html[data-ui-theme="light"] .period-modal-shell .period-modal-content [class*="bg-[#1e222d]"] {
+  background: #f1f5f9 !important;
+}
+html[data-ui-theme="light"] .period-modal-shell .period-modal-content button:not(.period-preset-selected):not([role="switch"]):not(.theme-action-contrast) {
+  background: #f8fafc !important;
+  color: #475569 !important;
+  border-color: #dbe2ea !important;
+}
+html[data-ui-theme="light"] .period-modal-shell .period-modal-content button:not(.period-preset-selected):not([role="switch"]):not(.theme-action-contrast):hover {
+  background: #f1f5f9 !important;
+}
+html[data-ui-theme="light"] .period-modal-shell .period-preset-selected {
+  background: #dbeafe !important;
+  border-color: #3b82f6 !important;
+  color: #1d4ed8 !important;
+}
+html[data-ui-theme="light"] .period-modal-shell .period-preset-selected * {
+  color: #1d4ed8 !important;
+}
+html[data-ui-theme="light"] .period-modal-error {
+  background: #fef2f2 !important;
+  border-color: #fca5a5 !important;
+  color: #b91c1c !important;
+}
+html[data-ui-theme="light"] .period-modal-footer .period-cancel-button {
+  background: #f1f5f9 !important;
+  color: #334155 !important;
+  border: 1px solid #cbd5e1 !important;
+}
+html[data-ui-theme="light"] .period-modal-footer .period-cancel-button:hover {
+  background: #e2e8f0 !important;
+}
+html[data-ui-theme="light"] .period-modal-footer .theme-action-contrast {
+  background: #2563eb !important;
+  color: #ffffff !important;
+}
+html[data-ui-theme="light"] .period-modal-footer .theme-action-contrast * {
+  color: #ffffff !important;
+}
