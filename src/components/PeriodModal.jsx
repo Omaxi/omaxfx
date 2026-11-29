@@ -145,6 +145,12 @@ export default function PeriodModal() {
           </div>
         </div>
 
+        {error && (
+          <div role="alert" className="mx-3 mt-2 rounded border border-red-700 bg-red-900/30 px-3 py-2 text-red-400 text-xs">
+            {error}
+          </div>
+        )}
+
         <div className="p-3 space-y-3 max-h-[70vh] overflow-y-auto">
 
           
@@ -270,11 +276,6 @@ export default function PeriodModal() {
             </div>
           </div>
 
-          {error && (
-            <div className="bg-red-900/30 border border-red-700 rounded p-1.5 text-red-400 text-[10px]">
-              {error}
-            </div>
-          )}
         </div>
 
         <div className="p-2 border-t border-[#2a2e39] flex gap-2">
