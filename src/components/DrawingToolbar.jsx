@@ -1,5 +1,5 @@
 import { useStore } from '../store';
-import { Minus, Square, MoveVertical, Trash2, Undo2, Redo2, Pencil, Type, ArrowUpRight, TrendingUp, TrendingDown } from 'lucide-react';
+import { Minus, Square, MoveVertical, Trash2, Undo2, Redo2, Pencil, Type, ArrowUpRight, TrendingUp, TrendingDown, X } from 'lucide-react';
 
 const TrendlineIcon = ({ size = 14 }) => (
   <svg
@@ -57,7 +57,7 @@ export default function DrawingToolbar({ positionClassName = 'absolute inset-y-0
         <button type="button" onClick={() => startDrawing('sell')} aria-label="Draw short position" title="Short position tool" className={`drawing-trade-tool drawing-trade-short ${draftPosition?.type === 'sell' || (isDrawingMode && useStore.getState().draftPosition?.type === 'sell') ? 'is-active' : ''}`}>
           <TrendingDown size={16}/><span>Short</span>
         </button>
-        {(isDrawingMode || draftPosition) && <button type="button" onClick={clearDraft} className="drawing-trade-cancel" title="Cancel position tool">Cancel {drawingStep ? `· ${drawingStep}` : ''}</button>}
+        {(isDrawingMode || draftPosition) && <button type="button" onClick={clearDraft} className="drawing-trade-cancel" title="Cancel entry setup" aria-label="Cancel entry setup"><X size={13} strokeWidth={2.2}/></button>}
       </div>
 
       {/* Pencil — top priority button */}

@@ -1753,3 +1753,21 @@ html[data-ui-theme="dark"] .app-header .header-chart-tools .header-chart-type:ho
 .app-header .header-action-new-session svg { color:#475569 !important; }
 html[data-ui-theme="dark"] .app-header .header-action-new-session,
 html[data-ui-theme="dark"] .app-header .header-action-new-session svg { color:#cbd5e1 !important; }
+
+/* Refined position tools: quiet, consistent controls with a clear cancel affordance. */
+.drawing-toolbar .drawing-trade-tools { gap:5px !important; padding:2px 0 8px !important; margin:0 0 4px !important; }
+.drawing-toolbar .drawing-trade-tool { width:34px !important; min-width:34px !important; height:38px !important; min-height:38px !important; display:flex !important; flex-direction:column !important; align-items:center !important; justify-content:center !important; gap:2px !important; border:1px solid transparent !important; border-radius:8px !important; background:transparent !important; box-shadow:none !important; transition:background .14s ease,border-color .14s ease,color .14s ease !important; }
+.drawing-toolbar .drawing-trade-tool svg { width:16px !important; height:16px !important; }
+.drawing-toolbar .drawing-trade-tool span { font-size:8px !important; line-height:1 !important; font-weight:700 !important; letter-spacing:.01em !important; }
+.drawing-toolbar .drawing-trade-long { color:#16a477 !important; }
+.drawing-toolbar .drawing-trade-short { color:#e05262 !important; }
+.drawing-toolbar .drawing-trade-long:hover,.drawing-toolbar .drawing-trade-long.is-active { color:#087a59 !important; background:#e8f7f1 !important; border-color:#b8e7d5 !important; }
+.drawing-toolbar .drawing-trade-short:hover,.drawing-toolbar .drawing-trade-short.is-active { color:#c42f48 !important; background:#fff0f2 !important; border-color:#f5c2cb !important; }
+.drawing-toolbar .drawing-trade-cancel { width:26px !important; min-width:26px !important; height:24px !important; min-height:24px !important; align-self:center !important; display:flex !important; align-items:center !important; justify-content:center !important; padding:0 !important; margin:0 auto !important; border:1px solid transparent !important; border-radius:7px !important; color:#8b98aa !important; background:transparent !important; font-size:0 !important; box-shadow:none !important; transition:all .14s ease !important; }
+.drawing-toolbar .drawing-trade-cancel:hover { color:#d34b5b !important; background:#fff0f2 !important; border-color:#f5c2cb !important; }
+html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-tool { background:transparent !important; }
+html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-long:hover,html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-long.is-active { color:#54ddb0 !important; background:#12382f !important; border-color:#205b4b !important; }
+html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-short:hover,html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-short.is-active { color:#ff8794 !important; background:#401f2a !important; border-color:#713342 !important; }
+html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-cancel { color:#91a0b4 !important; }
+html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-cancel:hover { color:#ff8794 !important; background:#401f2a !important; border-color:#713342 !important; }
+@media (max-width:760px) { .drawing-toolbar .drawing-trade-tool { width:32px !important; min-width:32px !important; } .drawing-toolbar .drawing-trade-cancel { width:24px !important; min-width:24px !important; } }
