@@ -22,6 +22,7 @@ export default function OrderModal() {
     isOrderModalOpen, closeOrderModal, orderSide, placeOrder, 
     balance, rawData, currentIndex, draftPosition, clearDraft, rules,
     symbol,
+    uiMode,
   } = useStore();
 
   const meta = { pointSize: getPriceTickSize(symbol, contractSpecs), precision: getPricePrecision(symbol, contractSpecs) };
@@ -216,12 +217,23 @@ export default function OrderModal() {
   const inputStep = precision === 5 ? '0.00001' : precision === 3 ? '0.001' : '0.01';
 
   return (
-    <aside className="order-modal-dock" aria-label="Place order panel">
-      <div className="order-modal-shell bg-[#131722] border border-[#2a2e39] overflow-hidden flex flex-col">
+    <aside className="order-modal-dock" aria-label="Place order panel" data-ui-theme={uiMode}>
+      <div className="order-modal-shell bg-[#131722] border border-[#2a2e39] overflow-hidden flex flex-col" data-ui-theme={uiMode}>
         <div className="flex justify-between items-center px-3 py-2 border-b border-[#2a2e39]">
           <h2 className="text-base font-bold">Place Order</h2>
           <button onClick={handleCancel} className="p-1 hover:bg-[#2a2e39] rounded"><X size={20}/></button>
         </div>
+
+        {!validation.isValid && (
+          <div className="order-validation-alert" role="alert" aria-live="polite">
+            {validation.errors.map((err, i) => (
+              <div key={i} className="flex items-center gap-2 text-red-400 text-[10px]">
+                <AlertTriangle size={14} />
+                <span>{err}</span>
+              </div>
+            ))}
+          </div>
+        )}
 
         <div className="flex-1 min-h-0 overflow-y-auto">
           <div className="bg-[#1e222d] mx-3 mt-2 p-2.5 rounded-lg flex justify-between">
@@ -444,16 +456,7 @@ export default function OrderModal() {
               </div>
             </div>
 
-            {!validation.isValid && (
-              <div className="bg-red-900/30 border border-red-700 rounded-lg p-2 space-y-1">
-                {validation.errors.map((err, i) => (
-                  <div key={i} className="flex items-center gap-2 text-red-400 text-[10px]">
-                    <AlertTriangle size={14} />
-                    <span>{err}</span>
-                  </div>
-                ))}
-              </div>
-            )}
+
           </div>
         </div>
 
