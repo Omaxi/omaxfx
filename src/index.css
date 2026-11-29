@@ -2785,3 +2785,11 @@ html[data-ui-theme="light"] .period-modal-overlay {
   -webkit-backdrop-filter: blur(10px) saturate(115%) !important;
   backdrop-filter: blur(10px) saturate(115%) !important;
 }
+
+/* Light-theme CSV import backdrop: keep the surrounding app bright instead of
+   showing the dark-mode black scrim behind the white import dialog. */
+html[data-ui-theme="light"] .data-import-modal {
+  background: rgb(248 250 252 / 78%) !important;
+  -webkit-backdrop-filter: blur(10px) saturate(115%) !important;
+  backdrop-filter: blur(10px) saturate(115%) !important;
+}
