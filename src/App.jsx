@@ -415,7 +415,7 @@ function App() {
           <button type="button" onClick={toggleUiMode} className="app-header-action ui-mode-toggle h-7 w-7 flex items-center justify-center rounded" title={uiMode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'} aria-label={uiMode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}>
             {uiMode === 'dark' ? <Sun size={15}/> : <Moon size={15}/>}
           </button>
-          <button type="button" onClick={() => useStore.getState().openPeriodModal()} className="header-utility-action px-2.5 py-1.5 rounded border border-[#2a2e39] bg-[#1e222d] text-[10px] font-semibold text-gray-200 hover:bg-[#2a2e39] flex items-center gap-1.5" title="New backtest" aria-label="Start a new backtest"><Plus size={12} strokeWidth={2.2}/>New Backtest</button>
+          <button type="button" onClick={() => useStore.getState().openPeriodModal()} className="header-utility-action px-2.5 py-1.5 rounded border border-transparent bg-transparent text-[10px] font-semibold text-current hover:bg-transparent flex items-center gap-1.5" title="New backtest" aria-label="Start a new backtest"><Plus size={12} strokeWidth={2.2}/>New Backtest</button>
           <SoundToggle />
           <button onClick={toggleFireworks}
             className={`app-header-action header-action-fireworks w-7 h-7 border rounded flex items-center justify-center transition-colors ${
