@@ -112,10 +112,10 @@ export default function PeriodModal() {
   };
 
   return (
-    <div className="fixed inset-0 bg-[#0b0e11]/95 backdrop-blur flex items-center justify-center z-50 p-2 overflow-y-auto">
-      <div className="bg-[#131722] rounded-xl w-full max-w-sm border border-[#2a2e39] overflow-hidden shadow-2xl my-2">
+    <div className="period-modal-overlay fixed inset-0 bg-[#0b0e11]/95 backdrop-blur flex items-center justify-center z-50 p-2 overflow-y-auto">
+      <div className="period-modal-shell bg-[#131722] rounded-xl w-full max-w-sm border border-[#2a2e39] overflow-hidden shadow-2xl my-2">
         
-        <div className="p-3 border-b border-[#2a2e39] flex justify-between items-start">
+        <div className="period-modal-header p-3 border-b border-[#2a2e39] flex justify-between items-start">
           <div>
             <div className="flex items-center gap-2 mb-0.5">
               <div className="period-brand-icon bg-blue-600 rounded p-1.5">
@@ -146,12 +146,12 @@ export default function PeriodModal() {
         </div>
 
         {error && (
-          <div role="alert" className="mx-3 mt-2 rounded border border-red-700 bg-red-900/30 px-3 py-2 text-red-400 text-xs">
+          <div role="alert" className="period-modal-error mx-3 mt-2 rounded border border-red-700 bg-red-900/30 px-3 py-2 text-red-400 text-xs">
             {error}
           </div>
         )}
 
-        <div className="p-3 space-y-3 max-h-[70vh] overflow-y-auto">
+        <div className="period-modal-content p-3 space-y-3 max-h-[70vh] overflow-y-auto">
 
           
           <div className="grid grid-cols-1 gap-2">
@@ -278,7 +278,7 @@ export default function PeriodModal() {
 
         </div>
 
-        <div className="p-2 border-t border-[#2a2e39] flex gap-2">
+        <div className="period-modal-footer p-2 border-t border-[#2a2e39] flex gap-2">
           {gameStarted && (
             <button
               onClick={closePeriodModal}
