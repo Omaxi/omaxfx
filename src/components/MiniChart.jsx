@@ -105,7 +105,7 @@ export default function MiniChart({ timeframe, onTimeframeChange, chartId = 'min
       height: container.clientHeight,
       layout: { background: { type: 'solid', color: uiMode === 'light' ? '#f8fafc' : (theme?.background || '#171a27') }, textColor: uiMode === 'light' ? '#475467' : '#6b7280', fontSize: 10, attributionLogo: false },
       grid: { vertLines: { visible: true, color: uiMode === 'light' ? '#e2e8f0' : '#202433' }, horzLines: { visible: true, color: uiMode === 'light' ? '#e2e8f0' : '#202433' } },
-      rightPriceScale: { borderVisible: false },
+      rightPriceScale: { borderVisible: true, borderColor: uiMode === 'light' ? '#dbe2ea' : '#2a2e39' },
       timeScale: { timeVisible: true, secondsVisible: false, borderVisible: false, rightOffset: 3, tickMarkFormatter: (time, type) => formatMarketTick(time, type) },
       localization: { timeFormatter: time => formatMarketDateTime(time) },
       handleScroll: true,
@@ -157,6 +157,9 @@ export default function MiniChart({ timeframe, onTimeframeChange, chartId = 'min
         layout: {
           background: { type: 'solid', color: background },
           textColor: light ? '#475467' : '#6b7280',
+        },
+        rightPriceScale: { borderVisible: true, borderColor: light ? '#dbe2ea' : '#2a2e39' },
+          
         },
         grid: {
           vertLines: { visible: true, color: gridColor },
