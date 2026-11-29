@@ -1629,3 +1629,16 @@ html[data-ui-theme="light"] .order-modal-shell .order-side-label[class*="bg-red"
 }
 .order-modal-shell[data-ui-theme="light"] .order-validation-alert > div { color:#b91c1c !important; }
 .order-modal-shell[data-ui-theme="light"] .order-validation-alert span { color:#b91c1c !important; }
+
+/* Robust light-theme overrides for Tailwind utility classes in the order form. */
+.order-modal-shell[data-ui-theme="light"] [class*="bg-[#1e222d]"] { background:#f1f5f9 !important; }
+.order-modal-shell[data-ui-theme="light"] [class*="bg-[#131722]"] { background:#fff !important; }
+.order-modal-shell[data-ui-theme="light"] [class*="bg-red-900"] { background:#fff1f2 !important; }
+.order-modal-shell[data-ui-theme="light"] [class*="text-white"] { color:#1e293b !important; }
+.order-modal-shell[data-ui-theme="light"] [class*="text-gray-200"],
+.order-modal-shell[data-ui-theme="light"] [class*="text-gray-300"],
+.order-modal-shell[data-ui-theme="light"] [class*="text-gray-400"] { color:#64748b !important; }
+.order-modal-shell[data-ui-theme="light"] [class*="border-[#2a2e39]"],
+.order-modal-shell[data-ui-theme="light"] [class*="border-[#343a49]"] { border-color:#d5deea !important; }
+.order-modal-shell[data-ui-theme="light"] [class*="bg-blue-600"] { color:#fff !important; }
+.order-modal-shell[data-ui-theme="light"] .order-validation-alert [class*="text-red-400"] { color:#b91c1c !important; }
