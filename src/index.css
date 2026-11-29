@@ -1725,3 +1725,31 @@ html[data-ui-theme="light"] .tradepast-bottom-toolbar .place-order-primary:not(:
   color:#ffffff !important;
   border:1px solid #047857 !important;
 }
+
+
+/* Header refinement: clean, unboxed navigation and professional neutral labels. */
+.app-header .header-primary-controls .header-utility-action,
+.app-header .header-primary-controls .header-utility-action:hover,
+.app-header .header-primary-controls .header-utility-action:focus-visible,
+.app-header .header-chart-tools .header-timeframe-trigger,
+.app-header .header-chart-tools .header-timeframe-trigger:hover,
+.app-header .header-chart-tools .header-chart-type,
+.app-header .header-chart-tools .header-chart-type:hover {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  outline: 0 !important;
+}
+.app-header .header-primary-controls .header-utility-action { color:#64748b !important; }
+html[data-ui-theme="dark"] .app-header .header-primary-controls .header-utility-action { color:#a1aab9 !important; }
+.app-header .header-primary-controls .header-utility-action:hover,
+.app-header .header-chart-tools .header-timeframe-trigger:hover,
+.app-header .header-chart-tools .header-chart-type:hover { color:#0f172a !important; }
+html[data-ui-theme="dark"] .app-header .header-primary-controls .header-utility-action:hover,
+html[data-ui-theme="dark"] .app-header .header-chart-tools .header-timeframe-trigger:hover,
+html[data-ui-theme="dark"] .app-header .header-chart-tools .header-chart-type:hover { color:#e2e8f0 !important; }
+.app-header .header-action-new-session,
+.app-header .header-action-new-session svg { color:#475569 !important; }
+html[data-ui-theme="dark"] .app-header .header-action-new-session,
+html[data-ui-theme="dark"] .app-header .header-action-new-session svg { color:#cbd5e1 !important; }
