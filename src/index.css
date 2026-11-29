@@ -2660,3 +2660,119 @@ html[data-ui-theme="light"] .period-modal-header .period-import-csv-button:hover
 html[data-ui-theme="light"] .period-modal-header .period-import-csv-button:focus-visible svg {
   color: #1d4ed8 !important;
 }
+
+
+/* Data import dialog: explicitly map every dark utility surface to the light
+   palette when the user switches to light theme. Keep this scoped so chart and
+   other dialogs retain their own theme rules. */
+html[data-ui-theme="light"] .data-import-modal-shell {
+  background: #ffffff !important;
+  color: #334155 !important;
+  border-color: #dbe2ea !important;
+}
+html[data-ui-theme="light"] .data-import-modal-header {
+  background: #ffffff !important;
+  border-color: #e2e8f0 !important;
+}
+html[data-ui-theme="light"] .data-import-modal-shell h2,
+html[data-ui-theme="light"] .data-import-modal-shell section > div:first-child,
+html[data-ui-theme="light"] .data-import-modal-shell label,
+html[data-ui-theme="light"] .data-import-modal-shell p,
+html[data-ui-theme="light"] .data-import-modal-shell span {
+  color: #475569;
+}
+html[data-ui-theme="light"] .data-import-modal-shell .text-white,
+html[data-ui-theme="light"] .data-import-modal-shell .text-gray-100,
+html[data-ui-theme="light"] .data-import-modal-shell .text-gray-200,
+html[data-ui-theme="light"] .data-import-modal-shell .text-gray-300 {
+  color: #334155 !important;
+}
+html[data-ui-theme="light"] .data-import-modal-shell .text-gray-400,
+html[data-ui-theme="light"] .data-import-modal-shell .text-gray-500 {
+  color: #64748b !important;
+}
+html[data-ui-theme="light"] .data-import-modal-shell .text-blue-300 {
+  color: #3b82f6 !important;
+}
+html[data-ui-theme="light"] .data-import-modal-shell input:not([type="file"]) {
+  color-scheme: light !important;
+  background: #ffffff !important;
+  color: #334155 !important;
+  border-color: #cbd5e1 !important;
+}
+html[data-ui-theme="light"] .data-import-modal-shell input::placeholder {
+  color: #94a3b8 !important;
+}
+html[data-ui-theme="light"] .data-import-modal-shell input:focus {
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 0 2px rgb(59 130 246 / 12%);
+}
+html[data-ui-theme="light"] .data-import-modal-shell input[type="number"] {
+  color-scheme: light !important;
+}
+html[data-ui-theme="light"] .data-import-modal-shell input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: none !important;
+}
+html[data-ui-theme="light"] .data-import-file-drop {
+  background: #ffffff !important;
+  border-color: #94a3b8 !important;
+}
+html[data-ui-theme="light"] .data-import-file-drop:hover {
+  background: #eff6ff !important;
+  border-color: #60a5fa !important;
+}
+html[data-ui-theme="light"] .data-import-select-trigger {
+  background: #ffffff !important;
+  color: #334155 !important;
+  border-color: #cbd5e1 !important;
+}
+html[data-ui-theme="light"] .data-import-select-trigger:hover {
+  border-color: #60a5fa !important;
+}
+html[data-ui-theme="light"] .data-import-select-menu {
+  background: #ffffff !important;
+  border-color: #cbd5e1 !important;
+  box-shadow: 0 12px 28px rgb(15 23 42 / 14%) !important;
+}
+html[data-ui-theme="light"] .data-import-select-option {
+  color: #475569 !important;
+}
+html[data-ui-theme="light"] .data-import-select-option:hover,
+html[data-ui-theme="light"] .data-import-select-option[aria-selected="true"] {
+  background: #eff6ff !important;
+  color: #1d4ed8 !important;
+}
+html[data-ui-theme="light"] .data-import-verified {
+  background: #ecfdf5 !important;
+  border-color: #86efac !important;
+  color: #166534 !important;
+}
+html[data-ui-theme="light"] .data-import-verified .text-emerald-300,
+html[data-ui-theme="light"] .data-import-verified .text-emerald-400 {
+  color: #047857 !important;
+}
+html[data-ui-theme="light"] .data-import-verified .text-gray-300 {
+  color: #475569 !important;
+}
+html[data-ui-theme="light"] .data-import-verified .text-white {
+  color: #334155 !important;
+}
+html[data-ui-theme="light"] .data-import-progress-track {
+  background: #e2e8f0 !important;
+}
+html[data-ui-theme="light"] .data-import-error {
+  background: #fef2f2 !important;
+  border-color: #fca5a5 !important;
+  color: #b91c1c !important;
+}
+html[data-ui-theme="light"] .data-import-modal-shell .theme-action-contrast {
+  background: #2563eb !important;
+  color: #ffffff !important;
+}
+html[data-ui-theme="light"] .data-import-modal-shell .theme-action-contrast:hover {
+  background: #1d4ed8 !important;
+}
+html[data-ui-theme="light"] .data-import-modal-shell .theme-action-contrast:disabled {
+  background: #93c5fd !important;
+  color: #ffffff !important;
+}

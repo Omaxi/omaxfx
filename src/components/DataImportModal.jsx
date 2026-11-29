@@ -32,12 +32,12 @@ function StyledSelect({ value, onChange, options }) {
   }, [open]);
   return (
     <div ref={rootRef} className="relative mt-1 w-full">
-      <button type="button" aria-haspopup="listbox" aria-expanded={open} onClick={() => setOpen(current => !current)} className="theme-select-trigger flex h-11 w-full items-center justify-between rounded-lg border border-[#303846] bg-[#1e222d] px-3 text-left text-sm font-semibold text-white transition-colors hover:border-[#46536a] focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/15">
+      <button type="button" aria-haspopup="listbox" aria-expanded={open} onClick={() => setOpen(current => !current)} className="theme-select-trigger data-import-select-trigger flex h-11 w-full items-center justify-between rounded-lg border border-[#303846] bg-[#1e222d] px-3 text-left text-sm font-semibold text-white transition-colors hover:border-[#46536a] focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/15">
         <span className="truncate">{selected?.label ?? value}</span>
         <ChevronDown size={16} className={'ml-3 shrink-0 text-gray-400 transition-transform ' + (open ? 'rotate-180' : '')} />
       </button>
-      {open && <div role="listbox" className="theme-select-menu absolute left-0 top-[calc(100%+6px)] z-[9999] max-h-60 w-full overflow-y-auto rounded-lg border border-[#343b49] bg-[#1e222d] p-1 shadow-2xl">
-        {options.map(option => <button key={String(option.value)} type="button" role="option" aria-selected={String(option.value) === String(value)} onClick={() => { onChange(option.value); setOpen(false); }} className={'theme-select-option flex min-h-9 w-full items-center rounded-md px-3 py-2 text-left text-sm transition-colors ' + (String(option.value) === String(value) ? 'bg-[#273449] font-semibold text-white' : 'text-gray-300 hover:bg-[#2a2e39] hover:text-white')}>
+      {open && <div role="listbox" className="theme-select-menu data-import-select-menu absolute left-0 top-[calc(100%+6px)] z-[9999] max-h-60 w-full overflow-y-auto rounded-lg border border-[#343b49] bg-[#1e222d] p-1 shadow-2xl">
+        {options.map(option => <button key={String(option.value)} type="button" role="option" aria-selected={String(option.value) === String(value)} onClick={() => { onChange(option.value); setOpen(false); }} className={'theme-select-option data-import-select-option flex min-h-9 w-full items-center rounded-md px-3 py-2 text-left text-sm transition-colors ' + (String(option.value) === String(value) ? 'bg-[#273449] font-semibold text-white' : 'text-gray-300 hover:bg-[#2a2e39] hover:text-white')}>
           {option.label}
         </button>)}
       </div>}
@@ -163,17 +163,17 @@ export default function DataImportModal() {
   const buttonClass = 'theme-action-contrast w-full rounded-lg bg-blue-600 hover:bg-blue-500 disabled:cursor-not-allowed disabled:opacity-50 px-4 py-3 text-sm font-bold text-white';
 
   return (
-    <div className="fixed inset-0 z-[150] bg-black/85 backdrop-blur-sm flex items-center justify-center p-3">
-      <div className="relative w-full max-w-lg bg-[#131722] border border-[#2a2e39] rounded-2xl shadow-2xl overflow-visible">
-        <div className="flex items-center gap-3 border-b border-[#2a2e39] p-4">
+    <div className="data-import-modal fixed inset-0 z-[150] bg-black/85 backdrop-blur-sm flex items-center justify-center p-3">
+      <div className="data-import-modal-shell relative w-full max-w-lg bg-[#131722] border border-[#2a2e39] rounded-2xl shadow-2xl overflow-visible">
+        <div className="data-import-modal-header flex items-center gap-3 border-b border-[#2a2e39] p-4">
           <div className="rounded-xl bg-blue-500/15 p-2"><Upload size={20} className="text-blue-400"/></div>
           <div><h2 className="font-bold text-white">Load market data</h2><p className="text-xs text-gray-400">Choose a dataset to open the backtest setup · timestamps UTC+3</p></div>
         </div>
 
-        <div className="p-4 space-y-4">
+        <div className="data-import-modal-content p-4 space-y-4">
           <section className="space-y-3">
             <div className="flex items-center gap-2 text-sm font-semibold text-white"><FileText size={16} className="text-blue-400"/> Import CSV from your computer</div>
-            <label className="flex cursor-pointer items-center gap-3 rounded-xl border border-dashed border-[#465064] bg-[#0b0e11] p-4 transition-all duration-150 hover:border-blue-400 hover:bg-blue-500/10 hover:shadow-[0_0_0_2px_rgba(59,130,246,0.12)]">
+            <label className="data-import-file-drop flex cursor-pointer items-center gap-3 rounded-xl border border-dashed border-[#465064] bg-[#0b0e11] p-4 transition-all duration-150 hover:border-blue-400 hover:bg-blue-500/10 hover:shadow-[0_0_0_2px_rgba(59,130,246,0.12)]">
               <FileText size={24} className="shrink-0 text-blue-400"/>
               <span className="min-w-0 flex-1"><span className="block truncate text-sm font-semibold text-white">{file?.name || 'Choose your CSV file'}</span><span className="mt-1 block text-[11px] text-gray-500">Date/time, Open, High, Low, Close · Volume optional</span></span>
               <input type="file" accept=".csv,text/csv" className="hidden" onChange={event => { handleCustomFile(event.target.files?.[0] || null); }}/>
@@ -188,7 +188,7 @@ export default function DataImportModal() {
               {status.stage === 'detecting' ? 'Detecting CSV format and column headings…' : 'Reading and validating market candles…'}
             </p>}
             {file && customParsed && status.stage === 'verified' && (
-              <div className="space-y-2 rounded-lg border border-emerald-700/60 bg-emerald-950/25 p-3 text-xs" role="status">
+              <div className="data-import-verified space-y-2 rounded-lg border border-emerald-700/60 bg-emerald-950/25 p-3 text-xs" role="status">
                 <div className="flex items-center gap-2 font-semibold text-emerald-300"><span className="h-2 w-2 rounded-full bg-emerald-400"/> CSV successfully verified</div>
                 <div className="grid grid-cols-2 gap-x-4 gap-y-1 text-gray-300">
                   <span>Detected format</span><span className="text-right text-white">{status.detectedFormat || customParsed.detectedFormat}</span>
@@ -223,7 +223,7 @@ export default function DataImportModal() {
             </button>
             {status.loading && (
               <div className="space-y-1" aria-live="polite">
-                <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#202938]">
+                <div className="data-import-progress-track h-1.5 w-full overflow-hidden rounded-full bg-[#202938]">
                   <div className="h-full rounded-full bg-blue-500 transition-[width] duration-200" style={{ width: `${status.progress || 0}%` }} />
                 </div>
                 <p className="text-[10px] text-gray-500">{status.stage === 'detecting' ? 'Detecting file format' : 'Validating OHLC data'} · {status.fileName || 'CSV data'} · {status.progress || 0}%</p>
@@ -231,7 +231,7 @@ export default function DataImportModal() {
             )}
           </section>
 
-          {status.error && <div role="alert" className="flex items-start gap-2 rounded-lg border border-red-800 bg-red-950/50 p-3 text-xs text-red-300"><AlertTriangle size={15} className="mt-0.5 shrink-0"/><span>{status.error}</span></div>}
+          {status.error && <div role="alert" className="data-import-error flex items-start gap-2 rounded-lg border border-red-800 bg-red-950/50 p-3 text-xs text-red-300"><AlertTriangle size={15} className="mt-0.5 shrink-0"/><span>{status.error}</span></div>}
         </div>
       </div>
     </div>
