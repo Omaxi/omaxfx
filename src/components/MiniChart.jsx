@@ -159,8 +159,6 @@ export default function MiniChart({ timeframe, onTimeframeChange, chartId = 'min
           textColor: light ? '#475467' : '#6b7280',
         },
         rightPriceScale: { borderVisible: true, borderColor: light ? '#dbe2ea' : '#2a2e39' },
-          
-        },
         grid: {
           vertLines: { visible: true, color: gridColor },
           horzLines: { visible: true, color: gridColor },
