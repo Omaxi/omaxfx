@@ -2595,3 +2595,21 @@ html[data-ui-theme="light"] .period-modal-footer .theme-action-contrast {
 html[data-ui-theme="light"] .period-modal-footer .theme-action-contrast * {
   color: #ffffff !important;
 }
+
+
+/* The New Backtest close control must use the light palette when light theme is active. */
+html[data-ui-theme="light"] .period-modal-close-button {
+  background: transparent !important;
+  color: #64748b !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+html[data-ui-theme="light"] .period-modal-close-button:hover,
+html[data-ui-theme="light"] .period-modal-close-button:focus-visible {
+  background: #f1f5f9 !important;
+  color: #1e293b !important;
+  outline: none !important;
+}
+html[data-ui-theme="light"] .period-modal-close-button svg {
+  color: currentColor !important;
+}
