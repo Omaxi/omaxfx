@@ -319,7 +319,7 @@ export default function StylePanel({ selectedId, onClose, onDelete }) {
       </div>
 
       {/* Selection actions stay attached to the style/color panel instead of floating over the chart. */}
-      <div className="flex items-center justify-between gap-2 border-t border-[#2a2e39] px-3 py-2">
+      <div className="drawing-style-panel-footer flex items-center justify-between gap-2 border-t border-[#2a2e39] px-3 py-2">
         <span className="text-[10px] font-bold uppercase tracking-wide text-gray-400">✦ Selected</span>
         <div className="flex items-center gap-1.5">
           <button
@@ -334,7 +334,7 @@ export default function StylePanel({ selectedId, onClose, onDelete }) {
           <button
             type="button"
             onClick={onClose}
-            className="flex h-7 w-8 items-center justify-center rounded bg-[#2a2e39] text-gray-200 transition-colors hover:bg-[#3a3e49]"
+            className="drawing-style-panel-confirm flex h-7 w-8 items-center justify-center rounded bg-[#2a2e39] text-gray-200 transition-colors hover:bg-[#3a3e49]"
             title="Deselect drawing"
             aria-label="Deselect drawing"
           >
