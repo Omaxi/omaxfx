@@ -11,10 +11,10 @@ export default function LoadingScreen() {
 
   return (
     <div className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#131722] text-white">
-      {/* TradePast logo and brand */}
+      {/* TradePast transparent blue logo and brand */}
       <div className="mb-8 flex flex-col items-center">
         <img
-          src={`${import.meta.env.BASE_URL}tradepast-logo.svg?v=3`}
+          src={`${import.meta.env.BASE_URL}tradepast-logo.svg?v=6`}
           alt="TradePast"
           className="w-36 h-36 mb-3 object-contain"
           draggable="false"
