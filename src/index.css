@@ -2776,3 +2776,12 @@ html[data-ui-theme="light"] .data-import-modal-shell .theme-action-contrast:disa
   background: #93c5fd !important;
   color: #ffffff !important;
 }
+
+
+/* Light-theme New Backtest backdrop: replace the dark navy scrim with a soft
+   bright frosted-glass veil. The dark appearance remains untouched. */
+html[data-ui-theme="light"] .period-modal-overlay {
+  background: rgb(248 250 252 / 78%) !important;
+  -webkit-backdrop-filter: blur(10px) saturate(115%) !important;
+  backdrop-filter: blur(10px) saturate(115%) !important;
+}
