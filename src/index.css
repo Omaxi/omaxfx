@@ -1969,3 +1969,66 @@ html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-short {
   background:#fecdd3 !important;
   border-color:#fda4af !important;
 }
+
+
+/* TradingView-inspired position tool controls: restrained surfaces, crisp outlines,
+   directional colors, and a clear selected state. */
+.drawing-toolbar .drawing-trade-tool,
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tool,
+html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-tool {
+  width:38px !important;
+  min-width:38px !important;
+  height:40px !important;
+  min-height:40px !important;
+  padding:3px 1px !important;
+  gap:2px !important;
+  border:1px solid transparent !important;
+  border-radius:6px !important;
+  box-shadow:none !important;
+  filter:none !important;
+  background:transparent !important;
+  transition:background .12s ease,border-color .12s ease,color .12s ease !important;
+}
+.drawing-toolbar .drawing-trade-tool svg { width:17px !important;height:17px !important;stroke-width:2 !important; }
+.drawing-toolbar .drawing-trade-tool span { font-size:9px !important;font-weight:600 !important;line-height:1 !important; }
+.drawing-toolbar .drawing-trade-long,
+.drawing-toolbar .drawing-trade-long svg,
+.drawing-toolbar .drawing-trade-long span {
+  color:#08976a !important;
+}
+.drawing-toolbar .drawing-trade-short,
+.drawing-toolbar .drawing-trade-short svg,
+.drawing-toolbar .drawing-trade-short span {
+  color:#e04452 !important;
+}
+.drawing-toolbar .drawing-trade-long:hover,
+.drawing-toolbar .drawing-trade-long.is-active {
+  color:#087a59 !important;
+  background:#e8f7f1 !important;
+  border-color:#b7e5d3 !important;
+}
+.drawing-toolbar .drawing-trade-short:hover,
+.drawing-toolbar .drawing-trade-short.is-active {
+  color:#c73545 !important;
+  background:#fff0f1 !important;
+  border-color:#f2c1c7 !important;
+}
+.drawing-toolbar .drawing-trade-long:hover svg,
+.drawing-toolbar .drawing-trade-long:hover span,
+.drawing-toolbar .drawing-trade-long.is-active svg,
+.drawing-toolbar .drawing-trade-long.is-active span { color:#087a59 !important; }
+.drawing-toolbar .drawing-trade-short:hover svg,
+.drawing-toolbar .drawing-trade-short:hover span,
+.drawing-toolbar .drawing-trade-short.is-active svg,
+.drawing-toolbar .drawing-trade-short.is-active span { color:#c73545 !important; }
+html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-long:hover,
+html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-long.is-active {
+  background:#15372f !important;border-color:#285b4b !important;
+}
+html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-short:hover,
+html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-short.is-active {
+  background:#3b2028 !important;border-color:#713541 !important;
+}
+@media (max-width:760px) {
+  .drawing-toolbar .drawing-trade-tool { width:36px !important;min-width:36px !important; }
+}
