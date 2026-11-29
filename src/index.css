@@ -2613,3 +2613,50 @@ html[data-ui-theme="light"] .period-modal-close-button:focus-visible {
 html[data-ui-theme="light"] .period-modal-close-button svg {
   color: currentColor !important;
 }
+
+
+/* Make the Import CSV control unmistakably respond to pointer hover.
+   Idle remains neutral; hover gets a visible blue surface in both themes. */
+.period-modal-header .period-import-csv-button {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 1px solid #475569 !important;
+  color: #cbd5e1 !important;
+  cursor: pointer !important;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, box-shadow 140ms ease !important;
+}
+.period-modal-header .period-import-csv-button svg {
+  color: currentColor !important;
+  transition: color 140ms ease !important;
+}
+.period-modal-header .period-import-csv-button:hover,
+.period-modal-header .period-import-csv-button:focus-visible {
+  background: #2563eb !important;
+  background-color: #2563eb !important;
+  border-color: #2563eb !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 0 3px rgb(37 99 235 / 20%) !important;
+  outline: none !important;
+}
+.period-modal-header .period-import-csv-button:hover svg,
+.period-modal-header .period-import-csv-button:focus-visible svg {
+  color: #ffffff !important;
+}
+html[data-ui-theme="light"] .period-modal-header .period-import-csv-button {
+  background: transparent !important;
+  background-color: transparent !important;
+  border-color: #cbd5e1 !important;
+  color: #475569 !important;
+}
+html[data-ui-theme="light"] .period-modal-header .period-import-csv-button:hover,
+html[data-ui-theme="light"] .period-modal-header .period-import-csv-button:focus-visible {
+  background: #dbeafe !important;
+  background-color: #dbeafe !important;
+  border-color: #3b82f6 !important;
+  color: #1d4ed8 !important;
+  box-shadow: 0 0 0 3px rgb(59 130 246 / 16%) !important;
+}
+html[data-ui-theme="light"] .period-modal-header .period-import-csv-button:hover svg,
+html[data-ui-theme="light"] .period-modal-header .period-import-csv-button:focus-visible svg {
+  color: #1d4ed8 !important;
+}
