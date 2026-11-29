@@ -32,7 +32,7 @@ const SESSIONS = [
 export default function ControlPanel() {
   const { 
     setTimeframe, timeframe, openOrderModal, isPlaying, togglePlay, stepForward,
-    isDrawingMode, drawingStep, draftPosition, clearDraft,
+    isDrawingMode, drawingStep, draftPosition,
     symbol, timezone,
     sessionTimes, sessionEndTimes, setSessionTime, setSessionEndTime, jumpToSession, sessionJumpNotice, clearSessionJumpNotice,
     chartType, setChartType, replaySpeed, setReplaySpeed
