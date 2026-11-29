@@ -1630,6 +1630,55 @@ html[data-ui-theme="light"] .order-modal-shell .order-side-label[class*="bg-red"
 .order-modal-shell[data-ui-theme="light"] .order-validation-alert > div { color:#b91c1c !important; }
 .order-modal-shell[data-ui-theme="light"] .order-validation-alert span { color:#b91c1c !important; }
 
+
+/* Final contrast fixes for the trade-position tools and disabled order action in light mode. */
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-long,
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-long:not(:hover):not(.is-active) {
+  background:#ecfdf5 !important;
+  color:#047857 !important;
+  border-color:#bbf7d0 !important;
+}
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-short,
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-short:not(:hover):not(.is-active) {
+  background:#fff1f2 !important;
+  color:#be123c !important;
+  border-color:#fecdd3 !important;
+}
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-long:hover,
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-long.is-active {
+  background:#047857 !important;
+  color:#ffffff !important;
+  border-color:#047857 !important;
+}
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-short:hover,
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-short.is-active {
+  background:#be123c !important;
+  color:#ffffff !important;
+  border-color:#be123c !important;
+}
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-cancel {
+  background:#fee2e2 !important;
+  color:#b91c1c !important;
+  border:1px solid #fecaca !important;
+}
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-cancel:hover {
+  background:#fecaca !important;
+  color:#991b1b !important;
+}
+html[data-ui-theme="light"] .order-confirm-button:disabled {
+  background:#e2e8f0 !important;
+  color:#64748b !important;
+  opacity:1 !important;
+  filter:none !important;
+  border:1px solid #cbd5e1 !important;
+  box-shadow:none !important;
+}
+html[data-ui-theme="light"] .order-confirm-button:disabled:hover {
+  background:#e2e8f0 !important;
+  color:#64748b !important;
+  filter:none !important;
+}
+
 /* Robust light-theme overrides for Tailwind utility classes in the order form. */
 .order-modal-shell[data-ui-theme="light"] [class*="bg-[#1e222d]"] { background:#f1f5f9 !important; }
 .order-modal-shell[data-ui-theme="light"] [class*="bg-[#131722]"] { background:#fff !important; }
