@@ -1398,3 +1398,84 @@ html[data-ui-theme="light"] .order-modal-shell {
   .drawing-toolbar .drawing-trade-tool { width: 34px !important; min-width: 34px; height: 38px !important; min-height: 38px !important; }
   .drawing-toolbar .drawing-trade-cancel { width: 34px !important; min-width: 34px; }
 }
+
+
+/* Compact chart-edge toolbar: preserve the attached rail while reclaiming chart width. */
+.drawing-toolbar {
+  width: 44px !important;
+  padding: 8px 4px !important;
+  gap: 3px !important;
+}
+.drawing-toolbar button {
+  width: 32px !important;
+  min-height: 29px !important;
+  padding: 5px !important;
+}
+.drawing-toolbar button svg { width: 14px !important; height: 14px !important; }
+.drawing-toolbar .drawing-trade-tools { gap: 4px !important; padding-bottom: 6px !important; margin-bottom: 3px !important; }
+.drawing-toolbar .drawing-trade-tool {
+  width: 34px !important; min-width: 34px !important;
+  height: 36px !important; min-height: 36px !important;
+}
+.drawing-toolbar .drawing-trade-tool svg { width: 14px !important; height: 14px !important; }
+.drawing-toolbar .drawing-trade-tool span { font-size: 7px !important; }
+.drawing-toolbar .drawing-trade-cancel {
+  width: 34px !important; min-width: 34px !important;
+  min-height: 18px !important; height: 18px !important; font-size: 7px !important;
+}
+
+/* Denser order-entry layout so the default Place Order form fits without scrolling. */
+.order-modal-shell > div:first-child {
+  min-height: 44px !important;
+  height: 44px;
+  padding: 8px 14px !important;
+}
+.order-modal-shell > div:first-child h2 { font-size: 14px !important; }
+.order-modal-shell > div:first-child button { padding: 3px !important; }
+.order-modal-shell > div:nth-child(2) {
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.order-modal-shell > div:nth-child(2)::-webkit-scrollbar { display: none; }
+.order-modal-shell > div:nth-child(2) > .bg-\\[\\#1e222d\\] {
+  margin: 6px 10px 0 !important;
+  padding: 7px 9px !important;
+}
+.order-modal-shell > div:nth-child(2) > .px-3.py-2 {
+  padding: 7px 10px !important;
+  gap: 6px !important;
+}
+.order-modal-shell .min-h-\\[34px\\] {
+  min-height: 28px !important;
+  padding-top: 4px !important;
+  padding-bottom: 4px !important;
+}
+.order-modal-shell .rounded-lg.bg-\\[\\#1e222d\\] {
+  padding: 6px 8px !important;
+  gap: 5px !important;
+}
+.order-modal-shell .rounded-lg.bg-\\[\\#1e222d\\] label {
+  line-height: 1.2 !important;
+}
+.order-modal-shell input[type="checkbox"] { width: 14px; height: 14px; }
+.order-modal-shell .order-side-label { padding-top: 6px !important; padding-bottom: 6px !important; }
+.order-modal-shell input[type="number"] {
+  min-height: 34px;
+  padding-top: 6px !important;
+  padding-bottom: 6px !important;
+}
+.order-modal-shell .order-tp-value { font-size: 10px !important; }
+.order-modal-shell > div:last-child {
+  padding: 7px 10px !important;
+  gap: 7px !important;
+}
+.order-modal-shell > div:last-child button {
+  min-height: 32px;
+  padding-top: 5px !important;
+  padding-bottom: 5px !important;
+}
+@media (max-width: 760px) {
+  .drawing-toolbar { width: 40px !important; padding-inline: 3px !important; }
+  .drawing-toolbar .drawing-trade-tool { width: 32px !important; min-width: 32px !important; }
+  .drawing-toolbar .drawing-trade-cancel { width: 32px !important; min-width: 32px !important; }
+}
