@@ -447,8 +447,9 @@ function App() {
           })}
         </div>
       </>}
-      <main className="flex-1 relative min-h-0">
+      <main className="tradepast-main-workspace flex flex-1 relative min-h-0 overflow-hidden">
         {gameStarted && <ChartWorkspace />}
+        <OrderModal />
       </main>
       <TradeScreenshotCapture />
 
@@ -498,7 +499,6 @@ function App() {
       <DataImportModal />
       <SavedSessionsModal open={savedSessionsOpen} onClose={() => setSavedSessionsOpen(false)} />
 
-      <OrderModal />
       <HistoryModal />
       <AnalyticsModal />
       <InfoModal />
