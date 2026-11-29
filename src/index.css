@@ -2287,9 +2287,6 @@ html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-tools > .drawing-trad
 
 
 /* Chart and replay workspace separators: a clear axis edge and a single replay divider. */
-.chart-no-touch .tv-lightweight-charts table tr td:last-child {
-  border-left: 1px solid var(--chart-axis-divider, #dbe2ea) !important;
-}
 .tradepast-bottom-toolbar {
   border-top: 1px solid var(--workspace-divider, #dbe2ea) !important;
 }
