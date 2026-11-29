@@ -348,7 +348,9 @@ export default function Chart({ chartId = 'main' }) {
       grid: { vertLines: { visible: useStore.getState().chartOptions?.gridVisible ?? true, color: uiMode === 'light' ? '#e8edf3' : '#202433' }, horzLines: { visible: useStore.getState().chartOptions?.gridVisible ?? true, color: uiMode === 'light' ? '#e8edf3' : '#202433' } },
       timeScale: { 
         timeVisible: true, secondsVisible: false,
-        borderVisible: false, barSpacing: 6, rightOffset: 60,
+        borderVisible: true,
+        borderColor: uiMode === 'light' ? '#dbe2ea' : '#2a2e39',
+        barSpacing: 6, rightOffset: 60,
         tickMarkFormatter: (time, tickMarkType) => formatMarketTick(time, tickMarkType),
       },
       rightPriceScale: { borderVisible: true, borderColor: uiMode === 'light' ? '#dbe2ea' : '#2a2e39' },
