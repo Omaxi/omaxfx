@@ -2211,3 +2211,33 @@ html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tool.is-active svg {
   outline:none !important;
   box-shadow:none !important;
 }
+
+
+/* Final Long/Short toolbar appearance: transparent buttons in every state.
+   Keep only the TradingView-style line icon and its L/S marker visible. */
+.drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool,
+.drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool:hover,
+.drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool:active,
+.drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool:focus,
+.drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool:focus-visible,
+.drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.is-active,
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool,
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool:hover,
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool:focus-visible,
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.is-active,
+html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool,
+html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool:hover,
+html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool:focus-visible,
+html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.is-active {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  filter: none !important;
+}
+.drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool::before,
+.drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool::after {
+  content: none !important;
+  display: none !important;
+}
