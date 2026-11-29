@@ -149,7 +149,7 @@ html[data-ui-theme="dark"] select option {
 .app-header button[title="Mute sound effects"],
 .app-header button[title="Enable sound effects"],
 .app-header button[title="Mute sound effects"] svg,
-.app-header button[title="Enable sound effects"] svg { color: #10b981 !important; }
+.app-header button[title="Enable sound effects"] svg { color: #16a34a !important; }
 
 .app-header button[title="Stop music"],
 .app-header button[title="Play music"],
