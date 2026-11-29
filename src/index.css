@@ -1930,3 +1930,42 @@ html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-short {
     min-height:42px !important;
   }
 }
+
+
+/* Match the user's softer pastel Long/Short reference design. */
+.drawing-toolbar .drawing-trade-long,
+.drawing-toolbar .drawing-trade-long:hover,
+.drawing-toolbar .drawing-trade-long.is-active,
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-long,
+html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-long {
+  color:#047857 !important;
+  background:#d1fae5 !important;
+  border:1px solid #a7f3d0 !important;
+  box-shadow:none !important;
+  filter:none !important;
+}
+.drawing-toolbar .drawing-trade-short,
+.drawing-toolbar .drawing-trade-short:hover,
+.drawing-toolbar .drawing-trade-short.is-active,
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-short,
+html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-short {
+  color:#dc2626 !important;
+  background:#ffe4e6 !important;
+  border:1px solid #fecdd3 !important;
+  box-shadow:none !important;
+  filter:none !important;
+}
+.drawing-toolbar .drawing-trade-long svg,
+.drawing-toolbar .drawing-trade-long span { color:#047857 !important; }
+.drawing-toolbar .drawing-trade-short svg,
+.drawing-toolbar .drawing-trade-short span { color:#dc2626 !important; }
+.drawing-toolbar .drawing-trade-long:hover,
+.drawing-toolbar .drawing-trade-long.is-active {
+  background:#bbf7d0 !important;
+  border-color:#6ee7b7 !important;
+}
+.drawing-toolbar .drawing-trade-short:hover,
+.drawing-toolbar .drawing-trade-short.is-active {
+  background:#fecdd3 !important;
+  border-color:#fda4af !important;
+}
