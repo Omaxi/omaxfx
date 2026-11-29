@@ -81,15 +81,14 @@ export default function ControlPanel() {
 
   const handlePlaceOrder = () => {
     const { draftPosition: draft, isDrawingMode: drawing } = useStore.getState();
-    const side = draft?.type;\n    const hasCompletedMatchingTool = (side === 'buy' || side === 'sell') && !drawing &&
+    const side = draft?.type;
+    const hasCompletedMatchingTool = (side === 'buy' || side === 'sell') && !drawing &&
       ['entry', 'sl', 'tp'].every(key =>
         draft[key] != null && Number.isFinite(Number(draft[key])) && Number(draft[key]) > 0
       );
 
     if (!hasCompletedMatchingTool) {
-      setMarketOrderWarning(side === 'buy'
-        ? 'Before buying please place the long position tool on the chart'
-        : 'Before selling please place the short position tool on the chart');
+      setMarketOrderWarning('Select Long or Short from the left chart toolbar, then complete Entry, Stop Loss and Take Profit before placing your order.');
       return;
     }
 
