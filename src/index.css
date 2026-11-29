@@ -2331,3 +2331,67 @@ html[data-ui-theme="light"] .order-modal-dock {
   transition: none !important;
   will-change: auto !important;
 }
+
+
+/* Long/Short controls now behave exactly like the drawing-tool buttons:
+   one shared toolbar group, no divider between the pair, transparent at rest,
+   and the same subtle hover surface as the other tools. */
+.drawing-toolbar .drawing-trade-tools {
+  gap: 0 !important;
+  padding: 0 0 6px !important;
+  margin: 0 0 3px !important;
+  border-bottom: 1px solid #2a2e39 !important;
+}
+.drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool,
+.drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.is-active {
+  width: 32px !important;
+  min-width: 32px !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  padding: 4px !important;
+  border: 0 !important;
+  border-radius: 7px !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  outline: 0 !important;
+  color: #94a3b8 !important;
+  cursor: pointer !important;
+}
+.drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool svg {
+  width: 27px !important;
+  height: 30px !important;
+  color: inherit !important;
+}
+.drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool:hover,
+.drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool:focus-visible {
+  background: #2a2e39 !important;
+  background-color: #2a2e39 !important;
+  color: #f8fafc !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+.drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool:hover svg,
+.drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool:focus-visible svg {
+  color: #f8fafc !important;
+}
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools {
+  border-bottom-color: #e2e8f0 !important;
+}
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool,
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.is-active {
+  background: transparent !important;
+  background-color: transparent !important;
+  color: #64748b !important;
+}
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool:hover,
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool:focus-visible {
+  background: #eef2f7 !important;
+  background-color: #eef2f7 !important;
+  color: #1e293b !important;
+}
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool:hover svg,
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool:focus-visible svg {
+  color: #1e293b !important;
+}
