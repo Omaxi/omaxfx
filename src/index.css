@@ -2793,3 +2793,21 @@ html[data-ui-theme="light"] .data-import-modal {
   -webkit-backdrop-filter: blur(10px) saturate(115%) !important;
   backdrop-filter: blur(10px) saturate(115%) !important;
 }
+
+
+/* Light theme: keep the drawing-style panel footer consistent with the white panel. */
+html[data-ui-theme="light"] .drawing-style-panel .drawing-style-panel-footer {
+  border-top-color: #e2e8f0 !important;
+  background: #ffffff !important;
+}
+html[data-ui-theme="light"] .drawing-style-panel .drawing-style-panel-confirm {
+  background: #e2e8f0 !important;
+  color: #334155 !important;
+}
+html[data-ui-theme="light"] .drawing-style-panel .drawing-style-panel-confirm:hover {
+  background: #cbd5e1 !important;
+  color: #1e293b !important;
+}
+html[data-ui-theme="light"] .drawing-style-panel .drawing-style-panel-footer > span {
+  color: #64748b !important;
+}
