@@ -1437,24 +1437,24 @@ html[data-ui-theme="light"] .order-modal-shell {
   scrollbar-width: none;
 }
 .order-modal-shell > div:nth-child(2)::-webkit-scrollbar { display: none; }
-.order-modal-shell > div:nth-child(2) > .bg-\\[\\#1e222d\\] {
+.order-modal-shell > div:nth-child(2) > div:first-child {
   margin: 6px 10px 0 !important;
   padding: 7px 9px !important;
 }
-.order-modal-shell > div:nth-child(2) > .px-3.py-2 {
+.order-modal-shell > div:nth-child(2) > div:nth-child(2) {
   padding: 7px 10px !important;
   gap: 6px !important;
 }
-.order-modal-shell .min-h-\\[34px\\] {
+.order-modal-shell > div:nth-child(2) > div:nth-child(2) > div:first-child button {
   min-height: 28px !important;
   padding-top: 4px !important;
   padding-bottom: 4px !important;
 }
-.order-modal-shell .rounded-lg.bg-\\[\\#1e222d\\] {
+.order-modal-shell > div:nth-child(2) > div:nth-child(2) > div:nth-child(2) {
   padding: 6px 8px !important;
   gap: 5px !important;
 }
-.order-modal-shell .rounded-lg.bg-\\[\\#1e222d\\] label {
+.order-modal-shell > div:nth-child(2) > div:nth-child(2) > div:nth-child(2) label {
   line-height: 1.2 !important;
 }
 .order-modal-shell input[type="checkbox"] { width: 14px; height: 14px; }
