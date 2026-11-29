@@ -2319,3 +2319,15 @@ html[data-ui-theme="light"] {
 html[data-ui-theme="light"] .order-modal-dock {
   background: #ffffff !important;
 }
+
+
+/* No reveal gap: mount the Place Order drawer fully in its dock instead of
+   translating the surface through an empty dock during the opening animation. */
+.order-modal-dock,
+.order-modal-dock .order-modal-shell {
+  animation: none !important;
+  transform: none !important;
+  opacity: 1 !important;
+  transition: none !important;
+  will-change: auto !important;
+}
