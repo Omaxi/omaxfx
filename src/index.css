@@ -1812,3 +1812,14 @@ html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-cancel:hover { color:
 .order-modal-shell .text-\\[\\#16a34a\\] {
   color:#16a34a !important;
 }
+
+
+/* Keep the custom risk percentage input the same soft grey as the preset tiles. */
+html[data-ui-theme="light"] .order-modal-shell[data-ui-theme="light"] input.order-custom-risk-input,
+html[data-ui-theme="light"] .order-modal-shell[data-ui-theme="light"] input.order-custom-risk-input:focus {
+  background:#f1f5f9 !important;
+  background-color:#f1f5f9 !important;
+  color:#1e293b !important;
+  border:0 !important;
+  box-shadow:none !important;
+}
