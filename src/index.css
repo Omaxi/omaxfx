@@ -2455,3 +2455,36 @@ html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools button.drawing
 html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools button.drawing-trade-tool:focus-visible svg {
   color: #1e293b !important;
 }
+
+
+/* Long/Short buttons: exactly mirror the drawing tools' hover treatment. */
+html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  border-radius: 7px !important;
+  transition: background-color 120ms ease, color 120ms ease !important;
+}
+html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool:hover,
+html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool:focus-visible {
+  background: #2a2e39 !important;
+  background-color: #2a2e39 !important;
+  color: #f8fafc !important;
+}
+html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool:hover svg,
+html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool:focus-visible svg {
+  color: #f8fafc !important;
+}
+html[data-ui-theme="light"] body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool:hover,
+html[data-ui-theme="light"] body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool:focus-visible {
+  background: #eef2f7 !important;
+  background-color: #eef2f7 !important;
+  color: #1e293b !important;
+}
+html[data-ui-theme="light"] body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool:hover svg,
+html[data-ui-theme="light"] body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool:focus-visible svg {
+  color: #1e293b !important;
+}
