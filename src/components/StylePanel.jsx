@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useStore } from '../store';
 import { createPortal } from 'react-dom';
-import { X } from 'lucide-react';
+import { X, Trash2, Check } from 'lucide-react';
 
 const PRESET_COLORS = [
   '#ffffff', '#ef5350', '#26a69a', '#3b82f6',
@@ -9,7 +9,7 @@ const PRESET_COLORS = [
   '#eab308', '#f43f5e', '#84cc16', '#ec4899',
 ];
 
-export default function StylePanel({ selectedId, onClose }) {
+export default function StylePanel({ selectedId, onClose, onDelete }) {
   const { drawings, updateDrawing, snapshotDrawings, setDrawingToolStyle } = useStore();
   const [newFibLevel, setNewFibLevel] = useState('0.618');
   const drawing = drawings.find(d => d.id === selectedId);
@@ -316,6 +316,31 @@ export default function StylePanel({ selectedId, onClose }) {
             )}
           </>
         )}
+      </div>
+
+      {/* Selection actions stay attached to the style/color panel instead of floating over the chart. */}
+      <div className="flex items-center justify-between gap-2 border-t border-[#2a2e39] px-3 py-2">
+        <span className="text-[10px] font-bold uppercase tracking-wide text-gray-400">✦ Selected</span>
+        <div className="flex items-center gap-1.5">
+          <button
+            type="button"
+            onClick={onDelete}
+            className="flex h-7 w-8 items-center justify-center rounded bg-red-600 text-white transition-colors hover:bg-red-500"
+            title="Delete drawing"
+            aria-label="Delete drawing"
+          >
+            <Trash2 size={13} />
+          </button>
+          <button
+            type="button"
+            onClick={onClose}
+            className="flex h-7 w-8 items-center justify-center rounded bg-[#2a2e39] text-gray-200 transition-colors hover:bg-[#3a3e49]"
+            title="Deselect drawing"
+            aria-label="Deselect drawing"
+          >
+            <Check size={14} />
+          </button>
+        </div>
       </div>
     </div>, document.body);
 }
