@@ -1340,3 +1340,44 @@ html[data-ui-theme="light"] .order-modal-overlay { background: rgb(15 23 42 / 24
   .tradepast-bottom-toolbar { padding-inline: 7px !important; }
   .position-workflow-hint { display: none !important; }
 }
+
+
+/* Place Order docks beside the chart; it no longer covers or dims the workspace. */
+.tradepast-main-workspace { display:flex; flex-direction:row; min-width:0; }
+.chart-workspace-section { width:auto !important; min-width:0; }
+.order-modal-dock {
+  position:relative; z-index:30; display:flex;
+  flex:0 0 min(410px,36vw); width:min(410px,36vw); min-width:340px;
+  height:100%; overflow:hidden; border-left:1px solid #26364a;
+  background:#0d1725;
+  animation:order-dock-enter .24s cubic-bezier(.2,.75,.25,1) both;
+}
+.order-modal-shell {
+  width:100% !important; height:100% !important; max-height:100% !important;
+  min-height:0; border:0 !important; border-radius:0 !important;
+  background:#0d1725 !important; box-shadow:-10px 0 30px rgb(0 0 0 / 12%);
+}
+.order-modal-shell > div:first-child { flex:0 0 auto; }
+.order-modal-shell > div:nth-child(2) { min-height:0; overflow-y:auto; }
+@keyframes order-dock-enter {
+  from { opacity:.65; transform:translateX(24px); }
+  to { opacity:1; transform:translateX(0); }
+}
+html[data-ui-theme="light"] .order-modal-dock {
+  background:#fff; border-left-color:#d8e1ec;
+}
+html[data-ui-theme="light"] .order-modal-shell {
+  background:#fff !important; border-color:#d8e1ec !important;
+}
+@media (max-width:760px) {
+  .tradepast-main-workspace { flex-direction:column; }
+  .order-modal-dock {
+    flex:0 0 min(58vh,560px); width:100%; min-width:0; max-height:58vh;
+    border-left:0; border-top:1px solid #26364a;
+    animation-name:order-dock-enter-mobile;
+  }
+  @keyframes order-dock-enter-mobile {
+    from { opacity:.65; transform:translateY(18px); }
+    to { opacity:1; transform:translateY(0); }
+  }
+}
