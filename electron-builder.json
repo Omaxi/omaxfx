@@ -1,6 +1,6 @@
 {
   "appId": "com.tradepast.desktop",
-  "productName": "TradePast",
+  "productName": "TradePast Pro",
   "directories": {
     "output": "release"
   },
@@ -31,8 +31,8 @@
     "allowToChangeInstallationDirectory": true,
     "createDesktopShortcut": true,
     "createStartMenuShortcut": true,
-    "shortcutName": "TradePast",
-    "uninstallDisplayName": "TradePast",
+    "shortcutName": "TradePast Pro",
+    "uninstallDisplayName": "TradePast Pro",
     "installerIcon": "build/tradepast.ico",
     "uninstallerIcon": "build/tradepast.ico",
     "installerHeaderIcon": "build/tradepast.ico"
