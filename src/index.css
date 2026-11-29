@@ -2298,3 +2298,24 @@ html[data-ui-theme="light"] {
   --chart-axis-divider: #dbe2ea;
   --workspace-divider: #dbe2ea;
 }
+
+
+/* Prevent a black flash beside the Place Order drawer while it enters.
+   Keep the flex dock stationary (so it always paints its background), and
+   animate only the panel surface inside the clipped dock. */
+.order-modal-dock {
+  animation: none !important;
+  transform: none !important;
+  background: #0d1725 !important;
+}
+.order-modal-dock .order-modal-shell {
+  animation: order-panel-surface-enter 240ms cubic-bezier(.2,.75,.25,1) both;
+  will-change: transform;
+}
+@keyframes order-panel-surface-enter {
+  from { opacity: .96; transform: translateX(100%); }
+  to { opacity: 1; transform: translateX(0); }
+}
+html[data-ui-theme="light"] .order-modal-dock {
+  background: #ffffff !important;
+}
