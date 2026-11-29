@@ -1,5 +1,5 @@
 import { useStore } from '../store';
-import { Minus, Square, MoveVertical, Trash2, Undo2, Redo2, Pencil, Type, ArrowUpRight, TrendingUp, TrendingDown, X } from 'lucide-react';
+import { Minus, Square, MoveVertical, Trash2, Undo2, Redo2, Pencil, Type, ArrowUpRight, X } from 'lucide-react';
 
 const TrendlineIcon = ({ size = 14 }) => (
   <svg
@@ -24,6 +24,28 @@ const FibonacciIcon = ({ size = 14 }) => (
     <path d="M6 19 18 5" strokeWidth="1.5" />
     <circle cx="6" cy="19" r="1.2" fill="currentColor" stroke="none" />
     <circle cx="18" cy="5" r="1.2" fill="currentColor" stroke="none" />
+  </svg>
+);
+
+const LongPositionIcon = ({ size = 26 }) => (
+  <svg width={size} height={size} viewBox="0 0 32 36" fill="none" aria-hidden="true">
+    <circle cx="4.5" cy="5.5" r="2.7" stroke="currentColor" strokeWidth="1.5"/>
+    <path d="M8 5.5H29" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"/>
+    <path d="M8 22H29" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"/>
+    <circle cx="4.5" cy="30" r="2.7" stroke="currentColor" strokeWidth="1.5"/>
+    <path d="M8 30H29" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"/>
+    <path d="M15 10V19H21" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"/>
+  </svg>
+);
+
+const ShortPositionIcon = ({ size = 26 }) => (
+  <svg width={size} height={size} viewBox="0 0 32 36" fill="none" aria-hidden="true">
+    <circle cx="4.5" cy="5.5" r="2.7" stroke="currentColor" strokeWidth="1.5"/>
+    <path d="M8 5.5H29" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"/>
+    <path d="M8 15H29" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"/>
+    <circle cx="4.5" cy="30" r="2.7" stroke="currentColor" strokeWidth="1.5"/>
+    <path d="M8 30H29" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"/>
+    <path d="M16 19C16 17.5 17.2 16.5 18.8 16.5C20.5 16.5 21.5 17.4 21.5 18.8C21.5 20.2 20.5 20.8 18.8 21.3C17.1 21.8 16 22.5 16 24" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"/>
   </svg>
 );
 
@@ -52,10 +74,10 @@ export default function DrawingToolbar({ positionClassName = 'absolute inset-y-0
     <div className={`${positionClassName} z-30 flex max-h-[calc(100%-12px)] flex-col gap-0.5 overflow-y-auto overflow-x-hidden md:gap-1 drawing-toolbar bg-[#131722]/95 rounded-md md:rounded-lg p-0.5 md:p-1 shadow-none`}>
       <div className="drawing-trade-tools flex flex-col gap-1 pb-1 mb-1 border-b border-[#2a2e39]">
         <button type="button" onClick={() => startDrawing('buy')} aria-label="Draw long position" title="Long position tool" className={`drawing-trade-tool drawing-trade-long ${draftPosition?.type === 'buy' || (isDrawingMode && useStore.getState().draftPosition?.type === 'buy') ? 'is-active' : ''}`}>
-          <TrendingUp size={16}/><span>Long</span>
+          <LongPositionIcon size={26}/>
         </button>
         <button type="button" onClick={() => startDrawing('sell')} aria-label="Draw short position" title="Short position tool" className={`drawing-trade-tool drawing-trade-short ${draftPosition?.type === 'sell' || (isDrawingMode && useStore.getState().draftPosition?.type === 'sell') ? 'is-active' : ''}`}>
-          <TrendingDown size={16}/><span>Short</span>
+          <ShortPositionIcon size={26}/>
         </button>
         {(isDrawingMode || draftPosition) && <button type="button" onClick={clearDraft} className="drawing-trade-cancel" title="Cancel entry setup" aria-label="Cancel entry setup"><X size={13} strokeWidth={2.2}/></button>}
       </div>
