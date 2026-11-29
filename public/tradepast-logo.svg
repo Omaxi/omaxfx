@@ -1,15 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 901 901">
   <defs>
-    <linearGradient id="tp" x1="14" y1="12" x2="111" y2="116" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#72A8FF"/><stop offset="1" stop-color="#315CEB"/>
-    </linearGradient>
-    <linearGradient id="up" x1="40" y1="30" x2="91" y2="96" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#36E0B0"/><stop offset="1" stop-color="#079A75"/>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#20c4e8"/>
+      <stop offset="1" stop-color="#0864df"/>
     </linearGradient>
   </defs>
-  <rect x="5" y="5" width="118" height="118" rx="30" fill="#101C2D" stroke="#304766" stroke-width="3"/>
-  <path d="M23 35h51v13H56v48H41V48H23V35Z" fill="url(#tp)"/>
-  <path d="M69 35h18c16 0 25 8 25 22s-9 23-25 23h-5v16H69V35Zm13 13v19h5c7 0 11-3 11-10s-4-9-11-9h-5Z" fill="#EAF2FF"/>
-  <path d="M77 91 91 77l10 8 14-21" stroke="url(#up)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M108 64h7v7" stroke="#36E0B0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M509 110 L498 118 496 131 496 596 502 610 515 614 538 602 885 381 896 369 896 354 884 341 759 264 522 112Z" fill="url(#g)"/>
+  <path d="M425 107 7 331 200 333 200 793 404 663 425 646Z" fill="url(#g)"/>
 </svg>
