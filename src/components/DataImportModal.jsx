@@ -173,7 +173,7 @@ export default function DataImportModal() {
         <div className="p-4 space-y-4">
           <section className="space-y-3">
             <div className="flex items-center gap-2 text-sm font-semibold text-white"><FileText size={16} className="text-blue-400"/> Import CSV from your computer</div>
-            <label className="flex cursor-pointer items-center gap-3 rounded-xl border border-dashed border-[#465064] bg-[#0b0e11] p-4 hover:border-blue-500">
+            <label className="flex cursor-pointer items-center gap-3 rounded-xl border border-dashed border-[#465064] bg-[#0b0e11] p-4 transition-all duration-150 hover:border-blue-400 hover:bg-blue-500/10 hover:shadow-[0_0_0_2px_rgba(59,130,246,0.12)]">
               <FileText size={24} className="shrink-0 text-blue-400"/>
               <span className="min-w-0 flex-1"><span className="block truncate text-sm font-semibold text-white">{file?.name || 'Choose your CSV file'}</span><span className="mt-1 block text-[11px] text-gray-500">Date/time, Open, High, Low, Close · Volume optional</span></span>
               <input type="file" accept=".csv,text/csv" className="hidden" onChange={event => { handleCustomFile(event.target.files?.[0] || null); }}/>
