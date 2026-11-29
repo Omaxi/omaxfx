@@ -2241,3 +2241,46 @@ html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-tools > button.drawin
   content: none !important;
   display: none !important;
 }
+
+
+/* User-requested final treatment: Long/Short position tool buttons have no filled
+   surface in any state. Keep only the TradingView-style line icon and L/S marker. */
+.drawing-toolbar .drawing-trade-tools > .drawing-trade-tool,
+.drawing-toolbar .drawing-trade-tools > .drawing-trade-tool:hover,
+.drawing-toolbar .drawing-trade-tools > .drawing-trade-tool:active,
+.drawing-toolbar .drawing-trade-tools > .drawing-trade-tool:focus,
+.drawing-toolbar .drawing-trade-tools > .drawing-trade-tool:focus-visible,
+.drawing-toolbar .drawing-trade-tools > .drawing-trade-tool.is-active,
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools > .drawing-trade-tool,
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools > .drawing-trade-tool:hover,
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools > .drawing-trade-tool.is-active,
+html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-tools > .drawing-trade-tool,
+html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-tools > .drawing-trade-tool:hover,
+html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-tools > .drawing-trade-tool.is-active {
+  background: none !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  filter: none !important;
+}
+.drawing-toolbar .drawing-trade-tools > .drawing-trade-tool:hover,
+.drawing-toolbar .drawing-trade-tools > .drawing-trade-tool:active,
+.drawing-toolbar .drawing-trade-tools > .drawing-trade-tool:focus,
+.drawing-toolbar .drawing-trade-tools > .drawing-trade-tool:focus-visible,
+.drawing-toolbar .drawing-trade-tools > .drawing-trade-tool.is-active {
+  transform: none !important;
+}
+.drawing-toolbar .drawing-trade-tools > .drawing-trade-long,
+.drawing-toolbar .drawing-trade-tools > .drawing-trade-long svg,
+.drawing-toolbar .drawing-trade-tools > .drawing-trade-long:hover,
+.drawing-toolbar .drawing-trade-tools > .drawing-trade-long.is-active {
+  color: #10b981 !important;
+}
+.drawing-toolbar .drawing-trade-tools > .drawing-trade-short,
+.drawing-toolbar .drawing-trade-tools > .drawing-trade-short svg,
+.drawing-toolbar .drawing-trade-tools > .drawing-trade-short:hover,
+.drawing-toolbar .drawing-trade-tools > .drawing-trade-short.is-active {
+  color: #ef4444 !important;
+}
