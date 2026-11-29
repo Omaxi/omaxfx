@@ -136,7 +136,7 @@ export default function PeriodModal() {
             {gameStarted && (
               <button 
                 onClick={closePeriodModal}
-                className="p-1 hover:bg-[#2a2e39] rounded text-gray-400 hover:text-white"
+                className="period-modal-close-button p-1 rounded text-gray-400 transition-colors"
                 title="Cancel"
               >
                 <X size={14} />
