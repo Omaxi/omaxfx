@@ -367,7 +367,7 @@ function App() {
               className="h-9 w-12 object-contain"
               draggable="false"
             />
-            <span className="hidden sm:inline text-sm font-bold tracking-wider"><span className="text-gray-400/45">Trade</span><span className="text-white font-extrabold drop-shadow-[0_0_5px_rgba(255,255,255,0.4)]">Past</span></span>
+            <span className="hidden sm:inline text-sm font-bold tracking-wider"><span className="text-slate-300 font-semibold">TRADE</span><span className="text-white font-black">PAST</span><span className="ml-1.5 rounded border border-blue-400/40 bg-blue-500/15 px-1.5 py-0.5 text-[8px] font-extrabold tracking-[.16em] text-blue-300 align-middle">PRO</span></span>
           </h1>
         </div>
 
