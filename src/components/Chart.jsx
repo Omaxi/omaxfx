@@ -2348,40 +2348,13 @@ export default function Chart({ chartId = 'main' }) {
       )}
 
       {selectedItem?.type === 'drawing' && !isPencilMode && (
-        <StylePanel selectedId={selectedItem.id} onClose={() => { setSelectedItem(null); lockChart(false); }} />
+        <StylePanel
+          selectedId={selectedItem.id}
+          onClose={() => { setSelectedItem(null); lockChart(false); }}
+          onDelete={() => { removeDrawing(selectedItem.id); setSelectedItem(null); lockChart(false); }}
+        />
       )}
 
-      {selectedItem && selectedItem.type === 'drawing' && !isPencilMode && (
-        <div className="main-chart-selected-toolbar absolute top-2 right-2 z-30 flex items-center gap-1 bg-[#1e222d]/95 backdrop-blur border border-white/20 rounded-lg shadow-2xl p-1 pointer-events-auto">
-          <span className="text-[10px] text-white/80 font-bold px-2">✦ Selected</span>
-          {useStore.getState().drawings.find(d => d.id === selectedItem.id)?.type === 'text' && (
-            <button onClick={() => {
-              const drawing = useStore.getState().drawings.find(d => d.id === selectedItem.id);
-              const point = drawing?.points?.[0];
-              if (!drawing || !point) return;
-              const x = timeToX(point.time);
-              const y = seriesRef.current?.priceToCoordinate(point.price);
-              if (x == null || y == null) return;
-              setTextInput({ x, y, time: point.time, price: point.price, value: drawing.text || '', id: drawing.id });
-              setSelectedItem(null); lockChart(true);
-            }} className="w-7 h-7 rounded bg-blue-600 hover:bg-blue-500 text-white text-[10px] font-bold" title="Edit text">T</button>
-          )}
-          <button
-            onClick={() => { removeDrawing(selectedItem.id); setSelectedItem(null); lockChart(false); }}
-            className="w-7 h-7 rounded bg-red-600 hover:bg-red-500 text-white flex items-center justify-center"
-            title="Delete drawing"
-          >
-            <Trash2 size={13} />
-          </button>
-          <button
-            onClick={() => { setSelectedItem(null); lockChart(false); }}
-            className="w-7 h-7 rounded bg-[#2a2e39] hover:bg-[#3a3e49] text-white flex items-center justify-center"
-            title="Deselect"
-          >
-            <X size={13} />
-          </button>
-        </div>
-      )}
 
       {selectedItem && !isPencilMode && (
         <div className="main-chart-locked-pill absolute top-2 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2 bg-[#1e222d]/90 backdrop-blur border border-white/20 px-3 py-1 rounded-full text-[10px] text-white font-bold pointer-events-none shadow-lg">
