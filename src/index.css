@@ -2431,3 +2431,27 @@ html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools > button.drawi
 html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-short:focus-visible svg {
   color: #1e293b !important;
 }
+
+
+/* Definitive hover surface for the two position tools. Keep this rule last so
+   the older transparent-state overrides cannot cancel the hover background. */
+.drawing-toolbar .drawing-trade-tools button.drawing-trade-tool:hover,
+.drawing-toolbar .drawing-trade-tools button.drawing-trade-tool:focus-visible {
+  background-color: #2a2e39 !important;
+  background-image: none !important;
+  border-radius: 7px !important;
+  color: #f8fafc !important;
+}
+.drawing-toolbar .drawing-trade-tools button.drawing-trade-tool:hover svg,
+.drawing-toolbar .drawing-trade-tools button.drawing-trade-tool:focus-visible svg {
+  color: #f8fafc !important;
+}
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools button.drawing-trade-tool:hover,
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools button.drawing-trade-tool:focus-visible {
+  background-color: #eef2f7 !important;
+  color: #1e293b !important;
+}
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools button.drawing-trade-tool:hover svg,
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools button.drawing-trade-tool:focus-visible svg {
+  color: #1e293b !important;
+}
