@@ -351,7 +351,7 @@ export default function Chart({ chartId = 'main' }) {
         borderVisible: false, barSpacing: 6, rightOffset: 60,
         tickMarkFormatter: (time, tickMarkType) => formatMarketTick(time, tickMarkType),
       },
-      rightPriceScale: { borderVisible: false },
+      rightPriceScale: { borderVisible: true, borderColor: uiMode === 'light' ? '#dbe2ea' : '#2a2e39' },
       crosshair: {
         mode: 1,
         vertLine: { visible: false, labelVisible: false },
@@ -427,6 +427,7 @@ export default function Chart({ chartId = 'main' }) {
     try {
       chartRef.current.applyOptions({
         layout: { textColor: light ? '#64748b' : '#6b7280', panes: { separatorColor: light ? '#dbe2ea' : '#2a2e39' } },
+        rightPriceScale: { borderVisible: true, borderColor: light ? '#dbe2ea' : '#2a2e39' },
         grid: {
           vertLines: { visible: chartOptions?.gridVisible ?? true, color: light ? '#e8edf3' : '#202433' },
           horzLines: { visible: chartOptions?.gridVisible ?? true, color: light ? '#e8edf3' : '#202433' },
