@@ -1691,3 +1691,37 @@ html[data-ui-theme="light"] .order-confirm-button:disabled:hover {
 .order-modal-shell[data-ui-theme="light"] [class*="border-[#343a49]"] { border-color:#d5deea !important; }
 .order-modal-shell[data-ui-theme="light"] [class*="bg-blue-600"] { color:#fff !important; }
 .order-modal-shell[data-ui-theme="light"] .order-validation-alert [class*="text-red-400"] { color:#b91c1c !important; }
+
+
+/* Light theme: keep selected position tools soft, and never use dark disabled actions. */
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-short:hover,
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-short.is-active {
+  background:#ffe4e8 !important;
+  color:#b4233c !important;
+  border:2px solid #e8798e !important;
+  box-shadow:0 0 0 2px rgb(225 29 72 / 8%) !important;
+}
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-long:hover,
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-long.is-active {
+  background:#dcfce7 !important;
+  color:#047857 !important;
+  border:2px solid #6ee7b7 !important;
+  box-shadow:0 0 0 2px rgb(16 185 129 / 8%) !important;
+}
+html[data-ui-theme="light"] .tradepast-bottom-toolbar .place-order-primary:disabled,
+html[data-ui-theme="light"] .tradepast-bottom-toolbar .place-order-primary:disabled:hover {
+  background:#e2e8f0 !important;
+  background-color:#e2e8f0 !important;
+  color:#64748b !important;
+  border:1px solid #cbd5e1 !important;
+  opacity:.78 !important;
+  filter:none !important;
+  box-shadow:none !important;
+  cursor:not-allowed !important;
+}
+html[data-ui-theme="light"] .tradepast-bottom-toolbar .place-order-primary:not(:disabled) {
+  background:#059669 !important;
+  background-color:#059669 !important;
+  color:#ffffff !important;
+  border:1px solid #047857 !important;
+}
