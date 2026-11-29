@@ -1612,17 +1612,31 @@ html[data-ui-theme="light"] .order-modal-shell .order-side-label[class*="bg-red"
 .order-validation-alert {
   flex:0 0 auto;
   margin:8px 10px 0;
-  padding:8px 10px;
+  padding:12px 14px;
+  min-height:54px;
+  box-sizing:border-box;
   border:1px solid #b91c1c;
   border-radius:8px;
   background:rgb(127 29 29 / 18%);
   display:flex;
   flex-direction:column;
-  gap:5px;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  gap:7px;
   max-height:112px;
   overflow-y:auto;
 }
-.order-validation-alert span { line-height:1.3; }
+.order-validation-alert > div {
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  line-height:1.35;
+}
+.order-validation-alert > div svg { flex:0 0 auto; }
+.order-validation-alert span { line-height:1.35; text-align:center; }
 .order-modal-shell[data-ui-theme="light"] .order-validation-alert {
   border-color:#fca5a5;
   background:#fff1f2;
