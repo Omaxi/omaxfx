@@ -451,7 +451,7 @@ export default function OrderModal() {
                   )}
                 </div>
                 <div className="mt-1 rounded bg-[#1e222d] px-2 py-1 text-[11px] text-gray-300">
-                  TP: <span className="order-tp-value font-mono text-[#16a34a]">{riskReward === 'none' ? 'Disabled' : Number(tpPrice || 0).toFixed(precision)}</span>
+                  TP: <span className="order-tp-value font-mono" style={{ color: "#16A34A" }}>{riskReward === 'none' ? 'Disabled' : Number(tpPrice || 0).toFixed(precision)}</span>
                 </div>
               </div>
             </div>
