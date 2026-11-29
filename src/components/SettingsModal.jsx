@@ -24,6 +24,7 @@ const ColorField = ({ label, value, onChange }) => (
 );
 
 export default function SettingsModal({ open, onClose }) {
+  const uiMode = useStore(state => state.uiMode);
   const theme = useStore(state => state.theme);
   const setTheme = useStore(state => state.setTheme);
   const chartOptions = useStore(state => state.chartOptions);
@@ -44,7 +45,7 @@ export default function SettingsModal({ open, onClose }) {
             <h2 id="chart-settings-title" className="text-base font-bold">Chart settings</h2>
             <p className="mt-0.5 text-[10px] text-gray-500">Customize chart colors, grid, price line and crosshair</p>
           </div>
-          <button type="button" onClick={onClose} aria-label="Close settings" className="rounded p-1.5 text-gray-400 hover:bg-[#2a2e39] hover:text-white"><X size={18}/></button>
+          <button type="button" onClick={onClose} aria-label="Close settings" className={`!bg-transparent rounded p-1.5 transition-colors ${uiMode === 'light' ? 'text-slate-500 hover:!bg-slate-100 hover:text-slate-900' : 'text-gray-400 hover:!bg-[#2a2e39] hover:text-white'}`}><X size={18}/></button>
         </header>
         <div className="min-h-0 space-y-4 overflow-y-auto p-4">
           <section className="space-y-2">
