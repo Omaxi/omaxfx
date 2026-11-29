@@ -362,12 +362,12 @@ function App() {
         <div className="flex min-w-0 items-center gap-2 flex-shrink-0 justify-self-start">
           <h1 className="flex items-center gap-2 whitespace-nowrap">
             <img
-              src={`${import.meta.env.BASE_URL}tradepast-logo.svg?v=5`}
+              src={`${import.meta.env.BASE_URL}omaxfx-logo.svg?v=6`}
               alt="TradePast"
-              className="h-9 w-12 object-contain"
+              className="h-9 w-9 object-contain"
               draggable="false"
             />
-            <span className="hidden sm:inline text-sm font-bold tracking-wider"><span className="text-slate-300 font-semibold">TRADE</span><span className="text-white font-black">PAST</span><span className="ml-1.5 rounded border border-blue-400/40 bg-blue-500/15 px-1.5 py-0.5 text-[8px] font-extrabold tracking-[.16em] text-blue-300 align-middle">PRO</span></span>
+            <span className="hidden sm:inline text-sm font-bold tracking-wider brand-wordmark"><span className="brand-wordmark-trade font-semibold">TRADE</span><span className="brand-wordmark-past font-black">PAST</span><span className="ml-1.5 rounded border border-blue-400/40 bg-blue-500/15 px-1.5 py-0.5 text-[8px] font-extrabold tracking-[.16em] text-blue-300 align-middle">PRO</span></span>
           </h1>
         </div>
 
@@ -415,7 +415,7 @@ function App() {
           <button type="button" onClick={toggleUiMode} className="app-header-action ui-mode-toggle h-7 w-7 flex items-center justify-center rounded" title={uiMode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'} aria-label={uiMode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}>
             {uiMode === 'dark' ? <Sun size={15}/> : <Moon size={15}/>}
           </button>
-          <button type="button" onClick={() => useStore.getState().openPeriodModal()} className="app-header-action header-action-new-session h-9 px-3 rounded-lg border border-cyan-500/35 bg-gradient-to-b from-[#142b3b] to-[#10202e] text-cyan-300 hover:from-[#19394c] hover:to-[#142b3b] hover:border-cyan-400/60 shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_2px_8px_rgba(0,0,0,0.18)] transition-all duration-150 flex items-center justify-center gap-2" title="New backtest" aria-label="Start a new backtest"><Plus size={15} strokeWidth={2.2}/><span className="hidden xl:inline text-[11px] font-semibold tracking-wide">New Backtest</span></button>
+          <button type="button" onClick={() => useStore.getState().openPeriodModal()} className="app-header-action header-action-new-session h-9 px-3 rounded-lg transition-all duration-150 flex items-center justify-center gap-2" title="New backtest" aria-label="Start a new backtest"><Plus size={15} strokeWidth={2.2}/><span className="hidden xl:inline text-[11px] font-semibold tracking-wide">New Backtest</span></button>
           <SoundToggle />
           <button onClick={toggleFireworks}
             className={`app-header-action header-action-fireworks w-7 h-7 border rounded flex items-center justify-center transition-colors ${
