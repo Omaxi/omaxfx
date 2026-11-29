@@ -216,8 +216,8 @@ export default function OrderModal() {
   const inputStep = precision === 5 ? '0.00001' : precision === 3 ? '0.001' : '0.01';
 
   return (
-    <div className="order-modal-overlay fixed inset-0 bg-black/80 flex items-center justify-center z-[120] p-4">
-      <div className="order-modal-shell bg-[#131722] rounded-2xl w-[min(560px,calc(100vw-2rem))] max-w-none border border-[#2a2e39] overflow-hidden max-h-[94vh] flex flex-col">
+    <aside className="order-modal-dock" aria-label="Place order panel">
+      <div className="order-modal-shell bg-[#131722] border border-[#2a2e39] overflow-hidden flex flex-col">
         <div className="flex justify-between items-center px-3 py-2 border-b border-[#2a2e39]">
           <h2 className="text-base font-bold">Place Order</h2>
           <button onClick={handleCancel} className="p-1 hover:bg-[#2a2e39] rounded"><X size={20}/></button>
@@ -474,6 +474,6 @@ export default function OrderModal() {
           </button>
         </div>
       </div>
-    </div>
+    </aside>
   );
 }
