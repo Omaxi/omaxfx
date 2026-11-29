@@ -326,7 +326,7 @@ export default function OrderModal() {
             <div className="grid grid-cols-2 gap-2">
               <div>
                 <label className="text-[11px] text-gray-400">Side</label>
-                <div className={`order-side-label mt-1 px-2.5 py-1.5 rounded text-sm font-bold capitalize ${orderSide === 'buy' ? 'bg-green-900/30 text-green-400' : 'bg-red-900/30 text-red-400'}`}>
+                <div className={`order-side-label mt-1 px-2.5 py-1.5 rounded text-sm font-bold capitalize ${orderSide === 'buy' ? 'bg-green-900/30 text-[#16a34a]' : 'bg-red-900/30 text-red-400'}`}>
                   {orderSide}
                 </div>
               </div>
@@ -405,7 +405,7 @@ export default function OrderModal() {
                 />
               </div>
               <div>
-                <label className="text-[11px] text-green-400">Risk / Reward</label>
+                <label className="text-[11px] text-[#16a34a]">Risk / Reward</label>
                 <div className="relative mt-1" onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setRiskRewardOpen(false); }}>
                   <button
                     type="button"
@@ -451,7 +451,7 @@ export default function OrderModal() {
                   )}
                 </div>
                 <div className="mt-1 rounded bg-[#1e222d] px-2 py-1 text-[11px] text-gray-300">
-                  TP: <span className="order-tp-value font-mono text-green-400">{riskReward === 'none' ? 'Disabled' : Number(tpPrice || 0).toFixed(precision)}</span>
+                  TP: <span className="order-tp-value font-mono text-[#16a34a]">{riskReward === 'none' ? 'Disabled' : Number(tpPrice || 0).toFixed(precision)}</span>
                 </div>
               </div>
             </div>
