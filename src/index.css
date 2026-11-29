@@ -1509,3 +1509,123 @@ html[data-ui-theme="light"] .header-action-new-session {
 .order-confirm-button:disabled:hover {
   filter: brightness(.5) saturate(.7) !important;
 }
+
+
+/* Restore the earlier OmaxFX white double-ring/play mark in both UI themes. */
+.brand-wordmark-trade { color:#94a3b8; }
+.brand-wordmark-past { color:#f8fafc; }
+html[data-ui-theme="light"] .brand-wordmark-trade { color:#64748b !important; }
+html[data-ui-theme="light"] .brand-wordmark-past { color:#172b45 !important; }
+
+/* New Backtest uses a neutral premium treatment with readable contrast in both themes. */
+.header-action-new-session {
+  min-width:132px;
+  color:#e2e8f0 !important;
+  border:1px solid #33465f !important;
+  background:linear-gradient(180deg,#24364c,#18283b) !important;
+  box-shadow:inset 0 1px 0 rgb(255 255 255 / 7%),0 2px 8px rgb(0 0 0 / 16%);
+}
+.header-action-new-session:hover {
+  color:#fff !important;
+  border-color:#52708f !important;
+  background:linear-gradient(180deg,#2b435d,#1d3148) !important;
+}
+html[data-ui-theme="light"] .header-action-new-session {
+  color:#1d4265 !important;
+  border-color:#c3d2e2 !important;
+  background:linear-gradient(180deg,#fff,#edf3f9) !important;
+  box-shadow:inset 0 1px 0 #fff,0 2px 7px rgb(15 23 42 / 8%);
+}
+html[data-ui-theme="light"] .header-action-new-session:hover {
+  color:#12395f !important;
+  border-color:#8faac5 !important;
+  background:linear-gradient(180deg,#f7fbff,#e5eef7) !important;
+}
+
+/* Place Order: full light-theme palette, including controls and nested options. */
+html[data-ui-theme="light"] .order-modal-dock,
+html[data-ui-theme="light"] .order-modal-shell,
+.order-modal-dock[data-ui-theme="light"],
+.order-modal-shell[data-ui-theme="light"] {
+  color:#1e293b !important;
+  background:#fff !important;
+  border-color:#d9e2ec !important;
+}
+html[data-ui-theme="light"] .order-modal-shell > div:first-child,
+.order-modal-shell[data-ui-theme="light"] > div:first-child {
+  color:#172b45 !important;
+  background:#f7f9fc !important;
+  border-bottom:1px solid #dce5ef !important;
+}
+html[data-ui-theme="light"] .order-modal-shell button:not(.order-confirm-button),
+html[data-ui-theme="light"] .order-modal-shell label,
+.order-modal-shell[data-ui-theme="light"] button:not(.order-confirm-button),
+.order-modal-shell[data-ui-theme="light"] label { color:#334155; }
+html[data-ui-theme="light"] .order-modal-shell .bg-\\[\\#1e222d\\],
+.order-modal-shell[data-ui-theme="light"] .bg-\\[\\#1e222d\\] {
+  background:#f1f5f9 !important;
+}
+html[data-ui-theme="light"] .order-modal-shell .bg-\\[\\#131722\\],
+.order-modal-shell[data-ui-theme="light"] .bg-\\[\\#131722\\] {
+  background:#fff !important;
+}
+html[data-ui-theme="light"] .order-modal-shell .border-\\[\\#2a2e39\\],
+html[data-ui-theme="light"] .order-modal-shell .border-\\[\\#343a49\\],
+.order-modal-shell[data-ui-theme="light"] [class*="border-[#2a2e39]"],
+.order-modal-shell[data-ui-theme="light"] [class*="border-[#343a49]"] {
+  border-color:#d5deea !important;
+}
+html[data-ui-theme="light"] .order-modal-shell input:not([type="checkbox"]),
+.order-modal-shell[data-ui-theme="light"] input:not([type="checkbox"]) {
+  color:#1e293b !important;
+  background-color:#fff !important;
+  border-color:#cbd5e1 !important;
+}
+html[data-ui-theme="light"] .order-modal-shell input::placeholder,
+.order-modal-shell[data-ui-theme="light"] input::placeholder { color:#94a3b8 !important; }
+html[data-ui-theme="light"] .order-modal-shell .text-white,
+.order-modal-shell[data-ui-theme="light"] .text-white { color:#1e293b !important; }
+html[data-ui-theme="light"] .order-modal-shell .text-gray-200,
+html[data-ui-theme="light"] .order-modal-shell .text-gray-300,
+html[data-ui-theme="light"] .order-modal-shell .text-gray-400,
+.order-modal-shell[data-ui-theme="light"] .text-gray-200,
+.order-modal-shell[data-ui-theme="light"] .text-gray-300,
+.order-modal-shell[data-ui-theme="light"] .text-gray-400 { color:#64748b !important; }
+html[data-ui-theme="light"] .order-modal-shell [role="listbox"],
+.order-modal-shell[data-ui-theme="light"] [role="listbox"] {
+  color:#1e293b !important;
+  background:#fff !important;
+  border-color:#d5deea !important;
+}
+html[data-ui-theme="light"] .order-modal-shell [role="option"],
+.order-modal-shell[data-ui-theme="light"] [role="option"] { color:#334155 !important; }
+html[data-ui-theme="light"] .order-modal-shell [role="option"]:hover,
+.order-modal-shell[data-ui-theme="light"] [role="option"]:hover { background:#eef4fa !important; }
+html[data-ui-theme="light"] .order-modal-shell .order-side-label {
+  background:#dcfce7 !important; color:#15803d !important;
+}
+html[data-ui-theme="light"] .order-modal-shell .order-side-label[class*="bg-red"] {
+  background:#fee2e2 !important; color:#b91c1c !important;
+}
+
+/* Validation stays visible directly below the panel title, outside the scrolling form. */
+.order-validation-alert {
+  flex:0 0 auto;
+  margin:8px 10px 0;
+  padding:8px 10px;
+  border:1px solid #b91c1c;
+  border-radius:8px;
+  background:rgb(127 29 29 / 18%);
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  max-height:112px;
+  overflow-y:auto;
+}
+.order-validation-alert span { line-height:1.3; }
+.order-modal-shell[data-ui-theme="light"] .order-validation-alert {
+  border-color:#fca5a5;
+  background:#fff1f2;
+}
+.order-modal-shell[data-ui-theme="light"] .order-validation-alert > div { color:#b91c1c !important; }
+.order-modal-shell[data-ui-theme="light"] .order-validation-alert span { color:#b91c1c !important; }
