@@ -27,27 +27,27 @@ const FibonacciIcon = ({ size = 14 }) => (
   </svg>
 );
 
-const LongPositionIcon = ({ size = 26 }) => (
+const LongPositionIcon = ({ size = 28 }) => (
   <svg width={size} height={size} viewBox="0 0 32 36" fill="none" aria-hidden="true">
-    <circle cx="4.5" cy="5.5" r="2.7" stroke="currentColor" strokeWidth="1.5"/>
-    <path d="M8 5.5H29" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"/>
-    <path d="M8 22H29" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"/>
-    <circle cx="4.5" cy="30" r="2.7" stroke="currentColor" strokeWidth="1.5"/>
-    <path d="M8 30H29" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"/>
-    <rect x="18" y="16" width="12" height="13" rx="2.5" fill="currentColor"/>
-    <text x="24" y="25.5" textAnchor="middle" fill="#111827" stroke="none" fontSize="10" fontWeight="900" fontFamily="Arial, sans-serif">L</text>
+    <circle cx="4.5" cy="5.5" r="2.7" stroke="currentColor" strokeWidth="1.6"/>
+    <path d="M8 5.5H29" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/>
+    <circle cx="4.5" cy="30" r="2.7" stroke="currentColor" strokeWidth="1.6"/>
+    <path d="M8 30H29" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/>
+    <path d="M8 18H12.2M21 18H29" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/>
+    <text x="16.5" y="21.5" textAnchor="middle" fill="currentColor" stroke="none" fontSize="11" fontWeight="800" fontFamily="Arial, sans-serif">L</text>
+    <path d="M13 25.5H20" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" opacity=".55"/>
   </svg>
 );
 
-const ShortPositionIcon = ({ size = 26 }) => (
+const ShortPositionIcon = ({ size = 28 }) => (
   <svg width={size} height={size} viewBox="0 0 32 36" fill="none" aria-hidden="true">
-    <circle cx="4.5" cy="5.5" r="2.7" stroke="currentColor" strokeWidth="1.5"/>
-    <path d="M8 5.5H29" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"/>
-    <path d="M8 15H29" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"/>
-    <circle cx="4.5" cy="30" r="2.7" stroke="currentColor" strokeWidth="1.5"/>
-    <path d="M8 30H29" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"/>
-    <rect x="18" y="16" width="12" height="13" rx="2.5" fill="currentColor"/>
-    <text x="24" y="25.5" textAnchor="middle" fill="#111827" stroke="none" fontSize="10" fontWeight="900" fontFamily="Arial, sans-serif">S</text>
+    <circle cx="4.5" cy="5.5" r="2.7" stroke="currentColor" strokeWidth="1.6"/>
+    <path d="M8 5.5H29" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/>
+    <circle cx="4.5" cy="30" r="2.7" stroke="currentColor" strokeWidth="1.6"/>
+    <path d="M8 30H29" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/>
+    <path d="M8 18H12.2M21 18H29" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/>
+    <text x="16.5" y="21.5" textAnchor="middle" fill="currentColor" stroke="none" fontSize="11" fontWeight="800" fontFamily="Arial, sans-serif">S</text>
+    <path d="M13 25.5H20" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" opacity=".55"/>
   </svg>
 );
 
