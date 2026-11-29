@@ -37,7 +37,7 @@ const TOOLS = [
   { key: 'text',          label: 'Text Note',      icon: Type },
 ];
 
-export default function DrawingToolbar({ positionClassName = 'absolute top-1 left-0 md:top-2' }) {
+export default function DrawingToolbar({ positionClassName = 'absolute inset-y-0 left-0' }) {
   const { 
     activeDrawingTool, setActiveDrawingTool, clearDrawings, drawings, startDrawing, draftPosition, isDrawingMode, drawingStep, clearDraft,
     drawingsPast, drawingsFuture, undoDrawings, redoDrawings,
