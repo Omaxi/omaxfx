@@ -1857,3 +1857,76 @@ html[data-ui-theme="dark"] .app-header .header-status-controls > button[aria-lab
 html[data-ui-theme="dark"] .app-header .header-status-controls > button[aria-label="Start a new backtest"]:focus-visible {
   color: #e2e8f0 !important;
 }
+
+ 
+/* Selected Long/Short design: compact green/red gradient action tiles. */
+.drawing-toolbar .drawing-trade-tools {
+  gap:7px !important;
+  padding:3px 0 8px !important;
+  margin:0 0 5px !important;
+}
+.drawing-toolbar .drawing-trade-tool {
+  width:40px !important;
+  min-width:40px !important;
+  height:44px !important;
+  min-height:44px !important;
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:3px !important;
+  padding:3px 1px !important;
+  border:0 !important;
+  border-radius:10px !important;
+  color:#fff !important;
+  box-shadow:0 3px 7px rgba(15,23,42,.16), inset 0 1px 0 rgba(255,255,255,.24) !important;
+  transition:transform .14s ease,filter .14s ease,box-shadow .14s ease !important;
+}
+.drawing-toolbar .drawing-trade-long,
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-long,
+html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-long {
+  color:#fff !important;
+  background:linear-gradient(145deg,#28d99a 0%,#08b978 55%,#059669 100%) !important;
+}
+.drawing-toolbar .drawing-trade-short,
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-short,
+html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-short {
+  color:#fff !important;
+  background:linear-gradient(145deg,#ff777c 0%,#f43f46 55%,#dc2626 100%) !important;
+}
+.drawing-toolbar .drawing-trade-tool svg {
+  width:17px !important;
+  height:17px !important;
+  color:#fff !important;
+  stroke-width:2.4 !important;
+}
+.drawing-toolbar .drawing-trade-tool span {
+  color:#fff !important;
+  font-size:9px !important;
+  line-height:1 !important;
+  font-weight:750 !important;
+  letter-spacing:.01em !important;
+}
+.drawing-toolbar .drawing-trade-long:hover,
+.drawing-toolbar .drawing-trade-long.is-active {
+  color:#fff !important;
+  background:linear-gradient(145deg,#35e6a7 0%,#08b978 55%,#047857 100%) !important;
+  filter:saturate(1.08) brightness(1.02) !important;
+  box-shadow:0 0 0 2px rgba(16,185,129,.2),0 5px 11px rgba(5,150,105,.25),inset 0 1px 0 rgba(255,255,255,.3) !important;
+}
+.drawing-toolbar .drawing-trade-short:hover,
+.drawing-toolbar .drawing-trade-short.is-active {
+  color:#fff !important;
+  background:linear-gradient(145deg,#ff8589 0%,#f43f46 55%,#b91c1c 100%) !important;
+  filter:saturate(1.08) brightness(1.02) !important;
+  box-shadow:0 0 0 2px rgba(239,68,68,.18),0 5px 11px rgba(220,38,38,.24),inset 0 1px 0 rgba(255,255,255,.3) !important;
+}
+.drawing-toolbar .drawing-trade-tool:active { transform:translateY(1px) scale(.98) !important; }
+@media (max-width:760px) {
+  .drawing-toolbar .drawing-trade-tool {
+    width:36px !important;
+    min-width:36px !important;
+    height:42px !important;
+    min-height:42px !important;
+  }
+}
