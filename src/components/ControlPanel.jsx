@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { useStore } from '../store';
 import ToolbarSeparator from './ToolbarSeparator';
-import { X, ChevronDown, Check, Sunrise, Sun, Sunset, ArrowUpDown, CandlestickChart, AlertTriangle, Play, Pause, SkipForward } from 'lucide-react';
+import { ChevronDown, Check, Sunrise, Sun, Sunset, ArrowUpDown, CandlestickChart, AlertTriangle, Play, Pause, SkipForward } from 'lucide-react';
 
 const TIMEFRAMES = [
   { label: '1 min', value: 1 },
