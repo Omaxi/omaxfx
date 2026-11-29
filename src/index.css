@@ -2103,3 +2103,34 @@ html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tool.is-active,
 html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tool.is-active svg {
   color:#334155 !important;
 }
+
+
+/* Keep position-tool hover crisp like the other toolbar icons: brighten only,
+   without adding a focus/hover outline or a filled hover tile. */
+.drawing-toolbar .drawing-trade-tool:hover,
+.drawing-toolbar .drawing-trade-tool:focus-visible {
+  color:#ffffff !important;
+  background:transparent !important;
+  border-color:transparent !important;
+  outline:0 !important;
+  box-shadow:none !important;
+}
+.drawing-toolbar .drawing-trade-tool:hover svg,
+.drawing-toolbar .drawing-trade-tool:focus-visible svg {
+  color:#ffffff !important;
+}
+.drawing-toolbar .drawing-trade-tool:focus {
+  outline:0 !important;
+}
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tool:hover,
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tool:focus-visible {
+  color:#172033 !important;
+  background:transparent !important;
+  border-color:transparent !important;
+  outline:0 !important;
+  box-shadow:none !important;
+}
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tool:hover svg,
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tool:focus-visible svg {
+  color:#172033 !important;
+}
