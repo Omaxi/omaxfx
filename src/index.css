@@ -1823,3 +1823,36 @@ html[data-ui-theme="light"] .order-modal-shell[data-ui-theme="light"] input.orde
   border:0 !important;
   box-shadow:none !important;
 }
+
+
+/* New Backtest follows the same quiet, text-only navigation style as Settings and History. */
+.app-header .header-status-controls > button[aria-label="Start a new backtest"],
+.app-header .header-status-controls > button[aria-label="Start a new backtest"]:visited {
+  min-height: 30px !important;
+  padding: 7px 3px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #64748b !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  transition: color .16s ease !important;
+}
+.app-header .header-status-controls > button[aria-label="Start a new backtest"] svg {
+  color: inherit !important;
+}
+.app-header .header-status-controls > button[aria-label="Start a new backtest"]:hover,
+.app-header .header-status-controls > button[aria-label="Start a new backtest"]:focus-visible {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  color: #0f172a !important;
+}
+html[data-ui-theme="dark"] .app-header .header-status-controls > button[aria-label="Start a new backtest"] {
+  color: #a1aab9 !important;
+}
+html[data-ui-theme="dark"] .app-header .header-status-controls > button[aria-label="Start a new backtest"]:hover,
+html[data-ui-theme="dark"] .app-header .header-status-controls > button[aria-label="Start a new backtest"]:focus-visible {
+  color: #e2e8f0 !important;
+}
