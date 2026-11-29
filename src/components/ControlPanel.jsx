@@ -291,10 +291,6 @@ export default function ControlPanel() {
           </button>
         </div>
         <div className="bottom-trade-actions flex items-center justify-end gap-2 flex-shrink-0">
-          <div className="position-workflow-hint hidden xl:flex items-center gap-2 text-[10px] text-gray-500">
-            <span className={draftPosition?.type === 'buy' ? 'text-emerald-400' : draftPosition?.type === 'sell' ? 'text-rose-400' : ''}>{draftPosition?.type === 'buy' ? 'LONG' : draftPosition?.type === 'sell' ? 'SHORT' : 'NO POSITION TOOL'}</span>
-            <span>·</span><span>{isDrawingMode ? (drawingStep || 'Set levels') : draftPosition ? 'Ready to place' : 'Choose a tool on the left'}</span>
-          </div>
           <button onClick={handlePlaceOrder} disabled={isDrawingMode || !draftPosition} className="place-order-primary theme-action-contrast h-9 px-5 bg-[#168b69] hover:bg-[#117557] disabled:bg-[#28313a] disabled:text-gray-500 text-white rounded-lg font-bold text-[11px] tracking-wide transition-colors shadow-[0_4px_14px_rgba(16,185,129,.16)]">
             PLACE ORDER
           </button>
