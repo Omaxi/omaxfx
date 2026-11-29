@@ -18,7 +18,7 @@ const ColorField = ({ label, value, onChange }) => (
     <span className="flex items-center gap-2">
       <span className="font-mono text-[10px] text-gray-500">{value}</span>
       <input type="color" value={value || '#171a27'} onChange={e => onChange(e.target.value)}
-        className="h-7 w-9 cursor-pointer rounded border border-[#3a4050] bg-transparent p-0.5" aria-label={label} />
+        className="h-7 w-9 cursor-pointer appearance-none rounded border-0 bg-transparent p-0 outline-none ring-0 focus:outline-none focus:ring-0 [&::-webkit-color-swatch-wrapper]:p-0 [&::-webkit-color-swatch]:rounded [&::-webkit-color-swatch]:border-0 [&::-moz-color-swatch]:rounded [&::-moz-color-swatch]:border-0" aria-label={label} />
     </span>
   </label>
 );
