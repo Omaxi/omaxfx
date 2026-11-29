@@ -2134,3 +2134,42 @@ html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tool:hover svg,
 html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tool:focus-visible svg {
   color:#172033 !important;
 }
+
+
+/* Position tools: clean TradingView-like line glyphs, no colored button tiles. */
+.drawing-toolbar .drawing-trade-tool,
+.drawing-toolbar .drawing-trade-tool.is-active,
+.drawing-toolbar .drawing-trade-tool:hover,
+.drawing-toolbar .drawing-trade-tool:focus,
+.drawing-toolbar .drawing-trade-tool:focus-visible {
+  background:transparent !important;
+  border:1px solid transparent !important;
+  outline:none !important;
+  box-shadow:none !important;
+}
+.drawing-toolbar .drawing-trade-tool,
+.drawing-toolbar .drawing-trade-tool svg,
+html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-tool,
+html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-tool svg {
+  color:#aeb7c5 !important;
+}
+.drawing-toolbar .drawing-trade-tool:hover,
+.drawing-toolbar .drawing-trade-tool:focus-visible,
+.drawing-toolbar .drawing-trade-tool.is-active,
+.drawing-toolbar .drawing-trade-tool:hover svg,
+.drawing-toolbar .drawing-trade-tool:focus-visible svg,
+.drawing-toolbar .drawing-trade-tool.is-active svg {
+  color:#ffffff !important;
+}
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tool,
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tool svg {
+  color:#7b8798 !important;
+}
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tool:hover,
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tool:focus-visible,
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tool.is-active,
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tool:hover svg,
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tool:focus-visible svg,
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tool.is-active svg {
+  color:#172033 !important;
+}
