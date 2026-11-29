@@ -32,7 +32,7 @@ const SESSIONS = [
 export default function ControlPanel() {
   const { 
     setTimeframe, timeframe, openOrderModal, isPlaying, togglePlay, stepForward,
-    startDrawing, isDrawingMode, drawingStep, draftPosition, clearDraft,
+    isDrawingMode, drawingStep, draftPosition, clearDraft,
     symbol, timezone,
     sessionTimes, sessionEndTimes, setSessionTime, setSessionEndTime, jumpToSession, sessionJumpNotice, clearSessionJumpNotice,
     chartType, setChartType, replaySpeed, setReplaySpeed
@@ -79,9 +79,9 @@ export default function ControlPanel() {
     setTfOpen(false); setJumpOpen(false); setCtOpen(false); setSpeedOpen(false);
   };
 
-  const handleMarketOrder = (side) => {
+  const handlePlaceOrder = () => {
     const { draftPosition: draft, isDrawingMode: drawing } = useStore.getState();
-    const hasCompletedMatchingTool = draft?.type === side && !drawing &&
+    const side = draft?.type;\n    const hasCompletedMatchingTool = (side === 'buy' || side === 'sell') && !drawing &&
       ['entry', 'sl', 'tp'].every(key =>
         draft[key] != null && Number.isFinite(Number(draft[key])) && Number(draft[key]) > 0
       );
@@ -291,16 +291,14 @@ export default function ControlPanel() {
             <ArrowUpDown size={12}/><span>Jump</span><ChevronDown size={11} className={`transition-transform ${jumpOpen ? 'rotate-180' : ''}`} />
           </button>
         </div>
-        <div className="bottom-trade-actions flex items-center justify-end gap-1.5 flex-shrink-0">
-          {!isDrawingMode && !draftPosition ? <>
-            <button onClick={() => startDrawing('buy')} className="theme-action-contrast h-9 px-3 bg-[#477fc9] hover:bg-[#3d70b3] text-white rounded font-bold text-[11px] whitespace-nowrap">Long position</button>
-            <button onClick={() => startDrawing('sell')} className="theme-action-contrast h-9 px-3 bg-[#d16b70] hover:bg-[#bd5d63] text-white rounded font-bold text-[11px] whitespace-nowrap">Short position</button>
-          </> : <div className="position-ready-status flex h-9 min-h-9 items-center gap-2 px-3 rounded-md flex-shrink-0">
-            <span className="position-ready-label text-[10px] font-bold whitespace-nowrap">{isDrawingMode ? drawingStep?.toUpperCase() : 'POSITION READY'}</span>
-            <button onClick={clearDraft} className="flex h-6 w-6 items-center justify-center text-red-400" title="Cancel position tool"><X size={11}/></button>
-          </div>}
-          <button onClick={() => handleMarketOrder('buy')} className="theme-action-contrast h-9 px-4 bg-[#29966b] hover:bg-[#23835e] text-white rounded font-bold text-[11px] transition-colors">BUY</button>
-          <button onClick={() => handleMarketOrder('sell')} className="theme-action-contrast h-9 px-4 bg-[#d16b70] hover:bg-[#bd5d63] text-white rounded font-bold text-[11px] transition-colors">SELL</button>
+        <div className="bottom-trade-actions flex items-center justify-end gap-2 flex-shrink-0">
+          <div className="position-workflow-hint hidden xl:flex items-center gap-2 text-[10px] text-gray-500">
+            <span className={draftPosition?.type === 'buy' ? 'text-emerald-400' : draftPosition?.type === 'sell' ? 'text-rose-400' : ''}>{draftPosition?.type === 'buy' ? 'LONG' : draftPosition?.type === 'sell' ? 'SHORT' : 'NO POSITION TOOL'}</span>
+            <span>·</span><span>{isDrawingMode ? (drawingStep || 'Set levels') : draftPosition ? 'Ready to place' : 'Choose a tool on the left'}</span>
+          </div>
+          <button onClick={handlePlaceOrder} disabled={isDrawingMode || !draftPosition} className="place-order-primary theme-action-contrast h-9 px-5 bg-[#168b69] hover:bg-[#117557] disabled:bg-[#28313a] disabled:text-gray-500 text-white rounded-lg font-bold text-[11px] tracking-wide transition-colors shadow-[0_4px_14px_rgba(16,185,129,.16)]">
+            PLACE ORDER
+          </button>
         </div>
       </div>
 
