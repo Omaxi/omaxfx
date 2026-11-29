@@ -2395,3 +2395,39 @@ html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools > button.drawi
 html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool:focus-visible svg {
   color: #1e293b !important;
 }
+
+
+/* Match Long/Short hover feedback to the neutral drawing-tool hover surface.
+   The two controls stay transparent when idle; hovering either gets the same
+   soft grey rounded background as the vertical/arrow drawing tools. */
+.drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-long:hover,
+.drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-short:hover,
+.drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-long:focus-visible,
+.drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-short:focus-visible {
+  background: #252a35 !important;
+  background-color: #252a35 !important;
+  color: #ffffff !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+.drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-long:hover svg,
+.drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-short:hover svg,
+.drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-long:focus-visible svg,
+.drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-short:focus-visible svg {
+  color: #ffffff !important;
+}
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-long:hover,
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-short:hover,
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-long:focus-visible,
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-short:focus-visible {
+  background: #eef2f7 !important;
+  background-color: #eef2f7 !important;
+  color: #1e293b !important;
+}
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-long:hover svg,
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-short:hover svg,
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-long:focus-visible svg,
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-short:focus-visible svg {
+  color: #1e293b !important;
+}
