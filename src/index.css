@@ -1791,3 +1791,24 @@ html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-short:hover,html[data
 html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-cancel { color:#91a0b4 !important; }
 html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-cancel:hover { color:#ff8794 !important; background:#401f2a !important; border-color:#713342 !important; }
 @media (max-width:760px) { .drawing-toolbar .drawing-trade-tool { width:32px !important; min-width:32px !important; } .drawing-toolbar .drawing-trade-cancel { width:24px !important; min-width:24px !important; } }
+
+/* Order form polish: custom risk input matches the preset tiles in light mode. */
+.order-modal-shell[data-ui-theme="light"] .order-custom-risk-field {
+  background:#f1f5f9 !important;
+  border-color:#d5deea !important;
+}
+.order-modal-shell[data-ui-theme="light"] .order-custom-risk-input,
+.order-modal-shell[data-ui-theme="light"] .order-custom-risk-input:focus {
+  background:#f1f5f9 !important;
+  background-color:#f1f5f9 !important;
+  color:#1e293b !important;
+  border:0 !important;
+  box-shadow:none !important;
+}
+.order-modal-shell[data-ui-theme="light"] .order-custom-risk-input::placeholder {
+  color:#94a3b8 !important;
+}
+/* Use the same saturated green as the chart's live-price marker for profit figures. */
+.order-modal-shell .text-\\[\\#16a34a\\] {
+  color:#16a34a !important;
+}
