@@ -1,5 +1,5 @@
 import { useStore } from '../store';
-import { Minus, Square, MoveVertical, Trash2, Undo2, Redo2, Pencil, Type, ArrowUpRight } from 'lucide-react';
+import { Minus, Square, MoveVertical, Trash2, Undo2, Redo2, Pencil, Type, ArrowUpRight, TrendingUp, TrendingDown } from 'lucide-react';
 
 const TrendlineIcon = ({ size = 14 }) => (
   <svg
@@ -39,7 +39,7 @@ const TOOLS = [
 
 export default function DrawingToolbar({ positionClassName = 'absolute top-1 left-0 md:top-2' }) {
   const { 
-    activeDrawingTool, setActiveDrawingTool, clearDrawings, drawings,
+    activeDrawingTool, setActiveDrawingTool, clearDrawings, drawings, startDrawing, draftPosition, isDrawingMode, drawingStep, clearDraft,
     drawingsPast, drawingsFuture, undoDrawings, redoDrawings,
     isPencilMode, setPencilMode
   } = useStore();
@@ -50,6 +50,16 @@ export default function DrawingToolbar({ positionClassName = 'absolute top-1 lef
 
   return (
     <div className={`${positionClassName} z-30 flex max-h-[calc(100%-12px)] flex-col gap-0.5 overflow-y-auto overflow-x-hidden md:gap-1 drawing-toolbar bg-[#131722]/95 rounded-md md:rounded-lg p-0.5 md:p-1 shadow-none`}>
+      <div className="drawing-trade-tools flex flex-col gap-1 pb-1 mb-1 border-b border-[#2a2e39]">
+        <button type="button" onClick={() => startDrawing('buy')} aria-label="Draw long position" title="Long position tool" className={`drawing-trade-tool drawing-trade-long ${draftPosition?.type === 'buy' || (isDrawingMode && useStore.getState().draftPosition?.type === 'buy') ? 'is-active' : ''}`}>
+          <TrendingUp size={16}/><span>Long</span>
+        </button>
+        <button type="button" onClick={() => startDrawing('sell')} aria-label="Draw short position" title="Short position tool" className={`drawing-trade-tool drawing-trade-short ${draftPosition?.type === 'sell' || (isDrawingMode && useStore.getState().draftPosition?.type === 'sell') ? 'is-active' : ''}`}>
+          <TrendingDown size={16}/><span>Short</span>
+        </button>
+        {(isDrawingMode || draftPosition) && <button type="button" onClick={clearDraft} className="drawing-trade-cancel" title="Cancel position tool">Cancel {drawingStep ? `· ${drawingStep}` : ''}</button>}
+      </div>
+
       {/* Pencil — top priority button */}
       <button
         onClick={() => setPencilMode(!isPencilMode)}
