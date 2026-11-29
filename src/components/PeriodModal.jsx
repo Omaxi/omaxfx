@@ -129,7 +129,7 @@ export default function PeriodModal() {
           </div>
           <div className="flex items-center gap-1">
             <button type="button" onClick={() => window.dispatchEvent(new Event('omaxfx:open-data-import'))}
-              className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#2a2e39] bg-[#1e222d] text-gray-300 transition-colors hover:border-blue-500 hover:text-blue-400"
+              className="period-import-csv-button flex h-8 w-8 items-center justify-center rounded-lg border transition-all duration-150"
               title="Import market CSV" aria-label="Import market CSV">
               <Upload size={15}/>
             </button>
