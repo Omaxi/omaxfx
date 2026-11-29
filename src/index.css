@@ -1611,9 +1611,9 @@ html[data-ui-theme="light"] .order-modal-shell .order-side-label[class*="bg-red"
 /* Validation stays visible directly below the panel title, outside the scrolling form. */
 .order-validation-alert {
   flex:0 0 auto;
-  margin:8px 10px 0;
-  padding:12px 14px;
-  min-height:54px;
+  margin:6px 10px 0;
+  padding:7px 10px;
+  min-height:42px;
   box-sizing:border-box;
   border:1px solid #b91c1c;
   border-radius:8px;
@@ -1623,8 +1623,8 @@ html[data-ui-theme="light"] .order-modal-shell .order-side-label[class*="bg-red"
   align-items:center;
   justify-content:center;
   text-align:center;
-  gap:7px;
-  max-height:112px;
+  gap:4px;
+  max-height:96px;
   overflow-y:auto;
 }
 .order-validation-alert > div {
@@ -1633,10 +1633,10 @@ html[data-ui-theme="light"] .order-modal-shell .order-side-label[class*="bg-red"
   align-items:center;
   justify-content:center;
   text-align:center;
-  line-height:1.35;
+  line-height:1.2;
 }
-.order-validation-alert > div svg { flex:0 0 auto; }
-.order-validation-alert span { line-height:1.35; text-align:center; }
+.order-validation-alert > div svg { flex:0 0 auto; width:13px; height:13px; }
+.order-validation-alert span { line-height:1.2; text-align:center; }
 .order-modal-shell[data-ui-theme="light"] .order-validation-alert {
   border-color:#fca5a5;
   background:#fff1f2;
