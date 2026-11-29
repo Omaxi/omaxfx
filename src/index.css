@@ -2284,3 +2284,20 @@ html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-tools > .drawing-trad
 .drawing-toolbar .drawing-trade-tools > .drawing-trade-short.is-active {
   color: #ef4444 !important;
 }
+
+
+/* Chart and replay workspace separators: a clear axis edge and a single replay divider. */
+.chart-no-touch .tv-lightweight-charts table tr td:last-child {
+  border-left: 1px solid var(--chart-axis-divider, #dbe2ea) !important;
+}
+.tradepast-bottom-toolbar {
+  border-top: 1px solid var(--workspace-divider, #dbe2ea) !important;
+}
+html[data-ui-theme="dark"] {
+  --chart-axis-divider: #2a2e39;
+  --workspace-divider: #2a2e39;
+}
+html[data-ui-theme="light"] {
+  --chart-axis-divider: #dbe2ea;
+  --workspace-divider: #dbe2ea;
+}
