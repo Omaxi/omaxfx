@@ -1608,12 +1608,12 @@ html[data-ui-theme="light"] .order-modal-shell .order-side-label[class*="bg-red"
   background:#fee2e2 !important; color:#b91c1c !important;
 }
 
-/* Validation stays visible directly below the panel title, outside the scrolling form. */
+/* Compact validation banner: keep errors prominent without wasting order-panel height. */
 .order-validation-alert {
   flex:0 0 auto;
-  margin:6px 10px 0;
-  padding:7px 10px;
-  min-height:42px;
+  margin:4px 10px 0;
+  padding:4px 8px;
+  min-height:34px;
   box-sizing:border-box;
   border:1px solid #b91c1c;
   border-radius:8px;
@@ -1623,9 +1623,15 @@ html[data-ui-theme="light"] .order-modal-shell .order-side-label[class*="bg-red"
   align-items:center;
   justify-content:center;
   text-align:center;
-  gap:4px;
-  max-height:96px;
+  gap:2px;
+  max-height:76px;
   overflow-y:auto;
+}
+/* Override the generic first-content-row spacing specifically for this banner. */
+.order-modal-shell > div:nth-child(2) > .order-validation-alert {
+  margin:4px 10px 0 !important;
+  padding:4px 8px !important;
+  min-height:34px !important;
 }
 .order-validation-alert > div {
   width:100%;
@@ -1633,10 +1639,10 @@ html[data-ui-theme="light"] .order-modal-shell .order-side-label[class*="bg-red"
   align-items:center;
   justify-content:center;
   text-align:center;
-  line-height:1.2;
+  line-height:1.1;
 }
-.order-validation-alert > div svg { flex:0 0 auto; width:13px; height:13px; }
-.order-validation-alert span { line-height:1.2; text-align:center; }
+.order-validation-alert > div svg { flex:0 0 auto; width:12px; height:12px; }
+.order-validation-alert span { line-height:1.1; text-align:center; }
 .order-modal-shell[data-ui-theme="light"] .order-validation-alert {
   border-color:#fca5a5;
   background:#fff1f2;
