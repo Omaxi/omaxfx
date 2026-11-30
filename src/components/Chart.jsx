@@ -1278,6 +1278,12 @@ export default function Chart({ chartId = 'main' }) {
             state.updateDraftPosition({ entryTime: xyToPoint(x, y)?.time ?? null });
           } else {
             const updated = useStore.getState();
+            // Invalid SL levels are rejected by the store. Keep drawing mode
+            // active so the user can choose a valid level instead.
+            if (updated.drawingStep === 'sl') {
+              e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+              return;
+            }
             const side = updated.drawingSide || updated.draftPosition?.type || 'buy';
             const entry = Number(updated.draftPosition?.entry);
             const stop = Number(updated.draftPosition?.sl);
