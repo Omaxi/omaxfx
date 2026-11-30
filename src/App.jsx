@@ -447,12 +447,16 @@ function App() {
       
       {timeframeMenuOpen && <>
         <div className="fixed inset-0" style={{ zIndex: 9998 }} onClick={() => setTimeframeMenuOpen(false)} />
-        <div className="theme-menu-surface fixed min-w-[112px] overflow-hidden rounded-lg border border-[#2a2e39] bg-[#1e222d] shadow-2xl" style={{ zIndex: 9999, left: timeframeMenuPosition.left, top: timeframeMenuPosition.top }} role="menu" aria-label="Chart timeframe">
-          <div className="border-b border-[#2a2e39] px-3 py-1.5 text-[9px] font-bold uppercase tracking-wide text-gray-500">Timeframe</div>
+        <div className="theme-menu-surface timeframe-menu fixed min-w-[132px] overflow-hidden rounded-lg border border-[#2a2e39] bg-[#1e222d] shadow-2xl" style={{ zIndex: 9999, left: timeframeMenuPosition.left, top: timeframeMenuPosition.top }} role="menu" aria-label="Chart timeframe">
+          <div className="timeframe-menu-heading border-b border-[#2a2e39] px-3 py-1.5 text-[9px] font-bold uppercase tracking-wide text-gray-500">Timeframe</div>
           {[{label:"1m",value:1},{label:"5m",value:5},{label:"15m",value:15},{label:"30m",value:30},{label:"1h",value:60},{label:"4h",value:240},{label:"1D",value:1440},{label:"1W",value:10080}].map(tf => {
             const selected = timeframe === tf.value;
-            return <button key={tf.value} type="button" role="menuitemradio" aria-checked={selected} onClick={() => { setTimeframe(tf.value); setTimeframeMenuOpen(false); }} className={`flex w-full items-center justify-between gap-3 px-3 py-2 text-left text-xs text-white transition-colors hover:bg-[#2a2e39] ${selected ? "bg-blue-600/15 font-bold" : ""}`}>
-              <span>{tf.label}</span>{selected && <Check size={11} className="text-blue-400"/>}
+            return <button key={tf.value} type="button" role="menuitemradio" aria-checked={selected} onClick={() => { setTimeframe(tf.value); setTimeframeMenuOpen(false); }} className={`timeframe-menu-option flex w-full items-center justify-between gap-3 px-3 py-2 text-left text-xs transition-colors ${selected ? "is-selected font-bold" : ""}`}>
+              <span className="flex items-center gap-2.5">
+                <span className={`timeframe-radio ${selected ? "is-selected" : ""}`} aria-hidden="true"><span /></span>
+                <span>{tf.label}</span>
+              </span>
+              {selected && <Check size={12} className="timeframe-menu-check" aria-hidden="true"/>}
             </button>;
           })}
         </div>
