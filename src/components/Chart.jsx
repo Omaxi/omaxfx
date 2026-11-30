@@ -182,29 +182,36 @@ const drawShape = (ctx, drawing, pointToXY, isDraft, isSelected) => {
 // Reduce small hand/mouse tremors in screen space before drawing. The original
 // market-coordinate samples remain untouched, so saved strokes stay anchored
 // to the same candles and prices when the chart is panned or zoomed.
-const smoothPencilScreenPoints = (points) => {
-  if (points.length < 4) return points;
-  return points.map((point, index) => {
-    if (index === 0 || index === points.length - 1) return point;
-    let weights;
-    let offsets;
-    if (index === 1 || index === points.length - 2) {
-      weights = [1, 2, 1];
-      offsets = [-1, 0, 1];
-    } else {
-      weights = [1, 2, 3, 2, 1];
-      offsets = [-2, -1, 0, 1, 2];
-    }
-    let total = 0, x = 0, y = 0;
-    offsets.forEach((offset, i) => {
-      const sample = points[Math.max(0, Math.min(points.length - 1, index + offset))];
-      const weight = weights[i];
-      total += weight;
-      x += sample.x * weight;
-      y += sample.y * weight;
+const smoothPencilScreenPoints = (inputPoints) => {
+  if (inputPoints.length < 4) return inputPoints;
+
+  // Two gentle Gaussian-style passes remove more pointer tremor than a
+  // single average, while keeping the first and last anchors exact.
+  let points = inputPoints;
+  for (let pass = 0; pass < 2; pass++) {
+    points = points.map((point, index) => {
+      if (index === 0 || index === points.length - 1) return point;
+
+      const offsets = index === 1 || index === points.length - 2
+        ? [-1, 0, 1]
+        : [-2, -1, 0, 1, 2];
+      const weights = offsets.length === 3 ? [1, 2, 1] : [1, 2, 3, 2, 1];
+      let total = 0;
+      let x = 0;
+      let y = 0;
+
+      offsets.forEach((offset, weightIndex) => {
+        const sample = points[Math.max(0, Math.min(points.length - 1, index + offset))];
+        const weight = weights[weightIndex];
+        total += weight;
+        x += sample.x * weight;
+        y += sample.y * weight;
+      });
+
+      return { x: x / total, y: y / total };
     });
-    return { x: x / total, y: y / total };
-  });
+  }
+  return points;
 };
 
 const drawPencilStroke = (ctx, stroke, pointToXY) => {
