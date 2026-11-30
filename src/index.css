@@ -2987,3 +2987,79 @@ html[data-ui-theme="light"] .saved-sessions-modal-shell .saved-session-delete-bu
   color: #b91c1c !important;
   stroke: currentColor !important;
 }
+
+
+/* Long/Short position tools: theme-aware directional hover feedback.
+   Long stays green; Short stays red. Idle state is transparent. */
+.drawing-toolbar .drawing-trade-tools > button.drawing-trade-long,
+.drawing-toolbar .drawing-trade-tools > button.drawing-trade-short {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+  transition: color 140ms ease, background-color 140ms ease, border-color 140ms ease !important;
+}
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-long,
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-long svg {
+  color: #16a34a !important;
+}
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-short,
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-short svg {
+  color: #dc2626 !important;
+}
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-long:hover,
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-long.is-active,
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-long:focus-visible {
+  color: #15803d !important;
+  background: #dcfce7 !important;
+  background-color: #dcfce7 !important;
+  border-color: #86efac !important;
+}
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-long:hover svg,
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-long.is-active svg {
+  color: #15803d !important;
+}
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-short:hover,
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-short.is-active,
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-short:focus-visible {
+  color: #b91c1c !important;
+  background: #fee2e2 !important;
+  background-color: #fee2e2 !important;
+  border-color: #f87171 !important;
+}
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-short:hover svg,
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-short.is-active svg {
+  color: #b91c1c !important;
+}
+html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-long,
+html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-long svg {
+  color: #22c55e !important;
+}
+html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-short,
+html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-short svg {
+  color: #f05260 !important;
+}
+html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-long:hover,
+html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-long.is-active,
+html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-long:focus-visible {
+  color: #4ade80 !important;
+  background: #15372f !important;
+  background-color: #15372f !important;
+  border-color: #285b4b !important;
+}
+html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-long:hover svg,
+html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-long.is-active svg {
+  color: #4ade80 !important;
+}
+html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-short:hover,
+html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-short.is-active,
+html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-short:focus-visible {
+  color: #fca5a5 !important;
+  background: #3b1720 !important;
+  background-color: #3b1720 !important;
+  border-color: #991b1b !important;
+}
+html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-short:hover svg,
+html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-short.is-active svg {
+  color: #fca5a5 !important;
+}
