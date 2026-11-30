@@ -71,10 +71,10 @@ export default function DrawingToolbar({ positionClassName = 'absolute inset-y-0
   return (
     <div className={`${positionClassName} z-30 flex max-h-[calc(100%-12px)] flex-col gap-0.5 overflow-y-auto overflow-x-hidden md:gap-1 drawing-toolbar bg-[#131722]/95 rounded-md md:rounded-lg p-0.5 md:p-1 shadow-none`}>
       <div className="drawing-trade-tools flex flex-col gap-1 pb-1 mb-1 border-b border-[#2a2e39]">
-        <button type="button" onClick={() => startDrawing('buy')} aria-label="Draw long position" title="Long position tool" className={`drawing-trade-tool drawing-trade-long ${draftPosition?.type === 'buy' || (isDrawingMode && useStore.getState().draftPosition?.type === 'buy') ? 'is-active' : ''}`}>
+        <button type="button" onClick={() => startDrawing('buy')} aria-label="Draw long position" title="Long position tool" className="drawing-trade-tool drawing-trade-long">
           <LongPositionIcon size={26}/>
         </button>
-        <button type="button" onClick={() => startDrawing('sell')} aria-label="Draw short position" title="Short position tool" className={`drawing-trade-tool drawing-trade-short ${draftPosition?.type === 'sell' || (isDrawingMode && useStore.getState().draftPosition?.type === 'sell') ? 'is-active' : ''}`}>
+        <button type="button" onClick={() => startDrawing('sell')} aria-label="Draw short position" title="Short position tool" className="drawing-trade-tool drawing-trade-short">
           <ShortPositionIcon size={26}/>
         </button>
         
