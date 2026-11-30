@@ -451,12 +451,8 @@ function App() {
           <div className="timeframe-menu-heading border-b border-[#2a2e39] px-3 py-1.5 text-[9px] font-bold uppercase tracking-wide text-gray-500">Timeframe</div>
           {[{label:"1m",value:1},{label:"5m",value:5},{label:"15m",value:15},{label:"30m",value:30},{label:"1h",value:60},{label:"4h",value:240},{label:"1D",value:1440},{label:"1W",value:10080}].map(tf => {
             const selected = timeframe === tf.value;
-            return <button key={tf.value} type="button" role="menuitemradio" aria-checked={selected} onClick={() => { setTimeframe(tf.value); setTimeframeMenuOpen(false); }} className={`timeframe-menu-option flex w-full items-center justify-between gap-3 px-3 py-2 text-left text-xs transition-colors ${selected ? "is-selected font-bold" : ""}`}>
-              <span className="flex items-center gap-2.5">
-                <span className={`timeframe-radio ${selected ? "is-selected" : ""}`} aria-hidden="true"><span /></span>
-                <span>{tf.label}</span>
-              </span>
-              {selected && <Check size={12} className="timeframe-menu-check" aria-hidden="true"/>}
+            return <button key={tf.value} type="button" role="menuitem" aria-current={selected ? "true" : undefined} onClick={() => { setTimeframe(tf.value); setTimeframeMenuOpen(false); }} className={`timeframe-menu-option flex w-full items-center px-3 py-2 text-left text-xs transition-colors ${selected ? "is-selected" : ""}`}>
+              <span>{tf.label}</span>
             </button>;
           })}
         </div>
