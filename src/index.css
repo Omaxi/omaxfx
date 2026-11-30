@@ -2514,7 +2514,8 @@ html:not([data-ui-theme="light"]) body .drawing-toolbar .drawing-trade-tools > b
 /* New Backtest dialog: follow the active application theme, including
    form fields and validation feedback (the dialog's base classes are dark). */
 html[data-ui-theme="light"] .period-modal-overlay {
-  background: rgb(15 23 42 / 34%) !important;
+  /* A light-theme dialog must wash out the chart beneath it, not tint it dark. */
+  background: rgb(255 255 255 / 78%) !important;
 }
 html[data-ui-theme="light"] .period-modal-shell {
   background: #ffffff !important;
