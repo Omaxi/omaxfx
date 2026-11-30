@@ -604,50 +604,6 @@ export default function Chart({ chartId = 'main' }) {
     } catch (e) { return null; }
   }, []);
 
-  // Vertical drawings snap to the center of the displayed candle that
-  // contains their original timestamp. Keep the stored timestamp unchanged,
-  // so returning to the creation timeframe restores the exact original bar.
-  const snapTimeToCandleX = useCallback((time) => {
-    const chart = chartRef.current;
-    const data = visibleDataRef.current;
-    if (!chart || data.length === 0 || !Number.isFinite(Number(time))) return null;
-    let lo = 0, hi = data.length - 1;
-    if (Number(time) <= Number(data[0].time)) hi = lo = 0;
-    else if (Number(time) >= Number(data[hi].time)) lo = hi;
-    else {
-      while (hi - lo > 1) {
-        const mid = Math.floor((lo + hi) / 2);
-        if (Number(data[mid].time) <= Number(time)) lo = mid;
-        else hi = mid;
-      }
-    }
-    try {
-      // timeToCoordinate returns the candle's center, not its left edge.
-      const x = chart.timeScale().timeToCoordinate(Number(data[lo].time));
-      return x == null || !Number.isFinite(x) ? null : x;
-    } catch (e) { return null; }
-  }, []);
-
-  const pointToXY = useCallback((point) => {
-    const series = seriesRef.current;
-    if (!series) return null;
-    const x = timeToX(point.time);
-    if (x == null) return null;
-    const y = series.priceToCoordinate(point.price);
-    if (y == null) return null;
-    return { x, y };
-  }, [timeToX]);
-
-  const verticalPointToXY = useCallback((point) => {
-    const series = seriesRef.current;
-    if (!series) return null;
-    const x = snapTimeToCandleX(point.time);
-    if (x == null) return null;
-    const y = series.priceToCoordinate(point.price);
-    if (y == null) return null;
-    return { x, y };
-  }, [snapTimeToCandleX]);
-
   const xyToPoint = useCallback((x, y) => {
     const chart = chartRef.current;
     const series = seriesRef.current;
