@@ -3063,3 +3063,37 @@ html[data-ui-theme="light"] body .drawing-toolbar .drawing-trade-tools > button.
 html[data-ui-theme="dark"] body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-short:not(:hover) {
   color: #dc2626 !important;
 }
+
+/* FINAL FIX: directional hover backgrounds only; no charcoal hover tile. */
+html[data-ui-theme="light"] body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-long:hover,
+html[data-ui-theme="light"] body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-long:active {
+  background: rgba(22,163,74,.12) !important; background-color: rgba(22,163,74,.12) !important;
+  background-image: none !important; border-color: transparent !important; color:#16a34a !important;
+  filter:none !important; box-shadow:none !important; outline:none !important;
+}
+html[data-ui-theme="light"] body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-short:hover,
+html[data-ui-theme="light"] body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-short:active {
+  background: rgba(220,38,38,.12) !important; background-color: rgba(220,38,38,.12) !important;
+  background-image:none !important; border-color:transparent !important; color:#dc2626 !important;
+  filter:none !important; box-shadow:none !important; outline:none !important;
+}
+html[data-ui-theme="dark"] body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-long:hover,
+html[data-ui-theme="dark"] body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-long:active {
+  background: rgba(34,197,94,.18) !important; background-color: rgba(34,197,94,.18) !important;
+  background-image:none !important; border-color:transparent !important; color:#22c55e !important;
+  filter:none !important; box-shadow:none !important; outline:none !important;
+}
+html[data-ui-theme="dark"] body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-short:hover,
+html[data-ui-theme="dark"] body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-short:active {
+  background: rgba(240,82,96,.18) !important; background-color: rgba(240,82,96,.18) !important;
+  background-image:none !important; border-color:transparent !important; color:#f05260 !important;
+  filter:none !important; box-shadow:none !important; outline:none !important;
+}
+html[data-ui-theme="light"] body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-long:hover svg { color:#16a34a !important; }
+html[data-ui-theme="light"] body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-short:hover svg { color:#dc2626 !important; }
+html[data-ui-theme="dark"] body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-long:hover svg { color:#22c55e !important; }
+html[data-ui-theme="dark"] body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-short:hover svg { color:#f05260 !important; }
+html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-long:focus-visible:not(:hover):not(:active),
+html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-short:focus-visible:not(:hover):not(:active) {
+  background:transparent !important; background-color:transparent !important; box-shadow:none !important; outline:none !important; filter:none !important;
+}
