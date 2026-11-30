@@ -2795,12 +2795,12 @@ html[data-ui-theme="light"] .period-modal-overlay {
   backdrop-filter: blur(2px) saturate(100%) !important;
 }
 
-/* Light-theme CSV import backdrop: keep the surrounding app bright instead of
-   showing the dark-mode black scrim behind the white import dialog. */
+/* Light-theme CSV import backdrop: use the same faint, transparent veil as
+   the New Backtest dialog. Do not wash out or heavily blur the chart. */
 html[data-ui-theme="light"] .data-import-modal {
-  background: rgb(248 250 252 / 78%) !important;
-  -webkit-backdrop-filter: blur(10px) saturate(115%) !important;
-  backdrop-filter: blur(10px) saturate(115%) !important;
+  background: rgb(248 250 252 / 12%) !important;
+  -webkit-backdrop-filter: blur(2px) saturate(100%) !important;
+  backdrop-filter: blur(2px) saturate(100%) !important;
 }
 
 
