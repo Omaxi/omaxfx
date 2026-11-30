@@ -3065,17 +3065,16 @@ html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-tools > button.drawin
 }
 
 
-/* Light theme correction: never show a filled surface merely because a
-   Long/Short tool is selected or retains keyboard focus. The colored surface
-   appears only while the pointer is actually hovering over that tool. */
-html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools > .drawing-trade-long,
-html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools > .drawing-trade-short,
-html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools > .drawing-trade-long.is-active:not(:hover),
-html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools > .drawing-trade-short.is-active:not(:hover),
-html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools > .drawing-trade-long:focus,
-html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools > .drawing-trade-short:focus,
-html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools > .drawing-trade-long:focus-visible,
-html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools > .drawing-trade-short:focus-visible {
+
+/* Long/Short toolbar: preserve the original icon artwork and weight.
+   In light mode only the hovered button gets a subtle directional tint.
+   Selection/focus must never leave a filled background behind. */
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-long,
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-short,
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-long.is-active:not(:hover),
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-short.is-active:not(:hover),
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-long:focus:not(:hover),
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-short:focus:not(:hover) {
   background: transparent !important;
   background-color: transparent !important;
   background-image: none !important;
@@ -3083,101 +3082,19 @@ html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools > .drawing-tra
   box-shadow: none !important;
   outline: none !important;
 }
-
-/* Hover is the only state that receives the subtle directional background. */
-html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools > .drawing-trade-long:hover {
-  background: #dcfce7 !important;
-  background-color: #dcfce7 !important;
-  border-color: #86efac !important;
-}
-html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools > .drawing-trade-short:hover {
-  background: #fee2e2 !important;
-  background-color: #fee2e2 !important;
-  border-color: #f87171 !important;
-}
-
-
-/* Final override: Long/Short tools never retain a colored fill in light mode.
-   Only the actual pointer-hover state may show the subtle directional tint. */
-html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool:not(:hover),
-html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool:focus:not(:hover),
-html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool:focus-visible:not(:hover),
-html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool:active:not(:hover) {
-  background: transparent !important;
-  background-color: transparent !important;
-  background-image: none !important;
-  border-color: transparent !important;
-  box-shadow: none !important;
-  filter: none !important;
-}
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-long,
 html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-long:hover {
-  background: #dcfce7 !important;
-  background-color: #dcfce7 !important;
-  border-color: #86efac !important;
-}
-html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-short:hover {
-  background: #fee2e2 !important;
-  background-color: #fee2e2 !important;
-  border-color: #f87171 !important;
-}
-
-
-/* Directional hover colors for the Long/Short position tools.
-   Deliberately not tied to the theme attribute: the toolbar can render before
-   the theme attribute is applied. This also overrides generic button hover
-   styles that otherwise paint a dark/black surface in light mode. */
-html .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-long,
-html .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-short {
-  background: transparent !important;
-  background-color: transparent !important;
-  background-image: none !important;
-  border: 1px solid transparent !important;
-  box-shadow: none !important;
-  filter: none !important;
-}
-html .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-long:hover {
-  color: #15803d !important;
-  background: #dcfce7 !important;
-  background-color: #dcfce7 !important;
-  border-color: #86efac !important;
-}
-html .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-long:hover svg {
-  color: #15803d !important;
-  stroke: currentColor !important;
-}
-html .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-short:hover {
-  color: #b91c1c !important;
-  background: #fee2e2 !important;
-  background-color: #fee2e2 !important;
-  border-color: #f87171 !important;
-}
-html .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-short:hover svg {
-  color: #b91c1c !important;
-  stroke: currentColor !important;
-}
-
-
-/* Correct Long/Short hover: preserve the existing icon artwork and colors.
-   Only the button surface changes on hover; do not apply stroke to the SVG
-   root (that also outlines the L/S text and makes it look bold). */
-html .drawing-toolbar .drawing-trade-tools > button.drawing-trade-long,
-html .drawing-toolbar .drawing-trade-tools > button.drawing-trade-long:hover {
   color: #047857 !important;
 }
-html .drawing-toolbar .drawing-trade-tools > button.drawing-trade-short,
-html .drawing-toolbar .drawing-trade-tools > button.drawing-trade-short:hover {
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-short,
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-short:hover {
   color: #be123c !important;
 }
-html .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool svg {
-  stroke: none !important;
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-long:hover {
+  background: rgba(5, 90, 60, 0.16) !important;
+  background-color: rgba(5, 90, 60, 0.16) !important;
 }
-html .drawing-toolbar .drawing-trade-tools > button.drawing-trade-long:hover {
-  background: rgba(5, 90, 60, 0.22) !important;
-  background-color: rgba(5, 90, 60, 0.22) !important;
-  border-color: transparent !important;
-}
-html .drawing-toolbar .drawing-trade-tools > button.drawing-trade-short:hover {
-  background: rgba(150, 20, 40, 0.22) !important;
-  background-color: rgba(150, 20, 40, 0.22) !important;
-  border-color: transparent !important;
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-short:hover {
+  background: rgba(150, 20, 40, 0.16) !important;
+  background-color: rgba(150, 20, 40, 0.16) !important;
 }
