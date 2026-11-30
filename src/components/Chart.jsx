@@ -183,35 +183,73 @@ const drawShape = (ctx, drawing, pointToXY, isDraft, isSelected) => {
 // market-coordinate samples remain untouched, so saved strokes stay anchored
 // to the same candles and prices when the chart is panned or zoomed.
 const smoothPencilScreenPoints = (inputPoints) => {
-  if (inputPoints.length < 4) return inputPoints;
+  if (inputPoints.length < 3) return inputPoints;
 
-  // Two gentle Gaussian-style passes remove more pointer tremor than a
-  // single average, while keeping the first and last anchors exact.
-  let points = inputPoints;
-  for (let pass = 0; pass < 2; pass++) {
-    points = points.map((point, index) => {
-      if (index === 0 || index === points.length - 1) return point;
+  // First resample by travelled screen distance. Pointer events are not evenly
+  // spaced, so smoothing raw event indices can leave visible bumps whenever
+  // the browser delivers a burst of coalesced events.
+  const spacing = 4;
+  const points = [inputPoints[0]];
+  let carry = 0;
+  let previous = inputPoints[0];
 
-      const offsets = index === 1 || index === points.length - 2
-        ? [-1, 0, 1]
-        : [-2, -1, 0, 1, 2];
-      const weights = offsets.length === 3 ? [1, 2, 1] : [1, 2, 3, 2, 1];
+  for (let i = 1; i < inputPoints.length; i++) {
+    const target = inputPoints[i];
+    let dx = target.x - previous.x;
+    let dy = target.y - previous.y;
+    let segmentLength = Math.hypot(dx, dy);
+    if (segmentLength < 0.001) {
+      previous = target;
+      continue;
+    }
+
+    while (carry + segmentLength >= spacing) {
+      const distance = spacing - carry;
+      const ratio = distance / segmentLength;
+      const next = {
+        x: previous.x + dx * ratio,
+        y: previous.y + dy * ratio,
+      };
+      points.push(next);
+      previous = next;
+      dx = target.x - previous.x;
+      dy = target.y - previous.y;
+      segmentLength = Math.hypot(dx, dy);
+      carry = 0;
+      if (segmentLength < 0.001) break;
+    }
+    carry += segmentLength;
+    previous = target;
+  }
+
+  const last = inputPoints[inputPoints.length - 1];
+  const tail = points[points.length - 1];
+  if (Math.hypot(last.x - tail.x, last.y - tail.y) > 0.5) points.push(last);
+  if (points.length < 4) return points;
+
+  // Three distance-based low-pass passes suppress hand/mouse tremor over a
+  // wider window. The stroke endpoints remain exactly where the user placed
+  // them, while the middle follows the intended broad direction of the drag.
+  const weights = [1, 2, 3, 4, 5, 4, 3, 2, 1];
+  let smoothed = points;
+  for (let pass = 0; pass < 3; pass++) {
+    const source = smoothed;
+    smoothed = source.map((point, index) => {
+      if (index === 0 || index === source.length - 1) return point;
       let total = 0;
       let x = 0;
       let y = 0;
-
-      offsets.forEach((offset, weightIndex) => {
-        const sample = points[Math.max(0, Math.min(points.length - 1, index + offset))];
-        const weight = weights[weightIndex];
+      for (let offset = -4; offset <= 4; offset++) {
+        const sample = source[Math.max(0, Math.min(source.length - 1, index + offset))];
+        const weight = weights[offset + 4];
         total += weight;
         x += sample.x * weight;
         y += sample.y * weight;
-      });
-
+      }
       return { x: x / total, y: y / total };
     });
   }
-  return points;
+  return smoothed;
 };
 
 const drawPencilStroke = (ctx, stroke, pointToXY) => {
