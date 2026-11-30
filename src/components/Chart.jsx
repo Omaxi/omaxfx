@@ -1273,11 +1273,22 @@ export default function Chart({ chartId = 'main' }) {
         const price = seriesRef.current.coordinateToPrice(y);
         if (price != null) {
           const placingStop = state.drawingStep === 'sl';
+          const placingTarget = state.drawingStep === 'tp';
+          const stepBefore = state.drawingStep;
           state.setDraftPrice(price);
-          if (!placingStop) {
+          const updated = useStore.getState();
+          if (updated.drawingStep === stepBefore) {
+            const side = updated.drawingSide || updated.draftPosition?.type || 'buy';
+            const message = stepBefore === 'sl'
+              ? (side === 'buy' ? 'For a LONG position, place Stop Loss below the Entry.' : 'For a SHORT position, place Stop Loss above the Entry.')
+              : (side === 'buy' ? 'For a LONG position, place Take Profit above the Entry.' : 'For a SHORT position, place Take Profit below the Entry.');
+            window.dispatchEvent(new CustomEvent('tradepast:placement-toast', { detail: { message } }));
+            e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+            return;
+          }
+          if (stepBefore === 'entry') {
             state.updateDraftPosition({ entryTime: xyToPoint(x, y)?.time ?? null });
-          } else {
-            const updated = useStore.getState();
+          } else if (placingStop) {
             // Invalid SL levels are rejected by the store. Keep drawing mode
             // active so the user can choose a valid level instead.
             if (updated.drawingStep === 'sl') {
