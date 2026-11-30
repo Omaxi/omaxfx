@@ -2514,8 +2514,11 @@ html:not([data-ui-theme="light"]) body .drawing-toolbar .drawing-trade-tools > b
 /* New Backtest dialog: follow the active application theme, including
    form fields and validation feedback (the dialog's base classes are dark). */
 html[data-ui-theme="light"] .period-modal-overlay {
-  /* A light-theme dialog must wash out the chart beneath it, not tint it dark. */
-  background: rgb(255 255 255 / 78%) !important;
+  /* Light mode uses a fully opaque white canvas: no chart bleed-through or blur. */
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
 }
 html[data-ui-theme="light"] .period-modal-shell {
   background: #ffffff !important;
