@@ -3,6 +3,9 @@ import { Upload, FileText, AlertTriangle, RefreshCw, ChevronDown } from 'lucide-
 import { parseMarketCsv } from '../utils/marketData';
 import { useStore } from '../store';
 
+// Keep the import backdrop consistent with the active application appearance.
+const useUiMode = () => useStore(state => state.uiMode);
+
 const UTC_PLUS_3_SECONDS = 3 * 60 * 60;
 
 function defaultSpecs(symbol) {
@@ -45,6 +48,7 @@ function StyledSelect({ value, onChange, options }) {
   );
 }
 export default function DataImportModal() {
+  const uiMode = useUiMode();
   const [open, setOpen] = useState(false);
   const [file, setFile] = useState(null);
   const [customParsed, setCustomParsed] = useState(null);
@@ -163,7 +167,7 @@ export default function DataImportModal() {
   const buttonClass = 'theme-action-contrast w-full rounded-lg bg-blue-600 hover:bg-blue-500 disabled:cursor-not-allowed disabled:opacity-50 px-4 py-3 text-sm font-bold text-white';
 
   return (
-    <div className="data-import-modal fixed inset-0 z-[150] bg-black/85 backdrop-blur-sm flex items-center justify-center p-3">
+    <div className={`data-import-modal fixed inset-0 z-[150] ${uiMode === "light" ? "bg-white/25" : "bg-black/85"} backdrop-blur-sm flex items-center justify-center p-3`}>
       <div className="data-import-modal-shell relative flex max-h-[calc(100dvh-24px)] w-full max-w-lg flex-col bg-[#131722] border border-[#2a2e39] rounded-2xl shadow-2xl overflow-hidden">
         <div className="data-import-modal-header flex items-center gap-3 border-b border-[#2a2e39] p-4">
           <div className="rounded-xl bg-blue-500/15 p-2"><Upload size={20} className="text-blue-400"/></div>
