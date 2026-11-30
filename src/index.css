@@ -2843,3 +2843,19 @@ html body button:focus-visible {
 html body button:disabled {
   cursor: not-allowed;
 }
+
+
+/* Light theme: match the dark toolbar's clean, borderless top and bottom edges. */
+html[data-ui-theme="light"] body .drawing-toolbar,
+html[data-ui-theme="light"] body .mini-chart-drawing-toolbar {
+  border-top: 0 !important;
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+  outline: 0 !important;
+}
+html[data-ui-theme="light"] body .drawing-toolbar::before,
+html[data-ui-theme="light"] body .drawing-toolbar::after {
+  box-shadow: none !important;
+  border-top: 0 !important;
+  border-bottom: 0 !important;
+}
