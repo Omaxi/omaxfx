@@ -1063,7 +1063,7 @@ export default function Chart({ chartId = 'main' }) {
       for (let i = state.drawings.length - 1; i >= 0; i--) {
         const d = state.drawings[i];
         if (d.symbol && d.symbol !== state.symbol) continue;
-        const pts = d.points.map(p => (d.type === 'vertical' ? verticalPointToXY(p) : pointToXY(p))).filter(Boolean);
+        const pts = d.points.map(pointToXY).filter(Boolean);
         if (pts.length === 0) continue;
         
         if (d.type === 'text' && pts[0]) {
