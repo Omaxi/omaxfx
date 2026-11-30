@@ -785,9 +785,9 @@ export default function Chart({ chartId = 'main' }) {
           }
         }
         const levels = [
-          { type: 'entry', price: entry, color: '#3b82f6', label: 'ENTRY' },
-          { type: 'sl', price: tool.sl == null ? NaN : Number(tool.sl), color: '#ef5350', label: 'SL' },
-          { type: 'tp', price: tool.tp == null ? NaN : Number(tool.tp), color: '#26a69a', label: 'TP' },
+          { type: 'entry', price: entry, color: '#3b82f6', label: 'Entry' },
+          { type: 'sl', price: tool.sl == null ? NaN : Number(tool.sl), color: '#ef5350', label: 'Stop loss' },
+          { type: 'tp', price: tool.tp == null ? NaN : Number(tool.tp), color: '#26a69a', label: 'Take profit' },
         ];
         levels.forEach(level => {
           if (!Number.isFinite(level.price)) return;
@@ -803,15 +803,19 @@ export default function Chart({ chartId = 'main' }) {
           ctx.moveTo(0, y);
           ctx.lineTo(paneW, y);
           ctx.stroke();
-          const tag = (prefix || '') + level.label;
-          ctx.font = '600 9px Arial';
-          const tagWidth = ctx.measureText(tag).width + 12;
+          // Use one consistent label size for all three levels. Draft labels
+          // leave a small slot at the right for their matching cancel button.
+          const tagWidth = 88;
+          const tagHeight = 20;
+          const tagRight = paneW - (target === 'draft' ? 16 : 0);
+          const tagLeft = Math.max(0, tagRight - tagWidth);
           ctx.fillStyle = level.color;
-          ctx.fillRect(Math.max(0, paneW - tagWidth), y - 8, tagWidth, 16);
+          ctx.fillRect(tagLeft, y - tagHeight / 2, Math.min(tagWidth, tagRight), tagHeight);
           ctx.fillStyle = '#ffffff';
+          ctx.font = '600 10px Arial';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
-          ctx.fillText(tag, Math.max(0, paneW - tagWidth / 2), y);
+          ctx.fillText(level.label, tagLeft + Math.min(tagWidth, tagRight) / 2, y);
           ctx.restore();
         });
         // Keep the current unrealized PnL outside the filled position marker.
@@ -942,7 +946,7 @@ export default function Chart({ chartId = 'main' }) {
 
       // Draw draft Entry / SL / TP as full-width horizontal draggable levels.
       if (state.draftPosition?.entry != null) {
-        drawPositionLevels(state.draftPosition, 'draft', 'DRAFT ');
+        drawPositionLevels(state.draftPosition, 'draft', '');
       }
 
       // 3. Draw user drawings
@@ -1953,9 +1957,9 @@ export default function Chart({ chartId = 'main' }) {
         const posBtn = positions.map(p => ({ id: p.id, y: seriesRef.current.priceToCoordinate(p.entryPrice) }))
           .filter(p => p.y !== null && !isNaN(p.y));
         const draftLevels = draftPosition && draftPosition.entry != null ? [
-          { id: 'entry', y: seriesRef.current.priceToCoordinate(Number(draftPosition.entry)) },
-          ...(draftPosition.sl == null ? [] : [{ id: 'sl', y: seriesRef.current.priceToCoordinate(Number(draftPosition.sl)) }]),
-          ...(draftPosition.tp == null ? [] : [{ id: 'tp', y: seriesRef.current.priceToCoordinate(Number(draftPosition.tp)) }]),
+          { id: 'entry', color: '#3b82f6', y: seriesRef.current.priceToCoordinate(Number(draftPosition.entry)) },
+          ...(draftPosition.sl == null ? [] : [{ id: 'sl', color: '#ef5350', y: seriesRef.current.priceToCoordinate(Number(draftPosition.sl)) }]),
+          ...(draftPosition.tp == null ? [] : [{ id: 'tp', color: '#26a69a', y: seriesRef.current.priceToCoordinate(Number(draftPosition.tp)) }]),
         ].filter(p => Number.isFinite(p.y)).map(p => ({ ...p, right: chartRef.current?.priceScale('right').width() || 0 })) : [];
         setPendingBtnPos(prev => {
           if (prev.length !== pendPos.length) return pendPos;
@@ -2479,10 +2483,10 @@ export default function Chart({ chartId = 'main' }) {
           <button key={`draft-level-${p.id}`} type="button"
             onPointerDown={(event) => { event.preventDefault(); event.stopPropagation(); }}
             onClick={(event) => { event.preventDefault(); event.stopPropagation(); useStore.getState().clearDraft(); }}
-            style={{ top: p.y, right: p.right + 1 }}
-            className="absolute pointer-events-auto -translate-y-1/2 flex h-3.5 w-3.5 items-center justify-center rounded-[3px] border border-red-400/50 bg-white/95 text-[11px] font-bold leading-none text-red-500 shadow-sm transition-colors hover:bg-red-50"
+            className="absolute pointer-events-auto -translate-y-1/2 flex h-5 w-4 items-center justify-center rounded-[3px] border text-[11px] font-bold leading-none text-white shadow-sm transition-opacity hover:opacity-85"
+            style={{ top: p.y, right: p.right + 1, backgroundColor: p.color, borderColor: p.color }}
             title="Cancel position setup" aria-label={`Cancel position setup from ${p.id.toUpperCase()} level`}>
-            <X size={9} strokeWidth={2.5} />
+            <X size={10} strokeWidth={2.7} />
           </button>
         ))}
       </div>
