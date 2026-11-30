@@ -3,7 +3,7 @@ import { useStore } from '../store';
 import { fmtMoney } from '../utils/format';
 import { getExecutionCandle } from '../utils/timeframe.js';
 import { getPricePrecision, getPriceTickSize, getDefaultMarketStopDistance } from '../utils/instrument.js';
-import { X, AlertTriangle, ChevronDown, Check } from 'lucide-react';
+import { AlertTriangle, ChevronDown, Check } from 'lucide-react';
 
 // =========================================================================
 // Per-symbol price configuration
@@ -219,9 +219,8 @@ export default function OrderModal() {
   return (
     <aside className="order-modal-dock" aria-label="Place order panel" data-ui-theme={uiMode}>
       <div className="order-modal-shell bg-[#131722] border border-[#2a2e39] overflow-hidden flex flex-col" data-ui-theme={uiMode}>
-        <div className="flex justify-between items-center px-3 py-2 border-b border-[#2a2e39]">
+        <div className="flex items-center px-3 py-2 border-b border-[#2a2e39]">
           <h2 className="text-base font-bold">Place Order</h2>
-          <button onClick={handleCancel} className="p-1 hover:bg-[#2a2e39] rounded"><X size={20}/></button>
         </div>
 
         {!validation.isValid && (
@@ -461,16 +460,24 @@ export default function OrderModal() {
         </div>
 
         <div className="px-3 py-2 flex gap-2 border-t border-[#2a2e39]">
-          <button onClick={handleCancel} className="flex-1 py-1.5 bg-[#2a2e39] rounded font-bold text-xs">Cancel</button>
-          <button 
-            onClick={handleSubmit} 
+          <button
+            type="button"
+            onClick={handleCancel}
+            className="order-modal-cancel-button flex-1 py-1.5 bg-[#2a2e39] hover:bg-[#3a4150] active:bg-[#222833] text-white rounded font-bold text-xs transition-colors duration-150"
+          >
+            Cancel
+          </button>
+          <button
+            type="button"
+            onClick={handleSubmit}
             disabled={!validation.isValid}
-            className={`order-confirm-button flex-1 py-1.5 rounded font-bold text-xs ${
+            className={`order-confirm-button flex-1 py-1.5 rounded font-bold text-xs transition-colors duration-150 ${
               !validation.isValid
                 ? 'bg-gray-700 text-gray-500 cursor-not-allowed'
-                : 'bg-[#168b69] hover:bg-[#117557] text-white'
+                : orderSide === 'buy'
+                  ? 'bg-[#168b69] hover:bg-[#117557] active:bg-[#0f684f] text-white'
+                  : 'bg-[#ef5350] hover:bg-[#dc4545] active:bg-[#c83d3d] text-white'
             }`}
-            style={validation.isValid ? { backgroundColor: '#168b69', color: '#ffffff' } : undefined}
           >
             Confirm {orderSide.toUpperCase()}
           </button>
