@@ -295,7 +295,7 @@ const PENCIL_COLORS = [
 const ENTRY_LABEL_WIDTH = 132;
 const ACTION_BUTTON_GAP = 6;
 const ACTION_BUTTON_WIDTH = 104;
-const ACTION_BUTTON_HEIGHT = 30;
+const ACTION_BUTTON_HEIGHT = 20;
 
 export default function Chart({ chartId = 'main' }) {
   const chartContainerRef = useRef();
@@ -2467,7 +2467,7 @@ export default function Chart({ chartId = 'main' }) {
 
         {pendingBtnPos.map(p => (
           <button key={`p-${p.id}`} onClick={() => cancelPendingOrder(p.id)}
-            style={{ top: p.y, right: p.right + ENTRY_LABEL_WIDTH + ACTION_BUTTON_GAP, width: ACTION_BUTTON_WIDTH, height: ACTION_BUTTON_HEIGHT, minHeight: ACTION_BUTTON_HEIGHT, boxSizing: 'border-box', backgroundColor: '#3b82f6', borderColor: '#3b82f6', color: '#ffffff', borderRadius: 0 }}
+            style={{ top: p.y, right: p.right + ENTRY_LABEL_WIDTH + ACTION_BUTTON_GAP, width: ACTION_BUTTON_WIDTH, height: ACTION_BUTTON_HEIGHT, minHeight: ACTION_BUTTON_HEIGHT, boxSizing: 'border-box', padding: '0 8px', lineHeight: `${ACTION_BUTTON_HEIGHT}px`, backgroundColor: '#3b82f6', borderColor: '#3b82f6', color: '#ffffff', borderRadius: 0 }}
             className="absolute pointer-events-auto -translate-y-1/2 flex items-center justify-center border px-2 text-[10px] font-semibold leading-none !text-white shadow-sm transition-colors hover:brightness-110 active:brightness-95"
             title="Cancel this order" aria-label="Cancel">
             Cancel
@@ -2490,7 +2490,7 @@ export default function Chart({ chartId = 'main' }) {
               onPointerDown={(event) => { event.preventDefault(); event.stopPropagation(); }}
               onClick={(event) => { event.preventDefault(); event.stopPropagation(); useStore.getState().clearDraft(); }}
               className="absolute pointer-events-auto -translate-y-1/2 flex items-center justify-center border border-blue-500 bg-blue-500 px-2 text-[10px] font-semibold leading-none text-white shadow-sm transition-colors hover:bg-blue-600"
-              style={{ top: entryLevel.y, right: entryLevel.right + ENTRY_LABEL_WIDTH + ACTION_BUTTON_GAP, width: ACTION_BUTTON_WIDTH, height: ACTION_BUTTON_HEIGHT, minHeight: ACTION_BUTTON_HEIGHT, boxSizing: 'border-box', color: '#ffffff', borderRadius: 0 }}
+              style={{ top: entryLevel.y, right: entryLevel.right + ENTRY_LABEL_WIDTH + ACTION_BUTTON_GAP, width: ACTION_BUTTON_WIDTH, height: ACTION_BUTTON_HEIGHT, minHeight: ACTION_BUTTON_HEIGHT, boxSizing: 'border-box', padding: '0 8px', lineHeight: `${ACTION_BUTTON_HEIGHT}px`, color: '#ffffff', borderRadius: 0 }}
               title="Cancel position setup" aria-label="Cancel position setup">
               Cancel
             </button>
