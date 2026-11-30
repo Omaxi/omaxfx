@@ -56,8 +56,6 @@ function formatSavedTime(time) {
 }
 
 export default function SavedSessionsModal({ open, onClose }) {
-  const theme = useStore((state) => state.theme);
-  const isDark = theme === 'dark';
   const [sessions, setSessions] = useState([]);
   const [name, setName] = useState('');
   const [loading, setLoading] = useState(false);
@@ -277,7 +275,7 @@ export default function SavedSessionsModal({ open, onClose }) {
                 </div>
                 <div className="flex items-center gap-2">
                   <button type="button" onClick={() => handleResume(session.id)} disabled={loading} className="inline-flex items-center gap-1.5 rounded-md bg-emerald-600 px-3 py-2 text-xs font-bold !text-white hover:bg-emerald-700 disabled:opacity-50"><Play size={13}/> Resume</button>
-                  <button type="button" onClick={() => handleDelete(session.id)} disabled={loading} className={`inline-flex items-center justify-center rounded-md border px-3 py-2 disabled:opacity-50 ${isDark ? 'border-red-900/70 bg-slate-900 text-red-400 hover:bg-red-950/60' : 'border-red-200 text-red-600 hover:bg-red-50'}`} aria-label={`Delete ${session.name}`}><Trash2 size={14}/></button>
+                  <button type="button" onClick={() => handleDelete(session.id)} disabled={loading} className="saved-session-delete-button inline-flex items-center justify-center rounded-md border px-3 py-2 disabled:opacity-50" aria-label={`Delete ${session.name}`}><Trash2 size={14}/></button>
                 </div>
               </div>
             ))}
