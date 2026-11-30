@@ -2472,10 +2472,10 @@ export default function Chart({ chartId = 'main' }) {
 
         {positionBtnPos.map(p => (
           <button key={`pos-${p.id}`} onClick={() => closePosition(p.id)}
-            style={{ top: p.y, right: X_BUTTON_OFFSET_FROM_RIGHT }}
-            className="absolute pointer-events-auto -translate-y-1/2 w-5 h-5 rounded-full bg-red-600/30 hover:bg-red-600/40 active:bg-red-600/50 text-red-400 flex items-center justify-center border border-red-500/30 transition-colors"
-            title="Close this position">
-            <X size={12} strokeWidth={2.5} />
+            style={{ top: p.y, right: X_BUTTON_OFFSET_FROM_RIGHT, backgroundColor: '#ef5350', borderColor: '#ef5350', color: '#ffffff', borderRadius: 0 }}
+            className="absolute pointer-events-auto -translate-y-1/2 flex h-5 w-[88px] items-center justify-center border px-2 text-[10px] font-semibold leading-none text-white shadow-sm transition-colors hover:brightness-110 active:brightness-95"
+            title="Stop this position" aria-label="Stop position">
+            Stop position
           </button>
         ))}
 
@@ -2485,8 +2485,8 @@ export default function Chart({ chartId = 'main' }) {
             <button type="button"
               onPointerDown={(event) => { event.preventDefault(); event.stopPropagation(); }}
               onClick={(event) => { event.preventDefault(); event.stopPropagation(); useStore.getState().clearDraft(); }}
-              className="absolute pointer-events-auto -translate-y-1/2 flex h-5 w-[68px] items-center justify-center rounded-[3px] border border-blue-500 bg-blue-500 px-2 text-[10px] font-semibold leading-none text-white shadow-sm transition-colors hover:bg-blue-600"
-              style={{ top: entryLevel.y, right: entryLevel.right + 94 }}
+              className="absolute pointer-events-auto -translate-y-1/2 flex h-5 w-[68px] items-center justify-center border border-blue-500 bg-blue-500 px-2 text-[10px] font-semibold leading-none text-white shadow-sm transition-colors hover:bg-blue-600"
+              style={{ top: entryLevel.y, right: entryLevel.right + 94, color: '#ffffff', borderRadius: 0 }}
               title="Cancel position setup" aria-label="Cancel position setup">
               Cancel
             </button>
