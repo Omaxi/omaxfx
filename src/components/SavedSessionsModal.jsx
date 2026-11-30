@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Bookmark, FolderOpen, Trash2, Play, X, Save, RefreshCw, AlertCircle, CheckCircle2, Download, Upload } from 'lucide-react';
+import { Bookmark, FolderOpen, Trash2, Play, Save, RefreshCw, AlertCircle, CheckCircle2, Download, Upload } from 'lucide-react';
 import { useStore } from '../store';
 import {
   deleteSavedBacktestSession,
@@ -56,6 +56,8 @@ function formatSavedTime(time) {
 }
 
 export default function SavedSessionsModal({ open, onClose }) {
+  const theme = useStore((state) => state.theme);
+  const isDark = theme === 'dark';
   const [sessions, setSessions] = useState([]);
   const [name, setName] = useState('');
   const [loading, setLoading] = useState(false);
@@ -230,7 +232,6 @@ export default function SavedSessionsModal({ open, onClose }) {
               <p className="text-xs text-slate-500">Save locally or export a portable file to Documents.</p>
             </div>
           </div>
-          <button type="button" onClick={onClose} className="rounded-md p-2 text-slate-500 hover:bg-slate-100" aria-label="Close saved sessions"><X size={18}/></button>
         </header>
 
         <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 px-5 py-3">
@@ -246,7 +247,7 @@ export default function SavedSessionsModal({ open, onClose }) {
           <label htmlFor="saved-session-name" className="mb-2 block text-xs font-semibold text-slate-600">Session name</label>
           <div className="flex flex-col gap-2 sm:flex-row">
             <input id="saved-session-name" value={name} onChange={(event) => setName(event.target.value)} maxLength={80} placeholder="e.g. XAUUSD London strategy test" className="min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"/>
-            <button type="button" onClick={handleSave} disabled={saving || !useStore.getState().gameStarted} className="inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50">
+            <button type="button" onClick={handleSave} disabled={saving || !useStore.getState().gameStarted} className="inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold !text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50">
               {saving ? <RefreshCw size={15} className="animate-spin"/> : <Save size={15}/>} Save current
             </button>
           </div>
@@ -275,8 +276,8 @@ export default function SavedSessionsModal({ open, onClose }) {
                   <p className="mt-0.5 text-[10px] text-slate-400">Saved {new Date(session.updatedAt).toLocaleString()}</p>
                 </div>
                 <div className="flex items-center gap-2">
-                  <button type="button" onClick={() => handleResume(session.id)} disabled={loading} className="inline-flex items-center gap-1.5 rounded-md bg-emerald-600 px-3 py-2 text-xs font-bold text-white hover:bg-emerald-700 disabled:opacity-50"><Play size={13}/> Resume</button>
-                  <button type="button" onClick={() => handleDelete(session.id)} disabled={loading} className="inline-flex items-center justify-center rounded-md border border-red-200 px-3 py-2 text-red-600 hover:bg-red-50 disabled:opacity-50" aria-label={`Delete ${session.name}`}><Trash2 size={14}/></button>
+                  <button type="button" onClick={() => handleResume(session.id)} disabled={loading} className="inline-flex items-center gap-1.5 rounded-md bg-emerald-600 px-3 py-2 text-xs font-bold !text-white hover:bg-emerald-700 disabled:opacity-50"><Play size={13}/> Resume</button>
+                  <button type="button" onClick={() => handleDelete(session.id)} disabled={loading} className={`inline-flex items-center justify-center rounded-md border px-3 py-2 disabled:opacity-50 ${isDark ? 'border-red-900/70 bg-slate-900 text-red-400 hover:bg-red-950/60' : 'border-red-200 text-red-600 hover:bg-red-50'}`} aria-label={`Delete ${session.name}`}><Trash2 size={14}/></button>
                 </div>
               </div>
             ))}
