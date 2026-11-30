@@ -468,10 +468,9 @@ export default function OrderModal() {
             className={`order-confirm-button flex-1 py-1.5 rounded font-bold text-xs ${
               !validation.isValid
                 ? 'bg-gray-700 text-gray-500 cursor-not-allowed'
-                : orderSide === 'buy' 
-                  ? 'bg-green-600 hover:bg-green-700' 
-                  : 'bg-red-600 hover:bg-red-700'
+                : 'bg-[#168b69] hover:bg-[#117557] text-white'
             }`}
+            style={validation.isValid ? { backgroundColor: '#168b69', color: '#ffffff' } : undefined}
           >
             Confirm {orderSide.toUpperCase()}
           </button>
