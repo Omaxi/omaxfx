@@ -3317,3 +3317,68 @@ html[data-ui-theme="dark"] body .replay-speed-menu .replay-speed-option[aria-che
 html[data-ui-theme="dark"] body .replay-speed-menu .replay-speed-option > span {
   color: inherit !important;
 }
+
+
+/* Make the active chart timeframe unmistakable: visible radio selector + check. */
+html[data-ui-theme="light"] body .timeframe-menu {
+  background: #ffffff !important;
+  color: #334155 !important;
+  border-color: #dbe2ea !important;
+}
+html[data-ui-theme="light"] body .timeframe-menu-heading {
+  background: #f8fafc !important;
+  color: #64748b !important;
+  border-color: #e2e8f0 !important;
+}
+html[data-ui-theme="light"] body .timeframe-menu-option {
+  background: #ffffff !important;
+  color: #334155 !important;
+}
+html[data-ui-theme="light"] body .timeframe-menu-option:hover:not(.is-selected) {
+  background: #eff6ff !important;
+  color: #1d4ed8 !important;
+}
+html[data-ui-theme="light"] body .timeframe-menu-option.is-selected,
+html[data-ui-theme="light"] body .timeframe-menu-option.is-selected:hover {
+  background: #dbeafe !important;
+  color: #1d4ed8 !important;
+}
+html[data-ui-theme="light"] body .timeframe-radio {
+  width: 14px; height: 14px; flex: 0 0 14px; display: inline-flex;
+  align-items: center; justify-content: center; border: 1.5px solid #94a3b8;
+  border-radius: 50%; background: #ffffff;
+}
+html[data-ui-theme="light"] body .timeframe-radio.is-selected {
+  border-color: #2563eb; background: #ffffff;
+}
+html[data-ui-theme="light"] body .timeframe-radio.is-selected > span {
+  width: 6px; height: 6px; border-radius: 50%; background: #2563eb;
+}
+html[data-ui-theme="light"] body .timeframe-menu-check { color: #1d4ed8 !important; }
+
+html[data-ui-theme="dark"] body .timeframe-menu {
+  background: #1e222d !important; color: #e5e7eb !important; border-color: #2a2e39 !important;
+}
+html[data-ui-theme="dark"] body .timeframe-menu-heading {
+  background: #1e222d !important; color: #9ca3af !important; border-color: #2a2e39 !important;
+}
+html[data-ui-theme="dark"] body .timeframe-menu-option {
+  background: #1e222d !important; color: #e5e7eb !important;
+}
+html[data-ui-theme="dark"] body .timeframe-menu-option:hover:not(.is-selected) {
+  background: #2a2e39 !important; color: #f3f4f6 !important;
+}
+html[data-ui-theme="dark"] body .timeframe-menu-option.is-selected,
+html[data-ui-theme="dark"] body .timeframe-menu-option.is-selected:hover {
+  background: rgb(37 99 235 / 24%) !important; color: #bfdbfe !important;
+}
+html[data-ui-theme="dark"] body .timeframe-radio {
+  width: 14px; height: 14px; flex: 0 0 14px; display: inline-flex;
+  align-items: center; justify-content: center; border: 1.5px solid #64748b;
+  border-radius: 50%; background: #1e222d;
+}
+html[data-ui-theme="dark"] body .timeframe-radio.is-selected { border-color: #60a5fa; }
+html[data-ui-theme="dark"] body .timeframe-radio.is-selected > span {
+  width: 6px; height: 6px; border-radius: 50%; background: #60a5fa;
+}
+html[data-ui-theme="dark"] body .timeframe-menu-check { color: #bfdbfe !important; }
