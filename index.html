@@ -12,6 +12,37 @@
     <link rel="apple-touch-icon" type="image/svg+xml" href="%BASE_URL%tradepast-logo.svg?v=5" />
     <meta name="format-detection" content="telephone=no" />
     <title>TradePast Pro — Professional Trading Replay</title>
+    <script>
+      // Remove obsolete root-scoped service workers left by earlier GitHub Pages
+      // deployments. Keep localStorage intact so saved sessions and preferences survive.
+      (function () {
+        if (!('serviceWorker' in navigator)) return;
+        navigator.serviceWorker.getRegistrations().then(function (registrations) {
+          var stale = registrations.filter(function (registration) {
+            try {
+              var scope = new URL(registration.scope);
+              return scope.origin === location.origin &&
+                scope.pathname === '/' &&
+                location.pathname.indexOf('/omaxfx/') === 0;
+            } catch (_) { return false; }
+          });
+          if (!stale.length) return;
+          return Promise.all(stale.map(function (registration) {
+            return registration.unregister();
+          })).then(function () {
+            return caches.keys().then(function (keys) {
+              return Promise.all(keys.filter(function (key) {
+                return key.indexOf('workbox-') === 0;
+              }).map(function (key) { return caches.delete(key); }));
+            });
+          }).then(function () {
+            location.reload();
+          });
+        }).catch(function (error) {
+          console.warn('[TradePast] Legacy service-worker cleanup skipped:', error);
+        });
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
