@@ -320,6 +320,7 @@ export default function Chart({ chartId = 'main' }) {
 
   const [pendingBtnPos, setPendingBtnPos] = useState([]);
   const [positionBtnPos, setPositionBtnPos] = useState([]);
+  const [draftLevelBtnPos, setDraftLevelBtnPos] = useState([]);
   const [selectedItem, setSelectedItem] = useState(null);
   const [drawingHandleTick, setDrawingHandleTick] = useState(0);
   const [chartReady, setChartReady] = useState(false);
@@ -1951,6 +1952,11 @@ export default function Chart({ chartId = 'main' }) {
           .filter(p => p.y !== null && !isNaN(p.y));
         const posBtn = positions.map(p => ({ id: p.id, y: seriesRef.current.priceToCoordinate(p.entryPrice) }))
           .filter(p => p.y !== null && !isNaN(p.y));
+        const draftLevels = draftPosition ? [
+          { id: 'entry', y: seriesRef.current.priceToCoordinate(Number(draftPosition.entry)) },
+          ...(draftPosition.sl == null ? [] : [{ id: 'sl', y: seriesRef.current.priceToCoordinate(Number(draftPosition.sl)) }]),
+          ...(draftPosition.tp == null ? [] : [{ id: 'tp', y: seriesRef.current.priceToCoordinate(Number(draftPosition.tp)) }]),
+        ].filter(p => Number.isFinite(p.y)).map(p => ({ ...p, right: chartRef.current?.priceScale('right').width() || 0 })) : [];
         setPendingBtnPos(prev => {
           if (prev.length !== pendPos.length) return pendPos;
           for (let i = 0; i < prev.length; i++) {
@@ -1965,12 +1971,19 @@ export default function Chart({ chartId = 'main' }) {
           }
           return prev;
         });
+        setDraftLevelBtnPos(prev => {
+          if (prev.length !== draftLevels.length) return draftLevels;
+          for (let i = 0; i < prev.length; i++) {
+            if (prev[i].id !== draftLevels[i].id || Math.abs(prev[i].y - draftLevels[i].y) > 0.5 || prev[i].right !== draftLevels[i].right) return draftLevels;
+          }
+          return prev;
+        });
       }
       rafId = requestAnimationFrame(update);
     };
     update();
     return () => cancelAnimationFrame(rafId);
-  }, [pendingOrders, positions]);
+  }, [pendingOrders, positions, draftPosition]);
 
   // Entry, SL and TP are displayed only inside the position-tool box.
   // Do not create native price lines: they stretch across the entire chart.
@@ -2459,6 +2472,17 @@ export default function Chart({ chartId = 'main' }) {
             className="absolute pointer-events-auto -translate-y-1/2 w-5 h-5 rounded-full bg-red-600/30 hover:bg-red-600/40 active:bg-red-600/50 text-red-400 flex items-center justify-center border border-red-500/30 transition-colors"
             title="Close this position">
             <X size={12} strokeWidth={2.5} />
+          </button>
+        ))}
+
+        {draftLevelBtnPos.map(p => (
+          <button key={`draft-level-${p.id}`} type="button"
+            onPointerDown={(event) => { event.preventDefault(); event.stopPropagation(); }}
+            onClick={(event) => { event.preventDefault(); event.stopPropagation(); useStore.getState().clearDraft(); }}
+            style={{ top: p.y, right: p.right + 1 }}
+            className="absolute pointer-events-auto -translate-y-1/2 flex h-3.5 w-3.5 items-center justify-center rounded-[3px] border border-red-400/50 bg-white/95 text-[11px] font-bold leading-none text-red-500 shadow-sm transition-colors hover:bg-red-50"
+            title="Cancel position setup" aria-label={`Cancel position setup from ${p.id.toUpperCase()} level`}>
+            <X size={9} strokeWidth={2.5} />
           </button>
         ))}
       </div>
