@@ -4,6 +4,8 @@ import tailwindcss from '@tailwindcss/vite'
 import { VitePWA } from 'vite-plugin-pwa'
 
 export default defineConfig(({ command }) => ({
+  // Temporary diagnostic source maps let production stack traces resolve to the exact source file and line.
+  build: { sourcemap: true },
   // GitHub project pages need the repository prefix; a verified custom domain
   // serves from the root. Desktop builds keep relative asset paths for offline use.
   base: command === 'serve' || process.env.TRADEPAST_CUSTOM_DOMAIN === '1'
