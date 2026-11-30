@@ -292,7 +292,10 @@ const PENCIL_COLORS = [
   '#f59e0b', '#a855f7', '#22c55e', '#06b6d4',
 ];
 
-const X_BUTTON_OFFSET_FROM_RIGHT = 200;
+const ENTRY_LABEL_WIDTH = 132;
+const ACTION_BUTTON_GAP = 6;
+const ACTION_BUTTON_WIDTH = 104;
+const ACTION_BUTTON_HEIGHT = 30;
 
 export default function Chart({ chartId = 'main' }) {
   const chartContainerRef = useRef();
@@ -1952,9 +1955,10 @@ export default function Chart({ chartId = 'main' }) {
     let rafId;
     const update = () => {
       if (seriesRef.current) {
-        const pendPos = pendingOrders.map(o => ({ id: o.id, y: seriesRef.current.priceToCoordinate(o.entryPrice) }))
+        const axisWidth = chartRef.current?.priceScale('right').width() || 0;
+        const pendPos = pendingOrders.map(o => ({ id: o.id, y: seriesRef.current.priceToCoordinate(o.entryPrice), right: axisWidth }))
           .filter(p => p.y !== null && !isNaN(p.y));
-        const posBtn = positions.map(p => ({ id: p.id, y: seriesRef.current.priceToCoordinate(p.entryPrice) }))
+        const posBtn = positions.map(p => ({ id: p.id, y: seriesRef.current.priceToCoordinate(p.entryPrice), right: axisWidth }))
           .filter(p => p.y !== null && !isNaN(p.y));
         const draftLevels = draftPosition && draftPosition.entry != null ? [
           { id: 'entry', color: '#3b82f6', y: seriesRef.current.priceToCoordinate(Number(draftPosition.entry)) },
@@ -1964,14 +1968,14 @@ export default function Chart({ chartId = 'main' }) {
         setPendingBtnPos(prev => {
           if (prev.length !== pendPos.length) return pendPos;
           for (let i = 0; i < prev.length; i++) {
-            if (prev[i].id !== pendPos[i].id || Math.abs(prev[i].y - pendPos[i].y) > 0.5) return pendPos;
+            if (prev[i].id !== pendPos[i].id || Math.abs(prev[i].y - pendPos[i].y) > 0.5 || prev[i].right !== pendPos[i].right) return pendPos;
           }
           return prev;
         });
         setPositionBtnPos(prev => {
           if (prev.length !== posBtn.length) return posBtn;
           for (let i = 0; i < prev.length; i++) {
-            if (prev[i].id !== posBtn[i].id || Math.abs(prev[i].y - posBtn[i].y) > 0.5) return posBtn;
+            if (prev[i].id !== posBtn[i].id || Math.abs(prev[i].y - posBtn[i].y) > 0.5 || prev[i].right !== posBtn[i].right) return posBtn;
           }
           return prev;
         });
@@ -2463,8 +2467,8 @@ export default function Chart({ chartId = 'main' }) {
 
         {pendingBtnPos.map(p => (
           <button key={`p-${p.id}`} onClick={() => cancelPendingOrder(p.id)}
-            style={{ top: p.y, right: X_BUTTON_OFFSET_FROM_RIGHT, backgroundColor: '#3b82f6', borderColor: '#3b82f6', color: '#ffffff', borderRadius: 0 }}
-            className="absolute pointer-events-auto -translate-y-1/2 flex h-5 w-[88px] items-center justify-center border px-2 text-[10px] font-semibold leading-none !text-white shadow-sm transition-colors hover:brightness-110 active:brightness-95"
+            style={{ top: p.y, right: p.right + ENTRY_LABEL_WIDTH + ACTION_BUTTON_GAP, width: ACTION_BUTTON_WIDTH, height: ACTION_BUTTON_HEIGHT, minHeight: ACTION_BUTTON_HEIGHT, boxSizing: 'border-box', backgroundColor: '#3b82f6', borderColor: '#3b82f6', color: '#ffffff', borderRadius: 0 }}
+            className="absolute pointer-events-auto -translate-y-1/2 flex items-center justify-center border px-2 text-[10px] font-semibold leading-none !text-white shadow-sm transition-colors hover:brightness-110 active:brightness-95"
             title="Cancel this order" aria-label="Cancel">
             Cancel
           </button>
@@ -2472,8 +2476,8 @@ export default function Chart({ chartId = 'main' }) {
 
         {positionBtnPos.map(p => (
           <button key={`pos-${p.id}`} onClick={() => closePosition(p.id)}
-            style={{ top: p.y, right: X_BUTTON_OFFSET_FROM_RIGHT, backgroundColor: '#ef5350', borderColor: '#ef5350', color: '#ffffff', borderRadius: 0 }}
-            className="absolute pointer-events-auto -translate-y-1/2 flex h-5 w-[88px] items-center justify-center border px-2 text-[10px] font-semibold leading-none !text-white shadow-sm transition-colors hover:brightness-110 active:brightness-95"
+            style={{ top: p.y, right: p.right + ENTRY_LABEL_WIDTH + ACTION_BUTTON_GAP, width: ACTION_BUTTON_WIDTH, height: ACTION_BUTTON_HEIGHT, minHeight: ACTION_BUTTON_HEIGHT, boxSizing: 'border-box', backgroundColor: '#ef5350', borderColor: '#ef5350', color: '#ffffff', borderRadius: 0 }}
+            className="absolute pointer-events-auto -translate-y-1/2 flex items-center justify-center border px-2 text-[10px] font-semibold leading-none !text-white shadow-sm transition-colors hover:brightness-110 active:brightness-95"
             title="Stop this position" aria-label="Stop position">
             Stop position
           </button>
@@ -2485,8 +2489,8 @@ export default function Chart({ chartId = 'main' }) {
             <button type="button"
               onPointerDown={(event) => { event.preventDefault(); event.stopPropagation(); }}
               onClick={(event) => { event.preventDefault(); event.stopPropagation(); useStore.getState().clearDraft(); }}
-              className="absolute pointer-events-auto -translate-y-1/2 flex h-5 w-[68px] items-center justify-center border border-blue-500 bg-blue-500 px-2 text-[10px] font-semibold leading-none text-white shadow-sm transition-colors hover:bg-blue-600"
-              style={{ top: entryLevel.y, right: entryLevel.right + 94, color: '#ffffff', borderRadius: 0 }}
+              className="absolute pointer-events-auto -translate-y-1/2 flex items-center justify-center border border-blue-500 bg-blue-500 px-2 text-[10px] font-semibold leading-none text-white shadow-sm transition-colors hover:bg-blue-600"
+              style={{ top: entryLevel.y, right: entryLevel.right + ENTRY_LABEL_WIDTH + ACTION_BUTTON_GAP, width: ACTION_BUTTON_WIDTH, height: ACTION_BUTTON_HEIGHT, minHeight: ACTION_BUTTON_HEIGHT, boxSizing: 'border-box', color: '#ffffff', borderRadius: 0 }}
               title="Cancel position setup" aria-label="Cancel position setup">
               Cancel
             </button>
