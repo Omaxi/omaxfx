@@ -3095,3 +3095,28 @@ html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools > .drawing-tra
   background-color: #fee2e2 !important;
   border-color: #f87171 !important;
 }
+
+
+/* Final override: Long/Short tools never retain a colored fill in light mode.
+   Only the actual pointer-hover state may show the subtle directional tint. */
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool:not(:hover),
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool:focus:not(:hover),
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool:focus-visible:not(:hover),
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool:active:not(:hover) {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  filter: none !important;
+}
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-long:hover {
+  background: #dcfce7 !important;
+  background-color: #dcfce7 !important;
+  border-color: #86efac !important;
+}
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-short:hover {
+  background: #fee2e2 !important;
+  background-color: #fee2e2 !important;
+  border-color: #f87171 !important;
+}
