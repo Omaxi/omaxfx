@@ -164,13 +164,13 @@ export default function DataImportModal() {
 
   return (
     <div className="data-import-modal fixed inset-0 z-[150] bg-black/85 backdrop-blur-sm flex items-center justify-center p-3">
-      <div className="data-import-modal-shell relative w-full max-w-lg bg-[#131722] border border-[#2a2e39] rounded-2xl shadow-2xl overflow-visible">
+      <div className="data-import-modal-shell relative flex max-h-[calc(100dvh-24px)] w-full max-w-lg flex-col bg-[#131722] border border-[#2a2e39] rounded-2xl shadow-2xl overflow-hidden">
         <div className="data-import-modal-header flex items-center gap-3 border-b border-[#2a2e39] p-4">
           <div className="rounded-xl bg-blue-500/15 p-2"><Upload size={20} className="text-blue-400"/></div>
           <div><h2 className="font-bold text-white">Load market data</h2><p className="text-xs text-gray-400">Choose a dataset to open the backtest setup · timestamps UTC+3</p></div>
         </div>
 
-        <div className="data-import-modal-content p-4 space-y-4">
+        <div className="data-import-modal-content min-h-0 flex-1 overflow-y-auto p-4 space-y-4">
           <section className="space-y-3">
             <div className="flex items-center gap-2 text-sm font-semibold text-white"><FileText size={16} className="text-blue-400"/> Import CSV from your computer</div>
             <label className="data-import-file-drop flex cursor-pointer items-center gap-3 rounded-xl border border-dashed border-[#465064] bg-[#0b0e11] p-4 transition-all duration-150 hover:border-blue-400 hover:bg-blue-500/10 hover:shadow-[0_0_0_2px_rgba(59,130,246,0.12)]">
@@ -218,20 +218,22 @@ export default function DataImportModal() {
               <label className="text-xs text-gray-400">Quote currency<input value={quoteCurrency} onChange={event => setQuoteCurrency(event.target.value.toUpperCase())} className={inputClass}/></label>
               <label className="col-span-2 text-xs text-gray-400">Quote → account FX<input type="number" min="0.000001" step="any" value={quoteToAccountRate} onChange={event => setQuoteToAccountRate(event.target.value)} className={inputClass}/></label>
             </div>}
-            <button className={buttonClass} disabled={status.loading || !file || !customParsed} onClick={submitCustom}>
-              {status.loading ? <span className="inline-flex items-center gap-2"><RefreshCw size={15} className="animate-spin"/> Importing CSV… {status.progress || 0}%</span> : 'Import CSV and continue'}
-            </button>
-            {status.loading && (
-              <div className="space-y-1" aria-live="polite">
-                <div className="data-import-progress-track h-1.5 w-full overflow-hidden rounded-full bg-[#202938]">
-                  <div className="h-full rounded-full bg-blue-500 transition-[width] duration-200" style={{ width: `${status.progress || 0}%` }} />
-                </div>
-                <p className="text-[10px] text-gray-500">{status.stage === 'detecting' ? 'Detecting file format' : 'Validating OHLC data'} · {status.fileName || 'CSV data'} · {status.progress || 0}%</p>
-              </div>
-            )}
           </section>
 
           {status.error && <div role="alert" className="data-import-error flex items-start gap-2 rounded-lg border border-red-800 bg-red-950/50 p-3 text-xs text-red-300"><AlertTriangle size={15} className="mt-0.5 shrink-0"/><span>{status.error}</span></div>}
+        </div>
+        <div className="data-import-modal-footer shrink-0 border-t border-[#2a2e39] bg-[#131722] p-4">
+          <button className={buttonClass} disabled={status.loading || !file || !customParsed} onClick={submitCustom}>
+            {status.loading ? <span className="inline-flex items-center gap-2"><RefreshCw size={15} className="animate-spin"/> Importing CSV… {status.progress || 0}%</span> : 'Import CSV and continue'}
+          </button>
+          {status.loading && (
+            <div className="mt-2 space-y-1" aria-live="polite">
+              <div className="data-import-progress-track h-1.5 w-full overflow-hidden rounded-full bg-[#202938]">
+                <div className="h-full rounded-full bg-blue-500 transition-[width] duration-200" style={{ width: `${status.progress || 0}%` }} />
+              </div>
+              <p className="text-[10px] text-gray-500">{status.stage === 'detecting' ? 'Detecting file format' : 'Validating OHLC data'} · {status.fileName || 'CSV data'} · {status.progress || 0}%</p>
+            </div>
+          )}
         </div>
       </div>
     </div>
