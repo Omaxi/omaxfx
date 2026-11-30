@@ -3120,3 +3120,38 @@ html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools > button.drawi
   background-color: #fee2e2 !important;
   border-color: #f87171 !important;
 }
+
+
+/* Directional hover colors for the Long/Short position tools.
+   Deliberately not tied to the theme attribute: the toolbar can render before
+   the theme attribute is applied. This also overrides generic button hover
+   styles that otherwise paint a dark/black surface in light mode. */
+html .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-long,
+html .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-short {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+  filter: none !important;
+}
+html .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-long:hover {
+  color: #15803d !important;
+  background: #dcfce7 !important;
+  background-color: #dcfce7 !important;
+  border-color: #86efac !important;
+}
+html .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-long:hover svg {
+  color: #15803d !important;
+  stroke: currentColor !important;
+}
+html .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-short:hover {
+  color: #b91c1c !important;
+  background: #fee2e2 !important;
+  background-color: #fee2e2 !important;
+  border-color: #f87171 !important;
+}
+html .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-short:hover svg {
+  color: #b91c1c !important;
+  stroke: currentColor !important;
+}
