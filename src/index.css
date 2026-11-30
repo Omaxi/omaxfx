@@ -3190,3 +3190,17 @@ html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.draw
   fill: #dc2626 !important;
   stroke: none !important;
 }
+
+/* CSV import actions stay pinned at the bottom while long settings scroll. */
+.data-import-modal-footer {
+  border-top: 1px solid #2a2e39 !important;
+  background: #131722 !important;
+}
+html[data-ui-theme="light"] .data-import-modal-footer {
+  border-top-color: #e2e8f0 !important;
+  background: #ffffff !important;
+}
+.data-import-modal-content {
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
