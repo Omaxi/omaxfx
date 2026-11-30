@@ -819,17 +819,6 @@ export default function Chart({ chartId = 'main' }) {
           ctx.fillText(pnlText, labelX, labelY);
           ctx.restore();
         }
-        // Keep the compact direction / RRR hint at entry, outside the colored zones.
-        if (entryY != null && Number.isFinite(entryY)) {
-          ctx.save();
-          ctx.font = '600 10px Arial';
-          ctx.fillStyle = '#ffffff';
-          ctx.textAlign = 'left';
-          ctx.textBaseline = 'middle';
-          const rrr = calcRRR(entry, tool.sl, tool.tp);
-          ctx.fillText((long ? 'Long' : 'Short') + ' · RRR ' + (rrr || '—'), 8, Math.max(10, Math.min(paneH - 10, entryY + (long ? 12 : -12))));
-          ctx.restore();
-        }
       };
       (state.pendingOrders || []).forEach(order => drawPositionLevels(order, 'pending', ''));
       (state.positions || []).forEach(position => drawPositionLevels(position, 'position', ''));
