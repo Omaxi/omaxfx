@@ -506,7 +506,15 @@ function App() {
       )}
       
       {placementToast && (
-        <div role="status" aria-live="polite" className="fixed bottom-20 left-1/2 z-[500] -translate-x-1/2 rounded-lg border border-amber-400/40 bg-[#172033] px-4 py-2.5 text-sm font-medium text-white shadow-xl">
+        <div
+          role="status"
+          aria-live="polite"
+          className={`fixed bottom-20 left-1/2 z-[500] -translate-x-1/2 max-w-[min(92vw,560px)] rounded-xl border px-4 py-3 text-sm font-medium shadow-lg backdrop-blur-sm transition-colors duration-200 ${
+            uiMode === 'light'
+              ? 'border-slate-200 bg-white/95 text-slate-800 shadow-slate-900/10'
+              : 'border-slate-700 bg-slate-900/95 text-slate-100 shadow-black/30'
+          }`}
+        >
           {placementToast}
         </div>
       )}
