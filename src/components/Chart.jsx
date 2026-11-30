@@ -179,23 +179,53 @@ const drawShape = (ctx, drawing, pointToXY, isDraft, isSelected) => {
   }
 };
 
+// Reduce small hand/mouse tremors in screen space before drawing. The original
+// market-coordinate samples remain untouched, so saved strokes stay anchored
+// to the same candles and prices when the chart is panned or zoomed.
+const smoothPencilScreenPoints = (points) => {
+  if (points.length < 4) return points;
+  return points.map((point, index) => {
+    if (index === 0 || index === points.length - 1) return point;
+    let weights;
+    let offsets;
+    if (index === 1 || index === points.length - 2) {
+      weights = [1, 2, 1];
+      offsets = [-1, 0, 1];
+    } else {
+      weights = [1, 2, 3, 2, 1];
+      offsets = [-2, -1, 0, 1, 2];
+    }
+    let total = 0, x = 0, y = 0;
+    offsets.forEach((offset, i) => {
+      const sample = points[Math.max(0, Math.min(points.length - 1, index + offset))];
+      const weight = weights[i];
+      total += weight;
+      x += sample.x * weight;
+      y += sample.y * weight;
+    });
+    return { x: x / total, y: y / total };
+  });
+};
+
 const drawPencilStroke = (ctx, stroke, pointToXY) => {
   if (!stroke.points || stroke.points.length < 2) return;
-  const points = stroke.points.map(p => Number.isFinite(p.time) && Number.isFinite(p.price) ? pointToXY(p) : p).filter(Boolean);
-  if (points.length < 2) return;
+  const rawPoints = stroke.points
+    .map(p => Number.isFinite(p.time) && Number.isFinite(p.price) ? pointToXY(p) : p)
+    .filter(Boolean);
+  if (rawPoints.length < 2) return;
+  const points = smoothPencilScreenPoints(rawPoints);
   ctx.strokeStyle = stroke.color || '#3b82f6';
-  ctx.lineWidth = 2;
+  ctx.lineWidth = 2.5;
   ctx.lineCap = 'round';
   ctx.lineJoin = 'round';
   ctx.setLineDash([]);
-  // Smooth the freehand path with quadratic curves through segment midpoints.
-  // Unlike the previous uniform spline, this avoids sharp joins and overshoot
-  // when pointer samples arrive at uneven intervals.
   ctx.beginPath();
   ctx.moveTo(points[0].x, points[0].y);
   if (points.length === 2) {
     ctx.lineTo(points[1].x, points[1].y);
   } else {
+    // Quadratic segments create a continuous, rounded path without the
+    // angular joins that make a freehand stroke look like a zigzag.
     for (let i = 1; i < points.length - 1; i++) {
       const current = points[i];
       const next = points[i + 1];
@@ -1437,7 +1467,7 @@ export default function Chart({ chartId = 'main' }) {
         const samples = typeof e.getCoalescedEvents === 'function' ? e.getCoalescedEvents() : [e];
         for (const sample of samples) {
           const local = getLocalXY(sample);
-          if (Math.hypot(local.x - stroke.lastScreen.x, local.y - stroke.lastScreen.y) < 1.25) continue;
+          if (Math.hypot(local.x - stroke.lastScreen.x, local.y - stroke.lastScreen.y) < 2) continue;
           const marketPoint = xyToPoint(local.x, local.y);
           if (marketPoint) {
             stroke.points.push(marketPoint);
