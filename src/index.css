@@ -3203,3 +3203,42 @@ html[data-ui-theme="light"] .data-import-modal-footer {
   overscroll-behavior: contain;
   scrollbar-gutter: stable;
 }
+
+
+/* Light theme: prevent native/custom dropdown hover rows from inheriting the
+   browser's dark/OS highlight. Keep option text readable and use the same
+   soft blue hover treatment as the timeframe menu. */
+html[data-ui-theme="light"] select {
+  color-scheme: light !important;
+}
+html[data-ui-theme="light"] select option,
+html[data-ui-theme="light"] select optgroup {
+  background-color: #ffffff !important;
+  color: #334155 !important;
+}
+html[data-ui-theme="light"] select option:hover,
+html[data-ui-theme="light"] select option:focus,
+html[data-ui-theme="light"] select option:checked {
+  background-color: #dbeafe !important;
+  color: #1d4ed8 !important;
+}
+
+/* Replay speed and timeframe popup rows (custom menu implementations). */
+html[data-ui-theme="light"] .bottom-replay-controls [role="option"],
+html[data-ui-theme="light"] .bottom-replay-controls [role="menuitem"],
+html[data-ui-theme="light"] .bottom-replay-controls .dropdown-menu button,
+html[data-ui-theme="light"] .bottom-replay-controls .menu-item,
+html[data-ui-theme="light"] .header-chart-tools [role="option"],
+html[data-ui-theme="light"] .header-chart-tools [role="menuitem"] {
+  color: #334155 !important;
+  background-color: #ffffff !important;
+}
+html[data-ui-theme="light"] .bottom-replay-controls [role="option"]:hover,
+html[data-ui-theme="light"] .bottom-replay-controls [role="menuitem"]:hover,
+html[data-ui-theme="light"] .bottom-replay-controls .dropdown-menu button:hover,
+html[data-ui-theme="light"] .bottom-replay-controls .menu-item:hover,
+html[data-ui-theme="light"] .header-chart-tools [role="option"]:hover,
+html[data-ui-theme="light"] .header-chart-tools [role="menuitem"]:hover {
+  color: #1d4ed8 !important;
+  background-color: #eff6ff !important;
+}
