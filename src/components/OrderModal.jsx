@@ -3,6 +3,7 @@ import { useStore } from '../store';
 import { fmtMoney } from '../utils/format';
 import { getExecutionCandle } from '../utils/timeframe.js';
 import { getPricePrecision, getPriceTickSize, getDefaultMarketStopDistance } from '../utils/instrument.js';
+import { detectOrderType } from '../utils/detectOrderType.js';
 import { AlertTriangle, ChevronDown, Check } from 'lucide-react';
 
 // =========================================================================
@@ -45,6 +46,8 @@ export default function OrderModal() {
   const [partialClosePercent, setPartialClosePercent] = useState('50');
 
   const currentPrice = getExecutionCandle(rawData, useStore.getState().displayData, currentIndex, useStore.getState().timeframe)?.close || 0;
+  // The final order type is inferred from the live replay price and the entry level.
+  const effectiveOrderType = detectOrderType(orderSide, entryPrice, currentPrice) || 'market';
   const riskAmount = balance * (riskPercent / 100);
   const maxRisk = rules?.maxRiskPerTrade ?? 3;
   const propFirmEnabled = rules?.propFirmEnabled !== false;
@@ -116,7 +119,7 @@ export default function OrderModal() {
 
   const validation = useMemo(() => {
     const errors = [];
-    const effectiveEntry = orderType === 'market' ? currentPrice : entryPrice;
+    const effectiveEntry = effectiveOrderType === 'market' ? currentPrice : entryPrice;
     if (!Number.isFinite(effectiveEntry) || effectiveEntry <= 0) {
       errors.push('Entry price must be a valid positive price');
     }
@@ -129,13 +132,13 @@ export default function OrderModal() {
     if (!Number.isFinite(riskPercent) || riskPercent <= 0) {
       errors.push('Risk percentage must be greater than 0');
     }
-    if (orderType === 'limit' && orderSide === 'buy' && entryPrice >= currentPrice) {
+    if (effectiveOrderType === 'limit' && orderSide === 'buy' && entryPrice >= currentPrice) {
       errors.push('BUY LIMIT entry must be below the current market price');
     }
     if (orderType === 'limit' && orderSide === 'sell' && entryPrice <= currentPrice) {
       errors.push('SELL LIMIT entry must be above the current market price');
     }
-    if (orderType === 'stop' && orderSide === 'buy' && entryPrice <= currentPrice) {
+    if (effectiveOrderType === 'stop' && orderSide === 'buy' && entryPrice <= currentPrice) {
       errors.push('BUY STOP entry must be above the current market price');
     }
     if (orderType === 'stop' && orderSide === 'sell' && entryPrice >= currentPrice) {
@@ -175,7 +178,7 @@ export default function OrderModal() {
     }
 
     return { errors, isValid: errors.length === 0, effectiveEntry };
-  }, [orderSide, entryPrice, slPrice, tpPrice, orderType, currentPrice, riskPercent, maxRisk, riskReward, propFirmEnabled, breakevenEnabled, breakevenTriggerR, partialTakeProfitEnabled, partialTriggerR, partialClosePercent]);
+  }, [orderSide, entryPrice, slPrice, tpPrice, effectiveOrderType, currentPrice, riskPercent, maxRisk, riskReward, propFirmEnabled, breakevenEnabled, breakevenTriggerR, partialTakeProfitEnabled, partialTriggerR, partialClosePercent]);
 
   const { estimatedLoss, estimatedProfit } = useMemo(() => {
     const entry = validation.effectiveEntry;
@@ -193,7 +196,7 @@ export default function OrderModal() {
     if (!validation.isValid) return;
     placeOrder({
       side: orderSide,
-      type: orderType,
+      type: effectiveOrderType,
       riskPercent,
       entryPrice: validation.effectiveEntry,
       slPrice,
@@ -340,7 +343,7 @@ export default function OrderModal() {
                     onKeyDown={(e) => { if (e.key === 'Escape') setOrderTypeOpen(false); }}
                     className="w-full flex items-center justify-between gap-2 rounded-lg border border-[#2a2e39] bg-[#1e222d] px-2.5 py-1.5 text-left text-xs text-gray-200 shadow-sm transition-colors hover:bg-[#252a36] focus:outline-none focus:ring-1 focus:ring-blue-500"
                   >
-                    <span className="capitalize">{orderType}</span>
+                    <span className="capitalize">{effectiveOrderType} · auto</span>
                     <ChevronDown size={15} className={`text-gray-400 transition-transform ${orderTypeOpen ? 'rotate-180' : ''}`}/>
                   </button>
                   {orderTypeOpen && (
@@ -351,14 +354,14 @@ export default function OrderModal() {
                         { value: 'limit', label: 'Limit' },
                         { value: 'stop', label: 'Stop' },
                       ].map(option => {
-                        const isSelected = orderType === option.value;
+                        const isSelected = effectiveOrderType === option.value;
                         return (
                           <button
                             key={option.value}
                             type="button"
                             role="option"
                             aria-selected={isSelected}
-                            onClick={() => { setOrderType(option.value); setOrderTypeOpen(false); }}
+                            onClick={() => { setOrderTypeOpen(false); }}
                             className={`w-full flex items-center justify-between gap-2 px-3 py-2 text-xs text-left text-white hover:bg-[#2a2e39] cursor-pointer ${isSelected ? 'bg-blue-600/15' : ''}`}
                           >
                             <span className={isSelected ? 'font-bold' : ''}>{option.label}</span>
@@ -372,7 +375,7 @@ export default function OrderModal() {
               </div>
             </div>
 
-            {orderType === 'market' ? (
+            {effectiveOrderType === 'market' ? (
               <div className="bg-[#1e222d] px-2.5 py-1.5 rounded text-xs">
                 <span className="text-gray-400">Entry at market: </span>
                 <span className="font-mono font-bold text-white">{currentPrice.toFixed(precision)}</span>
