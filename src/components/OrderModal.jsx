@@ -135,13 +135,13 @@ export default function OrderModal() {
     if (effectiveOrderType === 'limit' && orderSide === 'buy' && entryPrice >= currentPrice) {
       errors.push('BUY LIMIT entry must be below the current market price');
     }
-    if (orderType === 'limit' && orderSide === 'sell' && entryPrice <= currentPrice) {
+    if (effectiveOrderType === 'limit' && orderSide === 'sell' && entryPrice <= currentPrice) {
       errors.push('SELL LIMIT entry must be above the current market price');
     }
     if (effectiveOrderType === 'stop' && orderSide === 'buy' && entryPrice <= currentPrice) {
       errors.push('BUY STOP entry must be above the current market price');
     }
-    if (orderType === 'stop' && orderSide === 'sell' && entryPrice >= currentPrice) {
+    if (effectiveOrderType === 'stop' && orderSide === 'sell' && entryPrice >= currentPrice) {
       errors.push('SELL STOP entry must be below the current market price');
     }
 
@@ -337,9 +337,10 @@ export default function OrderModal() {
                 <div className="relative mt-1" onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setOrderTypeOpen(false); }}>
                   <button
                     type="button"
+                    disabled
                     aria-haspopup="listbox"
-                    aria-expanded={orderTypeOpen}
-                    onClick={() => setOrderTypeOpen(open => !open)}
+                    aria-expanded={false}
+                    onClick={() => setOrderTypeOpen(false)}
                     onKeyDown={(e) => { if (e.key === 'Escape') setOrderTypeOpen(false); }}
                     className="w-full flex items-center justify-between gap-2 rounded-lg border border-[#2a2e39] bg-[#1e222d] px-2.5 py-1.5 text-left text-xs text-gray-200 shadow-sm transition-colors hover:bg-[#252a36] focus:outline-none focus:ring-1 focus:ring-blue-500"
                   >
