@@ -3134,3 +3134,58 @@ html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool:hove
 html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool:active svg text {
   fill: currentColor !important;
 }
+
+
+/* Long/Short toolbar: lock the icon artwork colors in every interaction state.
+   Hover changes only the translucent button surface; SVG strokes and letter fills
+   stay green/red and can never inherit a dark/black foreground from button styles. */
+html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-long,
+html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-long:hover,
+html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-long:active,
+html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-long:focus,
+html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-long:focus-visible {
+  color: #16a34a !important;
+  opacity: 1 !important;
+  filter: none !important;
+}
+html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-short,
+html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-short:hover,
+html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-short:active,
+html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-short:focus,
+html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-short:focus-visible {
+  color: #dc2626 !important;
+  opacity: 1 !important;
+  filter: none !important;
+}
+html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-long svg,
+html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-long:hover svg,
+html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-long:active svg,
+html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-short svg,
+html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-short:hover svg,
+html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-short:active svg {
+  color: inherit !important;
+  opacity: 1 !important;
+  filter: none !important;
+}
+html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-long svg *,
+html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-long:hover svg *,
+html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-long:active svg * {
+  stroke: #16a34a !important;
+}
+html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-long svg text,
+html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-long:hover svg text,
+html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-long:active svg text {
+  fill: #16a34a !important;
+  stroke: none !important;
+}
+html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-short svg *,
+html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-short:hover svg *,
+html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-short:active svg * {
+  stroke: #dc2626 !important;
+}
+html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-short svg text,
+html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-short:hover svg text,
+html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-short:active svg text {
+  fill: #dc2626 !important;
+  stroke: none !important;
+}
