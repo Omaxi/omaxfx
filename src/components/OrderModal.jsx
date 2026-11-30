@@ -375,23 +375,20 @@ export default function OrderModal() {
               </div>
             </div>
 
-            {effectiveOrderType === 'market' ? (
-              <div className="bg-[#1e222d] px-2.5 py-1.5 rounded text-xs">
-                <span className="text-gray-400">Entry at market: </span>
-                <span className="font-mono font-bold text-white">{currentPrice.toFixed(precision)}</span>
-              </div>
-            ) : (
-              <div>
+            <div>
+              <div className="flex items-center justify-between gap-2">
                 <label className="text-xs text-gray-400">Entry Price</label>
-                <input 
-                  type="number" 
-                  value={entryPrice} 
-                  step={inputStep}
-                  onChange={(e) => setEntryPrice(Number(e.target.value))} 
-                  className="w-full mt-1 px-2.5 py-1.5 text-sm bg-[#1e222d] rounded border border-[#2a2e39]" 
-                />
+                <span className="text-[10px] text-blue-400">Order type: {effectiveOrderType.toUpperCase()} · AUTO</span>
               </div>
-            )}
+              <input
+                type="number"
+                value={entryPrice}
+                step={inputStep}
+                onChange={(e) => setEntryPrice(Number(e.target.value))}
+                className="w-full mt-1 px-2.5 py-1.5 text-sm bg-[#1e222d] rounded border border-[#2a2e39]"
+              />
+              <p className="mt-1 text-[10px] text-gray-500">Current replay price: {currentPrice.toFixed(precision)}. Order type is detected automatically.</p>
+            </div>
 
             <div className="grid grid-cols-2 gap-3">
               <div>
