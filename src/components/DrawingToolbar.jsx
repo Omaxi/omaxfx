@@ -33,7 +33,7 @@ const LongPositionIcon = ({ size = 28 }) => (
     <path d="M8 5.5H29" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/>
     <circle cx="4.5" cy="30" r="2.7" stroke="currentColor" strokeWidth="1.6"/>
     <path d="M8 30H29" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/>
-    <text x="18.5" y="21" fill="currentColor" fontSize="11" fontWeight="700" textAnchor="middle" fontFamily="Arial, sans-serif">L</text>
+    <text x="18.5" y="21" fill="currentColor" fontSize="11" fontWeight="500" textAnchor="middle" fontFamily="Arial, sans-serif">L</text>
   </svg>
 );
 
@@ -43,7 +43,7 @@ const ShortPositionIcon = ({ size = 28 }) => (
     <path d="M8 5.5H29" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/>
     <circle cx="4.5" cy="30" r="2.7" stroke="currentColor" strokeWidth="1.6"/>
     <path d="M8 30H29" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/>
-    <text x="18.5" y="21" fill="currentColor" fontSize="11" fontWeight="700" textAnchor="middle" fontFamily="Arial, sans-serif">S</text>
+    <text x="18.5" y="21" fill="currentColor" fontSize="11" fontWeight="500" textAnchor="middle" fontFamily="Arial, sans-serif">S</text>
   </svg>
 );
 
