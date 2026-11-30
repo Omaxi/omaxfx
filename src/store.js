@@ -699,17 +699,42 @@ export const useStore = create((set, get) => ({
   })),
   
   setDraftPrice: (price) => set((state) => {
-    if (!state.draftPosition) return state;
+    if (!state.draftPosition || !Number.isFinite(Number(price)) || Number(price) <= 0) return state;
     const draft = { ...state.draftPosition };
-    if (state.drawingStep === 'entry') { draft.entry = price; return { draftPosition: draft, drawingStep: 'sl' }; }
-    else if (state.drawingStep === 'sl') { draft.sl = price; return { draftPosition: draft, drawingStep: 'tp' }; }
-    else if (state.drawingStep === 'tp') { draft.tp = price; return { draftPosition: draft, drawingStep: null, isDrawingMode: false }; }
+    const side = state.drawingSide || draft.type || 'buy';
+    const value = Number(price);
+    if (state.drawingStep === 'entry') {
+      draft.entry = value;
+      return { draftPosition: draft, drawingStep: 'sl' };
+    }
+    if (state.drawingStep === 'sl') {
+      const entry = Number(draft.entry);
+      // Long SL must be below entry; short SL must be above entry.
+      if (!Number.isFinite(entry) || entry <= 0 || (side === 'buy' ? value >= entry : value <= entry)) return state;
+      draft.sl = value;
+      return { draftPosition: draft, drawingStep: 'tp' };
+    }
+    if (state.drawingStep === 'tp') {
+      const entry = Number(draft.entry);
+      // Long TP must be above entry; short TP must be below entry.
+      if (!Number.isFinite(entry) || entry <= 0 || (side === 'buy' ? value <= entry : value >= entry)) return state;
+      draft.tp = value;
+      return { draftPosition: draft, drawingStep: null, isDrawingMode: false };
+    }
     return state;
   }),
 
-  updateDraftPosition: (patch) => set((state) => state.draftPosition
-    ? { draftPosition: { ...state.draftPosition, ...patch } }
-    : state),
+  updateDraftPosition: (patch) => set((state) => {
+    if (!state.draftPosition) return state;
+    const next = { ...state.draftPosition, ...patch };
+    const side = state.drawingSide || next.type || 'buy';
+    const entry = Number(next.entry);
+    const sl = next.sl == null ? null : Number(next.sl);
+    const tp = next.tp == null ? null : Number(next.tp);
+    if (sl != null && (!Number.isFinite(sl) || (side === 'buy' ? sl >= entry : sl <= entry))) return state;
+    if (tp != null && (!Number.isFinite(tp) || (side === 'buy' ? tp <= entry : tp >= entry))) return state;
+    return { draftPosition: next };
+  }),
 
   clearDraft: () => set({ draftPosition: null, isDrawingMode: false, drawingStep: null }),
 
