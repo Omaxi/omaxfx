@@ -1011,7 +1011,15 @@ html[data-ui-theme="light"] .drawing-toolbar,
 html[data-ui-theme="light"] .mini-chart-drawing-toolbar {
   background: #ffffff !important;
   border: 1px solid #dbe3ee !important;
-  box-shadow: 0 2px 8px rgb(15 23 42 / 10%) !important;
+  border-top-width: 1px !important;
+  border-bottom-width: 1px !important;
+  box-shadow: none !important;
+}
+/* Keep the drawing rail's top and bottom separators hairline-thin. */
+.drawing-toolbar {
+  border-top-width: 1px !important;
+  border-bottom-width: 1px !important;
+  box-shadow: none !important;
 }
 html[data-ui-theme="light"] .drawing-toolbar button:not(.drawing-toolbar-clear):not(.bg-blue-600),
 html[data-ui-theme="light"] .mini-chart-drawing-toolbar button:not(.bg-blue-600) {
