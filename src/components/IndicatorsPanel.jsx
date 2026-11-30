@@ -722,13 +722,22 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
             ctx.fillStyle = session.color;
             ctx.fillRect(left, top, right - left, Math.max(1, bottom - top));
             if (state.sessionLabelsVisible) {
-              ctx.globalAlpha = 0.10;
-              ctx.fillStyle = session.color;
-              ctx.font = '600 9px Arial';
+              // Labels must remain readable independently of the very subtle
+              // session-range fill. Use opaque, theme-aware high-contrast text.
+              const lightTheme = document.documentElement.getAttribute('data-ui-theme') === 'light';
+              const labelColors = lightTheme
+                ? { asian: '#475569', london: '#0369a1', newyork: '#c2410c' }
+                : { asian: '#e2e8f0', london: '#7dd3fc', newyork: '#fdba74' };
+              ctx.globalAlpha = 1;
+              ctx.fillStyle = labelColors[session.key] || (lightTheme ? '#334155' : '#f1f5f9');
+              ctx.font = '700 12px Arial, sans-serif';
               ctx.textAlign = 'center';
               ctx.textBaseline = 'top';
-              const labelY = Math.max(3, top - 13);
+              ctx.shadowColor = lightTheme ? 'rgba(255,255,255,0.9)' : 'rgba(15,23,42,0.9)';
+              ctx.shadowBlur = 2;
+              const labelY = Math.max(4, top - 18);
               ctx.fillText(session.label, (left + right) / 2, labelY);
+              ctx.shadowBlur = 0;
             }
             ctx.restore();
           });
