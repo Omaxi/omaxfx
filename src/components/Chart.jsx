@@ -136,7 +136,7 @@ const drawShape = (ctx, drawing, pointToXY, isDraft, isSelected) => {
 
   // Rectangle and Fibonacci edit states use their resize handles as the
   // selection affordance; do not draw an extra dashed bounding outline.
-  if (isSelected && drawing.type !== 'rectangle' && drawing.type !== 'fibonacci') {
+  if (isSelected && !['rectangle', 'fibonacci', 'trendline', 'horizontal', 'vertical'].includes(drawing.type)) {
     ctx.setLineDash([3, 3]);
     ctx.strokeStyle = '#ffffff';
     ctx.lineWidth = 1;
@@ -957,7 +957,7 @@ export default function Chart({ chartId = 'main' }) {
       const selectedId = sel?.type === 'drawing' ? sel.id : null;
       state.drawings.forEach(d => {
         if (d.symbol && d.symbol !== state.symbol) return;
-        drawShape(ctx, d, d.type === 'vertical' ? verticalPointToXY : pointToXY, false, d.id === selectedId);
+        drawShape(ctx, d, pointToXY, false, d.id === selectedId);
       });
       if (draftRef.current) drawShape(ctx, draftRef.current, pointToXY, true, false);
 
@@ -990,7 +990,7 @@ export default function Chart({ chartId = 'main' }) {
             ctx.fillText(Number(point.price).toFixed(precision), paneW + axisWidth / 2, y);
           }
         } else if (drawing.type === 'vertical') {
-          const x = snapTimeToCandleX(Number(point.time));
+          const x = timeToX(Number(point.time));
           if (x != null && x >= 0 && x <= paneW) {
             const label = formatMarketDateTime(Number(point.time));
             const width = Math.ceil(ctx.measureText(label).width) + 8;
@@ -1107,6 +1107,18 @@ export default function Chart({ chartId = 'main' }) {
             if (Math.hypot(x - handle.x, y - handle.y) <= 14) {
               return { drawingId: d.id, ...handle };
             }
+          }
+        }
+
+        if (selectedDrawingId === d.id && d.type === 'horizontal' && pts[0]) {
+          const paneWidth = container.clientWidth - (chartRef.current?.priceScale('right').width() || 0);
+          if (Math.hypot(x - paneWidth / 2, y - pts[0].y) <= 14) {
+            return { drawingId: d.id, mode: 'drag-point', pointIndex: 0 };
+          }
+        } else if (selectedDrawingId === d.id && d.type === 'vertical' && pts[0]) {
+          const paneHeight = container.clientHeight - (chartRef.current?.timeScale().height() || 0);
+          if (Math.hypot(x - pts[0].x, y - paneHeight / 2) <= 14) {
+            return { drawingId: d.id, mode: 'drag-point', pointIndex: 0 };
           }
         }
 
@@ -2201,9 +2213,16 @@ export default function Chart({ chartId = 'main' }) {
   const selectedFibonacciDrawing = selectedItem?.type === 'drawing'
     ? drawings.find(d => d.id === selectedItem.id && d.type === 'fibonacci' && d.points?.length === 2)
     : null;
+  const selectedSimpleDrawing = selectedItem?.type === 'drawing'
+    ? drawings.find(d => d.id === selectedItem.id && (
+        (d.type === 'trendline' && d.points?.length === 2) ||
+        (d.type === 'horizontal' && d.points?.length === 1) ||
+        (d.type === 'vertical' && d.points?.length === 1)
+      ))
+    : null;
 
   useEffect(() => {
-    if ((!selectedRectangleDrawing && !selectedFibonacciDrawing) || !chartRef.current) return;
+    if ((!selectedRectangleDrawing && !selectedFibonacciDrawing && !selectedSimpleDrawing) || !chartRef.current) return;
     const refreshHandles = () => setDrawingHandleTick(value => value + 1);
     const timeScale = chartRef.current.timeScale();
     const priceScale = chartRef.current.priceScale('right');
@@ -2217,7 +2236,7 @@ export default function Chart({ chartId = 'main' }) {
       chartRef.current?.unsubscribeSizeChange?.(refreshHandles);
       window.removeEventListener('resize', refreshHandles);
     };
-  }, [selectedRectangleDrawing?.id, selectedFibonacciDrawing?.id, chartReady]);
+  }, [selectedRectangleDrawing?.id, selectedFibonacciDrawing?.id, selectedSimpleDrawing?.id, chartReady]);
 
   return (
     <div className="chart-root relative w-full h-full" style={{ backgroundColor: theme.background, visibility: startupViewReady ? 'visible' : 'hidden' }}>
@@ -2225,6 +2244,80 @@ export default function Chart({ chartId = 'main' }) {
       <canvas ref={canvasRef} className="absolute inset-0 pointer-events-none" style={{ width: '100%', height: '100%', zIndex: 2 }} />
       <canvas ref={crosshairCanvasRef} className="absolute inset-0 pointer-events-none" style={{ width: '100%', height: '100%', zIndex: 25 }} aria-hidden="true" />
 
+      {selectedSimpleDrawing && !isPencilMode && (() => {
+        const points = selectedSimpleDrawing.points.map(pointToXY);
+        if (points.some(point => !point)) return null;
+        const container = chartContainerRef.current;
+        const paneWidth = container
+          ? container.clientWidth - (chartRef.current?.priceScale('right').width() || 0)
+          : 0;
+        const paneHeight = container
+          ? container.clientHeight - (chartRef.current?.timeScale().height() || 0)
+          : 0;
+        const handles = selectedSimpleDrawing.type === 'trendline'
+          ? points.map((point, index) => ({ key: `endpoint-${index}`, x: point.x, y: point.y, pointIndex: index, cursor: 'move' }))
+          : selectedSimpleDrawing.type === 'horizontal'
+            ? [{ key: 'middle', x: paneWidth / 2, y: points[0].y, pointIndex: 0, cursor: 'ns-resize' }]
+            : [{ key: 'middle', x: points[0].x, y: paneHeight / 2, pointIndex: 0, cursor: 'ew-resize' }];
+        return (
+          <div className="simple-line-edit-handles" style={{ position: 'absolute', inset: 0, zIndex: 1000, pointerEvents: 'none' }}>
+            {handles.map(handle => (
+              <button
+                key={handle.key}
+                type="button"
+                aria-label={selectedSimpleDrawing.type === 'trendline' ? `Move trendline endpoint ${handle.pointIndex + 1}` : `Move ${selectedSimpleDrawing.type} line`}
+                title="Drag to edit line"
+                onPointerDown={e => {
+                  if (e.button !== 0) return;
+                  e.preventDefault();
+                  e.stopPropagation();
+                  const rect = chartContainerRef.current?.getBoundingClientRect();
+                  if (!rect) return;
+                  const x = e.clientX - rect.left;
+                  const y = e.clientY - rect.top;
+                  const point = xyToPoint(x, y);
+                  if (!point) return;
+                  snapshotDrawings();
+                  const selection = { type: 'drawing', id: selectedSimpleDrawing.id };
+                  selectedItemRef.current = selection;
+                  setSelectedItem(selection);
+                  lockChart(true);
+                  dragRef.current = {
+                    type: 'drawing',
+                    drawingType: selectedSimpleDrawing.type,
+                    drawingId: selectedSimpleDrawing.id,
+                    mode: 'drag-point',
+                    pointIndex: handle.pointIndex,
+                    startMouse: point,
+                    startScreen: { x, y },
+                    originalPoints: selectedSimpleDrawing.points.map(p => ({ ...p })),
+                  };
+                  try { chartContainerRef.current?.setPointerCapture(e.pointerId); } catch (error) {}
+                }}
+                style={{
+                  display: 'block',
+                  position: 'absolute',
+                  left: handle.x,
+                  top: handle.y,
+                  width: 9,
+                  height: 9,
+                  transform: 'translate(-50%, -50%)',
+                  zIndex: 30,
+                  cursor: handle.cursor,
+                  background: '#ffffff',
+                  border: '1px solid #2563eb',
+                  borderRadius: '50%',
+                  boxShadow: 'none',
+                  outline: 'none',
+                  padding: 0,
+                  touchAction: 'none',
+                  pointerEvents: 'auto',
+                }}
+              />
+            ))}
+          </div>
+        );
+      })()}
       {selectedRectangleDrawing && !isPencilMode && (() => {
         const pts = selectedRectangleDrawing.points.map(pointToXY);
         if (pts.some(point => !point)) return null;
