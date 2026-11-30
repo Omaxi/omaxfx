@@ -3063,3 +3063,35 @@ html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-tools > button.drawin
 html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-short.is-active svg {
   color: #fca5a5 !important;
 }
+
+
+/* Light theme correction: never show a filled surface merely because a
+   Long/Short tool is selected or retains keyboard focus. The colored surface
+   appears only while the pointer is actually hovering over that tool. */
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools > .drawing-trade-long,
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools > .drawing-trade-short,
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools > .drawing-trade-long.is-active:not(:hover),
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools > .drawing-trade-short.is-active:not(:hover),
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools > .drawing-trade-long:focus,
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools > .drawing-trade-short:focus,
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools > .drawing-trade-long:focus-visible,
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools > .drawing-trade-short:focus-visible {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+/* Hover is the only state that receives the subtle directional background. */
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools > .drawing-trade-long:hover {
+  background: #dcfce7 !important;
+  background-color: #dcfce7 !important;
+  border-color: #86efac !important;
+}
+html[data-ui-theme="light"] .drawing-toolbar .drawing-trade-tools > .drawing-trade-short:hover {
+  background: #fee2e2 !important;
+  background-color: #fee2e2 !important;
+  border-color: #f87171 !important;
+}
