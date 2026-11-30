@@ -3097,3 +3097,40 @@ html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.draw
 html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-short:focus-visible:not(:hover):not(:active) {
   background:transparent !important; background-color:transparent !important; box-shadow:none !important; outline:none !important; filter:none !important;
 }
+
+
+/* Long/Short hover: preserve the exact idle foreground; only tint the surface. */
+html[data-ui-theme="light"] body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-long:hover,
+html[data-ui-theme="light"] body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-long:active {
+  color: #16a34a !important;
+  opacity: 1 !important;
+  filter: none !important;
+}
+html[data-ui-theme="light"] body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-short:hover,
+html[data-ui-theme="light"] body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-short:active {
+  color: #dc2626 !important;
+  opacity: 1 !important;
+  filter: none !important;
+}
+html[data-ui-theme="dark"] body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-long:hover,
+html[data-ui-theme="dark"] body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-long:active {
+  color: #22c55e !important;
+  opacity: 1 !important;
+  filter: none !important;
+}
+html[data-ui-theme="dark"] body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-short:hover,
+html[data-ui-theme="dark"] body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-short:active {
+  color: #f05260 !important;
+  opacity: 1 !important;
+  filter: none !important;
+}
+html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool:hover svg,
+html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool:active svg {
+  color: inherit !important;
+  opacity: 1 !important;
+  filter: none !important;
+}
+html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool:hover svg text,
+html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool:active svg text {
+  fill: currentColor !important;
+}
