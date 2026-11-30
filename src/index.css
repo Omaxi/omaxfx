@@ -2859,3 +2859,83 @@ html[data-ui-theme="light"] body .drawing-toolbar::after {
   border-top: 0 !important;
   border-bottom: 0 !important;
 }
+
+
+/* Saved Sessions dialog: use the active dark UI palette instead of hard-coded light surfaces. */
+html:not([data-ui-theme="light"]) .saved-sessions-modal-shell {
+  background: #111827 !important;
+  color: #e5e7eb !important;
+  border-color: #334155 !important;
+  color-scheme: dark;
+}
+html:not([data-ui-theme="light"]) .saved-sessions-modal-shell header,
+html:not([data-ui-theme="light"]) .saved-sessions-modal-shell footer,
+html:not([data-ui-theme="light"]) .saved-sessions-modal-shell > div.border-b,
+html:not([data-ui-theme="light"]) .saved-sessions-modal-shell > div.max-h-\\[52vh\\] {
+  border-color: #263449 !important;
+}
+html:not([data-ui-theme="light"]) .saved-sessions-modal-shell > div.border-b.bg-slate-50 {
+  background: #0f172a !important;
+}
+html:not([data-ui-theme="light"]) .saved-sessions-modal-shell .bg-white {
+  background: #172235 !important;
+}
+html:not([data-ui-theme="light"]) .saved-sessions-modal-shell .bg-slate-50 {
+  background: #0f172a !important;
+}
+html:not([data-ui-theme="light"]) .saved-sessions-modal-shell .border-slate-200,
+html:not([data-ui-theme="light"]) .saved-sessions-modal-shell .border-slate-300 {
+  border-color: #334155 !important;
+}
+html:not([data-ui-theme="light"]) .saved-sessions-modal-shell .text-slate-800,
+html:not([data-ui-theme="light"]) .saved-sessions-modal-shell .text-slate-700,
+html:not([data-ui-theme="light"]) .saved-sessions-modal-shell .text-slate-600 {
+  color: #e2e8f0 !important;
+}
+html:not([data-ui-theme="light"]) .saved-sessions-modal-shell .text-slate-500,
+html:not([data-ui-theme="light"]) .saved-sessions-modal-shell .text-slate-400 {
+  color: #94a3b8 !important;
+}
+html:not([data-ui-theme="light"]) .saved-sessions-modal-shell input:not([type="file"]) {
+  color: #e2e8f0 !important;
+  background: #0b1220 !important;
+  border-color: #334155 !important;
+}
+html:not([data-ui-theme="light"]) .saved-sessions-modal-shell input::placeholder {
+  color: #64748b !important;
+}
+html:not([data-ui-theme="light"]) .saved-sessions-modal-shell button.border-slate-300,
+html:not([data-ui-theme="light"]) .saved-sessions-modal-shell label.border-slate-300 {
+  color: #e2e8f0 !important;
+  background: #172235 !important;
+  border-color: #3b4b61 !important;
+}
+html:not([data-ui-theme="light"]) .saved-sessions-modal-shell button.border-slate-300:hover,
+html:not([data-ui-theme="light"]) .saved-sessions-modal-shell label.border-slate-300:hover {
+  background: #243247 !important;
+}
+html:not([data-ui-theme="light"]) .saved-sessions-modal-shell .border-dashed {
+  border-color: #475569 !important;
+}
+html:not([data-ui-theme="light"]) .saved-sessions-modal-shell .bg-blue-50 {
+  background: #172f55 !important;
+}
+html:not([data-ui-theme="light"]) .saved-sessions-modal-shell .text-blue-600 {
+  color: #60a5fa !important;
+}
+html:not([data-ui-theme="light"]) .saved-sessions-modal-shell .hover\\:bg-slate-100:hover,
+html:not([data-ui-theme="light"]) .saved-sessions-modal-shell .hover\\:bg-slate-50:hover {
+  background: #243247 !important;
+}
+html:not([data-ui-theme="light"]) .saved-sessions-modal-shell .bg-red-50 {
+  background: #3b1720 !important;
+}
+html:not([data-ui-theme="light"]) .saved-sessions-modal-shell .text-red-700 {
+  color: #fca5a5 !important;
+}
+html:not([data-ui-theme="light"]) .saved-sessions-modal-shell .bg-emerald-50 {
+  background: #12352d !important;
+}
+html:not([data-ui-theme="light"]) .saved-sessions-modal-shell .text-emerald-700 {
+  color: #6ee7b7 !important;
+}
