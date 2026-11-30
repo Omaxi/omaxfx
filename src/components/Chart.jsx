@@ -2476,7 +2476,7 @@ export default function Chart({ chartId = 'main' }) {
 
         {positionBtnPos.map(p => (
           <button key={`pos-${p.id}`} onClick={() => closePosition(p.id)}
-            style={{ top: p.y, right: p.right + ENTRY_LABEL_WIDTH + ACTION_BUTTON_GAP, width: ACTION_BUTTON_WIDTH, height: ACTION_BUTTON_HEIGHT, minHeight: ACTION_BUTTON_HEIGHT, boxSizing: 'border-box', backgroundColor: '#ef5350', borderColor: '#ef5350', color: '#ffffff', borderRadius: 0 }}
+            style={{ top: p.y, right: p.right + ENTRY_LABEL_WIDTH + ACTION_BUTTON_GAP, width: ACTION_BUTTON_WIDTH, height: ACTION_BUTTON_HEIGHT, minHeight: ACTION_BUTTON_HEIGHT, boxSizing: 'border-box', padding: '0 8px', lineHeight: `${ACTION_BUTTON_HEIGHT}px`, backgroundColor: '#ef5350', borderColor: '#ef5350', color: '#ffffff', borderRadius: 0 }}
             className="absolute pointer-events-auto -translate-y-1/2 flex items-center justify-center border px-2 text-[10px] font-semibold leading-none !text-white shadow-sm transition-colors hover:brightness-110 active:brightness-95"
             title="Stop this position" aria-label="Stop position">
             Stop position
