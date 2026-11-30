@@ -632,6 +632,21 @@ export default function Chart({ chartId = 'main' }) {
     return { time, price };
   }, []);
 
+  // Convert stored market coordinates into canvas pixels for drawing render,
+  // selection hit-testing, and pencil-stroke rendering. Keep this conversion
+  // separate from xyToPoint, which performs the inverse operation.
+  const pointToXY = useCallback((point) => {
+    if (!point) return null;
+    const time = Number(point.time);
+    const price = Number(point.price);
+    if (!Number.isFinite(time) || !Number.isFinite(price)) return null;
+
+    const x = timeToX(time);
+    const y = seriesRef.current?.priceToCoordinate(price);
+    if (x == null || y == null || !Number.isFinite(x) || !Number.isFinite(y)) return null;
+    return { x, y };
+  }, [timeToX]);
+
   useEffect(() => {
     const canvas = canvasRef.current;
     const container = chartContainerRef.current;
