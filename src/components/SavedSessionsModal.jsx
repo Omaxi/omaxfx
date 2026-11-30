@@ -221,7 +221,7 @@ export default function SavedSessionsModal({ open, onClose }) {
     <div className="fixed inset-0 z-[15000] flex items-center justify-center bg-black/60 p-4" onMouseDown={(event) => {
       if (event.target === event.currentTarget) onClose();
     }}>
-      <section role="dialog" aria-modal="true" aria-labelledby="saved-sessions-title" className="w-full max-w-2xl overflow-hidden rounded-xl border border-slate-300 bg-white text-slate-800 shadow-2xl">
+      <section role="dialog" aria-modal="true" aria-labelledby="saved-sessions-title" className="saved-sessions-modal-shell w-full max-w-2xl overflow-hidden rounded-xl border border-slate-300 bg-white text-slate-800 shadow-2xl">
         <header className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
           <div className="flex items-center gap-3">
             <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-50 text-blue-600"><Bookmark size={19}/></span>
