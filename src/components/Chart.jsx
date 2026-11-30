@@ -807,7 +807,7 @@ export default function Chart({ chartId = 'main' }) {
           // leave a small slot at the right for their matching cancel button.
           const tagWidth = 88;
           const tagHeight = 20;
-          const tagRight = paneW - (target === 'draft' ? 16 : 0);
+          const tagRight = paneW;
           const tagLeft = Math.max(0, tagRight - tagWidth);
           ctx.fillStyle = level.color;
           ctx.fillRect(tagLeft, y - tagHeight / 2, Math.min(tagWidth, tagRight), tagHeight);
@@ -2479,16 +2479,19 @@ export default function Chart({ chartId = 'main' }) {
           </button>
         ))}
 
-        {draftLevelBtnPos.map(p => (
-          <button key={`draft-level-${p.id}`} type="button"
-            onPointerDown={(event) => { event.preventDefault(); event.stopPropagation(); }}
-            onClick={(event) => { event.preventDefault(); event.stopPropagation(); useStore.getState().clearDraft(); }}
-            className="absolute pointer-events-auto -translate-y-1/2 flex h-5 w-4 items-center justify-center rounded-[3px] border text-[11px] font-bold leading-none text-white shadow-sm transition-opacity hover:opacity-85"
-            style={{ top: p.y, right: p.right + 1, backgroundColor: p.color, borderColor: p.color }}
-            title="Cancel position setup" aria-label={`Cancel position setup from ${p.id.toUpperCase()} level`}>
-            <X size={10} strokeWidth={2.7} />
-          </button>
-        ))}
+        {draftLevelBtnPos.find(p => p.id === 'entry') && (() => {
+          const entryLevel = draftLevelBtnPos.find(p => p.id === 'entry');
+          return (
+            <button type="button"
+              onPointerDown={(event) => { event.preventDefault(); event.stopPropagation(); }}
+              onClick={(event) => { event.preventDefault(); event.stopPropagation(); useStore.getState().clearDraft(); }}
+              className="absolute pointer-events-auto -translate-y-1/2 flex h-5 w-[68px] items-center justify-center rounded-[3px] border border-blue-500 bg-blue-500 px-2 text-[10px] font-semibold leading-none text-white shadow-sm transition-colors hover:bg-blue-600"
+              style={{ top: entryLevel.y, right: entryLevel.right + 94 }}
+              title="Cancel position setup" aria-label="Cancel position setup">
+              Cancel
+            </button>
+          );
+        })()}
       </div>
 
       {textInput && (
