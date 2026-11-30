@@ -1952,7 +1952,7 @@ export default function Chart({ chartId = 'main' }) {
           .filter(p => p.y !== null && !isNaN(p.y));
         const posBtn = positions.map(p => ({ id: p.id, y: seriesRef.current.priceToCoordinate(p.entryPrice) }))
           .filter(p => p.y !== null && !isNaN(p.y));
-        const draftLevels = draftPosition ? [
+        const draftLevels = draftPosition && draftPosition.entry != null ? [
           { id: 'entry', y: seriesRef.current.priceToCoordinate(Number(draftPosition.entry)) },
           ...(draftPosition.sl == null ? [] : [{ id: 'sl', y: seriesRef.current.priceToCoordinate(Number(draftPosition.sl)) }]),
           ...(draftPosition.tp == null ? [] : [{ id: 'tp', y: seriesRef.current.priceToCoordinate(Number(draftPosition.tp)) }]),
