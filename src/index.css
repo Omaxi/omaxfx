@@ -2786,12 +2786,13 @@ html[data-ui-theme="light"] .data-import-modal-shell .theme-action-contrast:disa
 }
 
 
-/* Light-theme New Backtest backdrop: replace the dark navy scrim with a soft
-   bright frosted-glass veil. The dark appearance remains untouched. */
+/* Light-theme New Backtest backdrop: keep the chart clearly visible.
+   Use only a faint translucent veil; avoid the heavy grey/washed-out overlay.
+   The dark-theme backdrop remains unchanged. */
 html[data-ui-theme="light"] .period-modal-overlay {
-  background: rgb(248 250 252 / 78%) !important;
-  -webkit-backdrop-filter: blur(10px) saturate(115%) !important;
-  backdrop-filter: blur(10px) saturate(115%) !important;
+  background: rgb(248 250 252 / 12%) !important;
+  -webkit-backdrop-filter: blur(2px) saturate(100%) !important;
+  backdrop-filter: blur(2px) saturate(100%) !important;
 }
 
 /* Light-theme CSV import backdrop: keep the surrounding app bright instead of
