@@ -2964,3 +2964,14 @@ html[data-ui-theme="light"] .saved-sessions-modal-shell .saved-session-delete-bu
   color: #dc2626 !important;
   stroke: currentColor !important;
 }
+
+
+/* Saved-session delete button: subtle dark-red hover in dark mode. */
+html:not([data-ui-theme="light"]) .saved-sessions-modal-shell .saved-session-delete-button:hover:not(:disabled) {
+  background: #3b1720 !important;
+  border-color: #991b1b !important;
+  color: #fca5a5 !important;
+}
+html:not([data-ui-theme="light"]) .saved-sessions-modal-shell .saved-session-delete-button:hover:not(:disabled) svg {
+  color: #fca5a5 !important;
+}
