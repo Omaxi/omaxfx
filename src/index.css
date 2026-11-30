@@ -3242,3 +3242,78 @@ html[data-ui-theme="light"] .header-chart-tools [role="menuitem"]:hover {
   color: #1d4ed8 !important;
   background-color: #eff6ff !important;
 }
+
+
+/* Replay speed popup is rendered outside the replay-controls row.
+   Give it explicit theme-aware surface and option states so native/Tailwind
+   dark hover classes cannot leak into the light appearance. */
+html[data-ui-theme="light"] body .replay-speed-menu {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  color: #334155 !important;
+  border-color: #dbe2ea !important;
+}
+html[data-ui-theme="light"] body .replay-speed-menu > div {
+  background: #ffffff !important;
+  color: #64748b !important;
+  border-color: #e2e8f0 !important;
+}
+html[data-ui-theme="light"] body .replay-speed-menu .replay-speed-option {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  color: #334155 !important;
+  border-color: transparent !important;
+  filter: none !important;
+}
+html[data-ui-theme="light"] body .replay-speed-menu .replay-speed-option:hover:not([aria-checked="true"]),
+html[data-ui-theme="light"] body .replay-speed-menu .replay-speed-option:focus-visible:not([aria-checked="true"]) {
+  background: #eff6ff !important;
+  background-color: #eff6ff !important;
+  color: #1d4ed8 !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+html[data-ui-theme="light"] body .replay-speed-menu .replay-speed-option[aria-checked="true"],
+html[data-ui-theme="light"] body .replay-speed-menu .replay-speed-option[aria-checked="true"]:hover {
+  background: #dbeafe !important;
+  background-color: #dbeafe !important;
+  color: #1d4ed8 !important;
+}
+html[data-ui-theme="light"] body .replay-speed-menu .replay-speed-option > span {
+  color: inherit !important;
+}
+
+html[data-ui-theme="dark"] body .replay-speed-menu {
+  background: #1e222d !important;
+  background-color: #1e222d !important;
+  color: #e5e7eb !important;
+  border-color: #2a2e39 !important;
+}
+html[data-ui-theme="dark"] body .replay-speed-menu > div {
+  background: #1e222d !important;
+  color: #9ca3af !important;
+  border-color: #2a2e39 !important;
+}
+html[data-ui-theme="dark"] body .replay-speed-menu .replay-speed-option {
+  background: transparent !important;
+  background-color: transparent !important;
+  color: #e5e7eb !important;
+  border-color: transparent !important;
+}
+html[data-ui-theme="dark"] body .replay-speed-menu .replay-speed-option:hover:not([aria-checked="true"]),
+html[data-ui-theme="dark"] body .replay-speed-menu .replay-speed-option:focus-visible:not([aria-checked="true"]) {
+  background: #2a2e39 !important;
+  background-color: #2a2e39 !important;
+  color: #f3f4f6 !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+html[data-ui-theme="dark"] body .replay-speed-menu .replay-speed-option[aria-checked="true"],
+html[data-ui-theme="dark"] body .replay-speed-menu .replay-speed-option[aria-checked="true"]:hover {
+  background: rgb(37 99 235 / 24%) !important;
+  background-color: rgb(37 99 235 / 24%) !important;
+  color: #bfdbfe !important;
+}
+html[data-ui-theme="dark"] body .replay-speed-menu .replay-speed-option > span {
+  color: inherit !important;
+}
