@@ -43,7 +43,7 @@ const PRESETS = {
 export default function PeriodModal() {
   const { 
     allRawData, isPeriodModalOpen, closePeriodModal, gameStarted, startGame, 
-    playerName, setPlayerName
+    playerName, setPlayerName, uiMode
   } = useStore();
   const [from, setFrom] = useState('');
   const [to, setTo] = useState('');
@@ -112,7 +112,7 @@ export default function PeriodModal() {
   };
 
   return (
-    <div className="period-modal-overlay fixed inset-0 bg-[#0b0e11]/95 backdrop-blur flex items-center justify-center z-50 p-2 overflow-y-auto">
+    <div className={`period-modal-overlay fixed inset-0 ${uiMode === "light" ? "bg-white/20" : "bg-[#0b0e11]/95"} backdrop-blur flex items-center justify-center z-50 p-2 overflow-y-auto`}>
       <div className="period-modal-shell bg-[#131722] rounded-xl w-full max-w-sm border border-[#2a2e39] overflow-hidden shadow-2xl my-2">
         
         <div className="period-modal-header p-3 border-b border-[#2a2e39] flex justify-between items-start">
