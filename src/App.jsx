@@ -66,6 +66,16 @@ function App() {
     symbolWarning, clearSymbolWarning, tradeNotifications, dismissTradeNotification,
   } = useStore();
   const soundtrackStarted = useRef(false);
+  const [placementToast, setPlacementToast] = useState('');
+  useEffect(() => {
+    const showToast = (event) => {
+      setPlacementToast(event.detail?.message || 'Invalid position level. Check the correct side of entry.');
+      window.clearTimeout(showToast.timer);
+      showToast.timer = window.setTimeout(() => setPlacementToast(''), 2600);
+    };
+    window.addEventListener('tradepast:placement-toast', showToast);
+    return () => { window.removeEventListener('tradepast:placement-toast', showToast); window.clearTimeout(showToast.timer); };
+  }, []);
   const darkChartBackgroundRef = useRef(null);
   const toggleUiMode = () => {
     const currentTheme = useStore.getState().theme || {};
@@ -495,7 +505,12 @@ function App() {
         </div>
       )}
       
-      <ControlPanel />
+      {placementToast && (
+        <div role="status" aria-live="polite" className="fixed bottom-20 left-1/2 z-[500] -translate-x-1/2 rounded-lg border border-amber-400/40 bg-[#172033] px-4 py-2.5 text-sm font-medium text-white shadow-xl">
+          {placementToast}
+        </div>
+      )}
+            <ControlPanel />
       <DataImportModal />
       <SavedSessionsModal open={savedSessionsOpen} onClose={() => setSavedSessionsOpen(false)} />
 
