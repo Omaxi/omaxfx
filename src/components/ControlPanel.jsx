@@ -164,11 +164,11 @@ export default function ControlPanel() {
   const SpeedDropdown = () => (
     <>
       <div className="fixed inset-0" style={{ zIndex: 9998 }} onClick={closeAll} />
-      <div className="fixed bg-[#1e222d] border border-[#2a2e39] rounded-lg shadow-2xl min-w-[140px] overflow-hidden" style={{ zIndex: 9999, left: speedLeft, bottom: 52 }}>
+      <div className="theme-menu-surface replay-speed-menu fixed bg-[#1e222d] border border-[#2a2e39] rounded-lg shadow-2xl min-w-[140px] overflow-hidden" style={{ zIndex: 9999, left: speedLeft, bottom: 52 }} role="menu" aria-label="Replay speed">
         <div className="px-3 py-1.5 border-b border-[#2a2e39] text-[9px] font-bold uppercase text-gray-500 tracking-wide">Replay speed</div>
         {[1, 5, 10, 50, 100, 500].map(speed => (
           <button key={speed} onClick={() => { setReplaySpeed(speed); closeAll(); }}
-            className={`w-full flex items-center justify-between gap-2 px-3 py-2 text-xs text-left text-white hover:bg-[#2a2e39] cursor-pointer ${replaySpeed === speed ? 'bg-blue-600/15' : ''}`}>
+            role="menuitemradio" aria-checked={replaySpeed === speed} className={`replay-speed-option w-full flex items-center justify-between gap-2 px-3 py-2 text-xs text-left cursor-pointer ${replaySpeed === speed ? 'bg-blue-600/15 font-bold' : ''}`}>
             <span className={replaySpeed === speed ? 'font-bold' : ''}>{speed} bar/s</span>
             {replaySpeed === speed && <Check size={10} className="text-blue-400" />}
           </button>
