@@ -3039,3 +3039,27 @@ html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-tools > button.drawin
   background: transparent !important;
   box-shadow: none !important;
 }
+
+
+/* FINAL OVERRIDE — idle Long/Short buttons must have absolutely no fill.
+   This intentionally outranks legacy light-theme background declarations. */
+html[data-ui-theme="light"] body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-long:not(:hover):not(:active):not(.is-active):not(:focus):not(:focus-visible),
+html[data-ui-theme="light"] body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-short:not(:hover):not(:active):not(.is-active):not(:focus):not(:focus-visible),
+html[data-ui-theme="dark"] body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-long:not(:hover):not(:active):not(.is-active):not(:focus):not(:focus-visible),
+html[data-ui-theme="dark"] body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-short:not(:hover):not(:active):not(.is-active):not(:focus):not(:focus-visible) {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+/* Keep the intended green/red icon colors while idle. */
+html[data-ui-theme="light"] body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-long:not(:hover),
+html[data-ui-theme="dark"] body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-long:not(:hover) {
+  color: #16a34a !important;
+}
+html[data-ui-theme="light"] body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-short:not(:hover),
+html[data-ui-theme="dark"] body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-short:not(:hover) {
+  color: #dc2626 !important;
+}
