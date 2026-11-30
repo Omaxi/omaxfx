@@ -3155,3 +3155,29 @@ html .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-t
   color: #b91c1c !important;
   stroke: currentColor !important;
 }
+
+
+/* Correct Long/Short hover: preserve the existing icon artwork and colors.
+   Only the button surface changes on hover; do not apply stroke to the SVG
+   root (that also outlines the L/S text and makes it look bold). */
+html .drawing-toolbar .drawing-trade-tools > button.drawing-trade-long,
+html .drawing-toolbar .drawing-trade-tools > button.drawing-trade-long:hover {
+  color: #047857 !important;
+}
+html .drawing-toolbar .drawing-trade-tools > button.drawing-trade-short,
+html .drawing-toolbar .drawing-trade-tools > button.drawing-trade-short:hover {
+  color: #be123c !important;
+}
+html .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool svg {
+  stroke: none !important;
+}
+html .drawing-toolbar .drawing-trade-tools > button.drawing-trade-long:hover {
+  background: rgba(5, 90, 60, 0.22) !important;
+  background-color: rgba(5, 90, 60, 0.22) !important;
+  border-color: transparent !important;
+}
+html .drawing-toolbar .drawing-trade-tools > button.drawing-trade-short:hover {
+  background: rgba(150, 20, 40, 0.22) !important;
+  background-color: rgba(150, 20, 40, 0.22) !important;
+  border-color: transparent !important;
+}
