@@ -2811,3 +2811,27 @@ html[data-ui-theme="light"] .drawing-style-panel .drawing-style-panel-confirm:ho
 html[data-ui-theme="light"] .drawing-style-panel .drawing-style-panel-footer > span {
   color: #64748b !important;
 }
+
+
+/* Consistent pointer feedback for every enabled button across the app.
+   Existing button-specific hover colors remain intact; brightness adds a
+   visible response even on controls that previously had no hover state. */
+html body button:not(:disabled) {
+  cursor: pointer;
+  transition-property: filter, background-color, border-color, color, box-shadow;
+  transition-duration: 140ms;
+  transition-timing-function: ease;
+}
+html body button:not(:disabled):hover {
+  filter: brightness(1.08);
+}
+html body button:not(:disabled):active {
+  filter: brightness(0.96);
+}
+html body button:focus-visible {
+  outline: 2px solid rgb(59 130 246 / 75%);
+  outline-offset: 2px;
+}
+html body button:disabled {
+  cursor: not-allowed;
+}
