@@ -295,6 +295,7 @@ export const useStore = create((set, get) => ({
   // Live MT5 chart mode is isolated from replay: historical state is snapshotted
   // before the live feed replaces the chart's candle stream.
   liveMode: false,
+  liveTickVersion: 0,
   liveSnapshot: null,
   beginLiveMode: (symbol, candle) => set((state) => {
     if (!candle || !Number.isFinite(Number(candle.time)) || !Number.isFinite(Number(candle.close))) return state;
@@ -378,26 +379,47 @@ export const useStore = create((set, get) => ({
   }),
   appendLiveCandle: (candle) => set((state) => {
     if (!state.liveMode || !candle || !Number.isFinite(Number(candle.time))) return state;
-    const previous = state.rawData || [];
-    const last = previous[previous.length - 1];
-    let next;
-    if (last && Number(candle.time) === Number(last.time)) {
-      next = [...previous.slice(0, -1), {
-        ...last,
-        high: Math.max(Number(last.high), Number(candle.high)),
-        low: Math.min(Number(last.low), Number(candle.low)),
-        close: Number(candle.close),
-        volume: Number(last.volume || 0) + Number(candle.volume || 0),
-      }];
-    } else if (!last || Number(candle.time) > Number(last.time)) {
-      next = [...previous, candle];
+    // MT5 can send a tick every second. Do not clone/aggregate the entire
+    // 500k-bar history for every tick: update only the current M1 bar and the
+    // active chart-timeframe bar in place, then notify the chart with a counter.
+    const raw = state.rawData || [];
+    const last = raw[raw.length - 1];
+    const incomingTime = Number(candle.time);
+    if (last && incomingTime < Number(last.time)) return state;
+    if (last && incomingTime === Number(last.time)) {
+      last.high = Math.max(Number(last.high), Number(candle.high));
+      last.low = Math.min(Number(last.low), Number(candle.low));
+      last.close = Number(candle.close);
+      last.volume = Number(last.volume || 0) + Number(candle.volume || 0);
     } else {
-      return state;
+      raw.push({ ...candle, time: incomingTime });
+    }
+
+    const latest = raw[raw.length - 1];
+    const timeframe = Number(state.timeframe) || 1;
+    const bucketStart = getTimeframeBucketStart(latest.time, timeframe);
+    let open = latest.open, high = latest.high, low = latest.low, volume = 0;
+    for (let i = raw.length - 1; i >= 0; i--) {
+      const bar = raw[i];
+      if (getTimeframeBucketStart(bar.time, timeframe) !== bucketStart) break;
+      open = bar.open;
+      high = Math.max(high, Number(bar.high));
+      low = Math.min(low, Number(bar.low));
+      volume += Number(bar.volume || 0);
+    }
+    const aggregate = { time: bucketStart, open, high, low, close: latest.close, volume };
+    const display = state.displayData || [];
+    const displayLast = display[display.length - 1];
+    if (displayLast && Number(displayLast.time) === bucketStart) {
+      Object.assign(displayLast, aggregate);
+    } else {
+      display.push(aggregate);
     }
     return {
-      rawData: next,
-      displayData: aggregateData(next, state.timeframe),
-      currentIndex: next.length - 1,
+      rawData: raw,
+      displayData: display,
+      currentIndex: raw.length - 1,
+      liveTickVersion: (state.liveTickVersion || 0) + 1,
     };
   }),
   endLiveMode: () => set((state) => {
