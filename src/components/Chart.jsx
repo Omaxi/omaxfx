@@ -336,7 +336,7 @@ export default function Chart({ chartId = 'main' }) {
   const cancelTextEditRef = useRef(false);
 
   const { 
-    rawData, displayData, currentIndex, positions, pendingOrders, liveMode,
+    rawData, displayData, currentIndex, positions, pendingOrders, liveMode, liveTickVersion,
     draftPosition, timeframe, cancelPendingOrder, closePosition, activeDrawingTool,
     isDrawingMode, isPlaying, togglePlay, stepForward, removeDrawing, gameStarted,
     theme, uiMode, snapshotDrawings, recenterToken, drawings,
@@ -992,8 +992,6 @@ export default function Chart({ chartId = 'main' }) {
     timeScale?.subscribeVisibleLogicalRangeChange(scheduleDraw);
     priceScale?.subscribeVisiblePriceRangeChange?.(scheduleDraw);
     chartRef.current?.subscribeSizeChange?.(scheduleDraw);
-    window.addEventListener('pointermove', scheduleDraw, { passive: true });
-    window.addEventListener('wheel', scheduleDraw, { passive: true });
     draw();
     return () => {
       disposed = true;
@@ -1003,8 +1001,6 @@ export default function Chart({ chartId = 'main' }) {
       timeScale?.unsubscribeVisibleLogicalRangeChange(scheduleDraw);
       priceScale?.unsubscribeVisiblePriceRangeChange?.(scheduleDraw);
       chartRef.current?.unsubscribeSizeChange?.(scheduleDraw);
-      window.removeEventListener('pointermove', scheduleDraw);
-      window.removeEventListener('wheel', scheduleDraw);
       ro?.disconnect();
     };
   }, [pointToXY, timeToX, selectedItem]);
@@ -1840,6 +1836,24 @@ export default function Chart({ chartId = 'main' }) {
       lineSeriesRef.current?.applyOptions({ ...options, priceLineColor: currentColor });
     } catch (e) {}
   }, [chartOptions?.lastPriceLineVisible, visibleData, theme]);
+
+  // Fast path for MT5 ticks: update only the newest rendered candle.
+  // The store mutates the tail candle in place to avoid cloning/aggregating
+  // hundreds of thousands of historical bars on every incoming tick.
+  useEffect(() => {
+    if (!liveMode || !liveTickVersion || !seriesRef.current || !lineSeriesRef.current) return;
+    const candle = displayData?.[displayData.length - 1];
+    if (!candle) return;
+    try {
+      seriesRef.current.update(candle);
+      lineSeriesRef.current.update({ time: candle.time, value: candle.close });
+      const color = Number(candle.close) >= Number(candle.open) ? theme.upBody : theme.downBody;
+      seriesRef.current.applyOptions({ priceLineColor: color });
+      lineSeriesRef.current.applyOptions({ priceLineColor: color });
+    } catch (error) {
+      // A symbol/timeframe history replacement will be handled by the full setData effect.
+    }
+  }, [liveMode, liveTickVersion, displayData, theme]);
 
   useEffect(() => {
     if (!seriesRef.current || !lineSeriesRef.current || !chartRef.current) return;
