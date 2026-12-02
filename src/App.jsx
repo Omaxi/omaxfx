@@ -14,6 +14,7 @@ import LoadingScreen from './components/LoadingScreen';
 import TradeScreenshotCapture from './components/TradeScreenshotCapture';
 import SavedSessionsModal from './components/SavedSessionsModal';
 import DataImportModal from './components/DataImportModal';
+import LiveModeButton from './components/LiveModeButton';
 import { useStore } from './store';
 import { useEffect, useRef, useState } from 'react';
 import { startSoundtrack, stopSoundtrack } from './utils/audio';
@@ -426,6 +427,7 @@ function App() {
             {uiMode === 'dark' ? <Sun size={15}/> : <Moon size={15}/>}
           </button>
           <button type="button" onClick={() => useStore.getState().openPeriodModal()} className="header-utility-action px-2.5 py-1.5 rounded border border-transparent bg-transparent text-[10px] font-semibold text-current hover:bg-transparent flex items-center gap-1.5" title="New backtest" aria-label="Start a new backtest"><Plus size={12} strokeWidth={2.2}/>New Backtest</button>
+          <LiveModeButton />
           <SoundToggle />
           <button onClick={toggleFireworks}
             className={`app-header-action header-action-fireworks w-7 h-7 border rounded flex items-center justify-center transition-colors ${
