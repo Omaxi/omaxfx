@@ -124,10 +124,9 @@ export default function LiveModeButton() {
   const label = status === 'connecting' ? 'CONNECTING…'
     : status === 'waiting' ? 'WAITING FOR MT5…'
     : status === 'connected' ? 'LIVE'
-    : status === 'error' ? 'BRIDGE ERROR'
-    : status === 'disconnected' ? 'RECONNECT LIVE'
     : status === 'error' ? 'RETRY LIVE'
-    : 'LIVE';
+    : status === 'disconnected' ? 'RETRY LIVE'
+    : 'Go Live';
 
   return (
     <button
@@ -137,12 +136,12 @@ export default function LiveModeButton() {
         if (socket && socket.readyState < WebSocket.CLOSING) stopLive();
         else startLive();
       }}
-      className={`flex h-7 items-center gap-1.5 rounded border px-2.5 text-[10px] font-extrabold tracking-wide transition-colors ${
+      className={`flex h-9 items-center gap-1.5 rounded px-2 py-0.5 text-[11px] font-bold tracking-wide transition-colors ${
         active
-          ? 'border-emerald-500/50 bg-emerald-500/15 text-emerald-300 hover:bg-red-500/15 hover:text-red-300'
+          ? 'border border-emerald-500/40 bg-emerald-500/10 text-emerald-300 hover:bg-red-500/10 hover:text-red-300'
           : status === 'error' || status === 'disconnected'
-            ? 'border-amber-500/40 bg-amber-500/10 text-amber-300 hover:bg-amber-500/20'
-            : 'border-blue-500/40 bg-blue-500/10 text-blue-300 hover:bg-blue-500/20'
+            ? 'border border-amber-500/40 bg-amber-500/10 text-amber-300 hover:bg-amber-500/20'
+            : 'border border-bluee-500/40 bg-blue-500/10 text-blue-300 hover:bg-blue-500/20'
       }`}
       aria-label={active ? 'Stop live chart and return to historical mode' : 'Connect to MetaTrader 5 live data'}
       aria-pressed={liveMode}
