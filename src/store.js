@@ -292,6 +292,95 @@ export const useStore = create((set, get) => ({
   }),
 
   gameStarted: false,
+  // Live MT5 chart mode is isolated from replay: historical state is snapshotted
+  // before the live feed replaces the chart's candle stream.
+  liveMode: false,
+  liveSnapshot: null,
+  beginLiveMode: (symbol, candle) => set((state) => {
+    if (!candle || !Number.isFinite(Number(candle.time)) || !Number.isFinite(Number(candle.close))) return state;
+    const snapshot = state.liveMode ? state.liveSnapshot : {
+      rawData: state.rawData,
+      displayData: state.displayData,
+      currentIndex: state.currentIndex,
+      gameStarted: state.gameStarted,
+      gamePeriod: state.gamePeriod,
+      symbol: state.symbol,
+      isPlaying: state.isPlaying,
+      gameState: state.gameState,
+      positions: state.positions,
+      pendingOrders: state.pendingOrders,
+      tradeHistory: state.tradeHistory,
+      draftPosition: state.draftPosition,
+      isDrawingMode: state.isDrawingMode,
+    };
+    const code = String(symbol || state.symbol || 'EURUSD').trim().toUpperCase().replace(/[^A-Z0-9._-]/g, '').slice(0, 20);
+    const candles = [candle];
+    return {
+      liveMode: true,
+      liveSnapshot: snapshot,
+      symbol: code || 'EURUSD',
+      rawData: candles,
+      displayData: aggregateData(candles, state.timeframe),
+      currentIndex: 0,
+      gameStarted: true,
+      gamePeriod: null,
+      isPlaying: false,
+      positions: [],
+      pendingOrders: [],
+      tradeHistory: [],
+      draftPosition: null,
+      isDrawingMode: false,
+      gameState: { isOver: false, reason: null, message: '', startTime: Date.now() },
+      isPeriodModalOpen: false,
+      recenterToken: state.recenterToken + 1,
+    };
+  }),
+  appendLiveCandle: (candle) => set((state) => {
+    if (!state.liveMode || !candle || !Number.isFinite(Number(candle.time))) return state;
+    const previous = state.rawData || [];
+    const last = previous[previous.length - 1];
+    let next;
+    if (last && Number(candle.time) === Number(last.time)) {
+      next = [...previous.slice(0, -1), {
+        ...last,
+        high: Math.max(Number(last.high), Number(candle.high)),
+        low: Math.min(Number(last.low), Number(candle.low)),
+        close: Number(candle.close),
+        volume: Number(last.volume || 0) + Number(candle.volume || 0),
+      }];
+    } else if (!last || Number(candle.time) > Number(last.time)) {
+      next = [...previous, candle].slice(-3000);
+    } else {
+      return state;
+    }
+    return {
+      rawData: next,
+      displayData: aggregateData(next, state.timeframe),
+      currentIndex: next.length - 1,
+    };
+  }),
+  endLiveMode: () => set((state) => {
+    if (!state.liveMode || !state.liveSnapshot) return { liveMode: false, liveSnapshot: null };
+    const saved = state.liveSnapshot;
+    return {
+      liveMode: false,
+      liveSnapshot: null,
+      rawData: saved.rawData || [],
+      displayData: saved.displayData || [],
+      currentIndex: saved.currentIndex || 0,
+      gameStarted: !!saved.gameStarted,
+      gamePeriod: saved.gamePeriod || null,
+      symbol: saved.symbol || state.symbol,
+      isPlaying: false,
+      gameState: saved.gameState || state.gameState,
+      positions: saved.positions || [],
+      pendingOrders: saved.pendingOrders || [],
+      tradeHistory: saved.tradeHistory || [],
+      draftPosition: saved.draftPosition || null,
+      isDrawingMode: !!saved.isDrawingMode,
+      recenterToken: state.recenterToken + 1,
+    };
+  }),
   gamePeriod: null,
   isPeriodModalOpen: false,
   openPeriodModal: () => set({ isPeriodModalOpen: true }),
