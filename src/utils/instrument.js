@@ -8,17 +8,27 @@ const DEFAULT_CONTRACT = 100;
 export const getContractSize = (symbol, specs = {}) =>
   specs?.[symbol]?.contractSize ?? SYMBOL_CONTRACT[symbol] ?? DEFAULT_CONTRACT;
 
+const baseSymbol = (symbol) => String(symbol || '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 6);
+
 export const getPricePrecision = (symbol, specs = {}) => {
-  if (symbol === 'EURUSD' || symbol === 'CUSTOM') return 5;
-  if (symbol === 'XAUUSD') return 3;
+  const base = baseSymbol(symbol);
+  // Broker suffixes such as EURUSDz / GBPUSD.a must retain FX quote precision.
+  if (/^[A-Z]{6}$/.test(base) && base !== 'XAUUSD' && base !== 'XAGUSD') {
+    return base.endsWith('JPY') ? 3 : 5;
+  }
+  if (base === 'EURUSD' || symbol === 'CUSTOM') return 5;
+  if (base === 'XAUUSD') return 2;
   const configured = Number(specs?.[symbol]?.precision);
   if (Number.isInteger(configured) && configured >= 0 && configured <= 10) return configured;
-  return symbol?.includes('JPY') ? 3 : 2;
+  return String(symbol || '').toUpperCase().includes('JPY') ? 3 : 2;
 };
 
 export const getPriceTickSize = (symbol, specs = {}) => {
-  if (symbol === 'EURUSD' || symbol === 'CUSTOM') return 0.00001;
-  if (symbol === 'XAUUSD') return 0.001;
+  const base = baseSymbol(symbol);
+  if ((/^[A-Z]{6}$/.test(base) && base !== 'XAUUSD' && base !== 'XAGUSD') || symbol === 'CUSTOM') {
+    return base.endsWith('JPY') ? 0.001 : 0.00001;
+  }
+  if (base === 'XAUUSD') return 0.01;
   const configured = Number(specs?.[symbol]?.tickSize);
   if (Number.isFinite(configured) && configured > 0) return configured;
   return symbol?.includes('JPY') ? 0.001 : 0.01;
