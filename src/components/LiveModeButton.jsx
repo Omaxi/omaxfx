@@ -141,7 +141,7 @@ export default function LiveModeButton() {
           ? 'border border-emerald-500/40 bg-emerald-500/10 text-emerald-300 hover:bg-red-500/10 hover:text-red-300'
           : status === 'error' || status === 'disconnected'
             ? 'border border-amber-500/40 bg-amber-500/10 text-amber-300 hover:bg-amber-500/20'
-            : 'border border-bluee-500/40 bg-blue-500/10 text-blue-300 hover:bg-blue-500/20'
+            : 'border border-blue-500/40 bg-blue-500/10 text-blue-300 hover:bg-blue-500/20'
       }`}
       aria-label={active ? 'Stop live chart and return to historical mode' : 'Connect to MetaTrader 5 live data'}
       aria-pressed={liveMode}
