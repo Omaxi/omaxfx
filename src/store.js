@@ -318,10 +318,11 @@ export const useStore = create((set, get) => ({
     return {
       liveMode: true,
       liveSnapshot: snapshot,
+      liveHistoryProgress: { loaded: 0, total: 0, complete: false },
       symbol: code || 'EURUSD',
       rawData: candles,
       displayData: aggregateData(candles, state.timeframe),
-      currentIndex: 0,
+      currentIndex: candles.length - 1,
       gameStarted: true,
       gamePeriod: null,
       isPlaying: false,
@@ -332,6 +333,46 @@ export const useStore = create((set, get) => ({
       isDrawingMode: false,
       gameState: { isOver: false, reason: null, message: '', startTime: Date.now() },
       isPeriodModalOpen: false,
+      recenterToken: state.recenterToken + 1,
+    };
+  }),
+  liveSymbols: [],
+  liveHistoryProgress: { loaded: 0, total: 0, complete: false },
+  setLiveSymbols: (symbols) => set({
+    liveSymbols: Array.isArray(symbols) ? [...new Set(symbols.map(String))] : [],
+  }),
+  setLiveHistoryProgress: (progress) => set((state) => ({
+    liveHistoryProgress: { ...state.liveHistoryProgress, ...progress },
+  })),
+  setLiveSymbol: (symbol) => set((state) => {
+    if (!state.liveMode || !symbol) return state;
+    return {
+      symbol: String(symbol).trim().toUpperCase(),
+      rawData: [],
+      displayData: [],
+      currentIndex: 0,
+      liveHistoryProgress: { loaded: 0, total: 0, complete: false },
+      recenterToken: state.recenterToken + 1,
+    };
+  }),
+  replaceLiveHistory: (symbol, candles) => set((state) => {
+    if (!state.liveMode || String(symbol).toUpperCase() !== String(state.symbol).toUpperCase() || !Array.isArray(candles)) return state;
+    const valid = candles
+      .filter(c => Number.isFinite(Number(c.time)) && Number.isFinite(Number(c.open)) &&
+        Number.isFinite(Number(c.high)) && Number.isFinite(Number(c.low)) && Number.isFinite(Number(c.close)))
+      .map(c => ({ ...c, time: Number(c.time), open: Number(c.open), high: Number(c.high),
+        low: Number(c.low), close: Number(c.close), volume: Number(c.volume || 0) }))
+      .sort((a, b) => a.time - b.time);
+    const unique = [];
+    for (const candle of valid) {
+      if (unique.length && unique[unique.length - 1].time === candle.time) unique[unique.length - 1] = candle;
+      else unique.push(candle);
+    }
+    return {
+      rawData: unique,
+      displayData: aggregateData(unique, state.timeframe),
+      currentIndex: Math.max(0, unique.length - 1),
+      liveHistoryProgress: { loaded: unique.length, total: unique.length, complete: true },
       recenterToken: state.recenterToken + 1,
     };
   }),
@@ -349,7 +390,7 @@ export const useStore = create((set, get) => ({
         volume: Number(last.volume || 0) + Number(candle.volume || 0),
       }];
     } else if (!last || Number(candle.time) > Number(last.time)) {
-      next = [...previous, candle].slice(-3000);
+      next = [...previous, candle];
     } else {
       return state;
     }

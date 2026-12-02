@@ -336,7 +336,7 @@ export default function Chart({ chartId = 'main' }) {
   const cancelTextEditRef = useRef(false);
 
   const { 
-    rawData, displayData, currentIndex, positions, pendingOrders, 
+    rawData, displayData, currentIndex, positions, pendingOrders, liveMode,
     draftPosition, timeframe, cancelPendingOrder, closePosition, activeDrawingTool,
     isDrawingMode, isPlaying, togglePlay, stepForward, removeDrawing, gameStarted,
     theme, uiMode, snapshotDrawings, recenterToken, drawings,
@@ -1795,6 +1795,7 @@ export default function Chart({ chartId = 'main' }) {
   }, [recenterToken]);
 
   const visibleData = useMemo(() => {
+    if (liveMode) return displayData;
     if (!rawData[currentIndex]) return [];
     if (Number(timeframe) <= 1) return rawData.slice(0, currentIndex + 1);
 
@@ -1817,7 +1818,7 @@ export default function Chart({ chartId = 'main' }) {
     const forming = aggregateData(rawData.slice(firstInBucket, currentIndex + 1), timeframe);
     if (forming.length) completed.push(forming[forming.length - 1]);
     return completed;
-  }, [displayData, rawData, currentIndex, timeframe]);
+  }, [displayData, rawData, currentIndex, timeframe, liveMode]);
 
   // Use the exact final candle from the data rendered on the chart. Reading
   // visibleDataRef here caused a one-render lag because that ref is updated by
