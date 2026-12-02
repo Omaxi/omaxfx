@@ -51,3 +51,12 @@ test('floating equity peak uses the favorable intrabar extreme', () => {
   const candle = { low: 1.099, high: 1.102 };
   assert.ok(Math.abs(calculateFavorableIntrabarPnl(positions, candle, 'EURUSD') - 200) < 1e-8);
 });
+
+test('broker-suffixed FX symbols retain five decimal places', () => {
+  assert.equal(getPricePrecision('EURUSDz'), 5);
+  assert.equal(getPriceTickSize('EURUSDz'), 0.00001);
+  assert.equal(getPricePrecision('GBPUSD.a'), 5);
+  assert.equal(getPriceTickSize('GBPUSD.a'), 0.00001);
+  assert.equal(getPricePrecision('USDJPYm'), 3);
+  assert.equal(getPriceTickSize('USDJPYm'), 0.001);
+});
