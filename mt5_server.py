@@ -114,7 +114,7 @@ async def tick_loop(ws, lock, state):
         await asyncio.sleep(TICK_INTERVAL)
 
 
-async def handler(ws):
+async def handler(ws, path=None):
     state = {"symbol": DEFAULT_SYMBOL}
     lock = asyncio.Lock()
     try:
