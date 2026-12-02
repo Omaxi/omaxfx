@@ -347,7 +347,7 @@ export const useStore = create((set, get) => ({
   setLiveSymbol: (symbol) => set((state) => {
     if (!state.liveMode || !symbol) return state;
     return {
-      symbol: String(symbol),
+      symbol: String(symbol).trim().toUpperCase(),
       rawData: [],
       displayData: [],
       currentIndex: 0,
@@ -356,7 +356,7 @@ export const useStore = create((set, get) => ({
     };
   }),
   replaceLiveHistory: (symbol, candles) => set((state) => {
-    if (!state.liveMode || symbol !== state.symbol || !Array.isArray(candles)) return state;
+    if (!state.liveMode || String(symbol).toUpperCase() !== String(state.symbol).toUpperCase() || !Array.isArray(candles)) return state;
     const valid = candles
       .filter(c => Number.isFinite(Number(c.time)) && Number.isFinite(Number(c.open)) &&
         Number.isFinite(Number(c.high)) && Number.isFinite(Number(c.low)) && Number.isFinite(Number(c.close)))
