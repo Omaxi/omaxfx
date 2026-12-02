@@ -45,6 +45,7 @@ export default function LiveModeButton() {
   const endLiveMode = useStore(state => state.endLiveMode);
   const socketRef = useRef(null);
   const candleRef = useRef(null);
+  const startedRef = useRef(false);
   const [status, setStatus] = useState('idle');
 
   useEffect(() => () => {
@@ -61,6 +62,7 @@ export default function LiveModeButton() {
       try { socket.close(); } catch {}
     }
     candleRef.current = null;
+    startedRef.current = false;
     endLiveMode();
     setStatus('idle');
   };
@@ -70,7 +72,9 @@ export default function LiveModeButton() {
       stopLive();
       return;
     }
+    if (socketRef.current && socketRef.current.readyState >= WebSocket.CLOSING) socketRef.current = null;
     setStatus('connecting');
+    startedRef.current = false;
     try {
       const socket = new WebSocket(BRIDGE_URL);
       socketRef.current = socket;
@@ -97,8 +101,9 @@ export default function LiveModeButton() {
         }
         candleRef.current = candle;
 
-        if (!liveMode && !current) {
+        if (!startedRef.current) {
           beginLiveMode(symbol, candle);
+          startedRef.current = true;
         } else {
           appendLiveCandle(candle);
         }
@@ -121,12 +126,17 @@ export default function LiveModeButton() {
     : status === 'connected' ? 'LIVE'
     : status === 'error' ? 'BRIDGE ERROR'
     : status === 'disconnected' ? 'RECONNECT LIVE'
+    : status === 'error' ? 'RETRY LIVE'
     : 'LIVE';
 
   return (
     <button
       type="button"
-      onClick={active || status === 'disconnected' || status === 'error' ? stopLive : startLive}
+      onClick={() => {
+        const socket = socketRef.current;
+        if (socket && socket.readyState < WebSocket.CLOSING) stopLive();
+        else startLive();
+      }}
       className={`flex h-7 items-center gap-1.5 rounded border px-2.5 text-[10px] font-extrabold tracking-wide transition-colors ${
         active
           ? 'border-emerald-500/50 bg-emerald-500/15 text-emerald-300 hover:bg-red-500/15 hover:text-red-300'
