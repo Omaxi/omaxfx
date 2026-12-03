@@ -93,7 +93,7 @@ test('parses a combined timestamp and millisecond epoch headers', () => {
 test('applies custom quote-to-account conversion to contract PnL multiplier', () => {
   assert.equal(getPnlMultiplier('EURUSD', {}), 100000);
   assert.equal(getPnlMultiplier('USDJPY', {
-    USDJPY: { contractSize: 100000, quoteToAccountRate: 0.0067 },
+    USDJPY: { contractSize: 100000, quoteCurrency: 'JPY', quoteToAccountRate: 0.0067 },
   }), 670);
 });
 
