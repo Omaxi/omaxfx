@@ -1140,7 +1140,7 @@ export const useStore = create((set, get) => ({
             const pnl = (isBuy ? exitPrice - fillPrice : fillPrice - exitPrice) *
               contractSize * recalculatedLots;
             newBalance += pnl;
-            newHistory.push({ ...filledPosition, exitPrice, pnl, reason: 'SL', closeTime: candle.time, drawingSnapshot: cloneTradeDrawingSnapshot(state, pos.chartId || 'main') });
+            newHistory.push({ ...filledPosition, exitPrice, pnl, reason: 'SL', closeTime: candle.time, drawingSnapshot: cloneTradeDrawingSnapshot(state, filledPosition.chartId || 'main') });
             slHit = true;
           } else if (hitTargetOnEntryBar) {
             const exitPrice = getTakeProfitFillPrice(order.type, targetPrice, candle);
