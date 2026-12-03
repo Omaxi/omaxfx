@@ -64,7 +64,8 @@ function parseDateTimeText(rawText) {
   normalized = normalized.replace(/^(\d{4})(\d{2})(\d{2})(?=T|\s|$)/, '$1-$2-$3');
   if (normalized.includes(' ') && !normalized.includes('T')) normalized = normalized.replace(/\s+/, 'T');
   const parsed = Date.parse(explicitZone ? normalized : `${normalized}Z`);
-  return Number.isFinite(parsed) ? { time: Math.floor(parsed / 1000), isUtc: explicitZone } : null;
+  const ambiguousDate = !!dmy && Number(dmy[1]) <= 12 && Number(dmy[2]) <= 12;
+  return Number.isFinite(parsed) ? { time: Math.floor(parsed / 1000), isUtc: explicitZone, ambiguousDate } : null;
 }
 
 function parseTimestamp(row, keys) {
@@ -146,7 +147,7 @@ function createRowNormalizer(fields, { headerless = false, decimalComma = false,
   if (!fields.length) throw new Error('The CSV has no readable columns.');
   const keys = makeKeys(fields);
   const candles = [];
-  let invalidRows = 0, previousTime = -Infinity, isChronological = true, timestampsAreUtc = true;
+  let invalidRows = 0, ambiguousDateRows = 0, previousTime = -Infinity, isChronological = true, timestampsAreUtc = true;
   let sawUtcTimestamp = false, sawLocalTimestamp = false;
   const addRows = rows => {
     for (const input of rows || []) {
@@ -155,6 +156,11 @@ function createRowNormalizer(fields, { headerless = false, decimalComma = false,
         : input;
       const parsedTimestamp = parseTimestamp(row, keys);
       const time = parsedTimestamp?.time;
+      if (parsedTimestamp?.ambiguousDate) {
+        ambiguousDateRows++;
+        invalidRows++;
+        continue;
+      }
       if (parsedTimestamp) {
         if (parsedTimestamp.isUtc) sawUtcTimestamp = true;
         else { sawLocalTimestamp = true; timestampsAreUtc = false; }
@@ -181,7 +187,10 @@ function createRowNormalizer(fields, { headerless = false, decimalComma = false,
     }
   };
   const finish = parserWarnings => {
-    if (!candles.length) throw new Error(`No valid candles found (${invalidRows} rejected rows; delimiter ${JSON.stringify(delimiter)}; decimal-comma ${decimalComma}). Detected columns: ${fields.join(', ')}. Expected a timestamp (or Date + Time) and Open, High, Low, Close. Supported delimiters include comma, semicolon, tab and pipe.`);
+    if (!candles.length) {
+      const ambiguity = ambiguousDateRows ? ` ${ambiguousDateRows} rows use ambiguous dates such as 03/04/2024; rewrite them with an unambiguous date or ISO timestamp.` : '';
+      throw new Error(`No valid candles found (${invalidRows} rejected rows; delimiter ${JSON.stringify(delimiter)}; decimal-comma ${decimalComma}).${ambiguity} Detected columns: ${fields.join(', ')}. Expected a timestamp (or Date + Time) and Open, High, Low, Close. Supported delimiters include comma, semicolon, tab and pipe.`);
+    }
     const normalizedTimestamp = candle => Number(candle.time) - (candle.timestampIsUtc ? 0 : 3 * 3600);
     if (!isChronological || sawUtcTimestamp && sawLocalTimestamp) {
       candles.sort((a, b) => normalizedTimestamp(a) - normalizedTimestamp(b));
@@ -215,7 +224,7 @@ function createRowNormalizer(fields, { headerless = false, decimalComma = false,
       });
     }
     return {
-      candles: unique, invalidRows, duplicateRows, parserWarnings, timestampsAreUtc,
+      candles: unique, invalidRows, ambiguousDateRows, duplicateRows, parserWarnings, timestampsAreUtc,
       mixedTimestampZones: sawUtcTimestamp && sawLocalTimestamp,
       missingIntervals, missingMinutes, marketClosureMinutes, largestGapMinutes,
       fields: [...fields], delimiter, headerDetected: !headerless,
