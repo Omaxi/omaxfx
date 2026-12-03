@@ -14,24 +14,68 @@ export const formatFvgTimeframe = (minutes) => {
 };
 
 // LuxAlgo's default Threshold % is zero and Auto is disabled.
+function heapPush(heap, item, compare) {
+  heap.push(item);
+  let index = heap.length - 1;
+  while (index > 0) {
+    const parent = Math.floor((index - 1) / 2);
+    if (compare(heap[index], heap[parent]) >= 0) break;
+    [heap[index], heap[parent]] = [heap[parent], heap[index]];
+    index = parent;
+  }
+}
+
+function heapPop(heap, compare) {
+  if (!heap.length) return null;
+  const first = heap[0];
+  const last = heap.pop();
+  if (heap.length) {
+    heap[0] = last;
+    let index = 0;
+    while (true) {
+      const left = index * 2 + 1, right = left + 1;
+      let best = index;
+      if (left < heap.length && compare(heap[left], heap[best]) < 0) best = left;
+      if (right < heap.length && compare(heap[right], heap[best]) < 0) best = right;
+      if (best === index) break;
+      [heap[index], heap[best]] = [heap[best], heap[index]];
+      index = best;
+    }
+  }
+  return first;
+}
+
 export const detectFairValueGaps = (candles, timeframe, thresholdPercent = 0) => {
   if (!Array.isArray(candles) || candles.length < 3) return [];
   const threshold = Math.max(0, Number(thresholdPercent) || 0) / 100;
   const gaps = [];
+  // Active zones are kept in heaps. Each zone enters and leaves a heap once,
+  // replacing the old per-zone scan of every future candle (quadratic worst case).
+  const bullish = [];
+  const bearish = [];
+  const bullishPriority = (a, b) => b.level - a.level; // highest far-edge first
+  const bearishPriority = (a, b) => a.level - b.level; // lowest far-edge first
 
   for (let i = 2; i < candles.length; i++) {
     const first = candles[i - 2];
     const middle = candles[i - 1];
     const third = candles[i];
-    const values = [first?.high, first?.low, middle?.close, third?.high, third?.low];
+    const values = [first?.high, first?.low, middle?.close, third?.high, third?.low, third?.close];
     if (!values.every(value => Number.isFinite(Number(value)))) continue;
 
-    let direction = null;
-    let top = 0;
-    let bottom = 0;
+    const close = Number(third.close);
+    // A gap is mitigated only by a later completed candle close through its
+    // far boundary. Wick touches do not count.
+    while (bullish.length && close < bullish[0].level) {
+      const item = heapPop(bullish, bullishPriority);
+      item.zone.mitigatedAt = Number(third.time);
+    }
+    while (bearish.length && close > bearish[0].level) {
+      const item = heapPop(bearish, bearishPriority);
+      item.zone.mitigatedAt = Number(third.time);
+    }
 
-    // Exact LuxAlgo confirmation: the middle candle must also close beyond
-    // the first candle's boundary; a wick-only three-candle gap is not enough.
+    let direction = null, top = 0, bottom = 0;
     if (
       Number(third.low) > Number(first.high) &&
       Number(middle.close) > Number(first.high) &&
@@ -50,39 +94,22 @@ export const detectFairValueGaps = (candles, timeframe, thresholdPercent = 0) =>
       top = Number(first.low);
       bottom = Number(third.high);
     }
-
     if (!direction || !(top > bottom)) continue;
 
-    // LuxAlgo considers an FVG mitigated only after a candle CLOSES through
-    // the far edge, not when a wick merely touches it.
-    let mitigatedAt = null;
-    for (let j = i + 1; j < candles.length; j++) {
-      const close = Number(candles[j]?.close);
-      if (!Number.isFinite(close)) continue;
-      if (direction === 'bullish' && close < bottom) {
-        mitigatedAt = Number(candles[j].time);
-        break;
-      }
-      if (direction === 'bearish' && close > top) {
-        mitigatedAt = Number(candles[j].time);
-        break;
-      }
-    }
-
-    gaps.push({
+    const zone = {
       id: `${timeframe}:${Number(third.time)}:${direction}`,
-      direction,
-      top,
-      bottom,
-      // Keep the confirmation time separate from the visual anchor. The gap is only
-      // revealed after candle 3 completes, but its rectangle begins at candle 1.
+      direction, top, bottom,
+      // The third bar is the confirmation bar; its close is known at this
+      // replay step, and later bars alone may mitigate the new zone.
       startTime: Number(third.time),
       anchorTime: Number(first.time),
-      mitigatedAt,
+      mitigatedAt: null,
       timeframe: Number(timeframe),
-    });
+    };
+    gaps.push(zone);
+    if (direction === 'bullish') heapPush(bullish, { level: bottom, zone }, bullishPriority);
+    else heapPush(bearish, { level: top, zone }, bearishPriority);
   }
-
   return gaps;
 };
 
@@ -95,7 +122,7 @@ export const latestFairValueGap = (gaps, cutoff = Infinity) => {
     .sort((a, b) => Number(a.startTime) - Number(b.startTime)
       || String(a.id).localeCompare(String(b.id)))
     .at(-1);
-  if (!latest || (latest.mitigatedAt != null && Number(latest.mitigatedAt) <= Number(cutoff))) return null;
+  if (!latest || (latest.mitigatedAt != null && Number(latest.mitigatedAt) + Math.max(0, Number(latest.timeframe) || 0) * 60 <= Number(cutoff))) return null;
   return latest;
 };
 
@@ -114,7 +141,8 @@ export const latestFairValueGapPair = (gaps, cutoff = Infinity) => {
   let mitigated = null;
   for (const zone of formed) {
     const mitigationTime = zone.mitigatedAt == null ? null : Number(zone.mitigatedAt);
-    if (mitigationTime != null && Number.isFinite(mitigationTime) && mitigationTime <= Number(cutoff)) {
+    const mitigationCloseTime = mitigationTime == null ? null : mitigationTime + Math.max(0, Number(zone.timeframe) || 0) * 60;
+    if (mitigationCloseTime != null && Number.isFinite(mitigationCloseTime) && mitigationCloseTime <= Number(cutoff)) {
       mitigated = { ...zone, isIFVG: true };
     } else {
       active = { ...zone, isIFVG: false };

@@ -188,7 +188,10 @@ export const useStore = create((set, get) => ({
         tickSize: Number(spec.tickSize) > 0 ? Number(spec.tickSize) : 0.00001,
         precision: Number.isInteger(Number(spec.precision)) ? Math.max(0, Math.min(10, Number(spec.precision))) : 5,
         quoteCurrency: String(spec.quoteCurrency || 'USD').toUpperCase(),
-        quoteToAccountRate: Number(spec.quoteToAccountRate) > 0 ? Number(spec.quoteToAccountRate) : 1,
+        accountCurrency: String(spec.accountCurrency || 'USD').toUpperCase(),
+        quoteToAccountRate: Number(spec.quoteToAccountRate) > 0
+          ? Number(spec.quoteToAccountRate)
+          : (String(spec.quoteCurrency || 'USD').toUpperCase() === String(spec.accountCurrency || 'USD').toUpperCase() ? 1 : NaN),
       },
     };
     return {
@@ -213,6 +216,10 @@ export const useStore = create((set, get) => ({
 
   setSymbol: (code) => set((state) => {
     if (code === state.symbol) return state;
+    // Never carry live positions or pending orders into another instrument.
+    if ((state.positions?.length || state.pendingOrders?.length) && !state.gameState?.isOver) {
+      return { symbolWarning: { code, message: 'Close all open positions and cancel pending orders before switching symbols.' } };
+    }
 
     const newData = state.allRawDataBySymbol[code];
     if (!newData || newData.length === 0) {
@@ -817,12 +824,31 @@ export const useStore = create((set, get) => ({
     const newGameState = violation
       ? { ...state.gameState, isOver: true, reason: violation.reason, message: violation.message }
       : state.gameState;
+    const remainingPositions = state.positions.filter(p => p.id !== id);
+    const tradeHistory = [...state.tradeHistory, { ...pos, size: pos.initialSize ?? pos.size, remainingSizeAtExit: pos.size, realizedPartialPnl, exitPrice, pnl, reason: 'MANUAL', closeTime: currentCandle.time, drawingSnapshot: cloneTradeDrawingSnapshot(state) }];
+    let finalBalance = newBalance;
+    if (violation) {
+      for (const remaining of remainingPositions) {
+        const buy = remaining.type === 'buy';
+        const multiplier = Number(getPnlMultiplier(remaining.symbol || state.symbol, state.contractSpecs));
+        const size = Number(remaining.size);
+        if (!Number.isFinite(multiplier) || multiplier <= 0 || !Number.isFinite(size) || size < 0) continue;
+        const remainingPnl = (buy ? exitPrice - Number(remaining.entryPrice) : Number(remaining.entryPrice) - exitPrice) * multiplier * size;
+        finalBalance += remainingPnl;
+        tradeHistory.push({
+          ...remaining, size: remaining.initialSize ?? remaining.size,
+          remainingSizeAtExit: remaining.size, realizedPartialPnl: Number(remaining.realizedPnl) || 0,
+          exitPrice, pnl: (Number(remaining.realizedPnl) || 0) + remainingPnl,
+          reason: violation.reason === 'daily_loss' ? 'DAILY_LOSS' : 'DRAWDOWN',
+          closeTime: currentCandle.time, drawingSnapshot: cloneTradeDrawingSnapshot(state),
+        });
+      }
+    }
     return {
-      balance: newBalance,
-      peakBalance: newPeak,
-      positions: state.positions.filter(p => p.id !== id),
-      tradeHistory: [...state.tradeHistory, { ...pos, size: pos.initialSize ?? pos.size, remainingSizeAtExit: pos.size, realizedPartialPnl, exitPrice, pnl, reason: 'MANUAL', closeTime: currentCandle.time, drawingSnapshot: cloneTradeDrawingSnapshot(state) }],
-      gameState: newGameState,
+      balance: finalBalance, peakBalance: Math.max(newPeak, finalBalance),
+      positions: violation ? [] : remainingPositions,
+      pendingOrders: violation ? [] : state.pendingOrders,
+      tradeHistory, gameState: newGameState,
       isPlaying: newGameState.isOver ? false : state.isPlaying,
     };
   }),
@@ -852,7 +878,8 @@ export const useStore = create((set, get) => ({
     return { 
       balance: newBalance, 
       peakBalance: newPeak,
-      positions: [], 
+      positions: [],
+      pendingOrders: violation ? [] : state.pendingOrders,
       tradeHistory: newHistory,
       gameState: newGameState,
       isPlaying: newGameState.isOver ? false : state.isPlaying,
@@ -913,6 +940,7 @@ export const useStore = create((set, get) => ({
     const newTradeNotifications = [...(state.tradeNotifications || [])];
     let gameOverReason = null, gameOverMessage = '';
     let lastEquity = state.balance;
+    let lastEquityMarkedAtClose = false;
 
     for (let i = firstProcessedIndex; i <= lastProcessedIndex; i++) {
       const candle = state.rawData[i];
@@ -1014,7 +1042,6 @@ export const useStore = create((set, get) => ({
       const equity = newBalance + calculateIntrabarUnrealizedPnl(newPositions, candle, state.symbol, state.contractSpecs);
       const favorableEquity = newBalance + calculateFavorableIntrabarPnl(newPositions, candle, state.symbol, state.contractSpecs);
       newPeak = Math.max(newPeak, favorableEquity);
-      lastEquity = equity;
       if (!gameOverReason) {
         const violation = checkRuleViolations(state, equity, newPeak, newDailyLoss);
         if (violation) {
@@ -1052,7 +1079,6 @@ export const useStore = create((set, get) => ({
             }
             newPositions = [];
             newPendingOrders = [];
-            lastEquity = newBalance;
           }
         }
       }
@@ -1123,8 +1149,11 @@ export const useStore = create((set, get) => ({
       newPendingOrders = stillPending;
       // A just-filled pending position is not marked against the entire entry
       // candle's extremes (those may have occurred before the entry).
-      lastEquity = pendingFilledThisCandle && newPositions.length
-        ? newBalance
+      // A new pending fill did not exist for the full candle. Mark it at the
+      // completed candle close rather than ignoring its entry-bar floating P&L.
+      lastEquityMarkedAtClose = pendingFilledThisCandle && newPositions.length > 0;
+      lastEquity = lastEquityMarkedAtClose
+        ? newBalance + calculateUnrealizedPnlAtPrice(newPositions, Number(candle.close), state.symbol, state.contractSpecs)
         : newBalance + calculateIntrabarUnrealizedPnl(newPositions, candle, state.symbol, state.contractSpecs);
       newPeak = Math.max(newPeak, lastEquity, newBalance);
       if (gameOverReason) break;
@@ -1138,13 +1167,66 @@ export const useStore = create((set, get) => ({
 
     if (!gameOverReason) {
       const violation = checkRuleViolations(state, lastEquity, newPeak, newDailyLoss);
-      if (violation) { gameOverReason = violation.reason; gameOverMessage = violation.message; }
+      if (violation) {
+        gameOverReason = violation.reason;
+        gameOverMessage = violation.message;
+        // The final risk check also covers positions filled on the current
+        // candle. Liquidate those positions immediately and remove all orders.
+        const riskCandle = state.rawData[nextIndex];
+        for (const pos of newPositions) {
+          const isBuy = pos.type === 'buy';
+          const exitPrice = lastEquityMarkedAtClose
+            ? Number(riskCandle?.close)
+            : Number(isBuy ? riskCandle?.low : riskCandle?.high);
+          const multiplier = Number(getPnlMultiplier(pos.symbol || state.symbol, state.contractSpecs));
+          const size = Number(pos.size);
+          if (![exitPrice, Number(pos.entryPrice), multiplier, size].every(Number.isFinite) || multiplier <= 0 || size < 0) continue;
+          const remainingPnl = (isBuy ? exitPrice - Number(pos.entryPrice) : Number(pos.entryPrice) - exitPrice) * multiplier * size;
+          const realizedPartialPnl = Number(pos.realizedPnl) || 0;
+          newBalance += remainingPnl;
+          newHistory.push({
+            ...pos, size: pos.initialSize ?? pos.size, remainingSizeAtExit: pos.size,
+            realizedPartialPnl, exitPrice, pnl: realizedPartialPnl + remainingPnl,
+            reason: violation.reason === 'daily_loss' ? 'DAILY_LOSS' : 'DRAWDOWN',
+            closeTime: riskCandle.time, drawingSnapshot: cloneTradeDrawingSnapshot(state),
+          });
+        }
+        newPositions = [];
+        newPendingOrders = [];
+      }
     }
 
     const atEnd = nextIndex >= state.rawData.length - 1;
     if (!gameOverReason && atEnd && advanced) {
-      gameOverReason = 'period_end';
-      gameOverMessage = 'You reached the end of the session period.';
+      // Finish the test flat so final balance and closed-trade analytics agree.
+      const finalCandle = state.rawData[nextIndex];
+      for (const pos of newPositions) {
+        const isBuy = pos.type === 'buy';
+        const exitPrice = Number(finalCandle.close);
+        const multiplier = Number(getPnlMultiplier(pos.symbol || state.symbol, state.contractSpecs));
+        const size = Number(pos.size);
+        if (![exitPrice, Number(pos.entryPrice), multiplier, size].every(Number.isFinite) || multiplier <= 0 || size < 0) continue;
+        const remainingPnl = (isBuy ? exitPrice - Number(pos.entryPrice) : Number(pos.entryPrice) - exitPrice) * multiplier * size;
+        const realizedPartialPnl = Number(pos.realizedPnl) || 0;
+        newBalance += remainingPnl;
+        newHistory.push({
+          ...pos, size: pos.initialSize ?? pos.size, remainingSizeAtExit: pos.size,
+          realizedPartialPnl, exitPrice, pnl: realizedPartialPnl + remainingPnl,
+          reason: 'PERIOD_END', closeTime: finalCandle.time,
+          drawingSnapshot: cloneTradeDrawingSnapshot(state),
+        });
+      }
+      newPositions = [];
+      newPendingOrders = [];
+      newPeak = Math.max(newPeak, newBalance);
+      const finalViolation = checkRuleViolations(state, newBalance, newPeak, newDailyLoss);
+      if (finalViolation) {
+        gameOverReason = finalViolation.reason;
+        gameOverMessage = finalViolation.message;
+      } else {
+        gameOverReason = 'period_end';
+        gameOverMessage = 'You reached the end of the session period. Open positions were closed at the final candle close; pending orders were cancelled.';
+      }
     }
 
     const newGameState = gameOverReason

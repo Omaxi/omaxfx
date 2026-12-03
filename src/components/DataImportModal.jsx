@@ -10,13 +10,13 @@ const UTC_PLUS_3_SECONDS = 3 * 60 * 60;
 
 function defaultSpecs(symbol) {
   const code = symbol.toUpperCase();
-  if (code === 'XAUUSD') return { contractSize: 100, tickSize: 0.01, precision: 2 };
+  if (code === 'XAUUSD') return { contractSize: 100, tickSize: 0.001, precision: 3, quoteCurrency: 'USD' };
   if (/^[A-Z]{6}$/.test(code)) {
     const isJpy = code.includes('JPY');
-    return { contractSize: 100000, tickSize: isJpy ? 0.001 : 0.00001, precision: isJpy ? 3 : 5 };
+    return { contractSize: 100000, tickSize: isJpy ? 0.001 : 0.00001, precision: isJpy ? 3 : 5, quoteCurrency: code.slice(3, 6) };
   }
-  if (code.includes('JPY')) return { contractSize: 100000, tickSize: 0.001, precision: 3 };
-  return { contractSize: 1, tickSize: 0.00001, precision: 5 };
+  if (code.includes('JPY')) return { contractSize: 100000, tickSize: 0.001, precision: 3, quoteCurrency: 'JPY' };
+  return { contractSize: 1, tickSize: 0.00001, precision: 5, quoteCurrency: 'USD' };
 }
 
 function StyledSelect({ value, onChange, options }) {
@@ -59,6 +59,7 @@ export default function DataImportModal() {
   const [precision, setPrecision] = useState('5');
   const [quoteCurrency, setQuoteCurrency] = useState('USD');
   const [quoteToAccountRate, setQuoteToAccountRate] = useState('1');
+  const accountCurrency = 'USD';
   const [showAdvanced, setShowAdvanced] = useState(false);
   const [status, setStatus] = useState({ loading: false, error: '', progress: 0, stage: '' });
 
@@ -72,7 +73,7 @@ export default function DataImportModal() {
     if (!customParsed?.candles?.length) return [];
     const months = new Set();
     customParsed.candles.forEach(candle => {
-      const normalizedTime = Number(candle.time) - (customParsed.timestampsAreUtc ? 0 : UTC_PLUS_3_SECONDS);
+      const normalizedTime = Number(candle.time) - ((candle.timestampIsUtc ?? customParsed.timestampsAreUtc) ? 0 : UTC_PLUS_3_SECONDS);
       const marketDate = new Date((normalizedTime + UTC_PLUS_3_SECONDS) * 1000);
       if (Number.isFinite(marketDate.getTime())) months.add(`${marketDate.getUTCFullYear()}-${String(marketDate.getUTCMonth() + 1).padStart(2, '0')}`);
     });
@@ -91,10 +92,10 @@ export default function DataImportModal() {
     setCustomParsed(null);
     setCustomMonth('__ALL__');
     if (!selectedFile) return;
-    const baseName = selectedFile.name.replace(/\\.[^.]+$/, '').toUpperCase();
+    const baseName = selectedFile.name.replace(/\.[^.]+$/, '').toUpperCase();
     const ignoredTokens = new Set(['DATA', 'PRICE', 'OHLC', 'TICK', 'HISTORY', 'MARKET', 'CSV']);
     const detectedSymbol = baseName.split(/[^A-Z0-9]+/).find(token =>
-      !ignoredTokens.has(token) && !/^\\d+$/.test(token) &&
+      !ignoredTokens.has(token) && !/^\d+$/.test(token) &&
       (/^[A-Z]{6}$/.test(token) || /^(XAUUSD|XAGUSD|NAS100|US30|US100|SPX500|GER40|UK100|BTCUSD|ETHUSD)$/.test(token))
     );
     if (detectedSymbol) {
@@ -103,6 +104,8 @@ export default function DataImportModal() {
       setContractSize(String(specs.contractSize));
       setTickSize(String(specs.tickSize));
       setPrecision(String(specs.precision));
+      setQuoteCurrency(specs.quoteCurrency || 'USD');
+      setQuoteToAccountRate((specs.quoteCurrency || 'USD') === accountCurrency ? '1' : '');
     }
     setStatus({ loading: true, error: '', progress: 0, fileName: selectedFile.name, stage: 'detecting' });
     try {
@@ -115,11 +118,6 @@ export default function DataImportModal() {
         }));
       });
       setCustomParsed(parsed);
-      const months = new Set(parsed.candles.map(candle => {
-        const normalizedTime = Number(candle.time) - (parsed.timestampsAreUtc ? 0 : UTC_PLUS_3_SECONDS);
-        const marketDate = new Date((normalizedTime + UTC_PLUS_3_SECONDS) * 1000);
-        return `${marketDate.getUTCFullYear()}-${String(marketDate.getUTCMonth() + 1).padStart(2, '0')}`;
-      }));
       setCustomMonth('__ALL__');
       setStatus({
         loading: false, error: '', progress: 100, fileName: selectedFile.name, stage: 'verified',
@@ -136,8 +134,9 @@ export default function DataImportModal() {
     if (!file) { setStatus({ loading: false, error: 'Choose your CSV file first.' }); return; }
     const code = symbol.trim().toUpperCase().replace(/[^A-Z0-9._-]/g, '').slice(0, 20);
     if (!code) { setStatus({ loading: false, error: 'Enter a symbol for this CSV.' }); return; }
-    if (!(Number(contractSize) > 0) || !(Number(tickSize) > 0) || !(Number(quoteToAccountRate) > 0)) {
-      setStatus({ loading: false, error: 'Instrument settings must be greater than zero.' }); return;
+    if (!(Number(contractSize) > 0) || !(Number(tickSize) > 0) ||
+        (quoteCurrency.trim().toUpperCase() !== accountCurrency && !(Number(quoteToAccountRate) > 0))) {
+      setStatus({ loading: false, error: 'Enter valid contract/tick sizes and a positive quote-to-account conversion rate when the quote currency is not USD.' }); return;
     }
     setStatus({ loading: true, error: '', progress: 0, fileName: file.name });
     try {
@@ -145,7 +144,7 @@ export default function DataImportModal() {
         setStatus(current => ({ ...current, progress: progress.percent ?? current.progress, stage: progress.stage || current.stage }));
       });
       const candles = parsed.candles
-        .map(candle => ({ ...candle, time: candle.time - (parsed.timestampsAreUtc ? 0 : UTC_PLUS_3_SECONDS) }))
+        .map(({ timestampIsUtc, ...candle }) => ({ ...candle, time: candle.time - ((timestampIsUtc ?? parsed.timestampsAreUtc) ? 0 : UTC_PLUS_3_SECONDS) }))
         .filter(candle => {
           if (customMonth === '__ALL__') return true;
           const marketDate = new Date((Number(candle.time) + UTC_PLUS_3_SECONDS) * 1000);
@@ -154,7 +153,7 @@ export default function DataImportModal() {
       if (candles.length < 2) throw new Error(`The selected month (${customMonth}) contains fewer than two valid candles. Choose another month or Full dataset.`);
       openBacktestSetup(code, candles, {
         contractSize: Number(contractSize), tickSize: Number(tickSize), precision: Number(precision),
-        quoteCurrency: quoteCurrency.trim().toUpperCase(), quoteToAccountRate: Number(quoteToAccountRate),
+        quoteCurrency: quoteCurrency.trim().toUpperCase(), accountCurrency, quoteToAccountRate: quoteCurrency.trim().toUpperCase() === accountCurrency ? 1 : Number(quoteToAccountRate),
       });
     } catch (error) {
       setStatus({ loading: false, error: error?.message || 'Unable to import this CSV.' });
@@ -199,8 +198,10 @@ export default function DataImportModal() {
                   <span>Valid candles</span><span className="text-right text-white">{(status.candleCount || customParsed.candles.length).toLocaleString()}</span>
                   <span>Invalid rows</span><span className="text-right text-white">{status.invalidRows ?? customParsed.invalidRows ?? 0}</span>
                   <span>Duplicate rows</span><span className="text-right text-white">{status.duplicateRows ?? customParsed.duplicateRows ?? 0}</span>
+                  <span>Time gaps (market closures included)</span><span className="text-right text-white">{customParsed.gapCount ?? 0}</span>
+                  <span>Missing 1m intervals</span><span className="text-right text-white">{(customParsed.missingMinuteCount ?? 0).toLocaleString()}</span>
                   <span>Detected columns</span><span className="text-right text-white">{(customParsed.fields || []).join(', ')}</span>
-                  <span>Data range (UTC+3)</span><span className="text-right text-white">{customParsed.candles.length ? `${new Date((customParsed.candles[0].time + (customParsed.timestampsAreUtc ? UTC_PLUS_3_SECONDS : 0)) * 1000).toISOString().slice(0, 16).replace('T', ' ')} → ${new Date((customParsed.candles.at(-1).time + (customParsed.timestampsAreUtc ? UTC_PLUS_3_SECONDS : 0)) * 1000).toISOString().slice(0, 16).replace('T', ' ')}` : '—'}</span>
+                  <span>Data range (UTC+3)</span><span className="text-right text-white">{customParsed.candles.length ? `${new Date((customParsed.candles[0].time + ((customParsed.candles[0].timestampIsUtc ?? customParsed.timestampsAreUtc) ? UTC_PLUS_3_SECONDS : 0)) * 1000).toISOString().slice(0, 16).replace('T', ' ')} → ${new Date((customParsed.candles.at(-1).time + ((customParsed.candles.at(-1).timestampIsUtc ?? customParsed.timestampsAreUtc) ? UTC_PLUS_3_SECONDS : 0)) * 1000).toISOString().slice(0, 16).replace('T', ' ')}` : '—'}</span>
                 </div>
               </div>
             )}
@@ -209,7 +210,7 @@ export default function DataImportModal() {
                 const code = event.target.value;
                 setSymbol(code);
                 const specs = defaultSpecs(code);
-                setContractSize(String(specs.contractSize)); setTickSize(String(specs.tickSize)); setPrecision(String(specs.precision));
+                setContractSize(String(specs.contractSize)); setTickSize(String(specs.tickSize)); setPrecision(String(specs.precision)); setQuoteCurrency(specs.quoteCurrency || 'USD'); setQuoteToAccountRate((specs.quoteCurrency || 'USD') === accountCurrency ? '1' : '');
               }} placeholder="Enter symbol"/>
             </label>
             <button type="button" onClick={() => setShowAdvanced(value => !value)} className="flex w-full items-center gap-2 text-xs text-gray-400 hover:text-white">

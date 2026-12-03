@@ -6,7 +6,7 @@ import { getPnlMultiplier } from './instrument.js';
 
 const candle = (time, open, high, low, close, volume = 1) => ({ time, open, high, low, close, volume });
 
-test('aggregates intraday candles into UTC-aligned five-minute bars', () => {
+test('aggregates intraday candles into broker-aligned five-minute bars', () => {
   const data = [
     candle(120, 10, 12, 9, 11, 5),
     candle(180, 11, 13, 10, 12, 7),
@@ -39,7 +39,7 @@ test('aligns daily candles to UTC+3 market midnight', () => {
   assert.equal(result[1].time, marketMidnight);
 });
 
-test('aligns weekly bars to Monday UTC rather than Unix epoch Thursday', () => {
+test('aligns weekly bars to Monday 00:00 UTC+3 rather than Unix epoch Thursday', () => {
   const thursday = 0;
   const mondayAfterEpoch = 4 * 86400;
   const result = aggregateData([
@@ -47,8 +47,8 @@ test('aligns weekly bars to Monday UTC rather than Unix epoch Thursday', () => {
     candle(mondayAfterEpoch, 2, 3, 2, 3),
   ], 10080);
   assert.equal(result.length, 2);
-  assert.equal(result[0].time, -3 * 86400);
-  assert.equal(result[1].time, mondayAfterEpoch);
+  assert.equal(result[0].time, -3 * 86400 - 3 * 3600);
+  assert.equal(result[1].time, mondayAfterEpoch - 3 * 3600);
 });
 
 test('ignores invalid timestamps and tolerates missing volume', () => {
@@ -118,3 +118,10 @@ test('market execution uses the close of the last completed selected-timeframe c
   assert.equal(getExecutionCandle(raw, raw, 14, 1).close, 15);
 });
 
+
+
+test('aligns four-hour candles to UTC+3 broker session boundaries', () => {
+  const brokerMidnightUtc = Date.parse('2026-11-22T21:00:00Z') / 1000;
+  assert.equal(getTimeframeBucketStart(brokerMidnightUtc, 240), brokerMidnightUtc);
+  assert.equal(getTimeframeBucketStart(brokerMidnightUtc + 4 * 3600, 240), brokerMidnightUtc + 4 * 3600);
+});

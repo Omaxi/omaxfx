@@ -14,10 +14,10 @@ const aliases = {
 const cleanHeader = value => String(value ?? '')
   .replace(/^\uFEFF/, '').replace(/([a-z])([A-Z])/g, '$1 $2').trim().toLowerCase()
   .replace(/[<>()[\]{}]/g, ' ')
-  .replace(/[._\/-]+/g, ' ').replace(/\s+/g, ' ').trim();
+  .replace(/[._-]+/g, ' ').replace(/\//g, ' ').replace(/\s+/g, ' ').trim();
 
 function detectDelimiter(sampleText) {
-  const candidates = [',', ';', '\\t', '|'];
+  const candidates = [',', ';', '\t', '|'];
   const ranked = candidates.map(delimiter => {
     const rows = Papa.parse(sampleText, { delimiter, skipEmptyLines: 'greedy', preview: 12 }).data
       .filter(row => Array.isArray(row) && row.some(value => String(value ?? '').trim() !== ''));
@@ -146,7 +146,7 @@ function createRowNormalizer(fields, { headerless = false, decimalComma = false,
   if (!fields.length) throw new Error('The CSV has no readable columns.');
   const keys = makeKeys(fields);
   const candles = [];
-  let invalidRows = 0, previousTime = -Infinity, isChronological = true, timestampsAreUtc = true;
+  let invalidRows = 0, previousTime = -Infinity, isChronological = true;
   const addRows = rows => {
     for (const input of rows || []) {
       const row = Array.isArray(input)
@@ -154,7 +154,6 @@ function createRowNormalizer(fields, { headerless = false, decimalComma = false,
         : input;
       const parsedTimestamp = parseTimestamp(row, keys);
       const time = parsedTimestamp?.time;
-      if (parsedTimestamp && !parsedTimestamp.isUtc) timestampsAreUtc = false;
       const value = key => {
         const raw = keys[key].map(name => row?.[name]).find(v => v !== undefined && v !== null && String(v).trim() !== '');
         return normalizeNumber(raw, decimalComma);
@@ -169,20 +168,42 @@ function createRowNormalizer(fields, { headerless = false, decimalComma = false,
       }
       if (time < previousTime) isChronological = false;
       previousTime = time;
-      candles.push({ time, open, high, low, close, volume: Number.isFinite(volume) && volume >= 0 ? volume : 0 });
+      candles.push({ time, timestampIsUtc: !!parsedTimestamp.isUtc, open, high, low, close, volume: Number.isFinite(volume) && volume >= 0 ? volume : 0 });
     }
   };
   const finish = parserWarnings => {
     if (!candles.length) throw new Error(`No valid candles found (${invalidRows} rejected rows; delimiter ${JSON.stringify(delimiter)}; decimal-comma ${decimalComma}). Detected columns: ${fields.join(', ')}. Expected a timestamp (or Date + Time) and Open, High, Low, Close. Supported delimiters include comma, semicolon, tab and pipe.`);
-    if (!isChronological) candles.sort((a, b) => a.time - b.time);
+    const hasMixedTimestampZones = new Set(candles.map(candle => candle.timestampIsUtc)).size > 1;
+    const canonicalTime = candle => Number(candle.time) - (candle.timestampIsUtc ? 0 : 3 * 3600);
+    if (!isChronological || hasMixedTimestampZones) {
+      candles.sort((a, b) => canonicalTime(a) - canonicalTime(b));
+    }
     const unique = [];
     let duplicateRows = 0, lastTime = -Infinity;
     for (const candle of candles) {
-      if (candle.time <= lastTime) { duplicateRows++; continue; }
-      unique.push(candle); lastTime = candle.time;
+      const normalizedTime = canonicalTime(candle);
+      if (normalizedTime <= lastTime) { duplicateRows++; continue; }
+      unique.push(candle); lastTime = normalizedTime;
+    }
+    const gaps = [];
+    let gapCount = 0, missingMinuteCount = 0;
+    for (let index = 1; index < unique.length; index++) {
+      const previous = unique[index - 1], current = unique[index];
+      const seconds = canonicalTime(current) - canonicalTime(previous);
+      if (seconds <= 60) continue;
+      const missingMinutes = Math.max(0, Math.floor(seconds / 60) - 1);
+      if (!missingMinutes) continue;
+      gapCount++;
+      missingMinuteCount += missingMinutes;
+      if (gaps.length < 100) gaps.push({
+        from: canonicalTime(previous) + 60,
+        to: canonicalTime(current),
+        missingMinutes,
+      });
     }
     return {
-      candles: unique, invalidRows, duplicateRows, parserWarnings, timestampsAreUtc,
+      candles: unique, invalidRows, duplicateRows, parserWarnings, timestampsAreUtc: unique.every(candle => candle.timestampIsUtc),
+      gapCount, missingMinuteCount, gaps,
       fields: [...fields], delimiter, headerDetected: !headerless,
       detectedFormat: `${headerless ? 'Headerless OHLC' : 'Header-based'} · ${delimiter === '\t' ? 'Tab' : delimiter === ';' ? 'Semicolon' : delimiter === '|' ? 'Pipe' : 'Comma'} separated`,
     };

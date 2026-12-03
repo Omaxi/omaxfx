@@ -99,10 +99,10 @@ export function renderTradeScreenshot(trade, candles, timeframe = 1, uiTheme = '
   const left = 76, right = 108, top = 34, bottom = 58;
   const plotW = width - left - right, plotH = height - top - bottom;
   const entry = Number(trade.entryPrice), sl = trade.sl == null ? NaN : Number(trade.sl), tp = trade.tp == null ? NaN : Number(trade.tp);
-  const drawings = [
-    ...(Array.isArray(drawingSnapshot.drawings) ? drawingSnapshot.drawings : []),
-    ...Object.values(drawingSnapshot.chartDrawings || {}).flatMap(list => Array.isArray(list) ? list : []),
-  ];
+  // This renderer produces the main trade chart. Secondary panes have
+  // independent coordinate systems, so their drawings must not be overlaid
+  // onto the main chart screenshot.
+  const drawings = Array.isArray(drawingSnapshot.drawings) ? drawingSnapshot.drawings : [];
   const pencilStrokes = Array.isArray(drawingSnapshot.pencilStrokes) ? drawingSnapshot.pencilStrokes : [];
   const prices = data.flatMap(c => [Number(c.high), Number(c.low)]);
   [entry, Number(trade.exitPrice), sl, tp].forEach(v => { if (Number.isFinite(v)) prices.push(v); });
@@ -169,13 +169,30 @@ export function renderTradeScreenshot(trade, candles, timeframe = 1, uiTheme = '
     if (d.type === 'horizontal') { ctx.beginPath(); ctx.moveTo(left, pts[0].y); ctx.lineTo(width-right, pts[0].y); ctx.stroke(); }
     else if (d.type === 'vertical') { ctx.beginPath(); ctx.moveTo(pts[0].x, top); ctx.lineTo(pts[0].x, height-bottom); ctx.stroke(); }
     else if (d.type === 'trendline' && pts.length >= 2) { ctx.beginPath(); ctx.moveTo(pts[0].x, pts[0].y); ctx.lineTo(pts[1].x, pts[1].y); ctx.stroke(); }
+    else if (d.type === 'arrow' && pts.length >= 2) {
+      ctx.beginPath(); ctx.moveTo(pts[0].x, pts[0].y);
+      pts.slice(1).forEach(point => ctx.lineTo(point.x, point.y));
+      ctx.stroke();
+      const end = pts[pts.length - 1], before = pts[pts.length - 2];
+      const angle = Math.atan2(end.y - before.y, end.x - before.x);
+      const headLength = 13, headAngle = Math.PI / 7;
+      ctx.beginPath();
+      ctx.moveTo(end.x, end.y);
+      ctx.lineTo(end.x - headLength * Math.cos(angle - headAngle), end.y - headLength * Math.sin(angle - headAngle));
+      ctx.moveTo(end.x, end.y);
+      ctx.lineTo(end.x - headLength * Math.cos(angle + headAngle), end.y - headLength * Math.sin(angle + headAngle));
+      ctx.stroke();
+    }
     else if (d.type === 'rectangle' && pts.length >= 2) {
       const rx=Math.min(pts[0].x,pts[1].x), ry=Math.min(pts[0].y,pts[1].y), rw=Math.abs(pts[1].x-pts[0].x), rh=Math.abs(pts[1].y-pts[0].y);
       ctx.fillRect(rx,ry,rw,rh); if(d.showBorder===true)ctx.strokeRect(rx,ry,rw,rh);
     } else if (d.type === 'fibonacci' && pts.length >= 2) {
       const rx=Math.min(pts[0].x,pts[1].x), rw=Math.abs(pts[1].x-pts[0].x);
-      ctx.fillRect(rx,Math.min(pts[0].y,pts[1].y),rw,Math.abs(pts[1].y-pts[0].y));
-      if(d.showBorder===true)[0,.236,.382,.5,.618,.764,1].forEach(level=>{const yy=pts[0].y+(pts[1].y-pts[0].y)*level;ctx.beginPath();ctx.moveTo(rx,yy);ctx.lineTo(rx+rw,yy);ctx.stroke();});
+      const levels=(Array.isArray(d.levels)?d.levels:[0,0.5,1]).map(Number).filter(level=>Number.isFinite(level)&&level>=0&&level<=1).sort((a,b)=>a-b);
+      levels.forEach(level=>{
+        const yy=pts[0].y+(pts[1].y-pts[0].y)*level;
+        ctx.beginPath();ctx.moveTo(rx,yy);ctx.lineTo(rx+rw,yy);ctx.stroke();
+      });
     } else if (d.type === 'text') {
       ctx.fillStyle=color; ctx.font=(d.fontSize||14)+'px '+(d.fontFamily||'Arial'); ctx.textBaseline='bottom'; ctx.fillText(String(d.text||''),pts[0].x,pts[0].y);
     }

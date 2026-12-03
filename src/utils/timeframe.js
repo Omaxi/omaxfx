@@ -4,8 +4,8 @@ export const getTimeframeBucketStart = (time, timeframeMinutes) => {
   if (!Number.isFinite(minutes) || minutes <= 1) return Number(time);
   const interval = Math.round(minutes * 60);
   // Source timestamps are stored three hours behind the UTC+3 market clock.
-  // Align daily candles to the broker's UTC+3 market calendar; keep weekly candles UTC-aligned.
-  const marketOffset = minutes === 1440 ? 3 * 3600 : 0;
+  // Align intraday, daily and weekly buckets to the broker's UTC+3 market clock.
+  const marketOffset = 3 * 3600;
   const weekOffset = minutes === 10080 ? 4 * 86400 : 0;
   return Math.floor((Number(time) + marketOffset - weekOffset) / interval) * interval + weekOffset - marketOffset;
 };
@@ -23,8 +23,8 @@ export const aggregateData = (data, timeframeMinutes) => {
 
   for (const candle of data) {
     if (!candle || !Number.isFinite(candle.time)) continue;
-    // Daily boundaries follow the UTC+3 market calendar used by the CSV.
-    const marketOffset = minutes === 1440 ? 3 * 3600 : 0;
+    // All timeframe boundaries follow the broker's UTC+3 market calendar.
+    const marketOffset = 3 * 3600;
     const weekOffset = minutes === 10080 ? 4 * 86400 : 0;
     const bucketTime = Math.floor((candle.time + marketOffset - weekOffset) / interval) * interval + weekOffset - marketOffset;
     if (!current || current.time !== bucketTime) {

@@ -14,14 +14,14 @@ export default function TradeScreenshotCapture() {
   useEffect(() => {
     const inFlight = new Map();
 
-    const captureTrade = (trade, candles, timeframe, sessionId, drawingSnapshot) => {
+    const captureTrade = (trade, candles, timeframe, sessionId, drawingSnapshot, uiMode) => {
       const key = getTradeScreenshotKey(trade.id, sessionId);
       if (!key || inFlight.has(key)) return inFlight.get(key);
       const task = (async () => {
         const existing = await getTradeScreenshot(trade.id, sessionId);
         if (existing) return;
         const snapshot = trade.drawingSnapshot || drawingSnapshot;
-        const image = renderTradeScreenshot(trade, candles, timeframe, 'dark', snapshot);
+        const image = renderTradeScreenshot(trade, candles, timeframe, uiMode || 'dark', snapshot);
         if (image) await saveTradeScreenshot(trade.id, image, sessionId);
         else console.warn('[TradeScreenshotCapture] Historical chart unavailable for trade', trade.id);
       })().catch(error => {
@@ -63,7 +63,7 @@ export default function TradeScreenshotCapture() {
         chartDrawings: Object.fromEntries(Object.entries(state.chartDrawings || {}).map(([id, list]) => [id, (list || []).map(d => ({ ...d, points: (d.points || []).map(p => ({ ...p })) }))])),
         pencilStrokes: (state.pencilStrokes || []).map(stroke => ({ ...stroke, points: (stroke.points || []).map(p => ({ ...p })) })),
       };
-      newlyClosed.forEach(trade => captureTrade(trade, candles, timeframe, sessionId, drawingSnapshot));
+      newlyClosed.forEach(trade => captureTrade(trade, candles, timeframe, sessionId, drawingSnapshot, state.uiMode));
     });
 
     return unsubscribe;
