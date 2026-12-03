@@ -55,16 +55,19 @@ export const detectFairValueGaps = (candles, timeframe, thresholdPercent = 0) =>
 
     // LuxAlgo considers an FVG mitigated only after a candle CLOSES through
     // the far edge, not when a wick merely touches it.
+    // Aggregated candle timestamps identify the candle OPEN. Only expose
+    // formation/mitigation after that timeframe candle has fully completed.
+    const candleCloseTime = candle => Number(candle?.time) + Math.max(1, Number(timeframe) || 1) * 60 - 60;
     let mitigatedAt = null;
     for (let j = i + 1; j < candles.length; j++) {
       const close = Number(candles[j]?.close);
       if (!Number.isFinite(close)) continue;
       if (direction === 'bullish' && close < bottom) {
-        mitigatedAt = Number(candles[j].time);
+        mitigatedAt = candleCloseTime(candles[j]);
         break;
       }
       if (direction === 'bearish' && close > top) {
-        mitigatedAt = Number(candles[j].time);
+        mitigatedAt = candleCloseTime(candles[j]);
         break;
       }
     }
@@ -76,7 +79,7 @@ export const detectFairValueGaps = (candles, timeframe, thresholdPercent = 0) =>
       bottom,
       // Keep the confirmation time separate from the visual anchor. The gap is only
       // revealed after candle 3 completes, but its rectangle begins at candle 1.
-      startTime: Number(third.time),
+      startTime: candleCloseTime(third),
       anchorTime: Number(first.time),
       mitigatedAt,
       timeframe: Number(timeframe),
