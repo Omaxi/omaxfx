@@ -650,3 +650,34 @@ test('manual close rule breach liquidates other positions and cancels pending or
     assert.equal(state.tradeHistory[1].reason, 'DAILY_LOSS');
   } finally { restore(); }
 });
+
+
+test('risk checks include floating P&L on a pending order entry candle', () => {
+  const restore = configureStore({
+    gameStarted: true,
+    currentIndex: 0,
+    rawData: [
+      { time: 60, open: 100, high: 101, low: 99, close: 100 },
+      { time: 120, open: 100, high: 101, low: 98.5, close: 98.8 },
+      { time: 180, open: 98.8, high: 99.5, low: 98, close: 99 },
+    ],
+    rules: { maxRiskPerTrade: 1, maxDailyLoss: 0.1, maxDrawdown: 99, propFirmEnabled: true },
+    dailyLoss: { day: '1970-01-01', dayStartBalance: 10000 },
+    pendingOrders: [{
+      id: 'entry-bar-risk', type: 'buy', orderType: 'limit', entryPrice: 99,
+      sl: 90, tp: 110, size: 0.001, riskAmount: 100, symbol: 'EURUSD',
+    }],
+  });
+  try {
+    useStore.getState().stepForward();
+    const state = useStore.getState();
+    assert.equal(state.gameState.reason, 'daily_loss');
+    assert.equal(state.positions.length, 0);
+    assert.equal(state.pendingOrders.length, 0);
+    assert.equal(state.tradeHistory.length, 1);
+    assert.equal(state.tradeHistory[0].reason, 'DAILY_LOSS');
+    assert.equal(state.tradeHistory[0].exitPrice, 98.8);
+    assert.equal(state.tradeHistory[0].pnl, -20);
+    assert.equal(state.balance, 9980);
+  } finally { restore(); }
+});
