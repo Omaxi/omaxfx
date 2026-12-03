@@ -32,7 +32,7 @@ const DEFAULT_CONFIG = {
   fractals: { leftBars: 2, rightBars: 2, highColor: '#ef5350', lowColor: '#26a69a' },
   fvg: { showCurrent: true, showHigher: true, higherTimeframe: 15 },
   htfCandleViewer: { timeframe: 240 },
-  pdhPdl: { showHigh: true, showLow: true, showOpen: false, showClose: true },
+  pdhPdl: { timeframe: 1440, showHigh: true, showLow: true, showOpen: false, showClose: true },
 };
 
 function IndicatorSelect({ value, onChange, options }) {
@@ -300,6 +300,7 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
         ...saved,
         vwap: { ...DEFAULT_CONFIG.vwap, ...(saved.vwap || {}) },
         fractals: { ...DEFAULT_CONFIG.fractals, ...(saved.fractals || {}) },
+        pdhPdl: { ...DEFAULT_CONFIG.pdhPdl, ...(saved.pdhPdl || {}) },
       };
     } catch { return DEFAULT_CONFIG; }
   });
@@ -317,7 +318,8 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
   const sessionEndTimes = useStore(state => state.sessionEndTimes);
   const symbol = useStore(state => state.symbol);
   const allRawData = useStore(state => state.allRawData);
-  const dailyCandles = useMemo(() => aggregateData(allRawData || [], 1440), [allRawData]);
+  const pdhTimeframe = Number(config.pdhPdl?.timeframe) || 1440;
+  const pdhCandles = useMemo(() => aggregateData(allRawData || [], pdhTimeframe), [allRawData, pdhTimeframe]);
   const contractSpecs = useStore(state => state.contractSpecs);
   const previousDailyLinesRef = useRef([]);
 
@@ -330,9 +332,8 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
     } catch {}
   }, [active, config]);
 
-  // Previous Daily High/Low: calculate from source candles reached by replay,
-  // using the simulator's UTC+3 market-day buckets. The current (developing)
-  // day is excluded so these levels always belong to the prior completed day.
+  // Previous-period levels use the selected candle timeframe. The developing
+  // bucket is excluded; daily bars follow the simulator's UTC+3 market day.
   useEffect(() => {
     const priceSeries = priceSeriesRef?.current;
     if (!priceSeries) return undefined;
@@ -343,11 +344,13 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
     if (!active.pdhPdl || !rawData?.[currentIndex]) return undefined;
 
     const cursor = rawData[currentIndex];
-    const currentDayStart = Math.floor((Number(cursor.time) + 3 * 3600) / 86400) * 86400 - 3 * 3600;
+    const intervalSeconds = pdhTimeframe * 60;
+    const marketOffset = pdhTimeframe === 1440 ? 3 * 3600 : 0;
+    const currentBucketStart = Math.floor((Number(cursor.time) + marketOffset) / intervalSeconds) * intervalSeconds - marketOffset;
     let previousDay = null;
-    for (let i = dailyCandles.length - 1; i >= 0; i--) {
-      if (Number(dailyCandles[i].time) < currentDayStart) {
-        previousDay = dailyCandles[i];
+    for (let i = pdhCandles.length - 1; i >= 0; i--) {
+      if (Number(pdhCandles[i].time) < currentBucketStart) {
+        previousDay = pdhCandles[i];
         break;
       }
     }
@@ -379,7 +382,7 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
       });
       previousDailyLinesRef.current = [];
     };
-  }, [active.pdhPdl, config.pdhPdl, rawData, currentIndex, dailyCandles, priceSeriesRef, chartReady, symbol, contractSpecs]);
+  }, [active.pdhPdl, config.pdhPdl, pdhCandles, pdhTimeframe, rawData, currentIndex, priceSeriesRef, chartReady, symbol, contractSpecs]);
 
 
   // Session ranges always use the exact 1-minute source candles reached by
@@ -437,7 +440,7 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
       ? hours + 'h ' + String(minutes).padStart(2, '0') + 'm ' + String(seconds).padStart(2, '0') + 's'
       : minutes + 'm ' + String(seconds).padStart(2, '0') + 's';
     const precision = getPricePrecision(useStore.getState().symbol, useStore.getState().contractSpecs);
-    const label = htfViewerTimeframe === 5 ? '5M' : htfViewerTimeframe === 15 ? '15M' : htfViewerTimeframe === 60 ? '1H' : '4H';
+    const label = ({ 5: '5M', 15: '15M', 60: '1H', 240: '4H', 1440: '1D' })[htfViewerTimeframe] || '4H';
     onHtfDashboard?.({
       label,
       timeframe: label,
@@ -1201,7 +1204,11 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
                 <p className="mt-1 text-[9px] leading-4 text-gray-500">Labels are hidden by default. Session colors are saved automatically.</p>
               </div>}
               {selected.some(item => item.key === 'pdhPdl') && <div className="mb-2 rounded bg-[#1e222d] p-2">
-                <div className="mb-2 text-[10px] font-semibold text-white">Previous Daily Levels</div>
+                <div className="mb-2 text-[10px] font-semibold text-white">Previous Candle Levels</div>
+                <label className="mb-2 flex items-center justify-between gap-2 text-[10px] text-gray-300">
+                  Candle timeframe
+                  <IndicatorSelect value={pdhTimeframe} onChange={value => updateConfig('pdhPdl', 'timeframe', Number(value))} options={[{ value: 5, label: '5m' }, { value: 15, label: '15m' }, { value: 60, label: '1h' }, { value: 240, label: '4h' }, { value: 1440, label: 'Daily' }]}/>
+                </label>
                 {[
                   ['showHigh', 'P.D High', '#3b82f6'],
                   ['showLow', 'P.D Low', '#3b82f6'],
@@ -1211,13 +1218,13 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
                   <input type="checkbox" checked={config.pdhPdl?.[field] ?? DEFAULT_CONFIG.pdhPdl[field]} onChange={event => updateConfig('pdhPdl', field, event.target.checked)} className="accent-blue-500"/>
                   <span style={{ color }}>{label}</span>
                 </label>)}
-                <p className="mt-1 text-[9px] leading-4 text-gray-500">Levels are calculated from the previous completed UTC+3 market day.</p>
+                <p className="mt-1 text-[9px] leading-4 text-gray-500">Levels are calculated from the previous completed candle on the selected timeframe.</p>
               </div>}
               {selected.some(item => item.key === 'htfCandleViewer') && <div className="mb-2 rounded bg-[#1e222d] p-2">
                 <div className="mb-2 text-[10px] font-semibold text-white">HTF Candle Viewer</div>
                 <label className="flex items-center justify-between gap-2 text-[10px] text-gray-300">
                   Higher timeframe candle
-                  <IndicatorSelect value={config.htfCandleViewer.timeframe} onChange={value => updateConfig('htfCandleViewer', 'timeframe', Number(value))} options={[{ value: 5, label: '5m' }, { value: 15, label: '15m' }, { value: 60, label: '1h' }, { value: 240, label: '4h' }]}/>
+                  <IndicatorSelect value={config.htfCandleViewer.timeframe} onChange={value => updateConfig('htfCandleViewer', 'timeframe', Number(value))} options={[{ value: 5, label: '5m' }, { value: 15, label: '15m' }, { value: 60, label: '1h' }, { value: 240, label: '4h' }, { value: 1440, label: 'Daily' }]}/>
                 </label>
                 <p className="mt-2 text-[9px] leading-4 text-gray-500">The candle is built only from candles reached by the replay cursor. Its OHLC, body, and wicks update live with each replay step.</p>
               </div>}
