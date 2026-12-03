@@ -1982,22 +1982,48 @@ export default function Chart({ chartId = 'main' }) {
       if (seriesRef.current) {
         const axisWidth = chartRef.current?.priceScale('right').width() || 0;
         const paneWidth = Math.max(0, (chartContainerRef.current?.clientWidth || 0) - axisWidth);
-        const actionX = 8; // Keep trade action controls anchored to the left edge of the plot.
-        const pendPos = pendingOrders.flatMap(order => [
-          { id: order.id, level: 'entry', y: seriesRef.current.priceToCoordinate(order.entryPrice), x: actionX },
-          ...(order.sl == null ? [] : [{ id: order.id, level: 'sl', y: seriesRef.current.priceToCoordinate(Number(order.sl)), x: actionX }]),
-          ...(order.tp == null ? [] : [{ id: order.id, level: 'tp', y: seriesRef.current.priceToCoordinate(Number(order.tp)), x: actionX }]),
-        ]).filter(p => Number.isFinite(p.y));
-        const posBtn = positions.flatMap(position => [
-          { id: position.id, level: 'entry', y: seriesRef.current.priceToCoordinate(position.entryPrice), x: actionX },
-          ...(position.sl == null ? [] : [{ id: position.id, level: 'sl', y: seriesRef.current.priceToCoordinate(Number(position.sl)), x: actionX }]),
-          ...(position.tp == null ? [] : [{ id: position.id, level: 'tp', y: seriesRef.current.priceToCoordinate(Number(position.tp)), x: actionX }]),
-        ]).filter(p => Number.isFinite(p.y));
-        const draftLevels = draftPosition && draftPosition.entry != null ? [
-          { id: 'entry', y: seriesRef.current.priceToCoordinate(Number(draftPosition.entry)) },
-          ...(draftPosition.sl == null ? [] : [{ id: 'sl', y: seriesRef.current.priceToCoordinate(Number(draftPosition.sl)) }]),
-          ...(draftPosition.tp == null ? [] : [{ id: 'tp', y: seriesRef.current.priceToCoordinate(Number(draftPosition.tp)) }]),
-        ].filter(p => Number.isFinite(p.y)).map(p => ({ ...p, x: actionX })) : [];
+        const paneHeight = chartContainerRef.current?.clientHeight || 0;
+        const measureCanvas = document.createElement('canvas');
+        const measureCtx = measureCanvas.getContext('2d');
+        if (measureCtx) measureCtx.font = '500 10px Arial';
+
+        // Keep the circular minus controls beside the matching right-edge trade
+        // labels. Their X positions use the same text measurement and badge
+        // geometry as the canvas renderer above, so they stay aligned on resize.
+        const buildActionPositions = (tool, target, id) => {
+          if (!tool || !seriesRef.current) return [];
+          const entry = Number(target === 'draft' ? tool.entry : tool.entryPrice);
+          if (!Number.isFinite(entry)) return [];
+          const size = Math.max(0, Number(tool.size) || 0);
+          const formatSize = size.toLocaleString('en-US', { maximumFractionDigits: 3 });
+          const rrrValue = calcRRR(entry, tool.sl, tool.tp);
+          const rrrText = rrrValue == null ? 'RRR —' : `RRR 1:${Number(rrrValue).toFixed(1).replace(/\.0$/, '')}`;
+          const multiplier = Number(getPnlMultiplier(tool.symbol || symbol, contractSpecs)) || 1;
+          const long = tool.type === 'buy';
+          const pnlAt = price => (long ? Number(price) - entry : entry - Number(price)) * multiplier * size;
+          const levels = [
+            { level: 'entry', price: entry, text: `${formatSize}  |  ${rrrText} Stop`, side: true },
+            ...(tool.sl == null ? [] : [{ level: 'sl', price: Number(tool.sl), text: `${formatSize}  |  ${pnlAt(Number(tool.sl)) >= 0 ? '+' : '-'}${Math.abs(pnlAt(Number(tool.sl))).toFixed(2)} USD` }]),
+            ...(tool.tp == null ? [] : [{ level: 'tp', price: Number(tool.tp), text: `${formatSize}  |  ${pnlAt(Number(tool.tp)) >= 0 ? '+' : '-'}${Math.abs(pnlAt(Number(tool.tp))).toFixed(2)} USD` }]),
+          ];
+          return levels.map(level => {
+            const y = seriesRef.current.priceToCoordinate(level.price);
+            if (!Number.isFinite(y) || y < -2 || y > paneHeight + 2) return null;
+            const badgeWidth = Math.ceil(measureCtx ? measureCtx.measureText(level.text).width : level.text.length * 5.6) + 22;
+            const badgeX = Math.max(4, paneWidth - badgeWidth - 4);
+            const badgeY = Math.max(2, Math.min(paneHeight - 24, y - 11));
+            const sideLabelWidth = level.side ? 46 : 0;
+            const gap = 4;
+            const x = Math.max(2, badgeX - sideLabelWidth - gap - TRADE_ACTION_SIZE - (level.side ? 0 : 2));
+            return { id, level: level.level, y: badgeY + 11, x };
+          }).filter(Boolean);
+        };
+
+        const pendPos = pendingOrders.flatMap(order => buildActionPositions(order, 'pending', order.id));
+        const posBtn = positions.flatMap(position => buildActionPositions(position, 'position', position.id));
+        const draftLevels = draftPosition && draftPosition.entry != null
+          ? buildActionPositions(draftPosition, 'draft', 'draft')
+          : [];
         setPendingBtnPos(prev => {
           if (prev.length !== pendPos.length) return pendPos;
           for (let i = 0; i < prev.length; i++) {
