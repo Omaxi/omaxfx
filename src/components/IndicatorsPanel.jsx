@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom';
 import { LineSeries, createSeriesMarkers } from 'lightweight-charts';
 import { ChevronDown, Settings2, X } from 'lucide-react';
 import { useStore } from '../store';
-import { aggregateData } from '../utils/timeframe';
+import { aggregateData, getTimeframeBucketStart } from '../utils/timeframe';
 import { detectFairValueGaps, formatFvgTimeframe, latestFairValueGapPair } from '../utils/fvg';
 import { getPricePrecision, getPriceTickSize } from '../utils/instrument';
 import { getMarketSession, toMarketDate } from '../utils/marketClock';
@@ -19,7 +19,7 @@ const INDICATORS = [
   { key: 'sessions', label: 'Sessions', color: '#64748b', pane: 'price' },
   { key: 'fvg', label: 'Fair Value Gaps', color: '#38bdf8', pane: 'price' },
   { key: 'htfCandleViewer', label: 'HTF Candle Viewer', color: '#22c55e', pane: 'price' },
-  { key: 'pdhPdl', label: 'Previous Daily High/Low', color: '#3b82f6', pane: 'price' },
+  { key: 'pdhPdl', label: 'Previous Candle High/Low', color: '#3b82f6', pane: 'price' },
 ];
 
 const DEFAULT_CONFIG = {
@@ -359,10 +359,10 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
     const precision = getPricePrecision(symbol, contractSpecs);
     const pdConfig = config.pdhPdl || DEFAULT_CONFIG.pdhPdl;
     const levels = [
-      ...(pdConfig.showHigh ? [{ price: Number(previousDay.high), title: 'P.D High', color: '#3b82f6' }] : []),
-      ...(pdConfig.showLow ? [{ price: Number(previousDay.low), title: 'P.D Low', color: '#3b82f6' }] : []),
-      ...(pdConfig.showOpen ? [{ price: Number(previousDay.open), title: 'P.D Open', color: '#d946ef' }] : []),
-      ...(pdConfig.showClose ? [{ price: Number(previousDay.close), title: 'P.D Close', color: '#f59e0b' }] : []),
+      ...(pdConfig.showHigh ? [{ price: Number(previousDay.high), title: 'Previous Candle High', color: '#3b82f6' }] : []),
+      ...(pdConfig.showLow ? [{ price: Number(previousDay.low), title: 'Previous Candle Low', color: '#3b82f6' }] : []),
+      ...(pdConfig.showOpen ? [{ price: Number(previousDay.open), title: 'Previous Candle Open', color: '#d946ef' }] : []),
+      ...(pdConfig.showClose ? [{ price: Number(previousDay.close), title: 'Previous Candle Close', color: '#f59e0b' }] : []),
     ];
     previousDailyLinesRef.current = levels.filter(level => Number.isFinite(level.price)).map(level =>
       priceSeries.createPriceLine({
@@ -405,7 +405,7 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
   const htfViewerCandle = useMemo(() => {
     const current = rawData?.[currentIndex];
     if (!current) return null;
-    const bucket = Math.floor(Number(current.time) / (htfViewerTimeframe * 60)) * htfViewerTimeframe * 60;
+    const bucket = getTimeframeBucketStart(Number(current.time), htfViewerTimeframe);
     let first = currentIndex;
     while (first > 0 && Number(rawData[first - 1].time) >= bucket) first--;
     const candles = aggregateData(rawData.slice(first, currentIndex + 1), htfViewerTimeframe);
@@ -414,7 +414,7 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
   const htfLevelOrigins = useMemo(() => {
     const current = rawData?.[currentIndex];
     if (!current) return null;
-    const bucketStart = Math.floor(Number(current.time) / (htfViewerTimeframe * 60)) * htfViewerTimeframe * 60;
+    const bucketStart = getTimeframeBucketStart(Number(current.time), htfViewerTimeframe);
     let firstIndex = currentIndex;
     while (firstIndex > 0 && Number(rawData[firstIndex - 1].time) >= bucketStart) firstIndex--;
     let highIndex = firstIndex;
