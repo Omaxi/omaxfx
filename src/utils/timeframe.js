@@ -23,10 +23,7 @@ export const aggregateData = (data, timeframeMinutes) => {
 
   for (const candle of data) {
     if (!candle || !Number.isFinite(candle.time)) continue;
-    // Daily boundaries follow the UTC+3 market calendar used by the CSV.
-    const marketOffset = minutes === 1440 ? 3 * 3600 : 0;
-    const weekOffset = minutes === 10080 ? 4 * 86400 : 0;
-    const bucketTime = Math.floor((candle.time + marketOffset - weekOffset) / interval) * interval + weekOffset - marketOffset;
+    const bucketTime = getTimeframeBucketStart(candle.time, minutes);
     if (!current || current.time !== bucketTime) {
       if (current) aggregated.push(current);
       current = {
