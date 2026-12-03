@@ -3749,3 +3749,34 @@ html[data-ui-theme="pure-black"] body .jump-session-menu .jump-session-row:focus
 html[data-ui-theme="pure-black"] body .jump-session-menu .jump-session-row:hover .jump-session-label {
   color: #93c5fd !important;
 }
+
+
+/* Header navigation hover: keep labels readable instead of inheriting black text. */
+.app-header .header-primary-controls .header-utility-action:hover,
+.app-header .header-primary-controls .header-utility-action:focus-visible,
+.app-header .header-primary-controls .header-timeframe-trigger:hover,
+.app-header .header-primary-controls .header-timeframe-trigger:focus-visible,
+.app-header .header-primary-controls .header-chart-type:hover,
+.app-header .header-primary-controls .header-chart-type:focus-visible {
+  color: #e5e7eb !important;
+  -webkit-text-fill-color: #e5e7eb !important;
+  background-color: #202633 !important;
+  outline: none !important;
+}
+html[data-ui-theme="pure-black"] .app-header .header-primary-controls .header-utility-action:hover,
+html[data-ui-theme="pure-black"] .app-header .header-primary-controls .header-utility-action:focus-visible,
+html[data-ui-theme="pure-black"] .app-header .header-primary-controls .header-timeframe-trigger:hover,
+html[data-ui-theme="pure-black"] .app-header .header-primary-controls .header-timeframe-trigger:focus-visible,
+html[data-ui-theme="pure-black"] .app-header .header-primary-controls .header-chart-type:hover,
+html[data-ui-theme="pure-black"] .app-header .header-primary-controls .header-chart-type:focus-visible {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  background-color: #171717 !important;
+}
+.app-header .header-primary-controls .header-utility-action:hover *,
+.app-header .header-primary-controls .header-utility-action:focus-visible *,
+.app-header .header-primary-controls .header-timeframe-trigger:hover *,
+.app-header .header-primary-controls .header-chart-type:hover * {
+  color: inherit !important;
+  -webkit-text-fill-color: inherit !important;
+}
