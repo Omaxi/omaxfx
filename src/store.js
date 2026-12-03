@@ -952,6 +952,7 @@ export const useStore = create((set, get) => ({
     const newTradeNotifications = [...(state.tradeNotifications || [])];
     let gameOverReason = null, gameOverMessage = '';
     let lastEquity = state.balance;
+    let lastFilledPositionIds = new Set();
 
     for (let i = firstProcessedIndex; i <= lastProcessedIndex; i++) {
       const candle = state.rawData[i];
@@ -1098,6 +1099,7 @@ export const useStore = create((set, get) => ({
       const stillPending = [];
       let pendingFilledThisCandle = false;
       const filledPositionIds = new Set();
+      lastFilledPositionIds = filledPositionIds;
       for (const order of newPendingOrders) {
         if (gameOverReason) { stillPending.push(order); continue; }
         const fillPrice = getPendingOrderFillPrice(order, candle);
@@ -1226,7 +1228,7 @@ export const useStore = create((set, get) => ({
         const closePrice = Number(markCandle?.close);
         for (const position of newPositions) {
           const isBuy = position.type === 'buy';
-          const exitPrice = filledPositionIds.has(position.id)
+          const exitPrice = lastFilledPositionIds.has(position.id)
             ? closePrice
             : (isBuy ? Number(markCandle.low) : Number(markCandle.high));
           const remainingPnl = (isBuy ? exitPrice - position.entryPrice : position.entryPrice - exitPrice) *
