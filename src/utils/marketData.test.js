@@ -44,9 +44,9 @@ test('detects tab-separated CSV using an actual tab delimiter', () => {
     'Timestamp\tOpen\tHigh\tLow\tClose',
     '2024-01-01T00:00:00Z\t1.0\t1.2\t0.9\t1.1',
     '2024-01-01T00:01:00Z\t1.1\t1.3\t1.0\t1.2',
-  ].join('\\n');
+  ].join('\n');
   const parsed = parseMarketCsvText(csv);
-  assert.equal(parsed.delimiter, '\\t');
+  assert.equal(parsed.delimiter, '\t');
   assert.equal(parsed.candles.length, 2);
   assert.match(parsed.detectedFormat, /Tab separated/);
 });
@@ -56,7 +56,7 @@ test('normalizes mixed UTC and broker-local timestamps per row before ordering a
     'Timestamp,Open,High,Low,Close',
     '2024-01-01T00:00:00Z,1.0,1.2,0.9,1.1',
     '2024-01-01 03:01:00,1.1,1.3,1.0,1.2',
-  ].join('\\n');
+  ].join('\n');
   const parsed = parseMarketCsvText(csv);
   assert.equal(parsed.mixedTimestampZones, true);
   assert.equal(parsed.candles[0].timestampIsUtc, true);
@@ -71,7 +71,7 @@ test('reports missing one-minute intervals between market candles', () => {
     'Timestamp,Open,High,Low,Close',
     '2024-01-01 00:00:00,1.0,1.2,0.9,1.1',
     '2024-01-01 00:03:00,1.1,1.3,1.0,1.2',
-  ].join('\\n');
+  ].join('\n');
   const parsed = parseMarketCsvText(csv);
   assert.equal(parsed.missingMinutes, 2);
   assert.equal(parsed.missingIntervals.length, 1);
