@@ -847,7 +847,7 @@ export const useStore = create((set, get) => ({
           ...openPosition, size: openPosition.initialSize ?? openPosition.size,
           remainingSizeAtExit: openPosition.size, realizedPartialPnl: partialPnl,
           exitPrice: openExit, pnl: partialPnl + openPnl, reason: closeReason,
-          closeTime: currentCandle.time, drawingSnapshot: cloneTradeDrawingSnapshot(state, position.chartId || 'main'),
+          closeTime: currentCandle.time, drawingSnapshot: cloneTradeDrawingSnapshot(state, openPosition.chartId || 'main'),
         });
       }
     }
