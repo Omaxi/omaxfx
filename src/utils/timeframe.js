@@ -1,16 +1,16 @@
-// Return the UTC-aligned start timestamp for a selected timeframe bucket.
+// Return the start timestamp for a timeframe bucket aligned to the broker's UTC+3 market clock.
 export const getTimeframeBucketStart = (time, timeframeMinutes) => {
   const minutes = Number(timeframeMinutes);
   if (!Number.isFinite(minutes) || minutes <= 1) return Number(time);
   const interval = Math.round(minutes * 60);
-  // Source timestamps are stored three hours behind the UTC+3 market clock.
-  // Align daily candles to the broker's UTC+3 market calendar; keep weekly candles UTC-aligned.
-  const marketOffset = minutes === 1440 ? 3 * 3600 : 0;
+  // Source timestamps are UTC instants; broker sessions, 4H, daily and weekly
+  // bars are anchored to UTC+3 midnight. Weekly bars begin Monday 00:00 UTC+3.
+  const marketOffset = [240, 1440, 10080].includes(minutes) ? 3 * 3600 : 0;
   const weekOffset = minutes === 10080 ? 4 * 86400 : 0;
   return Math.floor((Number(time) + marketOffset - weekOffset) / interval) * interval + weekOffset - marketOffset;
 };
 
-// Aggregate sorted OHLC candles into UTC-aligned timeframe buckets.
+// Aggregate sorted OHLC candles into broker-aligned timeframe buckets.
 export const aggregateData = (data, timeframeMinutes) => {
   if (!Array.isArray(data) || data.length === 0) return [];
   const minutes = Number(timeframeMinutes);
