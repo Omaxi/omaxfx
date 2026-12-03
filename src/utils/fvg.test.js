@@ -120,3 +120,20 @@ test('does not resurrect an older active FVG when a newer FVG is mitigated', () 
     ['latest-dead', true],
   ]);
 });
+
+
+test('does not mark a higher-timeframe FVG mitigated until the mitigation candle closes', () => {
+  const zone = {
+    id: '15m-bull',
+    direction: 'bullish',
+    top: 1.2,
+    bottom: 1.1,
+    startTime: 0,
+    mitigatedAt: 60,
+    timeframe: 15,
+  };
+  assert.deepEqual(latestFairValueGapPair([zone], 959).map(item => item.isIFVG), [false]);
+  assert.deepEqual(latestFairValueGapPair([zone], 960).map(item => item.isIFVG), [true]);
+  assert.equal(latestFairValueGap([zone], 959).id, zone.id);
+  assert.equal(latestFairValueGap([zone], 960), null);
+});
