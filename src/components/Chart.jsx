@@ -2015,7 +2015,7 @@ export default function Chart({ chartId = 'main' }) {
             const sideLabelWidth = level.side ? 46 : 0;
             const gap = 4;
             const x = Math.max(2, badgeX - sideLabelWidth - gap - TRADE_ACTION_SIZE - (level.side ? 0 : 2));
-            return { id, level: level.level, y: badgeY + 11, x };
+            return { id: target === 'draft' ? level.level : id, level: level.level, y: badgeY + 11, x };
           }).filter(Boolean);
         };
 
