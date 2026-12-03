@@ -3642,3 +3642,70 @@ html[data-ui-theme="pure-black"] body .indicator-select-menu .indicator-select-o
 html[data-ui-theme="pure-black"] body .indicator-select-menu .indicator-select-option:focus-visible {
   background: #171717 !important;
 }
+
+
+/* Theme switcher uses the same compact menu treatment as timeframe/replay speed. */
+.theme-switcher-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 30px;
+  padding: 3px 4px;
+  border: 0 !important;
+  border-radius: 0 !important;
+  outline: 0;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: inherit;
+  font-size: 11px;
+  font-weight: 600;
+}
+.theme-switcher-trigger:hover,
+.theme-switcher-trigger:focus-visible {
+  color: #f3f4f6;
+  background: transparent !important;
+}
+html[data-ui-theme="light"] body .theme-switcher-trigger:hover,
+html[data-ui-theme="light"] body .theme-switcher-trigger:focus-visible {
+  color: #334155 !important;
+}
+html[data-ui-theme="pure-black"] body .theme-switcher-menu,
+html[data-ui-theme="pure-black"] body .theme-switcher-menu .timeframe-menu-heading,
+html[data-ui-theme="pure-black"] body .theme-switcher-menu .timeframe-menu-option {
+  background-color: #000000 !important;
+  color: #e5e7eb !important;
+  border-color: #242424 !important;
+}
+html[data-ui-theme="pure-black"] body .theme-switcher-menu .timeframe-menu-option:hover,
+html[data-ui-theme="pure-black"] body .theme-switcher-menu .timeframe-menu-option:focus-visible {
+  background-color: #171717 !important;
+}
+html[data-ui-theme="pure-black"] body .theme-switcher-menu .timeframe-menu-option.is-selected,
+html[data-ui-theme="pure-black"] body .theme-switcher-menu .timeframe-menu-option.is-selected:hover {
+  background-color: rgb(37 99 235 / 24%) !important;
+  color: #bfdbfe !important;
+}
+html[data-ui-theme="dark"] body .theme-switcher-menu .timeframe-menu-option.is-selected,
+html[data-ui-theme="dark"] body .theme-switcher-menu .timeframe-menu-option.is-selected:hover {
+  background-color: rgb(37 99 235 / 24%) !important;
+  color: #bfdbfe !important;
+}
+
+/* The indicator timeframe popover heading inherited the browser's light
+   default border color. Explicitly theme its divider so no white hairline
+   appears against the black popup. */
+html[data-ui-theme="pure-black"] body .indicator-select-heading {
+  border: 0 !important;
+  border-bottom: 1px solid #242424 !important;
+  box-shadow: none !important;
+}
+html[data-ui-theme="dark"] body .indicator-select-heading {
+  border: 0 !important;
+  border-bottom: 1px solid #2a2e39 !important;
+  box-shadow: none !important;
+}
+html[data-ui-theme="light"] body .indicator-select-heading {
+  border: 0 !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+  box-shadow: none !important;
+}
