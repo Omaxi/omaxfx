@@ -22,14 +22,14 @@ import { fetchDataCatalog, loadBundledCsvFiles } from './utils/dataCatalog';
 import { getPnlMultiplier } from './utils/instrument';
 import { Info, Sparkles, AlertTriangle, LogOut, Square, Columns2, CheckCircle2, TrendingUp, X, Settings, Plus, ChevronDown, CandlestickChart, ChartLine, Check, Sun, Moon, Bookmark } from 'lucide-react';
 
-function normalizeSavedDarkCandlePalette(theme) {
+function restoreLegacyDarkCandlePalette(theme) {
   if (!theme || typeof theme !== 'object') return theme;
   return {
     ...theme,
-    upBody: theme.upBody === '#089981' ? '#53B483' : theme.upBody,
-    upWick: theme.upWick === '#089981' ? '#53B483' : theme.upWick,
-    downBody: theme.downBody === '#f23645' ? '#CD3636' : theme.downBody,
-    downWick: theme.downWick === '#f23645' ? '#CD3636' : theme.downWick,
+    upBody: theme.upBody === '#53B483' ? '#089981' : theme.upBody,
+    upWick: theme.upWick === '#53B483' ? '#089981' : theme.upWick,
+    downBody: theme.downBody === '#CD3636' ? '#f23645' : theme.downBody,
+    downWick: theme.downWick === '#CD3636' ? '#f23645' : theme.downWick,
   };
 }
 
@@ -88,34 +88,24 @@ function App() {
     return () => { window.removeEventListener('tradepast:placement-toast', showToast); window.clearTimeout(showToast.timer); };
   }, []);
   const darkChartBackgroundRef = useRef(null);
-  const toggleUiMode = () => {
+  const applyUiMode = (nextMode) => {
+    if (!['pure-black', 'dark', 'light'].includes(nextMode) || nextMode === uiMode) return;
     const currentTheme = useStore.getState().theme || {};
-    if (uiMode === 'dark') {
-      darkChartBackgroundRef.current = currentTheme.background || '#171a27';
-      try {
-        localStorage.setItem('tradepast-dark-chart-background', darkChartBackgroundRef.current);
-        localStorage.setItem('tradepast-dark-chart-theme', JSON.stringify(currentTheme));
-      } catch {}
-      // A light-chart palette with clear bullish/bearish separation and
-      // readable risk/reward fills. The complete dark palette is restored below.
-      setTheme({
-        background: '#f8fafc',
-        upBody: '#16a34a', upWick: '#16a34a',
-        downBody: '#ef4444', downWick: '#ef4444',
-      });
-      setUiMode('light');
-    } else {
-      let previousTheme = null;
-      try { previousTheme = JSON.parse(localStorage.getItem('tradepast-dark-chart-theme') || 'null'); } catch {}
-      if (previousTheme && typeof previousTheme === 'object') {
-        setTheme(normalizeSavedDarkCandlePalette(previousTheme));
+    try { localStorage.setItem(`tradepast-chart-palette-${uiMode}`, JSON.stringify(currentTheme)); } catch {}
+
+    let nextTheme = null;
+    try { nextTheme = JSON.parse(localStorage.getItem(`tradepast-chart-palette-${nextMode}`) || 'null'); } catch {}
+    if (!nextTheme || typeof nextTheme !== 'object') {
+      if (nextMode === 'pure-black') {
+        nextTheme = { background: '#000000', upBody: '#53B483', downBody: '#CD3636', upWick: '#53B483', downWick: '#CD3636' };
+      } else if (nextMode === 'dark') {
+        nextTheme = { background: '#000000', upBody: '#089981', downBody: '#f23645', upWick: '#089981', downWick: '#f23645' };
       } else {
-        let previousBackground = darkChartBackgroundRef.current;
-        try { previousBackground = localStorage.getItem('tradepast-dark-chart-background') || previousBackground; } catch {}
-        setTheme({ background: previousBackground || '#171a27' });
+        nextTheme = { background: '#f8fafc', upBody: '#16a34a', downBody: '#ef4444', upWick: '#16a34a', downWick: '#ef4444' };
       }
-      setUiMode('dark');
     }
+    setTheme(nextMode === 'dark' ? restoreLegacyDarkCandlePalette(nextTheme) : nextTheme);
+    setUiMode(nextMode);
   };
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [savedSessionsOpen, setSavedSessionsOpen] = useState(false);
@@ -156,7 +146,7 @@ function App() {
   useEffect(() => {
     try {
       const savedMode = localStorage.getItem('tradepast-ui-mode');
-      if (savedMode === 'light' || savedMode === 'dark') setUiMode(savedMode);
+      if (savedMode === 'light' || savedMode === 'dark' || savedMode === 'pure-black') setUiMode(savedMode);
       const savedDarkBackground = localStorage.getItem('tradepast-dark-chart-background');
       if (savedDarkBackground) darkChartBackgroundRef.current = savedDarkBackground;
     } catch {}
@@ -164,7 +154,7 @@ function App() {
 
   useEffect(() => {
     document.documentElement.dataset.uiTheme = uiMode;
-    document.documentElement.style.colorScheme = uiMode;
+    document.documentElement.style.colorScheme = uiMode === 'light' ? 'light' : 'dark';
     try { localStorage.setItem('tradepast-ui-mode', uiMode); } catch {}
   }, [uiMode]);
 
@@ -173,7 +163,7 @@ function App() {
     try {
       const saved = JSON.parse(localStorage.getItem(key) || '{}');
       useStore.setState(state => ({
-        ...(saved.theme && typeof saved.theme === 'object' ? { theme: { ...state.theme, ...normalizeSavedDarkCandlePalette(saved.theme) } } : {}),
+        ...(saved.theme && typeof saved.theme === 'object' ? { theme: { ...state.theme, ...(localStorage.getItem('tradepast-ui-mode') === 'dark' ? restoreLegacyDarkCandlePalette(saved.theme) : saved.theme) } } : {}),
         ...(saved.chartOptions && typeof saved.chartOptions === 'object' ? { chartOptions: { ...state.chartOptions, ...saved.chartOptions } } : {}),
         ...(saved.drawingStyles && typeof saved.drawingStyles === 'object' ? {
           drawingStyles: Object.fromEntries(Object.entries({ ...state.drawingStyles, ...saved.drawingStyles }).map(([name, style]) => [name, { ...(state.drawingStyles[name] || {}), ...style }]))
@@ -441,9 +431,17 @@ function App() {
               ${fmtMoney(unrealisedPnl)}
             </span>
           </div>
-          <button type="button" onClick={toggleUiMode} className="app-header-action ui-mode-toggle h-7 w-7 flex items-center justify-center rounded" title={uiMode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'} aria-label={uiMode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}>
-            {uiMode === 'dark' ? <Sun size={15}/> : <Moon size={15}/>}
-          </button>
+          <select
+            aria-label="Color theme"
+            title="Choose color theme"
+            value={uiMode}
+            onChange={event => applyUiMode(event.target.value)}
+            className="ui-theme-select"
+          >
+            <option value="pure-black">Pure black</option>
+            <option value="dark">Dark</option>
+            <option value="light">Light</option>
+          </select>
           <button type="button" onClick={() => useStore.getState().openPeriodModal()} className="header-utility-action px-2.5 py-1.5 rounded border border-transparent bg-transparent text-[10px] font-semibold text-current hover:bg-transparent flex items-center gap-1.5" title="New backtest" aria-label="Start a new backtest"><Plus size={12} strokeWidth={2.2}/>New Backtest</button>
           <SoundToggle />
           <button onClick={toggleFireworks}
