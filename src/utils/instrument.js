@@ -43,8 +43,13 @@ export const getDefaultMarketStopDistance = (symbol, tickSize, precision = getPr
 
 export const getPnlMultiplier = (symbol, specs = {}) => {
   const spec = specs?.[symbol];
+  const quoteCurrency = String(spec?.quoteCurrency || 'USD').trim().toUpperCase();
+  const accountCurrency = String(spec?.accountCurrency || 'USD').trim().toUpperCase();
+  if (quoteCurrency === accountCurrency) return getContractSize(symbol, specs);
   const conversion = Number(spec?.quoteToAccountRate);
-  return getContractSize(symbol, specs) * (Number.isFinite(conversion) && conversion > 0 ? conversion : 1);
+  // Never silently treat a foreign quote currency as equal to the account currency.
+  if (!Number.isFinite(conversion) || conversion <= 0) return NaN;
+  return getContractSize(symbol, specs) * conversion;
 };
 
 export const calculateUnrealizedPnlAtPrice = (positions, markPrice, fallbackSymbol, specs = {}) =>
