@@ -582,3 +582,92 @@ test('saved backtest restore reinstates replay cursor, market data, trades and c
     assert.equal(state.gameStarted, true);
   } finally { restore(); }
 });
+
+test('blocks symbol switching while positions or pending orders are active', () => {
+  const restore = configureStore({
+    allRawDataBySymbol: {
+      EURUSD: [{ time: 60, open: 1, high: 1.1, low: 0.9, close: 1 }],
+      GBPUSD: [{ time: 60, open: 1.2, high: 1.3, low: 1.1, close: 1.2 }],
+    },
+    positions: [{ id: 'open-eur', type: 'buy', entryPrice: 1, sl: 0.9, tp: 1.2, size: 0.01, symbol: 'EURUSD' }],
+  });
+  try {
+    useStore.getState().setSymbol('GBPUSD');
+    const state = useStore.getState();
+    assert.equal(state.symbol, 'EURUSD');
+    assert.equal(state.positions[0].symbol, 'EURUSD');
+    assert.match(state.symbolWarning.message, /Close all open positions/);
+  } finally { restore(); }
+});
+
+test('period end closes remaining positions at the final close and cancels pending orders', () => {
+  const restore = configureStore({
+    gameStarted: true,
+    rawData: [
+      { time: 60, open: 100, high: 101, low: 99, close: 100 },
+      { time: 120, open: 100, high: 102, low: 99, close: 101 },
+    ],
+    positions: [{
+      id: 'end-position', type: 'buy', entryPrice: 100, sl: 95, tp: 110,
+      size: 0.001, symbol: 'EURUSD',
+    }],
+    pendingOrders: [{
+      id: 'end-pending', type: 'buy', orderType: 'limit', entryPrice: 90,
+      sl: 89, tp: 95, size: 0.001, riskAmount: 100, symbol: 'EURUSD',
+    }],
+  });
+  try {
+    useStore.getState().stepForward();
+    const state = useStore.getState();
+    assert.equal(state.gameState.reason, 'period_end');
+    assert.equal(state.positions.length, 0);
+    assert.equal(state.pendingOrders.length, 0);
+    assert.equal(state.tradeHistory.length, 1);
+    assert.equal(state.tradeHistory[0].reason, 'PERIOD_END');
+    assert.equal(state.tradeHistory[0].exitPrice, 101);
+    assert.equal(state.balance, 10100);
+  } finally { restore(); }
+});
+
+test('manual close that breaches drawdown liquidates every other position and pending order', () => {
+  const restore = configureStore({
+    rawData: [{ time: 60, open: 99, high: 100, low: 98, close: 99 }],
+    rules: { maxRiskPerTrade: 1, maxDailyLoss: 5, maxDrawdown: 1, propFirmEnabled: true },
+    positions: [
+      { id: 'manual-close', type: 'buy', entryPrice: 100, sl: 95, tp: 110, size: 0.001, symbol: 'EURUSD' },
+      { id: 'remaining-loss', type: 'buy', entryPrice: 100.5, sl: 95, tp: 110, size: 0.001, symbol: 'EURUSD' },
+    ],
+    pendingOrders: [{ id: 'must-cancel', type: 'buy', orderType: 'limit', entryPrice: 98, sl: 95, tp: 102, size: 0.001, symbol: 'EURUSD' }],
+  });
+  try {
+    useStore.getState().closePosition('manual-close');
+    const state = useStore.getState();
+    assert.equal(state.gameState.reason, 'drawdown');
+    assert.equal(state.positions.length, 0);
+    assert.equal(state.pendingOrders.length, 0);
+    assert.equal(state.tradeHistory.length, 2);
+    assert.ok(state.tradeHistory.some(trade => trade.reason === 'MANUAL'));
+    assert.ok(state.tradeHistory.some(trade => trade.reason === 'DRAWDOWN'));
+    assert.equal(state.balance, 9750);
+  } finally { restore(); }
+});
+
+test('newly filled pending positions are marked at the candle close for equity checks', () => {
+  const restore = configureStore({
+    gameStarted: true,
+    rawData: [
+      { time: 60, open: 100, high: 101, low: 99, close: 100 },
+      { time: 120, open: 100, high: 101, low: 98, close: 100 },
+      { time: 180, open: 100, high: 101, low: 99, close: 100 },
+    ],
+    pendingOrders: [{
+      id: 'close-mark', type: 'buy', orderType: 'limit', entryPrice: 99,
+      sl: 90, tp: 110, size: 0.001, riskAmount: 90, symbol: 'EURUSD',
+    }],
+  });
+  try {
+    useStore.getState().stepForward();
+    assert.equal(useStore.getState().positions.length, 1);
+    assert.equal(useStore.getState().peakBalance, 10100);
+  } finally { restore(); }
+});
