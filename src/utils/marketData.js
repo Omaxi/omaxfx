@@ -146,7 +146,7 @@ function createRowNormalizer(fields, { headerless = false, decimalComma = false,
   if (!fields.length) throw new Error('The CSV has no readable columns.');
   const keys = makeKeys(fields);
   const candles = [];
-  let invalidRows = 0, previousTime = -Infinity, isChronological = true, timestampsAreUtc = true;
+  let invalidRows = 0, previousTime = -Infinity, isChronological = true;
   const addRows = rows => {
     for (const input of rows || []) {
       const row = Array.isArray(input)
@@ -154,7 +154,6 @@ function createRowNormalizer(fields, { headerless = false, decimalComma = false,
         : input;
       const parsedTimestamp = parseTimestamp(row, keys);
       const time = parsedTimestamp?.time;
-      if (parsedTimestamp && !parsedTimestamp.isUtc) timestampsAreUtc = false;
       const value = key => {
         const raw = keys[key].map(name => row?.[name]).find(v => v !== undefined && v !== null && String(v).trim() !== '');
         return normalizeNumber(raw, decimalComma);
