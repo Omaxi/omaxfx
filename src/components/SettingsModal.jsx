@@ -32,8 +32,14 @@ export default function SettingsModal({ open, onClose }) {
   if (!open) return null;
 
   const reset = () => {
-    setTheme({ background: '#000000', upBody: '#089981', downBody: '#f23645', upWick: '#089981', downWick: '#f23645' });
-    setChartOptions({ gridVisible: true, lastPriceLineVisible: true, crosshairVerticalVisible: false, crosshairHorizontalVisible: false });
+    if (uiMode === 'pure-black') {
+      setTheme({ background: '#000000', upBody: '#53B483', downBody: '#CD3636', upWick: '#53B483', downWick: '#CD3636' });
+    } else if (uiMode === 'light') {
+      setTheme({ background: '#f8fafc', upBody: '#16a34a', downBody: '#ef4444', upWick: '#16a34a', downWick: '#ef4444' });
+    } else {
+      setTheme({ background: '#000000', upBody: '#089981', downBody: '#f23645', upWick: '#089981', downWick: '#f23645' });
+    }
+    setChartOptions({ gridVisible: false, lastPriceLineVisible: true, crosshairVerticalVisible: false, crosshairHorizontalVisible: false });
   };
 
   return (
@@ -60,7 +66,7 @@ export default function SettingsModal({ open, onClose }) {
           <section className="space-y-2">
             <h3 className="text-[11px] font-bold uppercase tracking-wider text-blue-400">Chart appearance</h3>
             <ColorField label="Background color" value={theme.background} onChange={v => setTheme({ background: v })}/>
-            <Toggle label="Background grid" description="Show horizontal and vertical chart grid lines" checked={chartOptions?.gridVisible ?? true} onChange={v => setChartOptions({ gridVisible: v })}/>
+            <Toggle label="Background grid" description="Show horizontal and vertical chart grid lines" checked={chartOptions?.gridVisible ?? false} onChange={v => setChartOptions({ gridVisible: v })}/>
             <Toggle label="Last price line" description="Dotted line from the latest candle to the price axis" checked={chartOptions?.lastPriceLineVisible ?? true} onChange={v => setChartOptions({ lastPriceLineVisible: v })}/>
           </section>
           <section className="space-y-2">

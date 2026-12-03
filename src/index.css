@@ -3496,39 +3496,149 @@ html[data-ui-theme="dark"] body .jump-session-menu input[type="number"] {
 }
 
 
-/* Pure-black dark workspace chrome requested for the TradePast dark theme. */
-html[data-ui-theme="dark"] body .app-header,
-html[data-ui-theme="dark"] body .tradepast-bottom-toolbar,
-html[data-ui-theme="dark"] body .drawing-toolbar,
-html[data-ui-theme="dark"] body .order-modal-dock,
-html[data-ui-theme="dark"] body .order-modal-shell {
+/* Dedicated pure-black appearance. The original "dark" theme above remains
+   unchanged; every floating menu and tool panel follows the pure-black palette. */
+html[data-ui-theme="pure-black"] body,
+html[data-ui-theme="pure-black"] body #root {
+  background: #000000 !important;
+  color: #e5e7eb;
+}
+html[data-ui-theme="pure-black"] body .app-header,
+html[data-ui-theme="pure-black"] body .tradepast-bottom-toolbar,
+html[data-ui-theme="pure-black"] body .drawing-toolbar,
+html[data-ui-theme="pure-black"] body .order-modal-dock,
+html[data-ui-theme="pure-black"] body .order-modal-shell,
+html[data-ui-theme="pure-black"] body .order-modal-shell > div:first-child {
   background: #000000 !important;
   background-image: none !important;
   border-color: #171717 !important;
   box-shadow: none !important;
 }
-html[data-ui-theme="dark"] body .order-modal-shell > div:first-child {
-  background: #000000 !important;
-  border-color: #171717 !important;
-}
-html[data-ui-theme="dark"] body .order-modal-shell [class*="bg-[#1e222d]"],
-html[data-ui-theme="dark"] body .order-modal-shell [class*="bg-[#131722]"],
-html[data-ui-theme="dark"] body .order-modal-shell [class*="bg-[#0d1725]"] {
+html[data-ui-theme="pure-black"] body .order-modal-shell [class*="bg-[#1e222d]"],
+html[data-ui-theme="pure-black"] body .order-modal-shell [class*="bg-[#131722]"],
+html[data-ui-theme="pure-black"] body .order-modal-shell [class*="bg-[#0d1725]"],
+html[data-ui-theme="pure-black"] body .order-modal-shell input,
+html[data-ui-theme="pure-black"] body .order-modal-shell select,
+html[data-ui-theme="pure-black"] body .order-modal-shell textarea {
   background: #080808 !important;
-}
-html[data-ui-theme="dark"] body .order-modal-shell input,
-html[data-ui-theme="dark"] body .order-modal-shell select,
-html[data-ui-theme="dark"] body .order-modal-shell textarea {
   background-color: #080808 !important;
   border-color: #242424 !important;
 }
-html[data-ui-theme="dark"] body .drawing-toolbar {
+html[data-ui-theme="pure-black"] body .drawing-toolbar {
   border-left: 0 !important;
   border-right: 1px solid #171717 !important;
 }
-html[data-ui-theme="dark"] body .app-header {
-  border-bottom-color: #171717 !important;
+html[data-ui-theme="pure-black"] body .app-header { border-bottom-color: #171717 !important; }
+html[data-ui-theme="pure-black"] body .tradepast-bottom-toolbar { border-top-color: #171717 !important; }
+
+/* Dropdowns, popovers, context menus and indicator controls. */
+html[data-ui-theme="pure-black"] body .theme-menu-surface,
+html[data-ui-theme="pure-black"] body .replay-speed-menu,
+html[data-ui-theme="pure-black"] body .timeframe-menu,
+html[data-ui-theme="pure-black"] body .indicators-panel,
+html[data-ui-theme="pure-black"] body .indicators-panel-trigger,
+html[data-ui-theme="pure-black"] body .indicators-panel-header,
+html[data-ui-theme="pure-black"] body .indicator-select-menu,
+html[data-ui-theme="pure-black"] body .jump-session-menu,
+html[data-ui-theme="pure-black"] body [role="menu"],
+html[data-ui-theme="pure-black"] body [role="listbox"],
+html[data-ui-theme="pure-black"] body [data-radix-popper-content-wrapper] > *,
+html[data-ui-theme="pure-black"] body .dropdown-menu,
+html[data-ui-theme="pure-black"] body .popover-panel {
+  background-color: #000000 !important;
+  background-image: none !important;
+  border-color: #242424 !important;
+  box-shadow: 0 12px 30px rgb(0 0 0 / 55%) !important;
+  color: #e5e7eb !important;
 }
-html[data-ui-theme="dark"] body .tradepast-bottom-toolbar {
-  border-top-color: #171717 !important;
+html[data-ui-theme="pure-black"] body .indicators-panel *,
+html[data-ui-theme="pure-black"] body .theme-menu-surface *,
+html[data-ui-theme="pure-black"] body [role="menu"] *,
+html[data-ui-theme="pure-black"] body [role="listbox"] * {
+  border-color: #242424;
+}
+html[data-ui-theme="pure-black"] body select,
+html[data-ui-theme="pure-black"] body select option {
+  color-scheme: dark !important;
+  background-color: #000000 !important;
+  color: #e5e7eb !important;
+}
+html[data-ui-theme="pure-black"] body .ui-theme-select {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 92px;
+  height: 28px;
+  padding: 0 22px 0 9px;
+  border: 1px solid #242424 !important;
+  border-radius: 6px;
+  color: #d1d5db !important;
+  background-color: #000000 !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239ca3af' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 7px center !important;
+}
+html[data-ui-theme="dark"] body .ui-theme-select {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 92px;
+  height: 28px;
+  padding: 0 22px 0 9px;
+  border: 1px solid #2a2e39 !important;
+  border-radius: 6px;
+  color: #cbd5e1 !important;
+  background-color: #1e222d !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239ca3af' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 7px center !important;
+}
+html[data-ui-theme="light"] body .ui-theme-select {
+  width: 92px;
+  height: 28px;
+  padding: 0 8px;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 6px;
+  background: #ffffff !important;
+  color: #334155 !important;
+}
+
+
+/* Pure-black indicator dialog: explicit component-scoped override for the
+   portal-rendered panel and every nested control surface. */
+html[data-ui-theme="pure-black"] body .indicators-panel.pure-black-indicators,
+html[data-ui-theme="pure-black"] body .indicators-panel.pure-black-indicators .indicators-panel-header,
+html[data-ui-theme="pure-black"] body .indicators-panel.pure-black-indicators [class*="bg-[#1e222d]"],
+html[data-ui-theme="pure-black"] body .indicators-panel.pure-black-indicators [class*="bg-[#131722]"],
+html[data-ui-theme="pure-black"] body .indicators-panel.pure-black-indicators [class*="bg-[#0b0e11]"],
+html[data-ui-theme="pure-black"] body .indicators-panel.pure-black-indicators .indicator-option:not(.indicator-option-selected),
+html[data-ui-theme="pure-black"] body .indicators-panel.pure-black-indicators label.rounded {
+  background: #000000 !important;
+  background-color: #000000 !important;
+  background-image: none !important;
+}
+html[data-ui-theme="pure-black"] body .indicators-panel.pure-black-indicators {
+  border-color: #242424 !important;
+  color: #e5e7eb !important;
+}
+html[data-ui-theme="pure-black"] body .indicators-panel.pure-black-indicators .indicators-panel-header {
+  border-color: #242424 !important;
+}
+html[data-ui-theme="pure-black"] body .indicators-panel.pure-black-indicators .indicator-option:not(.indicator-option-selected):hover {
+  background: #111111 !important;
+}
+html[data-ui-theme="pure-black"] body .indicators-panel.pure-black-indicators input:not([type="checkbox"]):not([type="color"]),
+html[data-ui-theme="pure-black"] body .indicators-panel.pure-black-indicators select,
+html[data-ui-theme="pure-black"] body .indicator-select-menu {
+  background: #000000 !important;
+  background-color: #000000 !important;
+  color: #e5e7eb !important;
+  border-color: #242424 !important;
+}
+html[data-ui-theme="pure-black"] body .indicator-select-menu .indicator-select-heading,
+html[data-ui-theme="pure-black"] body .indicator-select-menu .indicator-select-option {
+  background: #000000 !important;
+  color: #e5e7eb !important;
+}
+html[data-ui-theme="pure-black"] body .indicator-select-menu .indicator-select-option:hover,
+html[data-ui-theme="pure-black"] body .indicator-select-menu .indicator-select-option:focus-visible {
+  background: #171717 !important;
 }

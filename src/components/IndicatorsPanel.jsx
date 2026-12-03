@@ -37,6 +37,8 @@ const DEFAULT_CONFIG = {
 
 function IndicatorSelect({ value, onChange, options }) {
   const [open, setOpen] = useState(false);
+  const uiMode = useStore(state => state.uiMode);
+  const isPureBlack = uiMode === 'pure-black';
   const buttonRef = useRef(null);
   const menuRef = useRef(null);
   const [position, setPosition] = useState({ left: 0, top: 0, width: 112, maxHeight: 240 });
@@ -1126,12 +1128,12 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
       <canvas ref={htfCandleCanvasRef} className="absolute inset-0 h-full w-full pointer-events-none" aria-hidden="true"/>
       <canvas ref={sessionCanvasRef} className="absolute inset-0 h-full w-full pointer-events-none" aria-hidden="true"/>
       <div className="absolute top-2 left-12 z-40 pointer-events-auto" onPointerDown={event => event.stopPropagation()}>
-      <button ref={panelButtonRef} onClick={() => setOpen(value => !value)} aria-expanded={open} aria-haspopup="dialog" className="indicators-panel-trigger flex items-center gap-1 rounded-md border border-[#2a2e39] bg-[#131722] px-2 py-1 text-[10px] font-bold text-gray-200 shadow-none hover:bg-[#1e222d]">
+      <button ref={panelButtonRef} onClick={() => setOpen(value => !value)} aria-expanded={open} aria-haspopup="dialog" className={`indicators-panel-trigger flex items-center gap-1 rounded-md border border-[#2a2e39] px-2 py-1 text-[10px] font-bold text-gray-200 shadow-none ${isPureBlack ? 'bg-black hover:bg-black' : 'bg-[#131722] hover:bg-[#1e222d]'}`}>
         Indicators <ChevronDown size={11} className={open ? 'rotate-180' : ''}/>
         {selected.length > 0 && <span className="indicator-count-badge rounded bg-blue-600 px-1 text-white">{selected.length}</span>}
       </button>
       {open && createPortal(
-        <div ref={panelRef} role="dialog" aria-label="Chart indicators" className="indicators-panel fixed w-80 max-w-[calc(100vw-16px)] overflow-y-auto overscroll-contain rounded-lg border border-[#2a2e39] bg-[#131722] p-2 shadow-2xl"
+        <div ref={panelRef} role="dialog" aria-label="Chart indicators" className={`indicators-panel ${isPureBlack ? 'pure-black-indicators' : ''} fixed w-80 max-w-[calc(100vw-16px)] overflow-y-auto overscroll-contain rounded-lg border border-[#2a2e39] p-2 shadow-2xl ${isPureBlack ? 'bg-black' : 'bg-[#131722]'}`}
           style={{ zIndex: 100000, left: panelPosition.left, top: panelPosition.top, maxHeight: panelPosition.maxHeight }}>
           <div className="indicators-panel-header sticky top-0 z-20 -mx-2 mb-1 flex items-center justify-between border-b px-2 py-1">
             <span className="text-[10px] font-bold uppercase tracking-wide text-gray-400">Chart indicators</span>
