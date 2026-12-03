@@ -396,6 +396,8 @@ function App() {
             <button type="button" className="header-chart-type" onClick={() => setChartType(chartType === "candle" ? "line" : "candle")} title={`Chart type: ${chartType === "candle" ? "Candles" : "Line"}`} aria-label={`Switch to ${chartType === "candle" ? "line" : "candlestick"} chart`}>
               {chartType === "candle" ? <CandlestickChart size={19}/> : <ChartLine size={19}/>}
             </button>
+            <ToolbarSeparator />
+            <div id="header-indicators-slot" className="flex items-center flex-shrink-0" aria-label="Chart indicators" />
           </div>
           <div className="hidden md:flex items-center gap-1 flex-shrink-0" aria-label="Chart layout">
             {[{ value: 1, label: 'Single chart', Icon: Square }, { value: 2, label: 'Two charts', Icon: Columns2 }, { value: 3, label: 'Three charts', Icon: ThreeChartLayoutIcon }].map(({ value, label, Icon }) => (
