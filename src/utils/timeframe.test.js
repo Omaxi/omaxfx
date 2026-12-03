@@ -6,7 +6,7 @@ import { getPnlMultiplier } from './instrument.js';
 
 const candle = (time, open, high, low, close, volume = 1) => ({ time, open, high, low, close, volume });
 
-test('aggregates intraday candles into UTC-aligned five-minute bars', () => {
+test('aggregates intraday candles into five-minute bars', () => {
   const data = [
     candle(120, 10, 12, 9, 11, 5),
     candle(180, 11, 13, 10, 12, 7),
@@ -39,16 +39,23 @@ test('aligns daily candles to UTC+3 market midnight', () => {
   assert.equal(result[1].time, marketMidnight);
 });
 
-test('aligns weekly bars to Monday UTC rather than Unix epoch Thursday', () => {
+test('aligns weekly bars to Monday 00:00 UTC+3', () => {
   const thursday = 0;
-  const mondayAfterEpoch = 4 * 86400;
+  const mondayUtc = 4 * 86400;
   const result = aggregateData([
     candle(thursday, 1, 2, 1, 2),
-    candle(mondayAfterEpoch, 2, 3, 2, 3),
+    candle(mondayUtc, 2, 3, 2, 3),
   ], 10080);
   assert.equal(result.length, 2);
-  assert.equal(result[0].time, -3 * 86400);
-  assert.equal(result[1].time, mondayAfterEpoch);
+  assert.equal(result[0].time, -3 * 86400 - 3 * 3600);
+  assert.equal(result[1].time, mondayUtc - 3 * 3600);
+});
+
+test('aligns 4H candles to UTC+3 market midnight', () => {
+  const marketMidnight = Date.parse('2026-11-22T21:00:00Z') / 1000;
+  assert.equal(getTimeframeBucketStart(marketMidnight, 240), marketMidnight);
+  assert.equal(getTimeframeBucketStart(marketMidnight + 3 * 3600 + 59 * 60, 240), marketMidnight);
+  assert.equal(getTimeframeBucketStart(marketMidnight + 4 * 3600, 240), marketMidnight + 4 * 3600);
 });
 
 test('ignores invalid timestamps and tolerates missing volume', () => {
