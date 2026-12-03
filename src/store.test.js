@@ -231,7 +231,7 @@ test('market execution on a 15m chart uses the latest replayed 1m close', () => 
     contractSpecs: { EURUSD: { contractSize: 100000, quoteToAccountRate: 1 } },
   });
   try {
-    useStore.setState({ displayData: rawData.reduce((acc, candle, i) => {
+    useStore.setState({ displayData: rawData.reduce((acc, candle) => {
       const bucket = Math.floor(candle.time / 900) * 900;
       const last = acc[acc.length - 1];
       if (!last || last.time !== bucket) acc.push({ time: bucket, open: candle.open, high: candle.high, low: candle.low, close: candle.close, volume: 0 });
