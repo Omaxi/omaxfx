@@ -17,7 +17,7 @@ const ColorField = ({ label, value, onChange }) => (
     <span className="text-xs text-gray-300">{label}</span>
     <span className="flex items-center gap-2">
       <span className="font-mono text-[10px] text-gray-500">{value}</span>
-      <input type="color" value={value || '#171a27'} onChange={e => onChange(e.target.value)}
+      <input type="color" value={value || '#000000'} onChange={e => onChange(e.target.value)}
         className="h-7 w-9 cursor-pointer appearance-none rounded border-0 bg-transparent p-0 outline-none ring-0 focus:outline-none focus:ring-0 [&::-webkit-color-swatch-wrapper]:p-0 [&::-webkit-color-swatch]:rounded [&::-webkit-color-swatch]:border-0 [&::-moz-color-swatch]:rounded [&::-moz-color-swatch]:border-0" aria-label={label} />
     </span>
   </label>
@@ -32,7 +32,7 @@ export default function SettingsModal({ open, onClose }) {
   if (!open) return null;
 
   const reset = () => {
-    setTheme({ background: '#171a27', upBody: '#0897a7', downBody: '#59616e', upWick: '#0897a7', downWick: '#59616e' });
+    setTheme({ background: '#000000', upBody: '#089981', downBody: '#f23645', upWick: '#089981', downWick: '#f23645' });
     setChartOptions({ gridVisible: true, lastPriceLineVisible: true, crosshairVerticalVisible: false, crosshairHorizontalVisible: false });
   };
 

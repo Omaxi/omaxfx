@@ -758,10 +758,16 @@ export default function Chart({ chartId = 'main' }) {
             ctx.restore();
           }
         }
+        const size = Math.max(0, Number(tool.size) || 0);
+        const multiplier = Number(getPnlMultiplier(tool.symbol || state.symbol, state.contractSpecs)) || 1;
+        const pnlAt = price => (long ? Number(price) - entry : entry - Number(price)) * multiplier * size;
+        const formatSize = size.toLocaleString('en-US', { maximumFractionDigits: 3 });
+        const pendingKind = String(tool.pendingType || tool.orderType || 'stop').replace(/[_-]/g, ' ').toLowerCase();
+        const orderKind = `${long ? 'Buy' : 'Sell'} ${pendingKind}`;
         const levels = [
-          { type: 'entry', price: entry, color: '#3b82f6', label: 'Entry' },
-          { type: 'sl', price: tool.sl == null ? NaN : Number(tool.sl), color: '#ef5350', label: 'Stop loss' },
-          { type: 'tp', price: tool.tp == null ? NaN : Number(tool.tp), color: '#26a69a', label: 'Take profit' },
+          { type: 'entry', price: entry, color: target === 'pending' ? '#ef4444' : '#f5a623', label: target === 'pending' ? orderKind : 'Entry', dash: target === 'pending' ? [7, 5] : [2, 3] },
+          { type: 'sl', price: tool.sl == null ? NaN : Number(tool.sl), color: '#ef4444', label: 'Stop loss', dash: [7, 5] },
+          { type: 'tp', price: tool.tp == null ? NaN : Number(tool.tp), color: '#14b8a6', label: 'Take profit', dash: [2, 3] },
         ];
         levels.forEach(level => {
           if (!Number.isFinite(level.price)) return;
@@ -770,55 +776,45 @@ export default function Chart({ chartId = 'main' }) {
           ctx.save();
           ctx.strokeStyle = level.color;
           ctx.lineWidth = 1;
-          // Keep every trade level crisp and unobtrusive, matching the dotted
-          // Entry / SL / TP guides in the reference position tool.
-          ctx.setLineDash([2, 3]);
+          ctx.setLineDash(level.dash);
           ctx.beginPath();
           ctx.moveTo(0, y);
           ctx.lineTo(paneW, y);
           ctx.stroke();
-          // Use one consistent label size for all three levels. Draft labels
-          // leave a small slot at the right for their matching cancel button.
-          const tagWidth = 88;
-          const tagHeight = 20;
-          const tagRight = paneW;
-          const tagLeft = Math.max(0, tagRight - tagWidth);
+
+          const levelPnl = level.type === 'sl' || level.type === 'tp' ? pnlAt(level.price) : null;
+          const badgeText = level.type === 'entry'
+            ? `${formatSize}  |  ${level.label}`
+            : `${formatSize}  |  ${levelPnl >= 0 ? '+' : '-'}${Math.abs(levelPnl).toFixed(2)} USD`;
+          ctx.font = '500 10px Arial';
+          const badgeWidth = Math.ceil(ctx.measureText(badgeText).width) + 22;
+          const badgeHeight = 22;
+          const badgeX = Math.max(4, Math.min(paneW - badgeWidth - 4, paneW * 0.70 - badgeWidth / 2));
+          const badgeY = Math.max(2, Math.min(paneH - badgeHeight - 2, y - badgeHeight / 2));
+          const radius = 5;
+          ctx.setLineDash([]);
+          ctx.beginPath();
+          ctx.moveTo(badgeX + radius, badgeY);
+          ctx.lineTo(badgeX + badgeWidth - radius - 7, badgeY);
+          ctx.lineTo(badgeX + badgeWidth, badgeY + badgeHeight / 2);
+          ctx.lineTo(badgeX + badgeWidth - radius - 7, badgeY + badgeHeight);
+          ctx.lineTo(badgeX + radius, badgeY + badgeHeight);
+          ctx.quadraticCurveTo(badgeX, badgeY + badgeHeight, badgeX, badgeY + badgeHeight - radius);
+          ctx.lineTo(badgeX, badgeY + radius);
+          ctx.quadraticCurveTo(badgeX, badgeY, badgeX + radius, badgeY);
+          ctx.closePath();
+          ctx.fillStyle = 'rgba(0, 0, 0, 0.92)';
+          ctx.fill();
+          ctx.strokeStyle = level.color;
+          ctx.lineWidth = 1;
+          ctx.stroke();
           ctx.fillStyle = level.color;
-          ctx.fillRect(tagLeft, y - tagHeight / 2, Math.min(tagWidth, tagRight), tagHeight);
-          ctx.fillStyle = '#ffffff';
-          ctx.font = '600 10px Arial';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
-          ctx.fillText(level.label, tagLeft + Math.min(tagWidth, tagRight) / 2, y);
+          ctx.fillText(badgeText, badgeX + badgeWidth / 2 - 3, badgeY + badgeHeight / 2);
           ctx.restore();
         });
-        // Keep the current unrealized PnL outside the filled position marker.
-        if (target === 'position' && Number.isFinite(livePrice) && Number.isFinite(entryY)) {
-          const multiplier = Number(getPnlMultiplier(tool.symbol || state.symbol, state.contractSpecs)) || 1;
-          const size = Number(tool.size) || 0;
-          const unrealizedPnl = (long ? livePrice - entry : entry - livePrice) * multiplier * size + (Number(tool.realizedPnl) || 0);
-          const markerTop = Math.min(entryY, Number.isFinite(slY) ? slY : entryY, Number.isFinite(tpY) ? tpY : entryY);
-          const markerBottom = Math.max(entryY, Number.isFinite(slY) ? slY : entryY, Number.isFinite(tpY) ? tpY : entryY);
-          const labelGap = 14;
-          const aboveY = markerTop - labelGap;
-          const belowY = markerBottom + labelGap;
-          const pnlText = `${unrealizedPnl >= 0 ? '+' : '-'}${Math.abs(unrealizedPnl).toFixed(2)}`;
-          ctx.save();
-          ctx.font = 'bold 11px Arial';
-          ctx.fillStyle = unrealizedPnl >= 0 ? '#26a69a' : '#ef5350';
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          // Keep the PnL label crisp without a drop shadow.
-          ctx.shadowColor = 'transparent';
-          ctx.shadowBlur = 0;
-          // Anchor the label to the horizontal center of its own marker and
-          // keep it completely outside the risk/reward block. If the preferred
-          // side is clipped by the pane edge, flip it to the other side.
-          const labelY = aboveY >= 10 ? aboveY : belowY <= paneH - 10 ? belowY : Math.max(10, Math.min(paneH - 10, aboveY));
-          const labelX = Math.max(4, Math.min(paneW - 4, ((startX ?? 4) + (endX ?? startX ?? 4)) / 2));
-          ctx.fillText(pnlText, labelX, labelY);
-          ctx.restore();
-        }
+
       };
       (state.pendingOrders || []).forEach(order => drawPositionLevels(order, 'pending', ''));
       (state.positions || []).forEach(position => drawPositionLevels(position, 'position', ''));
@@ -928,6 +924,39 @@ export default function Chart({ chartId = 'main' }) {
       // Position levels are rendered as full-width horizontal draggable guides.
 
       ctx.restore();
+
+      // Trade levels also receive outlined price tags on the right price scale.
+      const axisWidth = Math.max(0, rect.width - paneW);
+      const drawTradeAxisTag = (price, color) => {
+        if (!Number.isFinite(Number(price)) || axisWidth < 28) return;
+        const y = seriesRef.current?.priceToCoordinate(Number(price));
+        if (!Number.isFinite(y) || y < -12 || y > paneH + 12) return;
+        const tagHeight = 21;
+        const tagX = paneW + 1;
+        const tagWidth = Math.max(0, axisWidth - 2);
+        ctx.save();
+        ctx.fillStyle = '#000000';
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 1;
+        ctx.fillRect(tagX, y - tagHeight / 2, tagWidth, tagHeight);
+        ctx.strokeRect(tagX + 0.5, y - tagHeight / 2 + 0.5, Math.max(0, tagWidth - 1), tagHeight - 1);
+        ctx.fillStyle = color;
+        ctx.font = '600 11px Arial';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(Number(price).toFixed(getPricePrecision(state.symbol, state.contractSpecs)), tagX + tagWidth / 2, y);
+        ctx.restore();
+      };
+      (state.pendingOrders || []).forEach(tool => {
+        drawTradeAxisTag(tool.entryPrice ?? tool.entry, '#ef4444');
+        drawTradeAxisTag(tool.sl, '#ef4444');
+        drawTradeAxisTag(tool.tp, '#14b8a6');
+      });
+      (state.positions || []).forEach(tool => {
+        drawTradeAxisTag(tool.entryPrice ?? tool.entry, '#f5a623');
+        drawTradeAxisTag(tool.sl, '#ef4444');
+        drawTradeAxisTag(tool.tp, '#14b8a6');
+      });
 
       // Axis labels for user-placed price/time lines (TradingView-style tags).
       const precision = getPricePrecision(state.symbol, state.contractSpecs);

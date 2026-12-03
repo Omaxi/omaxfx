@@ -79,11 +79,11 @@ const shiftTradeDrawingSnapshot = (snapshot, shift) => {
 };
 
 const DEFAULT_THEME = {
-  background: '#171a27',
-  upBody: '#0897a7',
-  downBody: '#59616e',
-  upWick: '#0897a7',
-  downWick: '#59616e',
+  background: '#000000',
+  upBody: '#089981',
+  downBody: '#f23645',
+  upWick: '#089981',
+  downWick: '#f23645',
 };
 const DEFAULT_SESSION_COLORS = { asia: '#737373', london: '#38bdf8', newyork: '#f59e0b' };
 export const DEFAULT_SESSION_TIMES = { asian: 3, london: 11, newyork: 16 };
