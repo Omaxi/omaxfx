@@ -255,8 +255,8 @@ function App() {
 
         useStore.getState().setCustomSymbolData('XAUUSD', loaded.candles, {
           contractSize: 100,
-          tickSize: 0.01,
-          precision: 2,
+          tickSize: 0.001,
+          precision: 3,
           quoteCurrency: 'USD',
           quoteToAccountRate: 1,
         });
