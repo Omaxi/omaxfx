@@ -1983,26 +1983,32 @@ export default function Chart({ chartId = 'main' }) {
         const axisWidth = chartRef.current?.priceScale('right').width() || 0;
         const paneWidth = Math.max(0, (chartContainerRef.current?.clientWidth || 0) - axisWidth);
         const actionX = Math.max(4, paneWidth * 0.70 - 150);
-        const pendPos = pendingOrders.map(o => ({ id: o.id, y: seriesRef.current.priceToCoordinate(o.entryPrice), x: actionX }))
-          .filter(p => p.y !== null && !isNaN(p.y));
-        const posBtn = positions.map(p => ({ id: p.id, y: seriesRef.current.priceToCoordinate(p.entryPrice), x: actionX }))
-          .filter(p => p.y !== null && !isNaN(p.y));
+        const pendPos = pendingOrders.flatMap(order => [
+          { id: order.id, level: 'entry', y: seriesRef.current.priceToCoordinate(order.entryPrice), x: actionX },
+          ...(order.sl == null ? [] : [{ id: order.id, level: 'sl', y: seriesRef.current.priceToCoordinate(Number(order.sl)), x: actionX }]),
+          ...(order.tp == null ? [] : [{ id: order.id, level: 'tp', y: seriesRef.current.priceToCoordinate(Number(order.tp)), x: actionX }]),
+        ]).filter(p => Number.isFinite(p.y));
+        const posBtn = positions.flatMap(position => [
+          { id: position.id, level: 'entry', y: seriesRef.current.priceToCoordinate(position.entryPrice), x: actionX },
+          ...(position.sl == null ? [] : [{ id: position.id, level: 'sl', y: seriesRef.current.priceToCoordinate(Number(position.sl)), x: actionX }]),
+          ...(position.tp == null ? [] : [{ id: position.id, level: 'tp', y: seriesRef.current.priceToCoordinate(Number(position.tp)), x: actionX }]),
+        ]).filter(p => Number.isFinite(p.y));
         const draftLevels = draftPosition && draftPosition.entry != null ? [
-          { id: 'entry', color: '#3b82f6', y: seriesRef.current.priceToCoordinate(Number(draftPosition.entry)) },
-          ...(draftPosition.sl == null ? [] : [{ id: 'sl', color: '#f5a623', y: seriesRef.current.priceToCoordinate(Number(draftPosition.sl)) }]),
-          ...(draftPosition.tp == null ? [] : [{ id: 'tp', color: '#14b8a6', y: seriesRef.current.priceToCoordinate(Number(draftPosition.tp)) }]),
+          { id: 'entry', y: seriesRef.current.priceToCoordinate(Number(draftPosition.entry)) },
+          ...(draftPosition.sl == null ? [] : [{ id: 'sl', y: seriesRef.current.priceToCoordinate(Number(draftPosition.sl)) }]),
+          ...(draftPosition.tp == null ? [] : [{ id: 'tp', y: seriesRef.current.priceToCoordinate(Number(draftPosition.tp)) }]),
         ].filter(p => Number.isFinite(p.y)).map(p => ({ ...p, x: actionX })) : [];
         setPendingBtnPos(prev => {
           if (prev.length !== pendPos.length) return pendPos;
           for (let i = 0; i < prev.length; i++) {
-            if (prev[i].id !== pendPos[i].id || Math.abs(prev[i].y - pendPos[i].y) > 0.5 || prev[i].x !== pendPos[i].x) return pendPos;
+            if (prev[i].id !== pendPos[i].id || prev[i].level !== pendPos[i].level || Math.abs(prev[i].y - pendPos[i].y) > 0.5 || prev[i].x !== pendPos[i].x) return pendPos;
           }
           return prev;
         });
         setPositionBtnPos(prev => {
           if (prev.length !== posBtn.length) return posBtn;
           for (let i = 0; i < prev.length; i++) {
-            if (prev[i].id !== posBtn[i].id || Math.abs(prev[i].y - posBtn[i].y) > 0.5 || prev[i].x !== posBtn[i].x) return posBtn;
+            if (prev[i].id !== posBtn[i].id || prev[i].level !== posBtn[i].level || Math.abs(prev[i].y - posBtn[i].y) > 0.5 || prev[i].x !== posBtn[i].x) return posBtn;
           }
           return prev;
         });
@@ -2574,36 +2580,38 @@ export default function Chart({ chartId = 'main' }) {
         </div>
 
         {pendingBtnPos.map(p => (
-          <button key={`p-${p.id}`} type="button" onPointerDown={event => { event.preventDefault(); event.stopPropagation(); }} onClick={() => cancelPendingOrder(p.id)}
-            style={{ top: p.y, left: p.x, width: TRADE_ACTION_SIZE, height: TRADE_ACTION_SIZE, borderRadius: '50%', backgroundColor: '#000000', borderColor: '#ef4444', color: '#ef4444' }}
-            className="absolute pointer-events-auto -translate-y-1/2 flex items-center justify-center border transition-colors hover:bg-red-950 active:scale-95"
-            title="Cancel this pending order" aria-label="Cancel pending order">
+          <button key={`p-${p.id}-${p.level}`} type="button" onPointerDown={event => { event.preventDefault(); event.stopPropagation(); }}
+            onClick={() => p.level === 'entry' ? cancelPendingOrder(p.id) : useStore.getState().clearPendingOrderLevel(p.id, p.level)}
+            style={{ top: p.y, left: p.x, width: TRADE_ACTION_SIZE, height: TRADE_ACTION_SIZE, borderRadius: '50%', backgroundColor: '#000000', borderColor: p.level === 'entry' ? '#ef4444' : p.level === 'sl' ? '#f5a623' : '#14b8a6', color: p.level === 'entry' ? '#ef4444' : p.level === 'sl' ? '#f5a623' : '#14b8a6' }}
+            className="absolute pointer-events-auto -translate-y-1/2 flex items-center justify-center border transition-colors hover:brightness-150 active:scale-95"
+            title={p.level === 'entry' ? 'Cancel this pending order' : `Remove pending order ${p.level === 'sl' ? 'stop loss' : 'take profit'}`}
+            aria-label={p.level === 'entry' ? 'Cancel pending order' : `Remove pending order ${p.level}`}>
             <Minus size={13} strokeWidth={2.5} />
           </button>
         ))}
 
         {positionBtnPos.map(p => (
-          <button key={`pos-${p.id}`} type="button" onPointerDown={event => { event.preventDefault(); event.stopPropagation(); }} onClick={() => closePosition(p.id)}
-            style={{ top: p.y, left: p.x, width: TRADE_ACTION_SIZE, height: TRADE_ACTION_SIZE, borderRadius: '50%', backgroundColor: '#000000', borderColor: '#2962ff', color: '#2962ff' }}
-            className="absolute pointer-events-auto -translate-y-1/2 flex items-center justify-center border transition-colors hover:bg-blue-950 active:scale-95"
-            title="Stop this position" aria-label="Stop position">
+          <button key={`pos-${p.id}-${p.level}`} type="button" onPointerDown={event => { event.preventDefault(); event.stopPropagation(); }}
+            onClick={() => p.level === 'entry' ? closePosition(p.id) : useStore.getState().clearPositionLevel(p.id, p.level)}
+            style={{ top: p.y, left: p.x, width: TRADE_ACTION_SIZE, height: TRADE_ACTION_SIZE, borderRadius: '50%', backgroundColor: '#000000', borderColor: p.level === 'entry' ? '#2962ff' : p.level === 'sl' ? '#f5a623' : '#14b8a6', color: p.level === 'entry' ? '#2962ff' : p.level === 'sl' ? '#f5a623' : '#14b8a6' }}
+            className="absolute pointer-events-auto -translate-y-1/2 flex items-center justify-center border transition-colors hover:brightness-150 active:scale-95"
+            title={p.level === 'entry' ? 'Stop this position' : `Remove position ${p.level === 'sl' ? 'stop loss' : 'take profit'}`}
+            aria-label={p.level === 'entry' ? 'Stop position' : `Remove position ${p.level}`}>
             <Minus size={13} strokeWidth={2.5} />
           </button>
         ))}
 
-        {draftLevelBtnPos.find(p => p.id === 'entry') && (() => {
-          const entryLevel = draftLevelBtnPos.find(p => p.id === 'entry');
-          return (
-            <button type="button"
-              onPointerDown={event => { event.preventDefault(); event.stopPropagation(); }}
-              onClick={event => { event.preventDefault(); event.stopPropagation(); useStore.getState().clearDraft(); }}
-              className="absolute pointer-events-auto -translate-y-1/2 flex items-center justify-center border transition-colors hover:bg-blue-950 active:scale-95"
-              style={{ top: entryLevel.y, left: entryLevel.x, width: TRADE_ACTION_SIZE, height: TRADE_ACTION_SIZE, borderRadius: '50%', backgroundColor: '#000000', borderColor: '#2962ff', color: '#2962ff' }}
-              title="Cancel position setup" aria-label="Cancel position setup">
-              <Minus size={13} strokeWidth={2.5} />
-            </button>
-          );
-        })()}
+        {draftLevelBtnPos.map(p => (
+          <button key={`draft-${p.id}`} type="button"
+            onPointerDown={event => { event.preventDefault(); event.stopPropagation(); }}
+            onClick={event => { event.preventDefault(); event.stopPropagation(); p.id === 'entry' ? useStore.getState().clearDraft() : useStore.getState().clearDraftLevel(p.id); }}
+            className="absolute pointer-events-auto -translate-y-1/2 flex items-center justify-center border transition-colors hover:brightness-150 active:scale-95"
+            style={{ top: p.y, left: p.x, width: TRADE_ACTION_SIZE, height: TRADE_ACTION_SIZE, borderRadius: '50%', backgroundColor: '#000000', borderColor: p.id === 'entry' ? '#2962ff' : p.id === 'sl' ? '#f5a623' : '#14b8a6', color: p.id === 'entry' ? '#2962ff' : p.id === 'sl' ? '#f5a623' : '#14b8a6' }}
+            title={p.id === 'entry' ? 'Cancel position setup' : `Remove draft ${p.id === 'sl' ? 'stop loss' : 'take profit'}`}
+            aria-label={p.id === 'entry' ? 'Cancel position setup' : `Remove draft ${p.id}`}>
+            <Minus size={13} strokeWidth={2.5} />
+          </button>
+        ))}
       </div>
 
       {textInput && (
