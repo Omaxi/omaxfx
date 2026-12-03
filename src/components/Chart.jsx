@@ -421,7 +421,7 @@ export default function Chart({ chartId = 'main' }) {
         locale: 'en-GB',
         timeFormatter: (time) => formatMarketDateTime(time),
       },
-      grid: { vertLines: { visible: useStore.getState().chartOptions?.gridVisible ?? true, color: uiMode === 'light' ? '#e8edf3' : '#202433' }, horzLines: { visible: useStore.getState().chartOptions?.gridVisible ?? true, color: uiMode === 'light' ? '#e8edf3' : '#202433' } },
+      grid: { vertLines: { visible: useStore.getState().chartOptions?.gridVisible ?? false, color: uiMode === 'light' ? '#e8edf3' : '#202433' }, horzLines: { visible: useStore.getState().chartOptions?.gridVisible ?? false, color: uiMode === 'light' ? '#e8edf3' : '#202433' } },
       timeScale: { 
         timeVisible: true, secondsVisible: false,
         borderVisible: true,
@@ -508,8 +508,8 @@ export default function Chart({ chartId = 'main' }) {
         rightPriceScale: { borderVisible: true, borderColor: light ? '#dbe2ea' : '#2a2e39' },
         timeScale: { borderVisible: true, borderColor: light ? '#dbe2ea' : '#2a2e39' },
         grid: {
-          vertLines: { visible: chartOptions?.gridVisible ?? true, color: light ? '#e8edf3' : '#202433' },
-          horzLines: { visible: chartOptions?.gridVisible ?? true, color: light ? '#e8edf3' : '#202433' },
+          vertLines: { visible: chartOptions?.gridVisible ?? false, color: light ? '#e8edf3' : '#202433' },
+          horzLines: { visible: chartOptions?.gridVisible ?? false, color: light ? '#e8edf3' : '#202433' },
         },
       });
     } catch (e) {}
@@ -521,8 +521,8 @@ export default function Chart({ chartId = 'main' }) {
     try {
       chartRef.current.applyOptions({
         grid: {
-          vertLines: { visible: chartOptions?.gridVisible ?? true, color: gridColor },
-          horzLines: { visible: chartOptions?.gridVisible ?? true, color: gridColor },
+          vertLines: { visible: chartOptions?.gridVisible ?? false, color: gridColor },
+          horzLines: { visible: chartOptions?.gridVisible ?? false, color: gridColor },
         },
         layout: {
           panes: {
