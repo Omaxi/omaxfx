@@ -136,7 +136,7 @@ export default function DataImportModal() {
       setStatus({
         loading: false, error: '', progress: 100, fileName: selectedFile.name, stage: 'verified',
         detectedFormat: parsed.detectedFormat, candleCount: parsed.candles.length,
-        invalidRows: parsed.invalidRows, duplicateRows: parsed.duplicateRows,
+        invalidRows: parsed.invalidRows, ambiguousDateRows: parsed.ambiguousDateRows || 0, duplicateRows: parsed.duplicateRows,
         missingMinutes: parsed.missingMinutes || 0,
         marketClosureMinutes: parsed.marketClosureMinutes || 0,
         largestGapMinutes: parsed.largestGapMinutes || 0,
@@ -219,6 +219,7 @@ export default function DataImportModal() {
                   <span>Detected format</span><span className="text-right text-white">{status.detectedFormat || customParsed.detectedFormat}</span>
                   <span>Valid candles</span><span className="text-right text-white">{(status.candleCount || customParsed.candles.length).toLocaleString()}</span>
                   <span>Invalid rows</span><span className="text-right text-white">{status.invalidRows ?? customParsed.invalidRows ?? 0}</span>
+                  <span>Ambiguous dates skipped</span><span className="text-right text-white">{(status.ambiguousDateRows ?? customParsed.ambiguousDateRows ?? 0).toLocaleString()}</span>
                   <span>Duplicate rows</span><span className="text-right text-white">{status.duplicateRows ?? customParsed.duplicateRows ?? 0}</span>
                   <span>Missing minutes</span><span className="text-right text-white">{(status.missingMinutes ?? customParsed.missingMinutes ?? 0).toLocaleString()}</span>
                   <span>Likely market-closure minutes</span><span className="text-right text-white">{(status.marketClosureMinutes ?? customParsed.marketClosureMinutes ?? 0).toLocaleString()}</span>
