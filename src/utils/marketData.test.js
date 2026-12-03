@@ -83,7 +83,7 @@ test('does not silently guess ambiguous day/month CSV dates', () => {
     'Timestamp,Open,High,Low,Close',
     '03/04/2024 09:00,1.0,1.2,0.9,1.1',
     '13/04/2024 09:01,1.1,1.3,1.0,1.2',
-  ].join('\\n');
+  ].join('\n');
   const parsed = parseMarketCsvText(csv);
   assert.equal(parsed.candles.length, 1);
   assert.equal(parsed.ambiguousDateRows, 1);
