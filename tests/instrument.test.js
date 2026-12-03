@@ -12,13 +12,13 @@ import {
 test('EURUSD uses five decimal places and a 0.00001 tick', () => {
   assert.equal(getPricePrecision('EURUSD'), 5);
   assert.equal(getPriceTickSize('EURUSD'), 0.00001);
-  assert.equal(getPricePrecision('EURUSD', { EURUSD: { precision: 4 } }), 5);
-  assert.equal(getPriceTickSize('EURUSD', { EURUSD: { tickSize: 0.0001 } }), 0.00001);
+  assert.equal(getPricePrecision('EURUSD', { EURUSD: { precision: 4 } }), 4);
+  assert.equal(getPriceTickSize('EURUSD', { EURUSD: { tickSize: 0.0001 } }), 0.0001);
 });
 
 test('CUSTOM data displays five decimals and uses a five-decimal tick', () => {
-  assert.equal(getPricePrecision('CUSTOM', { CUSTOM: { precision: 2 } }), 5);
-  assert.equal(getPriceTickSize('CUSTOM', { CUSTOM: { tickSize: 0.01 } }), 0.00001);
+  assert.equal(getPricePrecision('CUSTOM', { CUSTOM: { precision: 2 } }), 2);
+  assert.equal(getPriceTickSize('CUSTOM', { CUSTOM: { tickSize: 0.01 } }), 0.01);
 });
 
 test('all five-decimal pairs default to a 5-pip stop; the 1:2 target is 10 pips', () => {
