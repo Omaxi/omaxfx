@@ -1011,6 +1011,44 @@ export default function Chart({ chartId = 'main' }) {
       rafId = requestAnimationFrame(draw);
     };
     scheduleDrawRef.current = scheduleDraw;
+
+    // Keep the trade overlay in the same animation frames as the chart while
+    // the user is actively dragging/panning/vertically scaling it. Lightweight
+    // Charts can emit its scale notifications after the current paint on some
+    // input paths; a short-lived interaction render loop prevents the overlay
+    // canvas from visibly lagging behind the candles during that gesture.
+    let interactionRafId = null;
+    let interactionActive = false;
+    const paintDuringInteraction = () => {
+      if (!interactionActive || disposed) {
+        interactionRafId = null;
+        return;
+      }
+      draw();
+      interactionRafId = requestAnimationFrame(paintDuringInteraction);
+    };
+    const startInteractionPaint = () => {
+      if (disposed || interactionActive) return;
+      interactionActive = true;
+      if (interactionRafId === null) {
+        interactionRafId = requestAnimationFrame(paintDuringInteraction);
+      }
+    };
+    const stopInteractionPaint = () => {
+      interactionActive = false;
+      if (interactionRafId !== null) {
+        cancelAnimationFrame(interactionRafId);
+        interactionRafId = null;
+      }
+      scheduleDraw();
+    };
+    const handleOverlayWheel = () => scheduleDraw();
+
+    container.addEventListener('pointerdown', startInteractionPaint, { passive: true });
+    window.addEventListener('pointerup', stopInteractionPaint, { passive: true });
+    window.addEventListener('pointercancel', stopInteractionPaint, { passive: true });
+    container.addEventListener('wheel', handleOverlayWheel, { passive: true });
+
     ro = new ResizeObserver(() => { resizeCanvas(); scheduleDraw(); });
     ro.observe(container);
     const unsubscribeStore = useStore.subscribe((state, previous) => {
@@ -1037,6 +1075,12 @@ export default function Chart({ chartId = 'main' }) {
       disposed = true;
       scheduleDrawRef.current = () => {};
       if (rafId !== null) cancelAnimationFrame(rafId);
+      interactionActive = false;
+      if (interactionRafId !== null) cancelAnimationFrame(interactionRafId);
+      container.removeEventListener('pointerdown', startInteractionPaint);
+      window.removeEventListener('pointerup', stopInteractionPaint);
+      window.removeEventListener('pointercancel', stopInteractionPaint);
+      container.removeEventListener('wheel', handleOverlayWheel);
       unsubscribeStore();
       timeScale?.unsubscribeVisibleLogicalRangeChange(scheduleDraw);
       priceScale?.unsubscribeVisiblePriceRangeChange?.(scheduleDraw);
