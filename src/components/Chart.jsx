@@ -763,7 +763,7 @@ export default function Chart({ chartId = 'main' }) {
         const rrrText = rrrValue == null ? 'RRR —' : `RRR 1:${Number(rrrValue).toFixed(1).replace(/\.0$/, '')}`;
         const levels = [
           { type: 'entry', price: entry, color: target === 'pending' ? '#ef4444' : '#2962ff', label: `${rrrText} Stop`, dash: target === 'pending' ? [7, 5] : [2, 3] },
-          { type: 'sl', price: tool.sl == null ? NaN : Number(tool.sl), color: '#f5a623', label: 'Stop loss', dash: [7, 5] },
+          { type: 'sl', price: tool.sl == null ? NaN : Number(tool.sl), color: '#f5a623', label: 'Stop loss', dash: [2, 3] },
           { type: 'tp', price: tool.tp == null ? NaN : Number(tool.tp), color: '#14b8a6', label: 'Take profit', dash: [2, 3] },
         ];
         levels.forEach(level => {
@@ -787,7 +787,7 @@ export default function Chart({ chartId = 'main' }) {
           const badgeWidth = Math.ceil(ctx.measureText(badgeText).width) + 22;
           const badgeHeight = 22;
           const sideLabelWidth = level.type === 'entry' ? 48 : 0;
-          const badgeX = Math.max(4 + sideLabelWidth, Math.min(paneW - badgeWidth - 4, paneW * 0.70 - (badgeWidth + sideLabelWidth) / 2));
+          const badgeX = Math.min(paneW - badgeWidth - 4, 38 + sideLabelWidth); // Anchor labels beside the left-edge action controls.
           const badgeY = Math.max(2, Math.min(paneH - badgeHeight - 2, y - badgeHeight / 2));
           const radius = 5;
           ctx.setLineDash([]);
@@ -1982,7 +1982,7 @@ export default function Chart({ chartId = 'main' }) {
       if (seriesRef.current) {
         const axisWidth = chartRef.current?.priceScale('right').width() || 0;
         const paneWidth = Math.max(0, (chartContainerRef.current?.clientWidth || 0) - axisWidth);
-        const actionX = Math.max(4, paneWidth * 0.70 - 150);
+        const actionX = 8; // Keep trade action controls anchored to the left edge of the plot.
         const pendPos = pendingOrders.flatMap(order => [
           { id: order.id, level: 'entry', y: seriesRef.current.priceToCoordinate(order.entryPrice), x: actionX },
           ...(order.sl == null ? [] : [{ id: order.id, level: 'sl', y: seriesRef.current.priceToCoordinate(Number(order.sl)), x: actionX }]),
