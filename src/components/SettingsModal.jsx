@@ -32,7 +32,13 @@ export default function SettingsModal({ open, onClose }) {
   if (!open) return null;
 
   const reset = () => {
-    setTheme({ background: '#000000', upBody: '#089981', downBody: '#f23645', upWick: '#089981', downWick: '#f23645' });
+    if (uiMode === 'pure-black') {
+      setTheme({ background: '#000000', upBody: '#53B483', downBody: '#CD3636', upWick: '#53B483', downWick: '#CD3636' });
+    } else if (uiMode === 'light') {
+      setTheme({ background: '#f8fafc', upBody: '#16a34a', downBody: '#ef4444', upWick: '#16a34a', downWick: '#ef4444' });
+    } else {
+      setTheme({ background: '#000000', upBody: '#089981', downBody: '#f23645', upWick: '#089981', downWick: '#f23645' });
+    }
     setChartOptions({ gridVisible: false, lastPriceLineVisible: true, crosshairVerticalVisible: false, crosshairHorizontalVisible: false });
   };
 
