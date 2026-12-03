@@ -3367,3 +3367,130 @@ html[data-ui-theme="dark"] body .timeframe-menu-option.is-selected:hover {
   background: rgb(37 99 235 / 24%) !important;
   color: #e5e7eb !important;
 }
+
+
+/* Secondary-chart indicator timeframe menus: portal outside the scrollable
+   settings panel, with the same blue selected/hover treatment as replay menus. */
+html[data-ui-theme="light"] body .indicator-select-menu {
+  background: #ffffff !important;
+  color: #334155 !important;
+  border-color: #dbe2ea !important;
+  box-shadow: 0 12px 30px rgb(15 23 42 / 16%) !important;
+}
+html[data-ui-theme="light"] body .indicator-select-heading {
+  background: #f8fafc !important;
+  color: #64748b !important;
+  border-color: #e2e8f0 !important;
+}
+html[data-ui-theme="light"] body .indicator-select-option {
+  background: #ffffff !important;
+  color: #334155 !important;
+}
+html[data-ui-theme="light"] body .indicator-select-option:hover,
+html[data-ui-theme="light"] body .indicator-select-option:focus-visible {
+  background: #eff6ff !important;
+  color: #1d4ed8 !important;
+  outline: none !important;
+}
+html[data-ui-theme="light"] body .indicator-select-option[aria-selected="true"],
+html[data-ui-theme="light"] body .indicator-select-option[aria-selected="true"]:hover {
+  background: #dbeafe !important;
+  color: #1d4ed8 !important;
+}
+html[data-ui-theme="dark"] body .indicator-select-menu {
+  background: #1e222d !important;
+  color: #e5e7eb !important;
+  border-color: #2a2e39 !important;
+  box-shadow: 0 12px 30px rgb(0 0 0 / 35%) !important;
+}
+html[data-ui-theme="dark"] body .indicator-select-heading {
+  background: #1e222d !important;
+  color: #9ca3af !important;
+  border-color: #2a2e39 !important;
+}
+html[data-ui-theme="dark"] body .indicator-select-option {
+  background: #1e222d !important;
+  color: #e5e7eb !important;
+}
+html[data-ui-theme="dark"] body .indicator-select-option:hover,
+html[data-ui-theme="dark"] body .indicator-select-option:focus-visible {
+  background: #2a2e39 !important;
+  color: #93c5fd !important;
+  outline: none !important;
+}
+html[data-ui-theme="dark"] body .indicator-select-option[aria-selected="true"],
+html[data-ui-theme="dark"] body .indicator-select-option[aria-selected="true"]:hover {
+  background: rgb(37 99 235 / 24%) !important;
+  color: #bfdbfe !important;
+}
+
+/* Keep the indicator dialog close/header row visible while its settings scroll. */
+html[data-ui-theme="light"] .indicators-panel-header {
+  background: #ffffff !important;
+  border-color: #e2e8f0 !important;
+}
+html[data-ui-theme="dark"] .indicators-panel-header {
+  background: #131722 !important;
+  border-color: #2a2e39 !important;
+}
+
+/* Jump-to-session popup follows the exact theme-aware replay dropdown surfaces. */
+html[data-ui-theme="light"] body .jump-session-menu {
+  background: #ffffff !important;
+  color: #334155 !important;
+  border-color: #dbe2ea !important;
+  box-shadow: 0 12px 30px rgb(15 23 42 / 16%) !important;
+}
+html[data-ui-theme="light"] body .jump-session-heading {
+  background: #f8fafc !important;
+  color: #64748b !important;
+  border-color: #e2e8f0 !important;
+}
+html[data-ui-theme="light"] body .jump-session-heading span {
+  color: inherit !important;
+}
+html[data-ui-theme="light"] body .jump-session-row {
+  background: #ffffff !important;
+}
+html[data-ui-theme="light"] body .jump-session-row:hover {
+  background: #eff6ff !important;
+}
+html[data-ui-theme="light"] body .jump-session-label {
+  color: #334155 !important;
+}
+html[data-ui-theme="light"] body .jump-session-row:hover .jump-session-label {
+  color: #1d4ed8 !important;
+}
+html[data-ui-theme="light"] body .jump-session-menu input[type="number"] {
+  background: #ffffff !important;
+  color: #334155 !important;
+  border-color: #cbd5e1 !important;
+}
+html[data-ui-theme="dark"] body .jump-session-menu {
+  background: #1e222d !important;
+  color: #e5e7eb !important;
+  border-color: #2a2e39 !important;
+  box-shadow: 0 12px 30px rgb(0 0 0 / 35%) !important;
+}
+html[data-ui-theme="dark"] body .jump-session-heading {
+  background: #1e222d !important;
+  color: #9ca3af !important;
+  border-color: #2a2e39 !important;
+}
+html[data-ui-theme="dark"] body .jump-session-row {
+  background: #1e222d !important;
+}
+html[data-ui-theme="dark"] body .jump-session-row:hover {
+  background: #2a2e39 !important;
+}
+html[data-ui-theme="dark"] body .jump-session-label {
+  color: #e5e7eb !important;
+}
+html[data-ui-theme="dark"] body .jump-session-row:hover .jump-session-label {
+  color: #93c5fd !important;
+}
+html[data-ui-theme="dark"] body .jump-session-menu input[type="number"] {
+  background: #131722 !important;
+  color: #e5e7eb !important;
+  border-color: #2a2e39 !important;
+}
