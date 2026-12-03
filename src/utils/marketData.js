@@ -64,7 +64,7 @@ function parseDateTimeText(rawText) {
   normalized = normalized.replace(/^(\d{4})(\d{2})(\d{2})(?=T|\s|$)/, '$1-$2-$3');
   if (normalized.includes(' ') && !normalized.includes('T')) normalized = normalized.replace(/\s+/, 'T');
   const parsed = Date.parse(explicitZone ? normalized : `${normalized}Z`);
-  const ambiguousDate = !!dmy && String(value).includes('/') && Number(dmy[1]) <= 12 && Number(dmy[2]) <= 12;
+  const ambiguousDate = !!dmy && raw.includes('/') && Number(dmy[1]) <= 12 && Number(dmy[2]) <= 12;
   return Number.isFinite(parsed) ? { time: Math.floor(parsed / 1000), isUtc: explicitZone, ambiguousDate } : null;
 }
 
