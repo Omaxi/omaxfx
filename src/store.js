@@ -80,10 +80,10 @@ const shiftTradeDrawingSnapshot = (snapshot, shift) => {
 
 const DEFAULT_THEME = {
   background: '#000000',
-  upBody: '#53B483',
-  downBody: '#CD3636',
-  upWick: '#53B483',
-  downWick: '#CD3636',
+  upBody: '#089981',
+  downBody: '#f23645',
+  upWick: '#089981',
+  downWick: '#f23645',
 };
 const DEFAULT_SESSION_COLORS = { asia: '#737373', london: '#38bdf8', newyork: '#f59e0b' };
 export const DEFAULT_SESSION_TIMES = { asian: 3, london: 11, newyork: 16 };
@@ -457,7 +457,7 @@ export const useStore = create((set, get) => ({
   setChartOptions: (patch) => set((state) => ({ chartOptions: { ...state.chartOptions, ...patch } })),
 
   uiMode: 'dark',
-  setUiMode: (mode) => set({ uiMode: mode === 'light' ? 'light' : 'dark' }),
+  setUiMode: (mode) => set({ uiMode: mode === 'light' || mode === 'pure-black' ? mode : 'dark' }),
 
   theme: { ...DEFAULT_THEME },
   setTheme: (patch) => set((state) => ({ theme: { ...state.theme, ...patch } })),
