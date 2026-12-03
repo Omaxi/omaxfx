@@ -17,7 +17,6 @@ export const aggregateData = (data, timeframeMinutes) => {
   if (!Number.isFinite(minutes) || minutes <= 0) return data;
   if (minutes === 1) return data;
 
-  const interval = Math.round(minutes * 60);
   const aggregated = [];
   let current = null;
 
