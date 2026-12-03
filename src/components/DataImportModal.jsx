@@ -203,6 +203,8 @@ export default function DataImportModal() {
                   <span>Valid candles</span><span className="text-right text-white">{(status.candleCount || customParsed.candles.length).toLocaleString()}</span>
                   <span>Invalid rows</span><span className="text-right text-white">{status.invalidRows ?? customParsed.invalidRows ?? 0}</span>
                   <span>Duplicate rows</span><span className="text-right text-white">{status.duplicateRows ?? customParsed.duplicateRows ?? 0}</span>
+                  <span>Time gaps (market closures included)</span><span className="text-right text-white">{customParsed.gapCount ?? 0}</span>
+                  <span>Missing 1m intervals</span><span className="text-right text-white">{(customParsed.missingMinuteCount ?? 0).toLocaleString()}</span>
                   <span>Detected columns</span><span className="text-right text-white">{(customParsed.fields || []).join(', ')}</span>
                   <span>Data range (UTC+3)</span><span className="text-right text-white">{customParsed.candles.length ? `${new Date((customParsed.candles[0].time + ((customParsed.candles[0].timestampIsUtc ?? customParsed.timestampsAreUtc) ? UTC_PLUS_3_SECONDS : 0)) * 1000).toISOString().slice(0, 16).replace('T', ' ')} → ${new Date((customParsed.candles.at(-1).time + ((customParsed.candles.at(-1).timestampIsUtc ?? customParsed.timestampsAreUtc) ? UTC_PLUS_3_SECONDS : 0)) * 1000).toISOString().slice(0, 16).replace('T', ' ')}` : '—'}</span>
                 </div>
