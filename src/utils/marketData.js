@@ -186,8 +186,24 @@ function createRowNormalizer(fields, { headerless = false, decimalComma = false,
       if (normalizedTime <= lastTime) { duplicateRows++; continue; }
       unique.push(candle); lastTime = normalizedTime;
     }
+    const gaps = [];
+    let missingMinuteCount = 0;
+    for (let index = 1; index < unique.length; index++) {
+      const previous = unique[index - 1], current = unique[index];
+      const seconds = canonicalTime(current) - canonicalTime(previous);
+      if (seconds <= 60) continue;
+      const missingMinutes = Math.max(0, Math.floor(seconds / 60) - 1);
+      if (!missingMinutes) continue;
+      missingMinuteCount += missingMinutes;
+      if (gaps.length < 100) gaps.push({
+        from: canonicalTime(previous) + 60,
+        to: canonicalTime(current),
+        missingMinutes,
+      });
+    }
     return {
       candles: unique, invalidRows, duplicateRows, parserWarnings, timestampsAreUtc: unique.every(candle => candle.timestampIsUtc),
+      gapCount: gaps.length, missingMinuteCount, gaps,
       fields: [...fields], delimiter, headerDetected: !headerless,
       detectedFormat: `${headerless ? 'Headerless OHLC' : 'Header-based'} · ${delimiter === '\t' ? 'Tab' : delimiter === ';' ? 'Semicolon' : delimiter === '|' ? 'Pipe' : 'Comma'} separated`,
     };
