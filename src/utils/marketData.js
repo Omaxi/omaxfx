@@ -182,27 +182,31 @@ function createRowNormalizer(fields, { headerless = false, decimalComma = false,
   };
   const finish = parserWarnings => {
     if (!candles.length) throw new Error(`No valid candles found (${invalidRows} rejected rows; delimiter ${JSON.stringify(delimiter)}; decimal-comma ${decimalComma}). Detected columns: ${fields.join(', ')}. Expected a timestamp (or Date + Time) and Open, High, Low, Close. Supported delimiters include comma, semicolon, tab and pipe.`);
-    if (!isChronological) candles.sort((a, b) => a.time - b.time);
+    const normalizedTimestamp = candle => Number(candle.time) - (candle.timestampIsUtc ? 0 : 3 * 3600);
+    if (!isChronological || sawUtcTimestamp && sawLocalTimestamp) {
+      candles.sort((a, b) => normalizedTimestamp(a) - normalizedTimestamp(b));
+    }
     const unique = [];
     let duplicateRows = 0, lastTime = -Infinity;
     for (const candle of candles) {
-      if (candle.time <= lastTime) { duplicateRows++; continue; }
-      unique.push(candle); lastTime = candle.time;
+      const normalizedTime = normalizedTimestamp(candle);
+      if (normalizedTime <= lastTime) { duplicateRows++; continue; }
+      unique.push(candle); lastTime = normalizedTime;
     }
     const missingIntervals = [];
     let missingMinutes = 0;
     let largestGapMinutes = 0;
     for (let index = 1; index < unique.length; index++) {
       const previous = unique[index - 1], current = unique[index];
-      const deltaSeconds = Number(current.time) - Number(previous.time);
+      const deltaSeconds = normalizedTimestamp(current) - normalizedTimestamp(previous);
       if (deltaSeconds <= 60) continue;
       const gapMinutes = Math.max(0, Math.round(deltaSeconds / 60) - 1);
       if (!gapMinutes) continue;
       missingMinutes += gapMinutes;
       largestGapMinutes = Math.max(largestGapMinutes, gapMinutes);
       missingIntervals.push({
-        from: Number(previous.time) + 60,
-        to: Number(current.time) - 60,
+        from: normalizedTimestamp(previous) + 60,
+        to: normalizedTimestamp(current) - 60,
         missingMinutes: gapMinutes,
         likelyMarketClosure: deltaSeconds >= 3 * 3600,
       });
