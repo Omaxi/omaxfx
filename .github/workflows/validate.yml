@@ -29,7 +29,7 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add package-lock.json
             git commit -m "chore: update vulnerable dependency lockfile entries"
-            git push origin "HEAD:\${GITHUB_REF_NAME}"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
           fi
       - run: npm ci
       - run: npm run test
@@ -39,4 +39,3 @@ jobs:
         run: npm audit --omit=dev --audit-level=high
       - name: Lint audit (existing legacy backlog)
         run: npm run lint
-        continue-on-error: true
