@@ -174,12 +174,17 @@ function createRowNormalizer(fields, { headerless = false, decimalComma = false,
   };
   const finish = parserWarnings => {
     if (!candles.length) throw new Error(`No valid candles found (${invalidRows} rejected rows; delimiter ${JSON.stringify(delimiter)}; decimal-comma ${decimalComma}). Detected columns: ${fields.join(', ')}. Expected a timestamp (or Date + Time) and Open, High, Low, Close. Supported delimiters include comma, semicolon, tab and pipe.`);
-    if (!isChronological) candles.sort((a, b) => a.time - b.time);
+    const hasMixedTimestampZones = new Set(candles.map(candle => candle.timestampIsUtc)).size > 1;
+    const canonicalTime = candle => Number(candle.time) - (candle.timestampIsUtc ? 0 : 3 * 3600);
+    if (!isChronological || hasMixedTimestampZones) {
+      candles.sort((a, b) => canonicalTime(a) - canonicalTime(b));
+    }
     const unique = [];
     let duplicateRows = 0, lastTime = -Infinity;
     for (const candle of candles) {
-      if (candle.time <= lastTime) { duplicateRows++; continue; }
-      unique.push(candle); lastTime = candle.time;
+      const normalizedTime = canonicalTime(candle);
+      if (normalizedTime <= lastTime) { duplicateRows++; continue; }
+      unique.push(candle); lastTime = normalizedTime;
     }
     return {
       candles: unique, invalidRows, duplicateRows, parserWarnings, timestampsAreUtc: unique.every(candle => candle.timestampIsUtc),
