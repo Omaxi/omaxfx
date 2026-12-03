@@ -77,7 +77,8 @@ export default function DataImportModal() {
     if (!customParsed?.candles?.length) return [];
     const months = new Set();
     customParsed.candles.forEach(candle => {
-      const normalizedTime = Number(candle.time) - (customParsed.timestampsAreUtc ? 0 : UTC_PLUS_3_SECONDS);
+      const rowIsUtc = candle.timestampIsUtc ?? customParsed.timestampsAreUtc;
+      const normalizedTime = Number(candle.time) - (rowIsUtc ? 0 : UTC_PLUS_3_SECONDS);
       const marketDate = new Date((normalizedTime + UTC_PLUS_3_SECONDS) * 1000);
       if (Number.isFinite(marketDate.getTime())) months.add(`${marketDate.getUTCFullYear()}-${String(marketDate.getUTCMonth() + 1).padStart(2, '0')}`);
     });
@@ -110,6 +111,7 @@ export default function DataImportModal() {
       setPrecision(String(specs.precision));
       setQuoteCurrency(String(specs.quoteCurrency || 'USD'));
       setQuoteToAccountRate(String(specs.quoteToAccountRate ?? ''));
+      if (specs.quoteCurrency && specs.quoteCurrency !== 'USD') setShowAdvanced(true);
     }
     setStatus({ loading: true, error: '', progress: 0, fileName: selectedFile.name, stage: 'detecting' });
     try {
@@ -148,7 +150,8 @@ export default function DataImportModal() {
     const code = symbol.trim().toUpperCase().replace(/[^A-Z0-9._-]/g, '').slice(0, 20);
     if (!code) { setStatus({ loading: false, error: 'Enter a symbol for this CSV.' }); return; }
     if (!(Number(contractSize) > 0) || !(Number(tickSize) > 0) || !(Number(quoteToAccountRate) > 0)) {
-      setStatus({ loading: false, error: 'Instrument settings must be greater than zero.' }); return;
+      setShowAdvanced(true);
+      setStatus({ loading: false, error: 'Enter a valid quote-to-account conversion rate in Instrument settings. Use 1 only when quote currency equals account currency (USD).' }); return;
     }
     setStatus({ loading: true, error: '', progress: 0, fileName: file.name });
     try {
@@ -229,6 +232,7 @@ export default function DataImportModal() {
                 const specs = defaultSpecs(code);
                 setContractSize(String(specs.contractSize)); setTickSize(String(specs.tickSize)); setPrecision(String(specs.precision));
                 setQuoteCurrency(String(specs.quoteCurrency || 'USD')); setQuoteToAccountRate(String(specs.quoteToAccountRate ?? ''));
+                if (specs.quoteCurrency && specs.quoteCurrency !== 'USD') setShowAdvanced(true);
               }} placeholder="Enter symbol"/>
             </label>
             <button type="button" onClick={() => setShowAdvanced(value => !value)} className="flex w-full items-center gap-2 text-xs text-gray-400 hover:text-white">
