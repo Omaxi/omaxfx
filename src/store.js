@@ -939,6 +939,7 @@ export const useStore = create((set, get) => ({
     const newTradeNotifications = [...(state.tradeNotifications || [])];
     let gameOverReason = null, gameOverMessage = '';
     let lastEquity = state.balance;
+    let lastEquityMarkedAtClose = false;
 
     for (let i = firstProcessedIndex; i <= lastProcessedIndex; i++) {
       const candle = state.rawData[i];
@@ -1151,7 +1152,8 @@ export const useStore = create((set, get) => ({
       // candle's extremes (those may have occurred before the entry).
       // A new pending fill did not exist for the full candle. Mark it at the
       // completed candle close rather than ignoring its entry-bar floating P&L.
-      lastEquity = pendingFilledThisCandle && newPositions.length
+      lastEquityMarkedAtClose = pendingFilledThisCandle && newPositions.length > 0;
+      lastEquity = lastEquityMarkedAtClose
         ? newBalance + calculateUnrealizedPnlAtPrice(newPositions, Number(candle.close), state.symbol, state.contractSpecs)
         : newBalance + calculateIntrabarUnrealizedPnl(newPositions, candle, state.symbol, state.contractSpecs);
       newPeak = Math.max(newPeak, lastEquity, newBalance);
@@ -1166,7 +1168,34 @@ export const useStore = create((set, get) => ({
 
     if (!gameOverReason) {
       const violation = checkRuleViolations(state, lastEquity, newPeak, newDailyLoss);
-      if (violation) { gameOverReason = violation.reason; gameOverMessage = violation.message; }
+      if (violation) {
+        gameOverReason = violation.reason;
+        gameOverMessage = violation.message;
+        // The final risk check also covers positions filled on the current
+        // candle. Liquidate those positions immediately and remove all orders.
+        const riskCandle = state.rawData[nextIndex];
+        for (const pos of newPositions) {
+          const isBuy = pos.type === 'buy';
+          const exitPrice = lastEquityMarkedAtClose
+            ? Number(riskCandle?.close)
+            : Number(isBuy ? riskCandle?.low : riskCandle?.high);
+          const multiplier = Number(getPnlMultiplier(pos.symbol || state.symbol, state.contractSpecs));
+          const size = Number(pos.size);
+          if (![exitPrice, Number(pos.entryPrice), multiplier, size].every(Number.isFinite) || multiplier <= 0 || size < 0) continue;
+          const remainingPnl = (isBuy ? exitPrice - Number(pos.entryPrice) : Number(pos.entryPrice) - exitPrice) * multiplier * size;
+          const realizedPartialPnl = Number(pos.realizedPnl) || 0;
+          newBalance += remainingPnl;
+          newHistory.push({
+            ...pos, size: pos.initialSize ?? pos.size, remainingSizeAtExit: pos.size,
+            realizedPartialPnl, exitPrice, pnl: realizedPartialPnl + remainingPnl,
+            reason: violation.reason === 'daily_loss' ? 'DAILY_LOSS' : 'DRAWDOWN',
+            closeTime: riskCandle.time, drawingSnapshot: cloneTradeDrawingSnapshot(state),
+          });
+        }
+        newPositions = [];
+        newPendingOrders = [];
+        lastEquity = newBalance;
+      }
     }
 
     const atEnd = nextIndex >= state.rawData.length - 1;
