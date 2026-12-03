@@ -118,11 +118,6 @@ export default function DataImportModal() {
         }));
       });
       setCustomParsed(parsed);
-      const months = new Set(parsed.candles.map(candle => {
-        const normalizedTime = Number(candle.time) - ((candle.timestampIsUtc ?? parsed.timestampsAreUtc) ? 0 : UTC_PLUS_3_SECONDS);
-        const marketDate = new Date((normalizedTime + UTC_PLUS_3_SECONDS) * 1000);
-        return `${marketDate.getUTCFullYear()}-${String(marketDate.getUTCMonth() + 1).padStart(2, '0')}`;
-      }));
       setCustomMonth('__ALL__');
       setStatus({
         loading: false, error: '', progress: 100, fileName: selectedFile.name, stage: 'verified',
