@@ -2020,7 +2020,7 @@ export default function Chart({ chartId = 'main' }) {
     return sessions.find(session => candleHour >= Number(sessionTimes?.[session.key] ?? 0) && candleHour < Number(sessionEndTimes?.[session.key] ?? 0))?.label || 'Outside Sessions';
   })();
   const candleDate = currentCandle ? formatMarketDateTime(Number(currentCandle.time)) : '—';
-  const candlePrice = value => Number.isFinite(Number(value)) ? Number(value).toFixed(3) : '—';
+  const candlePrice = value => Number.isFinite(Number(value)) ? Number(value).toFixed(getPricePrecision(symbol, contractSpecs)) : '—';
 
   const resetChartView = useCallback(() => {
     const chart = chartRef.current;
