@@ -178,10 +178,13 @@ function calculateIndicators(candles, config, active, timeframe, sessionCandles 
       const spanB = midpoint(index, senkouBPeriod);
       if (conversion != null) tenkan.push({ time: c.time, value: conversion });
       if (base != null) kijun.push({ time: c.time, value: base });
-      if (conversion != null && base != null) {
-        senkouA.push({ time: Number(c.time) + displacement * interval, value: (conversion + base) / 2 });
-      }
-      if (spanB != null) senkouB.push({ time: Number(c.time) + displacement * interval, value: spanB });
+      const projectedTime = Number(c.time) + displacement * interval;
+      senkouA.push(conversion != null && base != null
+        ? { time: projectedTime, value: (conversion + base) / 2 }
+        : { time: projectedTime });
+      senkouB.push(spanB != null
+        ? { time: projectedTime, value: spanB }
+        : { time: projectedTime });
       const lagTime = Number(c.time) - displacement * interval;
       if (lagTime > 0) chikou.push({ time: lagTime, value: Number(c.close) });
     });
