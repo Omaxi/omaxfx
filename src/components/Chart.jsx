@@ -760,7 +760,7 @@ export default function Chart({ chartId = 'main' }) {
         const pnlAt = price => (long ? Number(price) - entry : entry - Number(price)) * multiplier * size;
         const formatSize = size.toLocaleString('en-US', { maximumFractionDigits: 3 });
         const rrrValue = calcRRR(entry, tool.sl, tool.tp);
-        const rrrText = rrrValue == null ? 'RRR —' : `RRR 1:${Number(rrrValue).toFixed(1).replace(/\\.0$/, '')}`;
+        const rrrText = rrrValue == null ? 'RRR —' : `RRR 1:${Number(rrrValue).toFixed(1).replace(/\.0$/, '')}`;
         const levels = [
           { type: 'entry', price: entry, color: target === 'pending' ? '#ef4444' : '#2962ff', label: `${rrrText} Stop`, dash: target === 'pending' ? [7, 5] : [2, 3] },
           { type: 'sl', price: tool.sl == null ? NaN : Number(tool.sl), color: '#f5a623', label: 'Stop loss', dash: [7, 5] },
@@ -960,7 +960,7 @@ export default function Chart({ chartId = 'main' }) {
       };
       (state.pendingOrders || []).forEach(tool => {
         drawTradeAxisTag(tool.entryPrice ?? tool.entry, '#ef4444');
-        drawTradeAxisTag(tool.sl, '#ef4444');
+        drawTradeAxisTag(tool.sl, '#f5a623');
         drawTradeAxisTag(tool.tp, '#14b8a6');
       });
       (state.positions || []).forEach(tool => {
