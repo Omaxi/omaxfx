@@ -64,3 +64,16 @@ test('retains timezone interpretation per row in mixed UTC and broker-local file
   assert.equal(parsed.candles[1].timestampIsUtc, false);
   assert.equal(parsed.timestampsAreUtc, false);
 });
+
+
+test('sorts mixed-zone rows by their normalized UTC instants', () => {
+  const csv = [
+    'Timestamp,Open,High,Low,Close',
+    '2024-12-02T12:00:00Z,1.05,1.06,1.04,1.055',
+    '2024-12-02 12:01:00,1.055,1.065,1.05,1.06',
+  ].join('\n');
+  const parsed = parseMarketCsvText(csv);
+  assert.equal(parsed.candles.length, 2);
+  const normalized = parsed.candles.map(candle => candle.time - (candle.timestampIsUtc ? 0 : 10800));
+  assert.ok(normalized[0] < normalized[1]);
+});
