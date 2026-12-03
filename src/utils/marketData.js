@@ -212,8 +212,9 @@ function createRowNormalizer(fields, { headerless = false, decimalComma = false,
       mixedTimestampZones: sawUtcTimestamp && sawLocalTimestamp,
       missingIntervals, missingMinutes, largestGapMinutes,
       fields: [...fields], delimiter, headerDetected: !headerless,
-      detectedFormat: \`\${headerless ? 'Headerless OHLC' : 'Header-based'} · \${delimiter === '\t' ? 'Tab' : delimiter === ';' ? 'Semicolon' : delimiter === '|' ? 'Pipe' : 'Comma'} separated\`,
-    };  };
+      detectedFormat: `${headerless ? 'Headerless OHLC' : 'Header-based'} · ${delimiter === '\t' ? 'Tab' : delimiter === ';' ? 'Semicolon' : delimiter === '|' ? 'Pipe' : 'Comma'} separated`,
+    };
+  };
   return { addRows, finish };
 }
 
