@@ -672,3 +672,25 @@ test('newly filled pending positions are marked at the candle close for equity c
     assert.equal(useStore.getState().peakBalance, 10100);
   } finally { restore(); }
 });
+
+test('trade screenshots retain only drawings from the chart where the trade was opened', () => {
+  const restore = configureStore({
+    rawData: [{ time: 60, open: 100, high: 101, low: 99, close: 100 }],
+    activeChartId: 'mini-1',
+    chartDrawings: {
+      'mini-1': [{ id: 'mini-one-drawing', type: 'horizontal', points: [{ time: 60, price: 100 }] }],
+      'mini-2': [{ id: 'mini-two-drawing', type: 'horizontal', points: [{ time: 60, price: 101 }] }],
+    },
+    positions: [{
+      id: 'mini-trade', type: 'buy', entryPrice: 100, sl: 99, tp: 102,
+      size: 0.001, symbol: 'EURUSD', chartId: 'mini-1',
+    }],
+  });
+  try {
+    useStore.getState().closePosition('mini-trade');
+    const snapshot = useStore.getState().tradeHistory[0].drawingSnapshot;
+    assert.deepEqual(Object.keys(snapshot.chartDrawings), ['mini-1']);
+    assert.equal(snapshot.chartDrawings['mini-1'][0].id, 'mini-one-drawing');
+    assert.equal(snapshot.drawings.length, 0);
+  } finally { restore(); }
+});
