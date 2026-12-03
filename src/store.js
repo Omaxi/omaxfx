@@ -122,7 +122,10 @@ export const useStore = create((set, get) => ({
   chartLayout: 1,
   activeChartId: 'main',
   setActiveChartId: (chartId) => set({ activeChartId: String(chartId || 'main') }),
-  setChartLayout: (layout) => set({ chartLayout: [1, 2, 3].includes(Number(layout)) ? Number(layout) : 1 }),
+  setChartLayout: (layout) => set({
+    chartLayout: [1, 2, 3].includes(Number(layout)) ? Number(layout) : 1,
+    activeChartId: 'main',
+  }),
   currentIndex: 0,    
   isPlaying: false,
   replaySpeed: 1,
