@@ -87,7 +87,6 @@ function App() {
     window.addEventListener('tradepast:placement-toast', showToast);
     return () => { window.removeEventListener('tradepast:placement-toast', showToast); window.clearTimeout(showToast.timer); };
   }, []);
-  const darkChartBackgroundRef = useRef(null);
   const applyUiMode = (nextMode) => {
     if (!['pure-black', 'dark', 'light'].includes(nextMode) || nextMode === uiMode) return;
     const currentTheme = useStore.getState().theme || {};
@@ -147,8 +146,6 @@ function App() {
     try {
       const savedMode = localStorage.getItem('tradepast-ui-mode');
       if (savedMode === 'light' || savedMode === 'dark' || savedMode === 'pure-black') setUiMode(savedMode);
-      const savedDarkBackground = localStorage.getItem('tradepast-dark-chart-background');
-      if (savedDarkBackground) darkChartBackgroundRef.current = savedDarkBackground;
     } catch {}
   }, [setUiMode]);
 
