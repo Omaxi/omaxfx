@@ -17,7 +17,7 @@ const cleanHeader = value => String(value ?? '')
   .replace(/[._\/-]+/g, ' ').replace(/\s+/g, ' ').trim();
 
 function detectDelimiter(sampleText) {
-  const candidates = [',', ';', '\\t', '|'];
+  const candidates = [',', ';', '\t', '|'];
   const ranked = candidates.map(delimiter => {
     const rows = Papa.parse(sampleText, { delimiter, skipEmptyLines: 'greedy', preview: 12 }).data
       .filter(row => Array.isArray(row) && row.some(value => String(value ?? '').trim() !== ''));
@@ -169,7 +169,7 @@ function createRowNormalizer(fields, { headerless = false, decimalComma = false,
       }
       if (time < previousTime) isChronological = false;
       previousTime = time;
-      candles.push({ time, open, high, low, close, volume: Number.isFinite(volume) && volume >= 0 ? volume : 0 });
+      candles.push({ time, timestampIsUtc: !!parsedTimestamp.isUtc, open, high, low, close, volume: Number.isFinite(volume) && volume >= 0 ? volume : 0 });
     }
   };
   const finish = parserWarnings => {
@@ -182,7 +182,7 @@ function createRowNormalizer(fields, { headerless = false, decimalComma = false,
       unique.push(candle); lastTime = candle.time;
     }
     return {
-      candles: unique, invalidRows, duplicateRows, parserWarnings, timestampsAreUtc,
+      candles: unique, invalidRows, duplicateRows, parserWarnings, timestampsAreUtc: unique.every(candle => candle.timestampIsUtc),
       fields: [...fields], delimiter, headerDetected: !headerless,
       detectedFormat: `${headerless ? 'Headerless OHLC' : 'Header-based'} · ${delimiter === '\t' ? 'Tab' : delimiter === ';' ? 'Semicolon' : delimiter === '|' ? 'Pipe' : 'Comma'} separated`,
     };
