@@ -38,3 +38,29 @@ test('recognizes alternate OHLC price headers and ISO timestamps', () => {
   assert.equal(parsed.timestampsAreUtc, true);
   assert.equal(parsed.candles[0].close, 1.055);
 });
+
+
+test('detects a real tab character as the CSV delimiter', () => {
+  const csv = [
+    'Time\\tOpen\\tHigh\\tLow\\tClose',
+    '2024-12-02T09:00:00Z\\t1.05\\t1.06\\t1.04\\t1.055',
+    '2024-12-02T09:01:00Z\\t1.055\\t1.065\\t1.05\\t1.06',
+  ].join('\\n');
+  const parsed = parseMarketCsvText(csv);
+  assert.equal(parsed.delimiter, '\\t');
+  assert.equal(parsed.candles.length, 2);
+  assert.equal(parsed.candles[0].close, 1.055);
+});
+
+test('retains timezone interpretation per row in mixed UTC and broker-local files', () => {
+  const csv = [
+    'Timestamp,Open,High,Low,Close',
+    '2024-12-02T09:00:00Z,1.05,1.06,1.04,1.055',
+    '2024-12-02 12:01:00,1.055,1.065,1.05,1.06',
+  ].join('\\n');
+  const parsed = parseMarketCsvText(csv);
+  assert.equal(parsed.candles.length, 2);
+  assert.equal(parsed.candles[0].timestampIsUtc, true);
+  assert.equal(parsed.candles[1].timestampIsUtc, false);
+  assert.equal(parsed.timestampsAreUtc, false);
+});
