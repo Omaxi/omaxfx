@@ -876,7 +876,7 @@ export const useStore = create((set, get) => ({
       const realizedPartialPnl = Number(pos.realizedPnl) || 0;
       const pnl = realizedPartialPnl + remainingPnl;
       newBalance += remainingPnl;
-      newHistory.push({ ...pos, size: pos.initialSize ?? pos.size, remainingSizeAtExit: pos.size, realizedPartialPnl, exitPrice, pnl, reason: 'MANUAL', closeTime: currentCandle.time, drawingSnapshot: cloneTradeDrawingSnapshot(state) });
+      newHistory.push({ ...pos, size: pos.initialSize ?? pos.size, remainingSizeAtExit: pos.size, realizedPartialPnl, exitPrice, pnl, reason: 'MANUAL', closeTime: currentCandle.time, drawingSnapshot: cloneTradeDrawingSnapshot(state, pos.chartId || 'main') });
     });
     if (state.soundEnabled) playPositionClosed();
     const newPeak = Math.max(state.peakBalance, newBalance);
@@ -973,7 +973,7 @@ export const useStore = create((set, get) => ({
             const realizedPartialPnl = Number(pos.realizedPnl) || 0;
             const pnl = realizedPartialPnl + remainingPnl;
             newBalance += remainingPnl;
-            newHistory.push({ ...pos, size: pos.initialSize ?? pos.size, remainingSizeAtExit: pos.size, realizedPartialPnl, exitPrice, pnl, reason: 'SL', closeTime: candle.time, drawingSnapshot: cloneTradeDrawingSnapshot(state) });
+            newHistory.push({ ...pos, size: pos.initialSize ?? pos.size, remainingSizeAtExit: pos.size, realizedPartialPnl, exitPrice, pnl, reason: 'SL', closeTime: candle.time, drawingSnapshot: cloneTradeDrawingSnapshot(state, pos.chartId || 'main') });
             closed = true; slHit = true;
           }
         }
@@ -986,7 +986,7 @@ export const useStore = create((set, get) => ({
             const realizedPartialPnl = Number(pos.realizedPnl) || 0;
             const pnl = realizedPartialPnl + remainingPnl;
             newBalance += remainingPnl;
-            newHistory.push({ ...pos, size: pos.initialSize ?? pos.size, remainingSizeAtExit: pos.size, realizedPartialPnl, exitPrice, pnl, reason: 'TP', closeTime: candle.time, drawingSnapshot: cloneTradeDrawingSnapshot(state) });
+            newHistory.push({ ...pos, size: pos.initialSize ?? pos.size, remainingSizeAtExit: pos.size, realizedPartialPnl, exitPrice, pnl, reason: 'TP', closeTime: candle.time, drawingSnapshot: cloneTradeDrawingSnapshot(state, pos.chartId || 'main') });
             closed = true; tpHit = true;
           }
         }
@@ -1083,7 +1083,7 @@ export const useStore = create((set, get) => ({
                 pnl: realizedPartialPnl + remainingPnl,
                 reason: closeReason,
                 closeTime: candle.time,
-                drawingSnapshot: cloneTradeDrawingSnapshot(state),
+                drawingSnapshot: cloneTradeDrawingSnapshot(state, pos.chartId || 'main'),
               });
             }
             newPositions = [];
@@ -1140,14 +1140,14 @@ export const useStore = create((set, get) => ({
             const pnl = (isBuy ? exitPrice - fillPrice : fillPrice - exitPrice) *
               contractSize * recalculatedLots;
             newBalance += pnl;
-            newHistory.push({ ...filledPosition, exitPrice, pnl, reason: 'SL', closeTime: candle.time, drawingSnapshot: cloneTradeDrawingSnapshot(state) });
+            newHistory.push({ ...filledPosition, exitPrice, pnl, reason: 'SL', closeTime: candle.time, drawingSnapshot: cloneTradeDrawingSnapshot(state, pos.chartId || 'main') });
             slHit = true;
           } else if (hitTargetOnEntryBar) {
             const exitPrice = getTakeProfitFillPrice(order.type, targetPrice, candle);
             const pnl = (isBuy ? exitPrice - fillPrice : fillPrice - exitPrice) *
               contractSize * recalculatedLots;
             newBalance += pnl;
-            newHistory.push({ ...filledPosition, exitPrice, pnl, reason: 'TP', closeTime: candle.time, drawingSnapshot: cloneTradeDrawingSnapshot(state) });
+            newHistory.push({ ...filledPosition, exitPrice, pnl, reason: 'TP', closeTime: candle.time, drawingSnapshot: cloneTradeDrawingSnapshot(state, filledPosition.chartId || 'main') });
             tpHit = true;
           } else {
             newPositions.push(filledPosition);
@@ -1185,7 +1185,7 @@ export const useStore = create((set, get) => ({
           pnl: realizedPartialPnl + remainingPnl,
           reason: 'PERIOD_END',
           closeTime: finalCandle.time,
-          drawingSnapshot: cloneTradeDrawingSnapshot(state),
+          drawingSnapshot: cloneTradeDrawingSnapshot(state, position.chartId || 'main'),
         });
       }
       newPositions = [];
@@ -1228,7 +1228,7 @@ export const useStore = create((set, get) => ({
             pnl: realizedPartialPnl + remainingPnl,
             reason: closeReason,
             closeTime: markCandle.time,
-            drawingSnapshot: cloneTradeDrawingSnapshot(state),
+            drawingSnapshot: cloneTradeDrawingSnapshot(state, position.chartId || 'main'),
           });
         }
         newPositions = [];
