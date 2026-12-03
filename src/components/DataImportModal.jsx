@@ -10,10 +10,15 @@ const UTC_PLUS_3_SECONDS = 3 * 60 * 60;
 
 function defaultSpecs(symbol) {
   const code = symbol.toUpperCase();
-  if (code === 'XAUUSD') return { contractSize: 100, tickSize: 0.01, precision: 2 };
+  if (code === 'XAUUSD') return { contractSize: 100, tickSize: 0.001, precision: 3, quoteCurrency: 'USD', quoteToAccountRate: 1 };
   if (/^[A-Z]{6}$/.test(code)) {
-    const isJpy = code.includes('JPY');
-    return { contractSize: 100000, tickSize: isJpy ? 0.001 : 0.00001, precision: isJpy ? 3 : 5 };
+    const isJpy = code.endsWith('JPY');
+    const quoteCurrency = code.slice(3, 6);
+    return {
+      contractSize: 100000, tickSize: isJpy ? 0.001 : 0.00001,
+      precision: isJpy ? 3 : 5, quoteCurrency,
+      quoteToAccountRate: quoteCurrency === 'USD' ? 1 : '',
+    };
   }
   if (code.includes('JPY')) return { contractSize: 100000, tickSize: 0.001, precision: 3 };
   return { contractSize: 1, tickSize: 0.00001, precision: 5 };
@@ -103,6 +108,8 @@ export default function DataImportModal() {
       setContractSize(String(specs.contractSize));
       setTickSize(String(specs.tickSize));
       setPrecision(String(specs.precision));
+      setQuoteCurrency(String(specs.quoteCurrency || 'USD'));
+      setQuoteToAccountRate(String(specs.quoteToAccountRate ?? ''));
     }
     setStatus({ loading: true, error: '', progress: 0, fileName: selectedFile.name, stage: 'detecting' });
     try {
@@ -116,7 +123,8 @@ export default function DataImportModal() {
       });
       setCustomParsed(parsed);
       const months = new Set(parsed.candles.map(candle => {
-        const normalizedTime = Number(candle.time) - (parsed.timestampsAreUtc ? 0 : UTC_PLUS_3_SECONDS);
+        const rowIsUtc = candle.timestampIsUtc ?? parsed.timestampsAreUtc;
+        const normalizedTime = Number(candle.time) - (rowIsUtc ? 0 : UTC_PLUS_3_SECONDS);
         const marketDate = new Date((normalizedTime + UTC_PLUS_3_SECONDS) * 1000);
         return `${marketDate.getUTCFullYear()}-${String(marketDate.getUTCMonth() + 1).padStart(2, '0')}`;
       }));
@@ -125,6 +133,9 @@ export default function DataImportModal() {
         loading: false, error: '', progress: 100, fileName: selectedFile.name, stage: 'verified',
         detectedFormat: parsed.detectedFormat, candleCount: parsed.candles.length,
         invalidRows: parsed.invalidRows, duplicateRows: parsed.duplicateRows,
+        missingMinutes: parsed.missingMinutes || 0,
+        largestGapMinutes: parsed.largestGapMinutes || 0,
+        mixedTimestampZones: !!parsed.mixedTimestampZones,
         firstTime: parsed.candles[0]?.time, lastTime: parsed.candles.at(-1)?.time,
       });
     } catch (error) {
@@ -145,7 +156,11 @@ export default function DataImportModal() {
         setStatus(current => ({ ...current, progress: progress.percent ?? current.progress, stage: progress.stage || current.stage }));
       });
       const candles = parsed.candles
-        .map(candle => ({ ...candle, time: candle.time - (parsed.timestampsAreUtc ? 0 : UTC_PLUS_3_SECONDS) }))
+        .map(candle => {
+          const { timestampIsUtc, ...marketCandle } = candle;
+          const rowIsUtc = timestampIsUtc ?? parsed.timestampsAreUtc;
+          return { ...marketCandle, time: candle.time - (rowIsUtc ? 0 : UTC_PLUS_3_SECONDS) };
+        })
         .filter(candle => {
           if (customMonth === '__ALL__') return true;
           const marketDate = new Date((Number(candle.time) + UTC_PLUS_3_SECONDS) * 1000);
@@ -199,6 +214,9 @@ export default function DataImportModal() {
                   <span>Valid candles</span><span className="text-right text-white">{(status.candleCount || customParsed.candles.length).toLocaleString()}</span>
                   <span>Invalid rows</span><span className="text-right text-white">{status.invalidRows ?? customParsed.invalidRows ?? 0}</span>
                   <span>Duplicate rows</span><span className="text-right text-white">{status.duplicateRows ?? customParsed.duplicateRows ?? 0}</span>
+                  <span>Missing minutes</span><span className="text-right text-white">{(status.missingMinutes ?? customParsed.missingMinutes ?? 0).toLocaleString()}</span>
+                  <span>Largest data gap</span><span className="text-right text-white">{(status.largestGapMinutes ?? customParsed.largestGapMinutes ?? 0).toLocaleString()} min</span>
+                  {customParsed.mixedTimestampZones && <><span className="col-span-2 text-amber-300">Mixed UTC and broker-local timestamps detected; each row is normalized independently.</span></>}
                   <span>Detected columns</span><span className="text-right text-white">{(customParsed.fields || []).join(', ')}</span>
                   <span>Data range (UTC+3)</span><span className="text-right text-white">{customParsed.candles.length ? `${new Date((customParsed.candles[0].time + (customParsed.timestampsAreUtc ? UTC_PLUS_3_SECONDS : 0)) * 1000).toISOString().slice(0, 16).replace('T', ' ')} → ${new Date((customParsed.candles.at(-1).time + (customParsed.timestampsAreUtc ? UTC_PLUS_3_SECONDS : 0)) * 1000).toISOString().slice(0, 16).replace('T', ' ')}` : '—'}</span>
                 </div>
@@ -210,6 +228,7 @@ export default function DataImportModal() {
                 setSymbol(code);
                 const specs = defaultSpecs(code);
                 setContractSize(String(specs.contractSize)); setTickSize(String(specs.tickSize)); setPrecision(String(specs.precision));
+                setQuoteCurrency(String(specs.quoteCurrency || 'USD')); setQuoteToAccountRate(String(specs.quoteToAccountRate ?? ''));
               }} placeholder="Enter symbol"/>
             </label>
             <button type="button" onClick={() => setShowAdvanced(value => !value)} className="flex w-full items-center gap-2 text-xs text-gray-400 hover:text-white">
