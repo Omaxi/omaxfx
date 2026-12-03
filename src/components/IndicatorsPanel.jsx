@@ -20,6 +20,7 @@ const INDICATORS = [
   { key: 'fvg', label: 'Fair Value Gaps', color: '#38bdf8', pane: 'price' },
   { key: 'htfCandleViewer', label: 'HTF Candle Viewer', color: '#22c55e', pane: 'price' },
   { key: 'pdhPdl', label: 'Previous Candle High/Low', color: '#3b82f6', pane: 'price' },
+  { key: 'ichimoku', label: 'Ichimoku Cloud', color: '#22c55e', pane: 'price' },
 ];
 
 const DEFAULT_CONFIG = {
@@ -33,6 +34,7 @@ const DEFAULT_CONFIG = {
   fvg: { showCurrent: true, showHigher: true, higherTimeframe: 15 },
   htfCandleViewer: { timeframe: 240 },
   pdhPdl: { timeframe: 1440, showHigh: true, showLow: true, showOpen: false, showClose: true },
+  ichimoku: { tenkan: 9, kijun: 26, senkouB: 52, displacement: 26, showTenkan: true, showKijun: true, showChikou: true, showCloud: true },
 };
 
 function IndicatorSelect({ value, onChange, options }) {
@@ -151,6 +153,43 @@ function calculateIndicators(candles, config, active, timeframe, sessionCandles 
       result['bb_' + instance.id + '_middle'] = middle;
       result['bb_' + instance.id + '_lower'] = lower;
     });
+  }
+
+  if (active.ichimoku) {
+    const ichi = { ...DEFAULT_CONFIG.ichimoku, ...(config.ichimoku || {}) };
+    const tenkanPeriod = Math.max(2, Math.min(200, Number(ichi.tenkan) || 9));
+    const kijunPeriod = Math.max(2, Math.min(300, Number(ichi.kijun) || 26));
+    const senkouBPeriod = Math.max(2, Math.min(500, Number(ichi.senkouB) || 52));
+    const displacement = Math.max(1, Math.min(200, Number(ichi.displacement) || 26));
+    const interval = Math.max(60, Number(timeframe) * 60 || 60);
+    const midpoint = (index, length) => {
+      if (index + 1 < length) return null;
+      let high = -Infinity, low = Infinity;
+      for (let offset = index - length + 1; offset <= index; offset++) {
+        high = Math.max(high, Number(completed[offset].high));
+        low = Math.min(low, Number(completed[offset].low));
+      }
+      return (high + low) / 2;
+    };
+    const tenkan = [], kijun = [], senkouA = [], senkouB = [], chikou = [];
+    completed.forEach((c, index) => {
+      const conversion = midpoint(index, tenkanPeriod);
+      const base = midpoint(index, kijunPeriod);
+      const spanB = midpoint(index, senkouBPeriod);
+      if (conversion != null) tenkan.push({ time: c.time, value: conversion });
+      if (base != null) kijun.push({ time: c.time, value: base });
+      if (conversion != null && base != null) {
+        senkouA.push({ time: Number(c.time) + displacement * interval, value: (conversion + base) / 2 });
+      }
+      if (spanB != null) senkouB.push({ time: Number(c.time) + displacement * interval, value: spanB });
+      const lagTime = Number(c.time) - displacement * interval;
+      if (lagTime > 0) chikou.push({ time: lagTime, value: Number(c.close) });
+    });
+    result.ichimokuTenkan = tenkan;
+    result.ichimokuKijun = kijun;
+    result.ichimokuSenkouA = senkouA;
+    result.ichimokuSenkouB = senkouB;
+    result.ichimokuChikou = chikou;
   }
 
   if (active.vwap) {
@@ -303,6 +342,7 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
         vwap: { ...DEFAULT_CONFIG.vwap, ...(saved.vwap || {}) },
         fractals: { ...DEFAULT_CONFIG.fractals, ...(saved.fractals || {}) },
         pdhPdl: { ...DEFAULT_CONFIG.pdhPdl, ...(saved.pdhPdl || {}) },
+        ichimoku: { ...DEFAULT_CONFIG.ichimoku, ...(saved.ichimoku || {}) },
       };
     } catch { return DEFAULT_CONFIG; }
   });
@@ -507,6 +547,16 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
           add('bb_' + instance.id + '_middle', instance.color || '#8b5cf6', 0, 1);
           add('bb_' + instance.id + '_lower', instance.color || '#a78bfa', 0, 1);
         });
+      }
+      if (item.key === 'ichimoku') {
+        const ichi = { ...DEFAULT_CONFIG.ichimoku, ...(config.ichimoku || {}) };
+        if (ichi.showTenkan) add('ichimokuTenkan', '#2962ff', 0, 1.4);
+        if (ichi.showKijun) add('ichimokuKijun', '#f23645', 0, 1.4);
+        if (ichi.showCloud) {
+          add('ichimokuSenkouA', '#26a69a', 0, 1.2);
+          add('ichimokuSenkouB', '#ef5350', 0, 1.2);
+        }
+        if (ichi.showChikou) add('ichimokuChikou', '#8e24aa', 0, 1.2);
       }
       if (item.key === 'vwap') {
         const vwap = config.vwap || DEFAULT_CONFIG.vwap;
@@ -1146,7 +1196,7 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
               </button>
             ))}
           </div>
-          {selected.some(item => ['ma', 'bb', 'rsi', 'atr', 'adx', 'vwap', 'fractals', 'fvg', 'htfCandleViewer', 'pdhPdl', 'sessions'].includes(item.key)) && (
+          {selected.some(item => ['ma', 'bb', 'rsi', 'atr', 'adx', 'vwap', 'fractals', 'fvg', 'htfCandleViewer', 'pdhPdl', 'sessions', 'ichimoku'].includes(item.key)) && (
             <div className="mt-2 border-t border-[#2a2e39] pt-2">
               <div className="mb-1 flex items-center gap-1 text-[10px] font-bold text-gray-400"><Settings2 size={11}/> Indicator instances</div>
               {selected.some(item => item.key === 'vwap') && <div className="mb-2 rounded bg-[#1e222d] p-2">
@@ -1229,6 +1279,30 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
                   <IndicatorSelect value={config.htfCandleViewer.timeframe} onChange={value => updateConfig('htfCandleViewer', 'timeframe', Number(value))} options={[{ value: 5, label: '5m' }, { value: 15, label: '15m' }, { value: 60, label: '1h' }, { value: 240, label: '4h' }, { value: 1440, label: 'Daily' }]}/>
                 </label>
                 <p className="mt-2 text-[9px] leading-4 text-gray-500">The candle is built only from candles reached by the replay cursor. Its OHLC, body, and wicks update live with each replay step.</p>
+              </div>}
+              {selected.some(item => item.key === 'ichimoku') && <div className="mb-2 rounded bg-[#1e222d] p-2">
+                <div className="mb-2 text-[10px] font-semibold text-white">Ichimoku Cloud</div>
+                {[
+                  ['tenkan', 'Conversion line (Tenkan-sen)', 9, 2, 200],
+                  ['kijun', 'Base line (Kijun-sen)', 26, 2, 300],
+                  ['senkouB', 'Leading span B period', 52, 2, 500],
+                  ['displacement', 'Cloud / Chikou displacement', 26, 1, 200],
+                ].map(([field, label, fallback, min, max]) => <label key={field} className="mb-1 flex items-center justify-between gap-2 text-[10px] text-gray-300">
+                  <span>{label}</span>
+                  <input aria-label={label} type="number" min={min} max={max} value={config.ichimoku?.[field] ?? fallback}
+                    onChange={event => updateConfig('ichimoku', field, Math.max(min, Math.min(max, Number(event.target.value) || fallback)))}
+                    className="w-16 rounded bg-[#0b0e11] px-1.5 py-1 text-right text-white"/>
+                </label>)}
+                {[
+                  ['showTenkan', 'Show Tenkan-sen'],
+                  ['showKijun', 'Show Kijun-sen'],
+                  ['showCloud', 'Show Senkou cloud boundaries'],
+                  ['showChikou', 'Show Chikou span'],
+                ].map(([field, label]) => <label key={field} className="mb-1 flex items-center gap-2 text-[10px] text-gray-300">
+                  <input type="checkbox" checked={config.ichimoku?.[field] ?? true} onChange={event => updateConfig('ichimoku', field, event.target.checked)} className="accent-blue-500"/>
+                  {label}
+                </label>)}
+                <p className="mt-1 text-[9px] leading-4 text-gray-500">Uses completed candles only. Senkou spans project forward and Chikou is plotted backward by the selected displacement.</p>
               </div>}
               {selected.some(item => item.key === 'fvg') && <div className="mb-2 rounded bg-[#1e222d] p-2">
                 <div className="mb-2 text-[10px] font-semibold text-white">Fair Value Gaps</div>
