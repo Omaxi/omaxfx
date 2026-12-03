@@ -14,7 +14,7 @@ const aliases = {
 const cleanHeader = value => String(value ?? '')
   .replace(/^\uFEFF/, '').replace(/([a-z])([A-Z])/g, '$1 $2').trim().toLowerCase()
   .replace(/[<>()[\]{}]/g, ' ')
-  .replace(/[._\/-]+/g, ' ').replace(/\s+/g, ' ').trim();
+  .replace(/[._/-]+/g, ' ').replace(/\s+/g, ' ').trim();
 
 function detectDelimiter(sampleText) {
   const candidates = [',', ';', '\t', '|'];
