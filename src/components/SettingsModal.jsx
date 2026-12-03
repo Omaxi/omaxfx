@@ -1,4 +1,5 @@
-import { X, RotateCcw } from 'lucide-react';
+import { X, RotateCcw, Sparkles, Info } from 'lucide-react';
+import SoundToggle from './SoundToggle';
 import { useStore } from '../store';
 
 const Toggle = ({ label, description, checked, onChange }) => (
@@ -23,7 +24,7 @@ const ColorField = ({ label, value, onChange }) => (
   </label>
 );
 
-export default function SettingsModal({ open, onClose }) {
+export default function SettingsModal({ open, onClose, uiMode = 'dark', onThemeChange, enableFireworks = false, toggleFireworks, onOpenGuide }) {
   const uiMode = useStore(state => state.uiMode);
   const theme = useStore(state => state.theme);
   const setTheme = useStore(state => state.setTheme);
@@ -54,6 +55,37 @@ export default function SettingsModal({ open, onClose }) {
           <button type="button" onClick={onClose} aria-label="Close settings" className={`!bg-transparent rounded p-1.5 transition-colors ${uiMode === 'light' ? 'text-slate-500 hover:!bg-slate-100 hover:text-slate-900' : 'text-gray-400 hover:!bg-[#2a2e39] hover:text-white'}`}><X size={18}/></button>
         </header>
         <div className="min-h-0 space-y-4 overflow-y-auto p-4">
+          <section className="space-y-2">
+            <h3 className="text-[11px] font-bold uppercase tracking-wider text-blue-400">Interface</h3>
+            <div className="rounded-lg bg-[#1e222d] p-3">
+              <div className="mb-2 text-xs font-semibold text-gray-200">Color theme</div>
+              <div className="grid grid-cols-3 gap-2">
+                {[{ label: 'Pure black', value: 'pure-black' }, { label: 'Dark', value: 'dark' }, { label: 'Light', value: 'light' }].map(option => (
+                  <button key={option.value} type="button" aria-pressed={uiMode === option.value} onClick={() => onThemeChange?.(option.value)}
+                    className={`rounded-md border px-2 py-2 text-xs font-semibold transition-colors ${uiMode === option.value ? 'border-blue-500 bg-blue-600/20 text-blue-300' : 'border-[#343b49] bg-[#0b0e11] text-gray-300 hover:bg-[#2a2e39] hover:text-white'}`}>
+                    {option.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div className="flex items-center justify-between rounded-lg bg-[#1e222d] px-3 py-2.5">
+              <div>
+                <div className="text-xs font-semibold text-gray-200">Sound effects and music</div>
+                <div className="mt-0.5 text-[10px] text-gray-500">Control chart sounds and background music</div>
+              </div>
+              <SoundToggle />
+            </div>
+            <button type="button" onClick={toggleFireworks} aria-pressed={enableFireworks} className="flex w-full items-center justify-between rounded-lg bg-[#1e222d] px-3 py-2.5 text-left transition-colors hover:bg-[#2a2e39]">
+              <span>
+                <span className="block text-xs font-semibold text-gray-200">Fireworks</span>
+                <span className="mt-0.5 block text-[10px] text-gray-500">Toggle celebration effects</span>
+              </span>
+              <span className={`flex items-center gap-2 text-xs font-semibold ${enableFireworks ? 'text-yellow-400' : 'text-gray-500'}`}><Sparkles size={14}/>{enableFireworks ? 'On' : 'Off'}</span>
+            </button>
+            <button type="button" onClick={onOpenGuide} className="flex w-full items-center gap-2 rounded-lg bg-[#1e222d] px-3 py-2.5 text-left text-xs font-semibold text-gray-200 transition-colors hover:bg-[#2a2e39]">
+              <Info size={14} className="text-blue-400"/> Open quick guide
+            </button>
+          </section>
           <section className="space-y-2">
             <h3 className="text-[11px] font-bold uppercase tracking-wider text-blue-400">Candlestick colors</h3>
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
