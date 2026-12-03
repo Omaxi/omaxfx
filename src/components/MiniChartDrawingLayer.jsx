@@ -2,6 +2,8 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Minus, MoveVertical, Square, Type, Undo2, Trash2, X, Pencil, Check } from 'lucide-react';
 import { useStore } from '../store';
+import { getPricePrecision } from '../utils/instrument';
+import { formatMarketDateTime } from '../utils/marketClock';
 
 const EMPTY = [];
 const FibonacciIcon = ({ size = 14 }) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><path d="M4 5h16M4 11h16M4 19h16"/><path d="M6 19 18 5" strokeWidth="1.5"/><circle cx="6" cy="19" r="1.2" fill="currentColor" stroke="none"/><circle cx="18" cy="5" r="1.2" fill="currentColor" stroke="none"/></svg>;
@@ -146,6 +148,52 @@ export default function MiniChartDrawingLayer({ chartRef, seriesRef, chartReady,
       };
       drawingsRef.current.forEach(d=>paint(d));
       if(draftRef.current)paint(draftRef.current,true);
+
+      // Mirror the primary chart's TradingView-style axis tags on every
+      // secondary chart. The drawing canvas spans the full chart container,
+      // so reserve the native price/time scale areas for these labels.
+      const chart=chartRef.current;
+      const state=useStore.getState();
+      let paneWidth=rect.width, paneHeight=rect.height;
+      try {
+        paneWidth-=chart?.priceScale('right').width()||0;
+        paneHeight-=chart?.timeScale().height()||0;
+      } catch {}
+      const precision=getPricePrecision(state.symbol,state.contractSpecs);
+      drawingsRef.current.forEach(drawing=>{
+        if(!['horizontal','vertical'].includes(drawing.type))return;
+        const point=drawing.points?.[0];
+        if(!point)return;
+        const color=drawing.color||drawing.borderColor||'#f59e0b';
+        ctx.save();
+        ctx.font='500 9px Arial';
+        ctx.textBaseline='middle';
+        ctx.textAlign='center';
+        if(drawing.type==='horizontal'){
+          const y=seriesRef.current?.priceToCoordinate(Number(point.price));
+          if(y!=null&&y>=0&&y<=paneHeight){
+            const axisWidth=Math.max(0,rect.width-paneWidth);
+            ctx.fillStyle=color;
+            ctx.fillRect(paneWidth,y-7,axisWidth,14);
+            ctx.fillStyle='#ffffff';
+            ctx.fillText(Number(point.price).toFixed(precision),paneWidth+axisWidth/2,y);
+          }
+        }else{
+          const x=xyAt(point)?.x;
+          if(x!=null&&x>=0&&x<=paneWidth){
+            const label=formatMarketDateTime(Number(point.time));
+            const width=Math.ceil(ctx.measureText(label).width)+8;
+            const axisHeight=Math.max(18,rect.height-paneHeight);
+            const left=Math.max(0,Math.min(paneWidth-width,x-width/2));
+            ctx.fillStyle=color;
+            ctx.fillRect(left,paneHeight,width,axisHeight);
+            ctx.fillStyle='#ffffff';
+            ctx.fillText(label,left+width/2,paneHeight+axisHeight/2);
+          }
+        }
+        ctx.restore();
+      });
+
       const selected=drawingsRef.current.find(d=>d.id===selectedRef.current);
       if(selected){
         const pts=(selected.points||[]).map(xyAt).filter(Boolean);
