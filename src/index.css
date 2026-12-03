@@ -3709,3 +3709,43 @@ html[data-ui-theme="light"] body .indicator-select-heading {
   border-bottom: 1px solid #e2e8f0 !important;
   box-shadow: none !important;
 }
+
+
+/* Pure-black dropdown hover feedback: match the original dark-theme behavior
+   while keeping the selected option visibly blue. */
+html[data-ui-theme="pure-black"] body .replay-speed-menu .replay-speed-option,
+html[data-ui-theme="pure-black"] body .timeframe-menu .timeframe-menu-option {
+  background-color: transparent !important;
+  color: #e5e7eb !important;
+  transition: background-color 100ms ease, color 100ms ease;
+}
+html[data-ui-theme="pure-black"] body .replay-speed-menu .replay-speed-option:hover:not([aria-checked="true"]),
+html[data-ui-theme="pure-black"] body .replay-speed-menu .replay-speed-option:focus-visible:not([aria-checked="true"]),
+html[data-ui-theme="pure-black"] body .timeframe-menu .timeframe-menu-option:hover:not(.is-selected),
+html[data-ui-theme="pure-black"] body .timeframe-menu .timeframe-menu-option:focus-visible:not(.is-selected) {
+  background: #171717 !important;
+  background-color: #171717 !important;
+  color: #ffffff !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+html[data-ui-theme="pure-black"] body .replay-speed-menu .replay-speed-option[aria-checked="true"],
+html[data-ui-theme="pure-black"] body .replay-speed-menu .replay-speed-option[aria-checked="true"]:hover,
+html[data-ui-theme="pure-black"] body .timeframe-menu .timeframe-menu-option.is-selected,
+html[data-ui-theme="pure-black"] body .timeframe-menu .timeframe-menu-option.is-selected:hover {
+  background: rgb(37 99 235 / 24%) !important;
+  background-color: rgb(37 99 235 / 24%) !important;
+  color: #bfdbfe !important;
+}
+html[data-ui-theme="pure-black"] body .jump-session-menu .jump-session-row {
+  background: #000000 !important;
+  transition: background-color 100ms ease;
+}
+html[data-ui-theme="pure-black"] body .jump-session-menu .jump-session-row:hover,
+html[data-ui-theme="pure-black"] body .jump-session-menu .jump-session-row:focus-within {
+  background: #171717 !important;
+  background-color: #171717 !important;
+}
+html[data-ui-theme="pure-black"] body .jump-session-menu .jump-session-row:hover .jump-session-label {
+  color: #93c5fd !important;
+}
