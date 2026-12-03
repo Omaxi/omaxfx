@@ -1203,7 +1203,35 @@ export const useStore = create((set, get) => ({
 
     if (!gameOverReason) {
       const violation = checkRuleViolations(state, lastEquity, newPeak, newDailyLoss);
-      if (violation) { gameOverReason = violation.reason; gameOverMessage = violation.message; }
+      if (violation) {
+        gameOverReason = violation.reason;
+        gameOverMessage = violation.message;
+        const closeReason = violation.reason === 'daily_loss' ? 'DAILY_LOSS' : 'DRAWDOWN';
+        const markCandle = state.rawData[nextIndex];
+        const closePrice = Number(markCandle?.close);
+        for (const position of newPositions) {
+          const isBuy = position.type === 'buy';
+          const remainingPnl = (isBuy ? closePrice - position.entryPrice : position.entryPrice - closePrice) *
+            getPnlMultiplier(position.symbol || state.symbol, state.contractSpecs) * position.size;
+          const realizedPartialPnl = Number(position.realizedPnl) || 0;
+          newBalance += remainingPnl;
+          newHistory.push({
+            ...position,
+            size: position.initialSize ?? position.size,
+            remainingSizeAtExit: position.size,
+            realizedPartialPnl,
+            exitPrice: closePrice,
+            pnl: realizedPartialPnl + remainingPnl,
+            reason: closeReason,
+            closeTime: markCandle.time,
+            drawingSnapshot: cloneTradeDrawingSnapshot(state),
+          });
+        }
+        newPositions = [];
+        newPendingOrders = [];
+        lastEquity = newBalance;
+        newPeak = Math.max(newPeak, newBalance);
+      }
     }
 
     const atEnd = reachedPeriodEnd;
