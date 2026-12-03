@@ -1222,7 +1222,28 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
 
   const panelButtonRef = useRef(null);
   const panelRef = useRef(null);
-  const [panelPosition, setPanelPosition] = useState({ left: 48, top: 48, maxHeight: 500 });
+  const [panelPosition, setPanelPosition] = useState({ left: 8, top: 64, maxHeight: 500 });
+  const calculatePanelPosition = () => {
+    const rect = panelButtonRef.current?.getBoundingClientRect();
+    if (!rect) return null;
+    const width = Math.min(320, window.innerWidth - 16);
+    const top = rect.bottom + 6;
+    const maxHeight = Math.max(180, Math.min(window.innerHeight - 24, window.innerHeight - top - 8));
+    return {
+      left: Math.max(8, Math.min(rect.left, window.innerWidth - width - 8)),
+      top,
+      maxHeight,
+    };
+  };
+  const togglePanel = () => {
+    if (!open) {
+      // Set the anchor position in the same event as opening. The first
+      // visible frame is therefore already below the toolbar button.
+      const nextPosition = calculatePanelPosition();
+      if (nextPosition) setPanelPosition(nextPosition);
+    }
+    setOpen(value => !value);
+  };
   useEffect(() => {
     if (!open) return undefined;
     const close = event => {
@@ -1230,21 +1251,13 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
       if (event.type === 'pointerdown' && !panelButtonRef.current?.contains(event.target) && !panelRef.current?.contains(event.target) && !event.target.closest?.('[data-indicator-select-menu]')) setOpen(false);
     };
     const reposition = () => {
-      const rect = panelButtonRef.current?.getBoundingClientRect();
-      if (!rect) return;
-      const width = Math.min(320, window.innerWidth - 16);
-      const below = window.innerHeight - rect.bottom - 12;
-      const above = rect.top - 12;
-      const useBelow = below >= Math.min(420, window.innerHeight - 24) || below >= above;
-      const maxHeight = Math.max(180, Math.min(window.innerHeight - 24, useBelow ? below : above));
-      const top = useBelow ? rect.bottom + 6 : Math.max(8, rect.top - maxHeight - 6);
-      setPanelPosition({ left: Math.max(8, Math.min(rect.left, window.innerWidth - width - 8)), top, maxHeight });
+      const nextPosition = calculatePanelPosition();
+      if (nextPosition) setPanelPosition(nextPosition);
     };
     document.addEventListener('pointerdown', close);
     document.addEventListener('keydown', close);
     window.addEventListener('resize', reposition);
     window.addEventListener('scroll', reposition, true);
-    reposition();
     return () => {
       document.removeEventListener('pointerdown', close);
       document.removeEventListener('keydown', close);
@@ -1282,7 +1295,7 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
     </div>
     {typeof document !== 'undefined' && document.getElementById('header-indicators-slot') && createPortal(
       <div className="flex items-center pointer-events-auto" onPointerDown={event => event.stopPropagation()}>
-      <button ref={panelButtonRef} onClick={() => setOpen(value => !value)} aria-expanded={open} aria-haspopup="dialog" className="header-timeframe-trigger flex items-center gap-1 px-1 text-[10px] font-semibold text-gray-400 shadow-none">
+      <button ref={panelButtonRef} onClick={togglePanel} aria-expanded={open} aria-haspopup="dialog" className="header-timeframe-trigger flex items-center gap-1 px-1 text-[10px] font-semibold text-gray-400 shadow-none">
         Indicators <ChevronDown size={11} className={open ? 'rotate-180' : ''}/>
         {selected.length > 0 && <span className="indicator-count-badge rounded bg-blue-600 px-1 text-white">{selected.length}</span>}
       </button>
