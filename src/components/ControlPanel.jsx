@@ -1,7 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { useStore } from '../store';
 import ToolbarSeparator from './ToolbarSeparator';
-import LiveModeButton from './LiveModeButton';
 import { ChevronDown, Check, Sunrise, Sun, Sunset, ArrowUpDown, CandlestickChart, AlertTriangle, Play, Pause, SkipForward } from 'lucide-react';
 
 const TIMEFRAMES = [
@@ -270,8 +269,6 @@ export default function ControlPanel() {
       )}
       <div className="tradepast-bottom-toolbar flex items-center justify-between gap-3 px-4 py-1.5">
         <div className="bottom-market-meta flex items-center gap-4 flex-shrink-0" aria-label="Market and timezone">
-          <LiveModeButton />
-          <ToolbarSeparator />
           <div className="flex h-9 items-center gap-1.5 text-white text-[11px] font-bold flex-shrink-0">
             <span>{symbol}</span>
           </div>

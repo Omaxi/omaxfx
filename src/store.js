@@ -292,40 +292,7 @@ export const useStore = create((set, get) => ({
   }),
 
   gameStarted: false,
-  // Live MT5 chart mode is isolated from replay: historical state is snapshotted
-  // before the live feed replaces the chart's candle stream.
-  liveMode: false,
-  liveTickVersion: 0,
-  liveSnapshot: null,
-  beginLiveMode: (symbol, candle) => set((state) => {
-    if (!candle || !Number.isFinite(Number(candle.time)) || !Number.isFinite(Number(candle.close))) return state;
-    const snapshot = state.liveMode ? state.liveSnapshot : {
-      rawData: state.rawData,
-      displayData: state.displayData,
-      currentIndex: state.currentIndex,
-      gameStarted: state.gameStarted,
-      gamePeriod: state.gamePeriod,
-      symbol: state.symbol,
-      isPlaying: state.isPlaying,
-      gameState: state.gameState,
-      positions: state.positions,
-      pendingOrders: state.pendingOrders,
-      tradeHistory: state.tradeHistory,
-      draftPosition: state.draftPosition,
-      isDrawingMode: state.isDrawingMode,
-    };
-    const code = String(symbol || state.symbol || 'EURUSD').trim().toUpperCase().replace(/[^A-Z0-9._-]/g, '').slice(0, 20);
-    const candles = [candle];
-    return {
-      liveMode: true,
-      liveSnapshot: snapshot,
-      liveHistoryProgress: { loaded: 0, total: 0, complete: false },
-      symbol: code || 'EURUSD',
-      rawData: candles,
-      displayData: aggregateData(candles, state.timeframe),
-      currentIndex: candles.length - 1,
-      gameStarted: true,
-      gamePeriod: null,
+  gamePeriod: null,
       isPlaying: false,
       positions: [],
       pendingOrders: [],
