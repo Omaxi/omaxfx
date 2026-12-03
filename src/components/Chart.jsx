@@ -762,9 +762,10 @@ export default function Chart({ chartId = 'main' }) {
         const multiplier = Number(getPnlMultiplier(tool.symbol || state.symbol, state.contractSpecs)) || 1;
         const pnlAt = price => (long ? Number(price) - entry : entry - Number(price)) * multiplier * size;
         const formatSize = size.toLocaleString('en-US', { maximumFractionDigits: 3 });
-        const orderKind = String(tool.orderType || tool.pendingType || (long ? 'Buy' : 'Sell')).replace(/[_-]/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+        const pendingKind = String(tool.pendingType || tool.orderType || 'stop').replace(/[_-]/g, ' ').toLowerCase();
+        const orderKind = `${long ? 'Buy' : 'Sell'} ${pendingKind}`;
         const levels = [
-          { type: 'entry', price: entry, color: '#f5a623', label: target === 'pending' ? orderKind : 'Entry', dash: [2, 3] },
+          { type: 'entry', price: entry, color: target === 'pending' ? '#ef4444' : '#f5a623', label: target === 'pending' ? orderKind : 'Entry', dash: target === 'pending' ? [7, 5] : [2, 3] },
           { type: 'sl', price: tool.sl == null ? NaN : Number(tool.sl), color: '#ef4444', label: 'Stop loss', dash: [7, 5] },
           { type: 'tp', price: tool.tp == null ? NaN : Number(tool.tp), color: '#14b8a6', label: 'Take profit', dash: [2, 3] },
         ];
@@ -813,33 +814,7 @@ export default function Chart({ chartId = 'main' }) {
           ctx.fillText(badgeText, badgeX + badgeWidth / 2 - 3, badgeY + badgeHeight / 2);
           ctx.restore();
         });
-        // Keep the current unrealized PnL outside the filled position marker.
-        if (target === 'position' && Number.isFinite(livePrice) && Number.isFinite(entryY)) {
-          const multiplier = Number(getPnlMultiplier(tool.symbol || state.symbol, state.contractSpecs)) || 1;
-          const size = Number(tool.size) || 0;
-          const unrealizedPnl = (long ? livePrice - entry : entry - livePrice) * multiplier * size + (Number(tool.realizedPnl) || 0);
-          const markerTop = Math.min(entryY, Number.isFinite(slY) ? slY : entryY, Number.isFinite(tpY) ? tpY : entryY);
-          const markerBottom = Math.max(entryY, Number.isFinite(slY) ? slY : entryY, Number.isFinite(tpY) ? tpY : entryY);
-          const labelGap = 14;
-          const aboveY = markerTop - labelGap;
-          const belowY = markerBottom + labelGap;
-          const pnlText = `${unrealizedPnl >= 0 ? '+' : '-'}${Math.abs(unrealizedPnl).toFixed(2)}`;
-          ctx.save();
-          ctx.font = 'bold 11px Arial';
-          ctx.fillStyle = unrealizedPnl >= 0 ? '#26a69a' : '#ef5350';
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          // Keep the PnL label crisp without a drop shadow.
-          ctx.shadowColor = 'transparent';
-          ctx.shadowBlur = 0;
-          // Anchor the label to the horizontal center of its own marker and
-          // keep it completely outside the risk/reward block. If the preferred
-          // side is clipped by the pane edge, flip it to the other side.
-          const labelY = aboveY >= 10 ? aboveY : belowY <= paneH - 10 ? belowY : Math.max(10, Math.min(paneH - 10, aboveY));
-          const labelX = Math.max(4, Math.min(paneW - 4, ((startX ?? 4) + (endX ?? startX ?? 4)) / 2));
-          ctx.fillText(pnlText, labelX, labelY);
-          ctx.restore();
-        }
+
       };
       (state.pendingOrders || []).forEach(order => drawPositionLevels(order, 'pending', ''));
       (state.positions || []).forEach(position => drawPositionLevels(position, 'position', ''));
@@ -972,8 +947,13 @@ export default function Chart({ chartId = 'main' }) {
         ctx.fillText(Number(price).toFixed(getPricePrecision(state.symbol, state.contractSpecs)), tagX + tagWidth / 2, y);
         ctx.restore();
       };
-      [...(state.pendingOrders || []), ...(state.positions || [])].forEach(tool => {
-        drawTradeAxisTag(tool.entryPrice ?? tool.entry, tool.orderType ? '#ef4444' : '#f5a623');
+      (state.pendingOrders || []).forEach(tool => {
+        drawTradeAxisTag(tool.entryPrice ?? tool.entry, '#ef4444');
+        drawTradeAxisTag(tool.sl, '#ef4444');
+        drawTradeAxisTag(tool.tp, '#14b8a6');
+      });
+      (state.positions || []).forEach(tool => {
+        drawTradeAxisTag(tool.entryPrice ?? tool.entry, '#f5a623');
         drawTradeAxisTag(tool.sl, '#ef4444');
         drawTradeAxisTag(tool.tp, '#14b8a6');
       });
