@@ -109,7 +109,7 @@ export default function ControlPanel() {
     const o = !jumpOpen;
     if (o && jumpButtonRef.current) {
       const rect = jumpButtonRef.current.getBoundingClientRect();
-      setJumpLeft(Math.max(8, rect.left));
+      setJumpLeft(Math.max(8, Math.min(rect.left, window.innerWidth - Math.min(390, window.innerWidth - 16) - 8)));
     }
     closeAll();
     setJumpOpen(o);
@@ -204,8 +204,8 @@ export default function ControlPanel() {
   const JumpDropdown = () => (
     <>
       <div className="fixed inset-0" style={{ zIndex: 9998 }} onClick={closeAll} />
-      <div className="theme-menu-surface jump-session-menu fixed bg-[#1e222d] border border-[#2a2e39] rounded-lg shadow-2xl min-w-[390px] max-w-[calc(100vw-16px)]" style={{ zIndex: 9999, left: jumpLeft, bottom: 52 }}>
-        <div className="px-3 py-1.5 border-b border-[#2a2e39] text-[9px] font-bold uppercase text-gray-500 tracking-wide flex justify-between items-center">
+      <div className="theme-menu-surface jump-session-menu fixed border rounded-lg shadow-2xl min-w-[390px] max-w-[calc(100vw-16px)]" style={{ zIndex: 9999, left: jumpLeft, bottom: 52 }}>
+        <div className="jump-session-heading px-3 py-1.5 border-b text-[9px] font-bold uppercase tracking-wide flex justify-between items-center">
           <span>Jump to Session</span>
           <span className="text-[8px] text-gray-600 normal-case">UTC+3</span>
         </div>
@@ -214,9 +214,9 @@ export default function ControlPanel() {
           const hour = Number(sessionTimes[s.key] ?? ({ asian: 3, london: 11, newyork: 16 }[s.key]));
           const endHour = Number(sessionEndTimes[s.key] ?? ({ asian: 8, london: 13, newyork: 18 }[s.key]));
           return (
-            <div key={s.key} className="flex items-center gap-2 px-3 py-2 hover:bg-[#2a2e39]/40">
+            <div key={s.key} className="jump-session-row flex items-center gap-2 px-3 py-2 transition-colors">
               <Icon size={12} className={s.color} />
-              <span className="text-xs text-white font-bold w-24">{s.label}</span>
+              <span className="jump-session-label text-xs font-bold w-24">{s.label}</span>
               <input
                 type="number"
                 min="0"
