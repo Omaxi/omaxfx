@@ -350,6 +350,7 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
   const readyRef = useRef(false);
   const sessionCanvasRef = useRef(null);
   const fvgCanvasRef = useRef(null);
+  const ichimokuCanvasRef = useRef(null);
   const htfCandleCanvasRef = useRef(null);
   const fractalMarkersRef = useRef(null);
   const sessionColors = useStore(state => state.sessionColors);
@@ -649,6 +650,91 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
     if (adxValue != null) dashboard.push({ key: 'adx', label: 'ADX', color: '#c084fc', value: adxValue });
     onIndicatorDashboard?.(dashboard);
   }, [chartRef, visibleData, sessionCandles, hourlyCandles, config, active, chartReady, timeframe, onIndicatorDashboard, symbol, contractSpecs]);
+
+  // Draw the Ichimoku cloud as replay-safe polygons between the two
+  // projected Senkou spans. The spans themselves remain lightweight chart
+  // line series; this canvas supplies the filled cloud without adding chart
+  // series or affecting chart interaction.
+  useEffect(() => {
+    const canvas = ichimokuCanvasRef.current;
+    const chart = chartReady ? chartRef.current : null;
+    const priceSeries = priceSeriesRef?.current;
+    if (!canvas || !chart || !priceSeries) return undefined;
+    let frame = null;
+    const draw = () => {
+      if (frame !== null) return;
+      frame = requestAnimationFrame(() => {
+        frame = null;
+        const rect = canvas.getBoundingClientRect();
+        const dpr = Math.max(1, window.devicePixelRatio || 1);
+        canvas.width = Math.round(rect.width * dpr);
+        canvas.height = Math.round(rect.height * dpr);
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, rect.width, rect.height);
+        if (!active.ichimoku || config.ichimoku?.showCloud === false || visibleData.length < 2) return;
+        const calculated = calculateIndicators(visibleData, config, active, timeframe, sessionCandles);
+        const spanA = calculated.ichimokuSenkouA || [];
+        const spanB = calculated.ichimokuSenkouB || [];
+        if (spanA.length < 2 || spanB.length < 2) return;
+        const timeScale = chart.timeScale();
+        const xFor = time => timeScale.timeToCoordinate(time);
+        const yFor = value => priceSeries.priceToCoordinate(value);
+        let paneWidth = rect.width, paneHeight = rect.height;
+        try {
+          const axisWidth = chart.priceScale('right').width();
+          const mainPaneHeight = chart.panes?.()?.[0]?.getHeight?.();
+          const timeAxisHeight = timeScale.height();
+          if (axisWidth > 0) paneWidth -= axisWidth;
+          if (Number.isFinite(mainPaneHeight) && mainPaneHeight > 0) paneHeight = mainPaneHeight;
+          else if (timeAxisHeight > 0) paneHeight -= timeAxisHeight;
+        } catch {}
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(0, 0, Math.max(0, paneWidth), Math.max(0, paneHeight));
+        ctx.clip();
+        const count = Math.min(spanA.length, spanB.length);
+        for (let i = 1; i < count; i++) {
+          const a0 = spanA[i - 1], a1 = spanA[i];
+          const b0 = spanB[i - 1], b1 = spanB[i];
+          if (![a0?.value, a1?.value, b0?.value, b1?.value].every(Number.isFinite)) continue;
+          const x0 = xFor(a0.time), x1 = xFor(a1.time);
+          const ya0 = yFor(a0.value), ya1 = yFor(a1.value);
+          const yb0 = yFor(b0.value), yb1 = yFor(b1.value);
+          if ([x0, x1, ya0, ya1, yb0, yb1].some(value => value == null || !Number.isFinite(value))) continue;
+          ctx.beginPath();
+          ctx.moveTo(x0, ya0);
+          ctx.lineTo(x1, ya1);
+          ctx.lineTo(x1, yb1);
+          ctx.lineTo(x0, yb0);
+          ctx.closePath();
+          ctx.fillStyle = ((a0.value + a1.value) / 2) >= ((b0.value + b1.value) / 2)
+            ? 'rgba(38, 166, 154, 0.16)'
+            : 'rgba(239, 83, 80, 0.16)';
+          ctx.fill();
+        }
+        ctx.restore();
+      });
+    };
+    draw();
+    const timeScale = chart.timeScale();
+    const priceScale = chart.priceScale('right');
+    timeScale.subscribeVisibleLogicalRangeChange(draw);
+    priceScale.subscribeVisiblePriceRangeChange?.(draw);
+    chart.subscribeSizeChange?.(draw);
+    window.addEventListener('resize', draw);
+    const observer = new ResizeObserver(draw);
+    observer.observe(canvas);
+    return () => {
+      if (frame !== null) cancelAnimationFrame(frame);
+      timeScale.unsubscribeVisibleLogicalRangeChange(draw);
+      priceScale.unsubscribeVisiblePriceRangeChange?.(draw);
+      chart.unsubscribeSizeChange?.(draw);
+      window.removeEventListener('resize', draw);
+      observer.disconnect();
+    };
+  }, [active.ichimoku, config.ichimoku, visibleData, sessionCandles, timeframe, chartRef, chartReady, priceSeriesRef]);
 
   // Sessions are replay-aware price-range boxes. A session is not drawn until
   // the replay cursor reaches its configured start. While it is active, its
@@ -1175,6 +1261,7 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
   return (
     <div className="absolute inset-0 z-10 pointer-events-none">
       <canvas ref={fvgCanvasRef} className="absolute inset-0 h-full w-full pointer-events-none" aria-hidden="true"/>
+      <canvas ref={ichimokuCanvasRef} className="absolute inset-0 h-full w-full pointer-events-none" aria-hidden="true"/>
       <canvas ref={htfCandleCanvasRef} className="absolute inset-0 h-full w-full pointer-events-none" aria-hidden="true"/>
       <canvas ref={sessionCanvasRef} className="absolute inset-0 h-full w-full pointer-events-none" aria-hidden="true"/>
       <div className="absolute top-2 left-12 z-40 pointer-events-auto" onPointerDown={event => event.stopPropagation()}>
