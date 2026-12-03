@@ -92,10 +92,10 @@ export default function DataImportModal() {
     setCustomParsed(null);
     setCustomMonth('__ALL__');
     if (!selectedFile) return;
-    const baseName = selectedFile.name.replace(/\\.[^.]+$/, '').toUpperCase();
+    const baseName = selectedFile.name.replace(/\.[^.]+$/, '').toUpperCase();
     const ignoredTokens = new Set(['DATA', 'PRICE', 'OHLC', 'TICK', 'HISTORY', 'MARKET', 'CSV']);
     const detectedSymbol = baseName.split(/[^A-Z0-9]+/).find(token =>
-      !ignoredTokens.has(token) && !/^\\d+$/.test(token) &&
+      !ignoredTokens.has(token) && !/^\d+$/.test(token) &&
       (/^[A-Z]{6}$/.test(token) || /^(XAUUSD|XAGUSD|NAS100|US30|US100|SPX500|GER40|UK100|BTCUSD|ETHUSD)$/.test(token))
     );
     if (detectedSymbol) {
@@ -213,7 +213,7 @@ export default function DataImportModal() {
                 const code = event.target.value;
                 setSymbol(code);
                 const specs = defaultSpecs(code);
-                setContractSize(String(specs.contractSize)); setTickSize(String(specs.tickSize)); setPrecision(String(specs.precision)); setQuoteCurrency(specs.quoteCurrency || 'USD'); setQuoteToAccountRate((specs.quoteCurrency || 'USD') === accountCurrency ? '1' : ''); setQuoteCurrency(specs.quoteCurrency || 'USD'); setQuoteToAccountRate((specs.quoteCurrency || 'USD') === accountCurrency ? '1' : '');
+                setContractSize(String(specs.contractSize)); setTickSize(String(specs.tickSize)); setPrecision(String(specs.precision)); setQuoteCurrency(specs.quoteCurrency || 'USD'); setQuoteToAccountRate((specs.quoteCurrency || 'USD') === accountCurrency ? '1' : '');
               }} placeholder="Enter symbol"/>
             </label>
             <button type="button" onClick={() => setShowAdvanced(value => !value)} className="flex w-full items-center gap-2 text-xs text-gray-400 hover:text-white">
