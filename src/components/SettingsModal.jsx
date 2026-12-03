@@ -24,7 +24,7 @@ const ColorField = ({ label, value, onChange }) => (
   </label>
 );
 
-export default function SettingsModal({ open, onClose, uiMode = 'dark', onThemeChange, enableFireworks = false, toggleFireworks, onOpenGuide }) {
+export default function SettingsModal({ open, onClose, onThemeChange, enableFireworks = false, toggleFireworks, onOpenGuide }) {
   const uiMode = useStore(state => state.uiMode);
   const theme = useStore(state => state.theme);
   const setTheme = useStore(state => state.setTheme);
