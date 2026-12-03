@@ -25,7 +25,7 @@ jobs:
       - run: npm run test
       - run: npm run build
       - run: npm run build:offline
-      - name: Production dependency security audit
-        run: npm audit --omit=dev --audit-level=high
       - name: Lint
         run: npm run lint
+      - name: Production dependency security audit
+        run: npm audit --omit=dev --audit-level=high
