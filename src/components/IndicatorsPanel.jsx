@@ -1282,7 +1282,7 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
     </div>
     {typeof document !== 'undefined' && document.getElementById('header-indicators-slot') && createPortal(
       <div className="flex items-center pointer-events-auto" onPointerDown={event => event.stopPropagation()}>
-      <button ref={panelButtonRef} onClick={() => setOpen(value => !value)} aria-expanded={open} aria-haspopup="dialog" className={`indicators-panel-trigger flex items-center gap-1 rounded-md border border-[#2a2e39] px-2 py-1 text-[10px] font-bold text-gray-200 shadow-none ${isPureBlack ? 'bg-black hover:bg-black' : 'bg-[#131722] hover:bg-[#1e222d]'}`}>
+      <button ref={panelButtonRef} onClick={() => setOpen(value => !value)} aria-expanded={open} aria-haspopup="dialog" className="header-timeframe-trigger flex items-center gap-1 px-1 text-[10px] font-semibold text-gray-400 shadow-none">
         Indicators <ChevronDown size={11} className={open ? 'rotate-180' : ''}/>
         {selected.length > 0 && <span className="indicator-count-badge rounded bg-blue-600 px-1 text-white">{selected.length}</span>}
       </button>
