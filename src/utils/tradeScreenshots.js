@@ -189,11 +189,11 @@ export function renderTradeScreenshot(trade, candles, timeframe = 1, uiTheme = '
       ctx.fillRect(rx,ry,rw,rh); if(d.showBorder===true)ctx.strokeRect(rx,ry,rw,rh);
     } else if (d.type === 'fibonacci' && pts.length >= 2) {
       const rx=Math.min(pts[0].x,pts[1].x), rw=Math.abs(pts[1].x-pts[0].x);
-      ctx.fillRect(rx,Math.min(pts[0].y,pts[1].y),rw,Math.abs(pts[1].y-pts[0].y));
-      const levels = Array.isArray(d.levels) && d.levels.length ? d.levels : [0, 0.5, 1];
-      if (d.showBorder !== false) levels.forEach(levelValue => {
-        const level = Number(levelValue);
-        if (!Number.isFinite(level)) return;
+      const levels = (Array.isArray(d.levels) ? d.levels : [0, 0.5, 1])
+        .map(Number).filter(level => Number.isFinite(level) && level >= 0 && level <= 1)
+        .sort((a, b) => a - b);
+      // Match the live chart: retracement lines only, no filled background.
+      levels.forEach(level => {
         const yy=pts[0].y+(pts[1].y-pts[0].y)*level;
         ctx.beginPath();ctx.moveTo(rx,yy);ctx.lineTo(rx+rw,yy);ctx.stroke();
       });
