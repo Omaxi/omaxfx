@@ -188,7 +188,10 @@ export const useStore = create((set, get) => ({
         tickSize: Number(spec.tickSize) > 0 ? Number(spec.tickSize) : 0.00001,
         precision: Number.isInteger(Number(spec.precision)) ? Math.max(0, Math.min(10, Number(spec.precision))) : 5,
         quoteCurrency: String(spec.quoteCurrency || 'USD').toUpperCase(),
-        quoteToAccountRate: Number(spec.quoteToAccountRate) > 0 ? Number(spec.quoteToAccountRate) : 1,
+        accountCurrency: String(spec.accountCurrency || 'USD').toUpperCase(),
+        quoteToAccountRate: Number(spec.quoteToAccountRate) > 0
+          ? Number(spec.quoteToAccountRate)
+          : (String(spec.quoteCurrency || 'USD').toUpperCase() === String(spec.accountCurrency || 'USD').toUpperCase() ? 1 : NaN),
       },
     };
     return {
