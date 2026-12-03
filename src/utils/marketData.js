@@ -14,10 +14,10 @@ const aliases = {
 const cleanHeader = value => String(value ?? '')
   .replace(/^\uFEFF/, '').replace(/([a-z])([A-Z])/g, '$1 $2').trim().toLowerCase()
   .replace(/[<>()[\]{}]/g, ' ')
-  .replace(/[._\/-]+/g, ' ').replace(/\s+/g, ' ').trim();
+  .replace(/[._/-]+/g, ' ').replace(/\s+/g, ' ').trim();
 
 function detectDelimiter(sampleText) {
-  const candidates = [',', ';', '\\t', '|'];
+  const candidates = [',', ';', '\t', '|'];
   const ranked = candidates.map(delimiter => {
     const rows = Papa.parse(sampleText, { delimiter, skipEmptyLines: 'greedy', preview: 12 }).data
       .filter(row => Array.isArray(row) && row.some(value => String(value ?? '').trim() !== ''));
@@ -64,7 +64,8 @@ function parseDateTimeText(rawText) {
   normalized = normalized.replace(/^(\d{4})(\d{2})(\d{2})(?=T|\s|$)/, '$1-$2-$3');
   if (normalized.includes(' ') && !normalized.includes('T')) normalized = normalized.replace(/\s+/, 'T');
   const parsed = Date.parse(explicitZone ? normalized : `${normalized}Z`);
-  return Number.isFinite(parsed) ? { time: Math.floor(parsed / 1000), isUtc: explicitZone } : null;
+  const ambiguousDate = !!dmy && raw.includes('/') && Number(dmy[1]) <= 12 && Number(dmy[2]) <= 12;
+  return Number.isFinite(parsed) ? { time: Math.floor(parsed / 1000), isUtc: explicitZone, ambiguousDate } : null;
 }
 
 function parseTimestamp(row, keys) {
@@ -146,7 +147,8 @@ function createRowNormalizer(fields, { headerless = false, decimalComma = false,
   if (!fields.length) throw new Error('The CSV has no readable columns.');
   const keys = makeKeys(fields);
   const candles = [];
-  let invalidRows = 0, previousTime = -Infinity, isChronological = true, timestampsAreUtc = true;
+  let invalidRows = 0, ambiguousDateRows = 0, previousTime = -Infinity, isChronological = true, timestampsAreUtc = true;
+  let sawUtcTimestamp = false, sawLocalTimestamp = false;
   const addRows = rows => {
     for (const input of rows || []) {
       const row = Array.isArray(input)
@@ -154,7 +156,15 @@ function createRowNormalizer(fields, { headerless = false, decimalComma = false,
         : input;
       const parsedTimestamp = parseTimestamp(row, keys);
       const time = parsedTimestamp?.time;
-      if (parsedTimestamp && !parsedTimestamp.isUtc) timestampsAreUtc = false;
+      if (parsedTimestamp?.ambiguousDate) {
+        ambiguousDateRows++;
+        invalidRows++;
+        continue;
+      }
+      if (parsedTimestamp) {
+        if (parsedTimestamp.isUtc) sawUtcTimestamp = true;
+        else { sawLocalTimestamp = true; timestampsAreUtc = false; }
+      }
       const value = key => {
         const raw = keys[key].map(name => row?.[name]).find(v => v !== undefined && v !== null && String(v).trim() !== '');
         return normalizeNumber(raw, decimalComma);
@@ -169,20 +179,54 @@ function createRowNormalizer(fields, { headerless = false, decimalComma = false,
       }
       if (time < previousTime) isChronological = false;
       previousTime = time;
-      candles.push({ time, open, high, low, close, volume: Number.isFinite(volume) && volume >= 0 ? volume : 0 });
+      candles.push({
+        time, open, high, low, close,
+        volume: Number.isFinite(volume) && volume >= 0 ? volume : 0,
+        timestampIsUtc: parsedTimestamp.isUtc,
+      });
     }
   };
   const finish = parserWarnings => {
-    if (!candles.length) throw new Error(`No valid candles found (${invalidRows} rejected rows; delimiter ${JSON.stringify(delimiter)}; decimal-comma ${decimalComma}). Detected columns: ${fields.join(', ')}. Expected a timestamp (or Date + Time) and Open, High, Low, Close. Supported delimiters include comma, semicolon, tab and pipe.`);
-    if (!isChronological) candles.sort((a, b) => a.time - b.time);
+    if (!candles.length) {
+      const ambiguity = ambiguousDateRows ? ` ${ambiguousDateRows} rows use ambiguous dates such as 03/04/2024; rewrite them with an unambiguous date or ISO timestamp.` : '';
+      throw new Error(`No valid candles found (${invalidRows} rejected rows; delimiter ${JSON.stringify(delimiter)}; decimal-comma ${decimalComma}).${ambiguity} Detected columns: ${fields.join(', ')}. Expected a timestamp (or Date + Time) and Open, High, Low, Close. Supported delimiters include comma, semicolon, tab and pipe.`);
+    }
+    const normalizedTimestamp = candle => Number(candle.time) - (candle.timestampIsUtc ? 0 : 3 * 3600);
+    if (!isChronological || sawUtcTimestamp && sawLocalTimestamp) {
+      candles.sort((a, b) => normalizedTimestamp(a) - normalizedTimestamp(b));
+    }
     const unique = [];
     let duplicateRows = 0, lastTime = -Infinity;
     for (const candle of candles) {
-      if (candle.time <= lastTime) { duplicateRows++; continue; }
-      unique.push(candle); lastTime = candle.time;
+      const normalizedTime = normalizedTimestamp(candle);
+      if (normalizedTime <= lastTime) { duplicateRows++; continue; }
+      unique.push(candle); lastTime = normalizedTime;
+    }
+    const missingIntervals = [];
+    let missingMinutes = 0;
+    let marketClosureMinutes = 0;
+    let largestGapMinutes = 0;
+    for (let index = 1; index < unique.length; index++) {
+      const previous = unique[index - 1], current = unique[index];
+      const deltaSeconds = normalizedTimestamp(current) - normalizedTimestamp(previous);
+      if (deltaSeconds <= 60) continue;
+      const gapMinutes = Math.max(0, Math.round(deltaSeconds / 60) - 1);
+      if (!gapMinutes) continue;
+      const likelyMarketClosure = deltaSeconds >= 3 * 3600;
+      if (likelyMarketClosure) marketClosureMinutes += gapMinutes;
+      else missingMinutes += gapMinutes;
+      largestGapMinutes = Math.max(largestGapMinutes, gapMinutes);
+      missingIntervals.push({
+        from: normalizedTimestamp(previous) + 60,
+        to: normalizedTimestamp(current) - 60,
+        missingMinutes: gapMinutes,
+        likelyMarketClosure,
+      });
     }
     return {
-      candles: unique, invalidRows, duplicateRows, parserWarnings, timestampsAreUtc,
+      candles: unique, invalidRows, ambiguousDateRows, duplicateRows, parserWarnings, timestampsAreUtc,
+      mixedTimestampZones: sawUtcTimestamp && sawLocalTimestamp,
+      missingIntervals, missingMinutes, marketClosureMinutes, largestGapMinutes,
       fields: [...fields], delimiter, headerDetected: !headerless,
       detectedFormat: `${headerless ? 'Headerless OHLC' : 'Header-based'} · ${delimiter === '\t' ? 'Tab' : delimiter === ';' ? 'Semicolon' : delimiter === '|' ? 'Pipe' : 'Comma'} separated`,
     };

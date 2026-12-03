@@ -15,7 +15,7 @@ export default defineConfig(({ command }) => ({
     react(),
     tailwindcss(),
     VitePWA({
-      registerType: 'autoUpdate',
+      registerType: 'prompt',
       includeAssets: ['tradepast-logo.svg', 'sounds/*.mp3'],
       devOptions: {
         enabled: true,

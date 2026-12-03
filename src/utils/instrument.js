@@ -11,26 +11,27 @@ export const getContractSize = (symbol, specs = {}) =>
 const baseSymbol = (symbol) => String(symbol || '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 6);
 
 export const getPricePrecision = (symbol, specs = {}) => {
+  const configured = Number(specs?.[symbol]?.precision);
+  if (Number.isInteger(configured) && configured >= 0 && configured <= 10) return configured;
   const base = baseSymbol(symbol);
-  // Broker suffixes such as EURUSDz / GBPUSD.a must retain FX quote precision.
+  // Broker suffixes such as EURUSDz / GBPUSD.a retain standard FX precision
+  // unless the imported instrument specification explicitly overrides it.
   if (/^[A-Z]{6}$/.test(base) && base !== 'XAUUSD' && base !== 'XAGUSD') {
     return base.endsWith('JPY') ? 3 : 5;
   }
   if (base === 'EURUSD' || symbol === 'CUSTOM') return 5;
   if (base === 'XAUUSD') return 3;
-  const configured = Number(specs?.[symbol]?.precision);
-  if (Number.isInteger(configured) && configured >= 0 && configured <= 10) return configured;
   return String(symbol || '').toUpperCase().includes('JPY') ? 3 : 2;
 };
 
 export const getPriceTickSize = (symbol, specs = {}) => {
+  const configured = Number(specs?.[symbol]?.tickSize);
+  if (Number.isFinite(configured) && configured > 0) return configured;
   const base = baseSymbol(symbol);
   if ((/^[A-Z]{6}$/.test(base) && base !== 'XAUUSD' && base !== 'XAGUSD') || symbol === 'CUSTOM') {
     return base.endsWith('JPY') ? 0.001 : 0.00001;
   }
   if (base === 'XAUUSD') return 0.001;
-  const configured = Number(specs?.[symbol]?.tickSize);
-  if (Number.isFinite(configured) && configured > 0) return configured;
   return symbol?.includes('JPY') ? 0.001 : 0.01;
 };
 
@@ -42,8 +43,13 @@ export const getDefaultMarketStopDistance = (symbol, tickSize, precision = getPr
 
 export const getPnlMultiplier = (symbol, specs = {}) => {
   const spec = specs?.[symbol];
+  const quoteCurrency = String(spec?.quoteCurrency || 'USD').trim().toUpperCase();
+  const accountCurrency = String(spec?.accountCurrency || 'USD').trim().toUpperCase();
+  if (quoteCurrency === accountCurrency) return getContractSize(symbol, specs);
   const conversion = Number(spec?.quoteToAccountRate);
-  return getContractSize(symbol, specs) * (Number.isFinite(conversion) && conversion > 0 ? conversion : 1);
+  // Never silently treat a foreign quote currency as equal to the account currency.
+  if (!Number.isFinite(conversion) || conversion <= 0) return NaN;
+  return getContractSize(symbol, specs) * conversion;
 };
 
 export const calculateUnrealizedPnlAtPrice = (positions, markPrice, fallbackSymbol, specs = {}) =>

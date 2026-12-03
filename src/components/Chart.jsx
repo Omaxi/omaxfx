@@ -2020,7 +2020,9 @@ export default function Chart({ chartId = 'main' }) {
     return sessions.find(session => candleHour >= Number(sessionTimes?.[session.key] ?? 0) && candleHour < Number(sessionEndTimes?.[session.key] ?? 0))?.label || 'Outside Sessions';
   })();
   const candleDate = currentCandle ? formatMarketDateTime(Number(currentCandle.time)) : '—';
-  const candlePrice = value => Number.isFinite(Number(value)) ? Number(value).toFixed(3) : '—';
+  const candlePrice = value => Number.isFinite(Number(value))
+    ? Number(value).toFixed(getPricePrecision(useStore.getState().symbol, useStore.getState().contractSpecs))
+    : '—';
 
   const resetChartView = useCallback(() => {
     const chart = chartRef.current;
@@ -2212,7 +2214,7 @@ export default function Chart({ chartId = 'main' }) {
   }, [selectedRectangleDrawing?.id, selectedFibonacciDrawing?.id, selectedSimpleDrawing?.id, chartReady]);
 
   return (
-    <div className="chart-root relative w-full h-full" style={{ backgroundColor: theme.background, visibility: startupViewReady ? 'visible' : 'hidden' }}>
+    <div className="chart-root relative w-full h-full" onPointerDown={() => useStore.getState().setActiveChartId(chartId)} style={{ backgroundColor: theme.background, visibility: startupViewReady ? 'visible' : 'hidden' }}>
       <div ref={chartContainerRef} className="absolute inset-0 chart-no-touch" style={{ zIndex: 1, touchAction: 'none', cursor: isPencilMode ? 'crosshair' : 'default' }} />
       <canvas ref={canvasRef} className="absolute inset-0 pointer-events-none" style={{ width: '100%', height: '100%', zIndex: 2 }} />
       <canvas ref={crosshairCanvasRef} className="absolute inset-0 pointer-events-none" style={{ width: '100%', height: '100%', zIndex: 25 }} aria-hidden="true" />

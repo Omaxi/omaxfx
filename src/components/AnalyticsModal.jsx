@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { useStore, INITIAL_BALANCE } from '../store';
+import { useStore, INITIAL_BALANCE, getPnlMultiplier } from '../store';
 import { fmtMoney } from '../utils/format';
 import { X, TrendingUp, TrendingDown, CalendarDays, ChevronLeft, ChevronRight, BarChart3, Target, Activity, Award, Download } from 'lucide-react';
 import TradeDayModal from './TradeDayModal';
@@ -170,6 +170,56 @@ export default function AnalyticsModal() {
     maxBalance = Math.max(maxBalance, runningBalance);
     if (maxBalance > 0) maxClosedDrawdown = Math.max(maxClosedDrawdown, (maxBalance - runningBalance) / maxBalance * 100);
   });
+  let maxDailyLoss = 0;
+  // Rebuild conservative account equity across every replayed candle while
+  // trades were open. This supplements (rather than replaces) closed-trade DD.
+  let maxIntratradeDrawdown = 0;
+  let maxFloatingLoss = 0;
+  let maxSimultaneousRisk = 0;
+  let intratradePeak = startBalance;
+  const dayStartEquity = new Map();
+  const contractSpecs = store.contractSpecs || {};
+  const riskCandles = rawData.slice(0, Math.max(0, currentIndex) + 1);
+  for (const candle of riskCandles) {
+    const time = Number(candle.time);
+    if (!Number.isFinite(time)) continue;
+    const realizedBeforeCandle = trades
+      .filter(trade => Number(trade.closeTime) < time)
+      .reduce((sum, trade) => sum + (Number(trade.pnl) || 0), 0);
+    let floating = 0;
+    let openRisk = 0;
+    for (const trade of trades) {
+      const openTime = Number(trade.openTime);
+      const closeTime = Number(trade.closeTime);
+      if (!(openTime < time && closeTime >= time)) continue;
+      const isBuy = String(trade.type).toLowerCase() === 'buy';
+      const adversePrice = Number(isBuy ? candle.low : candle.high);
+      const entryPrice = Number(trade.entryPrice);
+      const multiplier = Number(getPnlMultiplier(trade.symbol || store.symbol, contractSpecs));
+      const initialSize = Number(trade.initialSize ?? trade.size);
+      const partialWasClosed = Number(trade.partialCloseTime) < time && Number(trade.partialCloseTime) > 0;
+      const partialSize = partialWasClosed ? Number(trade.partialClosedSize) || 0 : 0;
+      const remainingSize = Math.max(0, initialSize - partialSize);
+      if ([adversePrice, entryPrice, multiplier, remainingSize].every(Number.isFinite) && multiplier > 0) {
+        floating += (isBuy ? adversePrice - entryPrice : entryPrice - adversePrice) * multiplier * remainingSize;
+      }
+      if (partialWasClosed) floating += Number(trade.realizedPartialPnl) || 0;
+      openRisk += Number(trade.riskAmount) || 0;
+    }
+    const equity = startBalance + realizedBeforeCandle + floating;
+    const key = dateKey(time);
+    if (key && !dayStartEquity.has(key)) dayStartEquity.set(key, equity);
+    const dayStart = dayStartEquity.get(key) || startBalance;
+    if (dayStart > 0) {
+      const dailyLossPct = (dayStart - equity) / dayStart * 100;
+      if (dailyLossPct > maxDailyLoss) maxDailyLoss = dailyLossPct;
+    }
+    intratradePeak = Math.max(intratradePeak, equity);
+    if (intratradePeak > 0) maxIntratradeDrawdown = Math.max(maxIntratradeDrawdown, (intratradePeak - equity) / intratradePeak * 100);
+    maxFloatingLoss = Math.min(maxFloatingLoss, floating);
+    maxSimultaneousRisk = Math.max(maxSimultaneousRisk, openRisk);
+  }
+
   const rTrades = trades.filter(t => Number.isFinite(Number(t.riskAmount)) && Number(t.riskAmount) > 0);
   const averageR = rTrades.length
     ? rTrades.reduce((sum, trade) => sum + Number(trade.pnl) / Number(trade.riskAmount), 0) / rTrades.length
@@ -230,7 +280,7 @@ export default function AnalyticsModal() {
       const metrics = {
         netPnl, returnPct, totalTrades: trades.length, wins: wins.length, losses: losses.length,
         breakeven: breakeven.length, winRate, grossProfit, grossLoss, avgWin, avgLoss, avgRatio,
-        profitFactor, averageR, maxClosedDrawdown, largestWin, largestLoss, maxWins, maxLosses,
+        profitFactor, averageR, maxClosedDrawdown, maxIntratradeDrawdown, maxFloatingLoss, maxSimultaneousRisk, maxDailyLoss, largestWin, largestLoss, maxWins, maxLosses,
         currentStreak: `${currentTradeStreak} ${streakText.toLowerCase()}`,
         longTrades: longTrades.length, longWinRate: longTrades.length ? longWins / longTrades.length * 100 : 0,
         shortTrades: shortTrades.length, shortWinRate: shortTrades.length ? shortWins / shortTrades.length * 100 : 0,
@@ -278,13 +328,16 @@ export default function AnalyticsModal() {
           </div>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-7 gap-1.5 p-1.5 shrink-0">
+        <div className="grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-10 gap-1.5 p-1.5 shrink-0">
           <Metric title="Net P&L" value={`${netPnl >= 0 ? '+' : '-'}${money(netPnl)}`} color={netPnl >= 0 ? '#21c58b' : '#f05252'} detail={`${returnPct >= 0 ? '+' : ''}${returnPct.toFixed(2)}% return`}/>
           <Metric title="Trade win %" value={fmtPct(winRate)} color={uiMode === 'light' ? '#1e293b' : '#f4f4f5'} detail={`${wins.length} wins · ${losses.length} losses`} gauge={winRate}/>
           <Metric title="Avg win/loss trade" value={avgRatio.toFixed(2)} color={uiMode === 'light' ? '#1e293b' : '#f4f4f5'} detail={`${money(avgWin)} avg win / -${money(avgLoss)} avg loss`}/>
           <Metric title="Profit factor" value={profitFactor === Infinity ? '∞' : profitFactor.toFixed(2)} color={uiMode === 'light' ? '#1e293b' : '#f4f4f5'} detail={`${trades.length} closed trades`} ring={profitFactor}/>
           <Metric title="Average R" value={`${averageR >= 0 ? '+' : ''}${averageR.toFixed(2)}R`} color={averageR >= 0 ? '#21c58b' : '#f05252'} detail="Average realized R multiple"/>
           <Metric title="Closed DD" value={`${maxClosedDrawdown.toFixed(2)}%`} color="#f05252" detail="Closed-trade equity curve"/>
+          <Metric title="Intratrade DD" value={`${maxIntratradeDrawdown.toFixed(2)}%`} color="#f05252" detail="Adverse open-position equity"/>
+          <Metric title="Max floating loss" value={money(maxFloatingLoss)} color="#f05252" detail="Worst combined unrealized P&L"/>
+          <Metric title="Peak open risk" value={money(maxSimultaneousRisk)} color="#f59e0b" detail="Combined initial risk while trades overlap"/>
           <Metric title="Current streak" value={`${currentTradeStreak} trades`} color={uiMode === 'light' ? '#1e293b' : '#f4f4f5'} detail={streakText} streak/>
         </div>
 

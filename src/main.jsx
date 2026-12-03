@@ -4,11 +4,16 @@ import './index.css'
 import WebsiteGate from './website/WebsiteGate.jsx'
 import { registerSW } from 'virtual:pwa-register'
 
-// Register the service worker so the app works offline.
-registerSW({
+// Register the service worker so the app works offline. Updates wait for the
+// user instead of reloading in the middle of an unsaved replay.
+let updateServiceWorker = () => Promise.resolve()
+updateServiceWorker = registerSW({
   immediate: true,
   onNeedRefresh() {
-    console.log('[PWA] New version available. Refresh to update.')
+    const shouldUpdate = window.confirm(
+      'A new TradePast version is ready. Save your current backtest session before updating. Update TradePast now?',
+    )
+    if (shouldUpdate) updateServiceWorker(true)
   },
   onOfflineReady() {
     console.log('[PWA] App ready to work offline!')

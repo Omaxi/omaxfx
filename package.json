@@ -7,6 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
+    "lint:core": "eslint src/store.js src/utils/instrument.js src/utils/marketData.js src/utils/fvg.js src/utils/timeframe.js src/utils/orderExecution.js",
     "preview": "vite preview",
     "test": "node --test",
     "predev": "node scripts/generate-data-manifest.mjs",
@@ -15,7 +16,6 @@
     "build:offline": "vite build --base=./"
   },
   "dependencies": {
-    "@tailwindcss/vite": "^4.3.3",
     "canvas-confetti": "^1.9.4",
     "html2canvas": "^1.4.1",
     "html2canvas-pro": "^2.4.4",
@@ -31,6 +31,7 @@
     "@eslint/js": "^10.0.1",
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.7",
+    "@tailwindcss/vite": "^4.3.3",
     "@vitejs/plugin-react": "^6.1.1",
     "autoprefixer": "^10.6.1",
     "eslint": "^10.10.0",
