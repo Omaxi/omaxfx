@@ -66,3 +66,11 @@ test('imported Gold precision and tick size override generic instrument defaults
   assert.equal(getPricePrecision('XAUUSD', specs), 2);
   assert.equal(getPriceTickSize('XAUUSD', specs), 0.01);
 });
+
+test('foreign quote-currency PnL requires an explicit quote-to-USD conversion rate', () => {
+  const specs = { EURJPY: { contractSize: 100000, quoteCurrency: 'JPY', quoteToAccountRate: 0.0067 } };
+  assert.equal(getPnlMultiplier('EURJPY', specs), 670);
+  assert.ok(Number.isNaN(getPnlMultiplier('EURJPY', {
+    EURJPY: { contractSize: 100000, quoteCurrency: 'JPY', quoteToAccountRate: '' },
+  })));
+});
