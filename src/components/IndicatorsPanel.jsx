@@ -39,7 +39,7 @@ function IndicatorSelect({ value, onChange, options }) {
   const [open, setOpen] = useState(false);
   const buttonRef = useRef(null);
   const menuRef = useRef(null);
-  const [position, setPosition] = useState({ left: 0, top: 0, width: 112 });
+  const [position, setPosition] = useState({ left: 0, top: 0, width: 112, maxHeight: 240 });
   const selected = options.find(option => Number(option.value) === Number(value));
 
   useEffect(() => {
@@ -59,7 +59,18 @@ function IndicatorSelect({ value, onChange, options }) {
   const toggle = () => {
     if (!open && buttonRef.current) {
       const rect = buttonRef.current.getBoundingClientRect();
-      setPosition({ left: Math.max(8, rect.left), top: rect.bottom + 4, width: Math.max(112, rect.width) });
+      const width = Math.max(112, rect.width);
+      const maxHeight = Math.min(240, window.innerHeight - 24);
+      const below = window.innerHeight - rect.bottom - 12;
+      const above = rect.top - 12;
+      const useBelow = below >= Math.min(160, maxHeight) || below >= above;
+      const height = Math.max(96, Math.min(maxHeight, useBelow ? below : above));
+      setPosition({
+        left: Math.max(8, Math.min(rect.left, window.innerWidth - width - 8)),
+        top: useBelow ? rect.bottom + 4 : Math.max(8, rect.top - height - 4),
+        width,
+        maxHeight: height,
+      });
     }
     setOpen(current => !current);
   };
@@ -71,22 +82,22 @@ function IndicatorSelect({ value, onChange, options }) {
         <span>{selected?.label ?? value}</span>
         <ChevronDown size={11} className={'text-gray-400 transition-transform ' + (open ? 'rotate-180' : '')}/>
       </button>
-      {open && <>
-        <div className="fixed inset-0" style={{ zIndex: 9998 }} onClick={() => setOpen(false)}/>
-        <div ref={menuRef} role="listbox" className="fixed min-w-[112px] overflow-hidden rounded-lg border border-[#2a2e39] bg-[#1e222d] shadow-none"
-          style={{ zIndex: 9999, left: position.left, top: position.top, width: position.width }}>
-          <div className="border-b border-[#2a2e39] px-3 py-1.5 text-[9px] font-bold uppercase tracking-wide text-gray-500">Timeframe</div>
+      {open && createPortal(
+        <div ref={menuRef} role="listbox" aria-label="Select indicator timeframe" className="indicator-select-menu fixed min-w-[112px] overflow-y-auto overscroll-contain rounded-lg border shadow-xl"
+          style={{ zIndex: 200010, left: position.left, top: position.top, width: position.width, maxHeight: position.maxHeight }}>
+          <div className="indicator-select-heading sticky top-0 border-b px-3 py-1.5 text-[9px] font-bold uppercase tracking-wide">Timeframe</div>
           {options.map(option => {
             const active = Number(option.value) === Number(value);
             return <button key={option.value} type="button" role="option" aria-selected={active}
               onClick={() => { onChange(option.value); setOpen(false); }}
-              className={'flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-xs text-white hover:bg-[#2a2e39] ' + (active ? 'bg-blue-600/15' : '')}>
-              <span className={active ? 'font-bold' : ''}>{option.label}</span>
-              {active && <span className="text-blue-400">✓</span>}
+              className="indicator-select-option flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-xs transition-colors">
+              <span>{option.label}</span>
+              {active && <span aria-hidden="true">✓</span>}
             </button>;
           })}
-        </div>
-      </>}
+        </div>,
+        document.body
+      )}
     </>
   );
 }
@@ -1119,7 +1130,7 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
       {open && createPortal(
         <div ref={panelRef} role="dialog" aria-label="Chart indicators" className="indicators-panel fixed w-80 max-w-[calc(100vw-16px)] overflow-y-auto overscroll-contain rounded-lg border border-[#2a2e39] bg-[#131722] p-2 shadow-2xl"
           style={{ zIndex: 100000, left: panelPosition.left, top: panelPosition.top, maxHeight: panelPosition.maxHeight }}>
-          <div className="mb-1 flex items-center justify-between">
+          <div className="indicators-panel-header sticky top-0 z-20 -mx-2 mb-1 flex items-center justify-between border-b px-2 py-1">
             <span className="text-[10px] font-bold uppercase tracking-wide text-gray-400">Chart indicators</span>
             <button onClick={() => setOpen(false)} className="rounded p-1 text-gray-500 hover:text-white"><X size={12}/></button>
           </div>
