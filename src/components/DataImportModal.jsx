@@ -22,8 +22,8 @@ function defaultSpecs(symbol) {
       quoteToAccountRate: quoteCurrency === 'USD' ? 1 : '',
     };
   }
-  if (code.includes('JPY')) return { contractSize: 100000, tickSize: 0.001, precision: 3 };
-  return { contractSize: 1, tickSize: 0.00001, precision: 5 };
+  if (code.includes('JPY')) return { contractSize: 100000, tickSize: 0.001, precision: 3, quoteCurrency: 'JPY', quoteToAccountRate: '' };
+  return { contractSize: 1, tickSize: 0.00001, precision: 5, quoteCurrency: 'USD', quoteToAccountRate: 1 };
 }
 
 function StyledSelect({ value, onChange, options }) {
@@ -138,6 +138,7 @@ export default function DataImportModal() {
         detectedFormat: parsed.detectedFormat, candleCount: parsed.candles.length,
         invalidRows: parsed.invalidRows, duplicateRows: parsed.duplicateRows,
         missingMinutes: parsed.missingMinutes || 0,
+        marketClosureMinutes: parsed.marketClosureMinutes || 0,
         largestGapMinutes: parsed.largestGapMinutes || 0,
         mixedTimestampZones: !!parsed.mixedTimestampZones,
         firstTime: parsed.candles[0]?.time, lastTime: parsed.candles.at(-1)?.time,
@@ -220,6 +221,7 @@ export default function DataImportModal() {
                   <span>Invalid rows</span><span className="text-right text-white">{status.invalidRows ?? customParsed.invalidRows ?? 0}</span>
                   <span>Duplicate rows</span><span className="text-right text-white">{status.duplicateRows ?? customParsed.duplicateRows ?? 0}</span>
                   <span>Missing minutes</span><span className="text-right text-white">{(status.missingMinutes ?? customParsed.missingMinutes ?? 0).toLocaleString()}</span>
+                  <span>Likely market-closure minutes</span><span className="text-right text-white">{(status.marketClosureMinutes ?? customParsed.marketClosureMinutes ?? 0).toLocaleString()}</span>
                   <span>Largest data gap</span><span className="text-right text-white">{(status.largestGapMinutes ?? customParsed.largestGapMinutes ?? 0).toLocaleString()} min</span>
                   {customParsed.mixedTimestampZones && <><span className="col-span-2 text-amber-300">Mixed UTC and broker-local timestamps detected; each row is normalized independently.</span></>}
                   <span>Detected columns</span><span className="text-right text-white">{(customParsed.fields || []).join(', ')}</span>
@@ -235,7 +237,6 @@ export default function DataImportModal() {
                 setContractSize(String(specs.contractSize)); setTickSize(String(specs.tickSize)); setPrecision(String(specs.precision));
                 setQuoteCurrency(String(specs.quoteCurrency || 'USD')); setQuoteToAccountRate(String(specs.quoteToAccountRate ?? ''));
                 if (specs.quoteCurrency && specs.quoteCurrency !== 'USD') setShowAdvanced(true);
-                if (specs.quoteCurrency && specs.quoteCurrency !== 'USD') setShowAdvanced(true);
               }} placeholder="Enter symbol"/>
             </label>
             <button type="button" onClick={() => setShowAdvanced(value => !value)} className="flex w-full items-center gap-2 text-xs text-gray-400 hover:text-white">
@@ -246,7 +247,7 @@ export default function DataImportModal() {
               <label className="text-xs text-gray-400">Tick size<input type="number" min="0.00000001" step="any" value={tickSize} onChange={event => setTickSize(event.target.value)} className={inputClass}/></label>
               <label className="text-xs text-gray-400">Price decimals<input type="number" min="0" max="10" value={precision} onChange={event => setPrecision(event.target.value)} className={inputClass}/></label>
               <label className="text-xs text-gray-400">Quote currency<input value={quoteCurrency} onChange={event => setQuoteCurrency(event.target.value.toUpperCase())} className={inputClass}/></label>
-              <label className="col-span-2 text-xs text-gray-400">Quote → account FX<input type="number" min="0.000001" step="any" value={quoteToAccountRate} onChange={event => setQuoteToAccountRate(event.target.value)} className={inputClass}/></label>
+              <label className="col-span-2 text-xs text-gray-400">Quote → USD conversion<input type="number" min="0.000001" step="any" value={quoteToAccountRate} onChange={event => setQuoteToAccountRate(event.target.value)} className={inputClass}/></label>
             </div>}
           </section>
 
