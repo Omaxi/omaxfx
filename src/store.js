@@ -52,13 +52,15 @@ const cloneDrawings = (drawings = []) => (drawings || []).map(d => ({
   points: (d.points || []).map(p => ({ ...p })),
 }));
 
-const cloneTradeDrawingSnapshot = (state) => ({
-  drawings: cloneDrawings(state.drawings),
-  chartDrawings: Object.fromEntries(Object.entries(state.chartDrawings || {}).map(([chartId, items]) => [chartId, cloneDrawings(items)])),
-  pencilStrokes: (state.pencilStrokes || []).map(stroke => ({
+const cloneTradeDrawingSnapshot = (state, chartId = state.activeChartId || 'main') => ({
+  drawings: chartId === 'main' ? cloneDrawings(state.drawings) : [],
+  chartDrawings: chartId !== 'main' && state.chartDrawings?.[chartId]
+    ? { [chartId]: cloneDrawings(state.chartDrawings[chartId]) }
+    : {},
+  pencilStrokes: chartId === 'main' ? (state.pencilStrokes || []).map(stroke => ({
     ...stroke,
     points: (stroke.points || []).map(point => ({ ...point })),
-  })),
+  })) : [],
 });
 
 const shiftTradeDrawingSnapshot = (snapshot, shift) => {
@@ -118,6 +120,8 @@ export const useStore = create((set, get) => ({
   displayData: [],    
   timeframe: 1,
   chartLayout: 1,
+  activeChartId: 'main',
+  setActiveChartId: (chartId) => set({ activeChartId: String(chartId || 'main') }),
   setChartLayout: (layout) => set({ chartLayout: [1, 2, 3].includes(Number(layout)) ? Number(layout) : 1 }),
   currentIndex: 0,    
   isPlaying: false,
@@ -829,7 +833,7 @@ export const useStore = create((set, get) => ({
     const newGameState = violation
       ? { ...state.gameState, isOver: true, reason: violation.reason, message: violation.message }
       : state.gameState;
-    const newHistory = [...state.tradeHistory, { ...pos, size: pos.initialSize ?? pos.size, remainingSizeAtExit: pos.size, realizedPartialPnl, exitPrice, pnl, reason: 'MANUAL', closeTime: currentCandle.time, drawingSnapshot: cloneTradeDrawingSnapshot(state) }];
+    const newHistory = [...state.tradeHistory, { ...pos, size: pos.initialSize ?? pos.size, remainingSizeAtExit: pos.size, realizedPartialPnl, exitPrice, pnl, reason: 'MANUAL', closeTime: currentCandle.time, drawingSnapshot: cloneTradeDrawingSnapshot(state, pos.chartId || 'main') }];
     if (violation) {
       const closeReason = violation.reason === 'daily_loss' ? 'DAILY_LOSS' : 'DRAWDOWN';
       for (const openPosition of remainingPositions) {
@@ -843,7 +847,7 @@ export const useStore = create((set, get) => ({
           ...openPosition, size: openPosition.initialSize ?? openPosition.size,
           remainingSizeAtExit: openPosition.size, realizedPartialPnl: partialPnl,
           exitPrice: openExit, pnl: partialPnl + openPnl, reason: closeReason,
-          closeTime: currentCandle.time, drawingSnapshot: cloneTradeDrawingSnapshot(state),
+          closeTime: currentCandle.time, drawingSnapshot: cloneTradeDrawingSnapshot(state, position.chartId || 'main'),
         });
       }
     }
@@ -1311,6 +1315,7 @@ export const useStore = create((set, get) => ({
       isPending: type !== 'market',
       openTime: executionCandle.time,
       symbol: state.symbol,
+      chartId: state.activeChartId || 'main',
     };
     if (state.soundEnabled) playOrderPlaced();
     if (type === 'market') {
