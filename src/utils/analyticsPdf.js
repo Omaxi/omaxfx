@@ -193,10 +193,11 @@ export function buildAnalyticsPrintHtml({ traderName, symbol, startBalance, bala
   }).join('');
   const expectancy = trades.length ? metrics.netPnl / trades.length : 0;
   const performanceSections = `
-    <section class="section"><h2>Open-position risk</h2><div class="three-panels">
+    <section class="section"><h2>Open-position risk</h2><div class="four-panels">
       <div class="dashboard-panel"><small>Maximum intratrade drawdown</small><h2 class="loss">${percent(metrics.maxIntratradeDrawdown)}</h2><p class="muted">Conservative equity while positions were open</p></div>
       <div class="dashboard-panel"><small>Maximum floating loss</small><h2 class="loss">${money(metrics.maxFloatingLoss)}</h2><p class="muted">Worst combined unrealized P&amp;L</p></div>
       <div class="dashboard-panel"><small>Peak simultaneous initial risk</small><h2 class="warn">${money(metrics.maxSimultaneousRisk)}</h2><p class="muted">Combined risk across overlapping trades</p></div>
+      <div class="dashboard-panel"><small>Maximum daily equity loss</small><h2 class="loss">${percent(metrics.maxDailyLoss)}</h2><p class="muted">Worst intraday decline from the session start</p></div>
     </div></section>
     <section class="section"><h2>Expectancy &amp; Profit Factor</h2><div class="two-panels">
       <div class="dashboard-panel"><small>Expectancy per trade</small><h2 class="${expectancy >= 0 ? 'gain' : 'loss'}">${money(expectancy)}</h2><div class="expectancy-track"><i style="width:${Math.min(100, Math.max(0, metrics.winRate || 0))}%"></i></div><p class="muted">Average realized P&amp;L per closed trade</p></div>
@@ -299,7 +300,8 @@ export function buildAnalyticsPrintHtml({ traderName, symbol, startBalance, bala
     .trade-image{display:block;width:100%;max-height:290px;object-fit:contain;background:#111722;border:1px solid #293142;border-radius:4px}
     .no-image{padding:14px;text-align:center;color:#f5b84b;background:#292116;border:1px dashed #8a5b20;border-radius:4px}
     .two-panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-    .three-panels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.dashboard-panel>small{display:block;margin-bottom:5px}.dashboard-panel>h2{font-size:20px;margin:3px 0}.expectancy-track{height:7px;border-radius:9px;background:#293142;overflow:hidden;margin:9px 0}.expectancy-track i{display:block;height:100%;background:#20bd89}
+    .three-panels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+    .four-panels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.dashboard-panel>small{display:block;margin-bottom:5px}.dashboard-panel>h2{font-size:20px;margin:3px 0}.expectancy-track{height:7px;border-radius:9px;background:#293142;overflow:hidden;margin:9px 0}.expectancy-track i{display:block;height:100%;background:#20bd89}
     .winner-panel{border-color:#176b56}.loser-panel{border-color:#793344}.compact-stat{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px solid #293142}.compact-stat span{color:#929db0}.compact-stat b{color:#d5d9e2}
     .donut-row{display:flex;align-items:center;justify-content:center;gap:22px;padding:10px}.donut{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;position:relative}.donut:after{content:"";position:absolute;inset:13px;background:#111722;border-radius:50%}.donut span{position:relative;z-index:1;color:#d5d9e2;font-weight:bold}.legend-stats{display:grid;gap:8px}.legend-stats span{display:flex;align-items:center;gap:6px;color:#aeb8ca}.legend-stats b{margin-left:auto;color:#e5eaf3}.dot{width:7px;height:7px;border-radius:50%;display:inline-block}.buy-dot{background:#20bd89}.sell-dot{background:#2c67c5}
     .day-bars{display:grid;gap:5px}.day-row{display:grid;grid-template-columns:28px minmax(0,1fr) 76px 28px;align-items:center;gap:8px;font-size:8px}.day-row>span,.day-row small{color:#929db0}.day-row>b{text-align:right;color:#d5d9e2}.day-track{height:12px;background:#171e2b;border-radius:3px;position:relative;overflow:hidden}.day-zero{position:absolute;left:50%;top:0;bottom:0;width:1px;background:#788397}.day-bar{position:absolute;top:2px;bottom:2px;border-radius:2px}.gain-bar{background:#20bd89}.loss-bar{background:#ef6262}
