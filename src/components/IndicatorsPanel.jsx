@@ -1381,7 +1381,7 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
                   <span>{label}</span>
                   <input aria-label={label} type="number" min={min} max={max} value={config.ichimoku?.[field] ?? fallback}
                     onChange={event => updateConfig('ichimoku', field, Math.max(min, Math.min(max, Number(event.target.value) || fallback)))}
-                    className="w-16 rounded bg-[#0b0e11] px-1.5 py-1 text-right text-white"/>
+                    className="w-16 rounded border border-transparent bg-[#0b0e11] px-1.5 py-1 text-right text-white outline-none ring-0 focus:border-transparent focus:outline-none focus:ring-0 focus-visible:border-transparent focus-visible:outline-none focus-visible:ring-0"/>
                 </label>)}
                 {[
                   ['showTenkan', 'Show Tenkan-sen'],
