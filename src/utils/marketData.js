@@ -195,6 +195,7 @@ function createRowNormalizer(fields, { headerless = false, decimalComma = false,
     }
     const missingIntervals = [];
     let missingMinutes = 0;
+    let marketClosureMinutes = 0;
     let largestGapMinutes = 0;
     for (let index = 1; index < unique.length; index++) {
       const previous = unique[index - 1], current = unique[index];
@@ -202,19 +203,21 @@ function createRowNormalizer(fields, { headerless = false, decimalComma = false,
       if (deltaSeconds <= 60) continue;
       const gapMinutes = Math.max(0, Math.round(deltaSeconds / 60) - 1);
       if (!gapMinutes) continue;
-      missingMinutes += gapMinutes;
+      const likelyMarketClosure = deltaSeconds >= 3 * 3600;
+      if (likelyMarketClosure) marketClosureMinutes += gapMinutes;
+      else missingMinutes += gapMinutes;
       largestGapMinutes = Math.max(largestGapMinutes, gapMinutes);
       missingIntervals.push({
         from: normalizedTimestamp(previous) + 60,
         to: normalizedTimestamp(current) - 60,
         missingMinutes: gapMinutes,
-        likelyMarketClosure: deltaSeconds >= 3 * 3600,
+        likelyMarketClosure,
       });
     }
     return {
       candles: unique, invalidRows, duplicateRows, parserWarnings, timestampsAreUtc,
       mixedTimestampZones: sawUtcTimestamp && sawLocalTimestamp,
-      missingIntervals, missingMinutes, largestGapMinutes,
+      missingIntervals, missingMinutes, marketClosureMinutes, largestGapMinutes,
       fields: [...fields], delimiter, headerDetected: !headerless,
       detectedFormat: `${headerless ? 'Headerless OHLC' : 'Header-based'} · ${delimiter === '\t' ? 'Tab' : delimiter === ';' ? 'Semicolon' : delimiter === '|' ? 'Pipe' : 'Comma'} separated`,
     };
