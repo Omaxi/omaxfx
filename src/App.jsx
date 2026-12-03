@@ -22,6 +22,17 @@ import { fetchDataCatalog, loadBundledCsvFiles } from './utils/dataCatalog';
 import { getPnlMultiplier } from './utils/instrument';
 import { Info, Sparkles, AlertTriangle, LogOut, Square, Columns2, CheckCircle2, TrendingUp, X, Settings, Plus, ChevronDown, CandlestickChart, ChartLine, Check, Sun, Moon, Bookmark } from 'lucide-react';
 
+function normalizeSavedDarkCandlePalette(theme) {
+  if (!theme || typeof theme !== 'object') return theme;
+  return {
+    ...theme,
+    upBody: theme.upBody === '#089981' ? '#53B483' : theme.upBody,
+    upWick: theme.upWick === '#089981' ? '#53B483' : theme.upWick,
+    downBody: theme.downBody === '#f23645' ? '#CD3636' : theme.downBody,
+    downWick: theme.downWick === '#f23645' ? '#CD3636' : theme.downWick,
+  };
+}
+
 function ThreeChartLayoutIcon({ size = 14 }) { return <svg width={size} height={size} viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="1" y="1" width="5.5" height="14" rx="1" stroke="currentColor" strokeWidth="1.5"/><rect x="9.5" y="1" width="5.5" height="5.5" rx="1" stroke="currentColor" strokeWidth="1.5"/><rect x="9.5" y="9.5" width="5.5" height="5.5" rx="1" stroke="currentColor" strokeWidth="1.5"/></svg>; }
 
 function startWithHistoricalContext(state) {
@@ -97,7 +108,7 @@ function App() {
       let previousTheme = null;
       try { previousTheme = JSON.parse(localStorage.getItem('tradepast-dark-chart-theme') || 'null'); } catch {}
       if (previousTheme && typeof previousTheme === 'object') {
-        setTheme(previousTheme);
+        setTheme(normalizeSavedDarkCandlePalette(previousTheme));
       } else {
         let previousBackground = darkChartBackgroundRef.current;
         try { previousBackground = localStorage.getItem('tradepast-dark-chart-background') || previousBackground; } catch {}
@@ -162,7 +173,7 @@ function App() {
     try {
       const saved = JSON.parse(localStorage.getItem(key) || '{}');
       useStore.setState(state => ({
-        ...(saved.theme && typeof saved.theme === 'object' ? { theme: { ...state.theme, ...saved.theme } } : {}),
+        ...(saved.theme && typeof saved.theme === 'object' ? { theme: { ...state.theme, ...normalizeSavedDarkCandlePalette(saved.theme) } } : {}),
         ...(saved.chartOptions && typeof saved.chartOptions === 'object' ? { chartOptions: { ...state.chartOptions, ...saved.chartOptions } } : {}),
         ...(saved.drawingStyles && typeof saved.drawingStyles === 'object' ? {
           drawingStyles: Object.fromEntries(Object.entries({ ...state.drawingStyles, ...saved.drawingStyles }).map(([name, style]) => [name, { ...(state.drawingStyles[name] || {}), ...style }]))
@@ -173,6 +184,14 @@ function App() {
         ...(typeof saved.sessionLabelsVisible === 'boolean' ? { sessionLabelsVisible: saved.sessionLabelsVisible } : {}),
         ...(saved.chartType ? { chartType: saved.chartType } : {}),
       }));
+      // One-time rollout: the previous built-in default was grid ON. Apply the
+      // requested clean-chart default once, while preserving the user's choice
+      // after this version has initialized.
+      const gridDefaultMarker = 'tradepast-grid-default-v1';
+      if (localStorage.getItem(gridDefaultMarker) !== '1') {
+        useStore.setState(state => ({ chartOptions: { ...state.chartOptions, gridVisible: false } }));
+        localStorage.setItem(gridDefaultMarker, '1');
+      }
     } catch {}
     const unsubscribe = useStore.subscribe((state, previous) => {
       if (state.theme !== previous.theme ||
