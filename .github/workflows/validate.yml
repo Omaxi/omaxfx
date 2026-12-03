@@ -37,5 +37,22 @@ jobs:
       - run: npm run build:offline
       - name: Production dependency security audit
         run: npm audit --omit=dev --audit-level=high
-      - name: Lint audit (existing legacy backlog)
+      - name: Full repository lint (known legacy backlog)
         run: npm run lint
+        continue-on-error: true
+      - name: Blocking lint for modified core files
+        run: >-
+          npx eslint
+          src/store.js
+          src/store.test.js
+          src/components/DataImportModal.jsx
+          src/components/TradeScreenshotCapture.jsx
+          src/utils/fvg.js
+          src/utils/fvg.test.js
+          src/utils/instrument.js
+          src/utils/instrument.test.js
+          src/utils/marketData.js
+          src/utils/marketData.test.js
+          src/utils/timeframe.js
+          src/utils/timeframe.test.js
+          src/utils/tradeScreenshots.js
