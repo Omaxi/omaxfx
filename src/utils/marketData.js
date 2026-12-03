@@ -17,7 +17,7 @@ const cleanHeader = value => String(value ?? '')
   .replace(/[._\/-]+/g, ' ').replace(/\s+/g, ' ').trim();
 
 function detectDelimiter(sampleText) {
-  const candidates = [',', ';', '\\t', '|'];
+  const candidates = [',', ';', '\t', '|'];
   const ranked = candidates.map(delimiter => {
     const rows = Papa.parse(sampleText, { delimiter, skipEmptyLines: 'greedy', preview: 12 }).data
       .filter(row => Array.isArray(row) && row.some(value => String(value ?? '').trim() !== ''));
@@ -147,6 +147,7 @@ function createRowNormalizer(fields, { headerless = false, decimalComma = false,
   const keys = makeKeys(fields);
   const candles = [];
   let invalidRows = 0, previousTime = -Infinity, isChronological = true, timestampsAreUtc = true;
+  let sawUtcTimestamp = false, sawLocalTimestamp = false;
   const addRows = rows => {
     for (const input of rows || []) {
       const row = Array.isArray(input)
@@ -154,7 +155,10 @@ function createRowNormalizer(fields, { headerless = false, decimalComma = false,
         : input;
       const parsedTimestamp = parseTimestamp(row, keys);
       const time = parsedTimestamp?.time;
-      if (parsedTimestamp && !parsedTimestamp.isUtc) timestampsAreUtc = false;
+      if (parsedTimestamp) {
+        if (parsedTimestamp.isUtc) sawUtcTimestamp = true;
+        else { sawLocalTimestamp = true; timestampsAreUtc = false; }
+      }
       const value = key => {
         const raw = keys[key].map(name => row?.[name]).find(v => v !== undefined && v !== null && String(v).trim() !== '');
         return normalizeNumber(raw, decimalComma);
@@ -169,7 +173,11 @@ function createRowNormalizer(fields, { headerless = false, decimalComma = false,
       }
       if (time < previousTime) isChronological = false;
       previousTime = time;
-      candles.push({ time, open, high, low, close, volume: Number.isFinite(volume) && volume >= 0 ? volume : 0 });
+      candles.push({
+        time, open, high, low, close,
+        volume: Number.isFinite(volume) && volume >= 0 ? volume : 0,
+        timestampIsUtc: parsedTimestamp.isUtc,
+      });
     }
   };
   const finish = parserWarnings => {
@@ -181,12 +189,31 @@ function createRowNormalizer(fields, { headerless = false, decimalComma = false,
       if (candle.time <= lastTime) { duplicateRows++; continue; }
       unique.push(candle); lastTime = candle.time;
     }
+    const missingIntervals = [];
+    let missingMinutes = 0;
+    let largestGapMinutes = 0;
+    for (let index = 1; index < unique.length; index++) {
+      const previous = unique[index - 1], current = unique[index];
+      const deltaSeconds = Number(current.time) - Number(previous.time);
+      if (deltaSeconds <= 60) continue;
+      const gapMinutes = Math.max(0, Math.round(deltaSeconds / 60) - 1);
+      if (!gapMinutes) continue;
+      missingMinutes += gapMinutes;
+      largestGapMinutes = Math.max(largestGapMinutes, gapMinutes);
+      missingIntervals.push({
+        from: Number(previous.time) + 60,
+        to: Number(current.time) - 60,
+        missingMinutes: gapMinutes,
+        likelyMarketClosure: deltaSeconds >= 3 * 3600,
+      });
+    }
     return {
       candles: unique, invalidRows, duplicateRows, parserWarnings, timestampsAreUtc,
+      mixedTimestampZones: sawUtcTimestamp && sawLocalTimestamp,
+      missingIntervals, missingMinutes, largestGapMinutes,
       fields: [...fields], delimiter, headerDetected: !headerless,
-      detectedFormat: `${headerless ? 'Headerless OHLC' : 'Header-based'} · ${delimiter === '\t' ? 'Tab' : delimiter === ';' ? 'Semicolon' : delimiter === '|' ? 'Pipe' : 'Comma'} separated`,
-    };
-  };
+      detectedFormat: \`\${headerless ? 'Headerless OHLC' : 'Header-based'} · \${delimiter === '\t' ? 'Tab' : delimiter === ';' ? 'Semicolon' : delimiter === '|' ? 'Pipe' : 'Comma'} separated\`,
+    };  };
   return { addRows, finish };
 }
 
