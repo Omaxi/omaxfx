@@ -633,6 +633,7 @@ test('manual close that breaches drawdown liquidates every other position and pe
   const restore = configureStore({
     rawData: [{ time: 60, open: 99, high: 100, low: 98, close: 99 }],
     rules: { maxRiskPerTrade: 1, maxDailyLoss: 5, maxDrawdown: 1, propFirmEnabled: true },
+    dailyLoss: { day: null, dayStartBalance: 10000 },
     positions: [
       { id: 'manual-close', type: 'buy', entryPrice: 100, sl: 95, tp: 110, size: 0.001, symbol: 'EURUSD' },
       { id: 'remaining-loss', type: 'buy', entryPrice: 100.5, sl: 95, tp: 110, size: 0.001, symbol: 'EURUSD' },
