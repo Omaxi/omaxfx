@@ -14,7 +14,7 @@ test('detects a bullish FVG only when the middle candle closes above the first c
   assert.equal(gaps[0].direction, 'bullish');
   assert.equal(gaps[0].top, 11);
   assert.equal(gaps[0].bottom, 10);
-  assert.equal(gaps[0].startTime, 120);
+  assert.equal(gaps[0].startTime, 360);
   assert.equal(gaps[0].anchorTime, 0);
   assert.equal(gaps[0].mitigatedAt, null);
 });
@@ -30,26 +30,28 @@ test('rejects a wick-only gap when the middle candle did not close beyond the bo
 test('marks bullish FVG mitigated only after a candle closes below its far boundary', () => {
   const gaps = detectFairValueGaps([
     candle(0, 10, 8),
-    candle(60, 13, 11, 11.5),
-    candle(120, 14, 11),
-    candle(180, 12, 9.5, 10.2),
-    candle(240, 11, 9, 9.9),
+    candle(900, 13, 11, 11.5),
+    candle(1800, 14, 11),
+    candle(2700, 12, 9.5, 10.2),
+    candle(3600, 11, 9, 9.9),
   ], 15);
-  assert.equal(gaps[0].mitigatedAt, 240);
+  assert.equal(gaps[0].startTime, 2640);
+  assert.equal(gaps[0].mitigatedAt, 4440);
 });
 
 test('detects bearish FVGs and uses close-through mitigation', () => {
   const gaps = detectFairValueGaps([
     candle(0, 12, 10),
-    candle(60, 11, 8, 9),
-    candle(120, 9, 6),
-    candle(180, 11, 8, 10.5),
+    candle(3600, 11, 8, 9),
+    candle(7200, 9, 6),
+    candle(10800, 11, 8, 10.5),
   ], 60);
   assert.equal(gaps.length, 1);
   assert.equal(gaps[0].direction, 'bearish');
   assert.equal(gaps[0].top, 10);
   assert.equal(gaps[0].bottom, 9);
-  assert.equal(gaps[0].mitigatedAt, 180);
+  assert.equal(gaps[0].startTime, 10740);
+  assert.equal(gaps[0].mitigatedAt, 14340);
 });
 
 test('applies LuxAlgo percentage threshold when configured', () => {
