@@ -787,7 +787,7 @@ export default function Chart({ chartId = 'main' }) {
           const badgeWidth = Math.ceil(ctx.measureText(badgeText).width) + 22;
           const badgeHeight = 22;
           const sideLabelWidth = level.type === 'entry' ? 48 : 0;
-          const badgeX = Math.min(paneW - badgeWidth - 4, 38 + sideLabelWidth); // Anchor labels beside the left-edge action controls.
+          const badgeX = Math.max(4, paneW - badgeWidth - 4); // Anchor trade labels to the right edge, immediately beside the price scale.
           const badgeY = Math.max(2, Math.min(paneH - badgeHeight - 2, y - badgeHeight / 2));
           const radius = 5;
           ctx.setLineDash([]);
