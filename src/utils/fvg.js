@@ -122,7 +122,7 @@ export const latestFairValueGap = (gaps, cutoff = Infinity) => {
     .sort((a, b) => Number(a.startTime) - Number(b.startTime)
       || String(a.id).localeCompare(String(b.id)))
     .at(-1);
-  if (!latest || (latest.mitigatedAt != null && Number(latest.mitigatedAt) <= Number(cutoff))) return null;
+  if (!latest || (latest.mitigatedAt != null && Number(latest.mitigatedAt) + Math.max(0, Number(latest.timeframe) || 0) * 60 <= Number(cutoff))) return null;
   return latest;
 };
 
@@ -141,7 +141,8 @@ export const latestFairValueGapPair = (gaps, cutoff = Infinity) => {
   let mitigated = null;
   for (const zone of formed) {
     const mitigationTime = zone.mitigatedAt == null ? null : Number(zone.mitigatedAt);
-    if (mitigationTime != null && Number.isFinite(mitigationTime) && mitigationTime <= Number(cutoff)) {
+    const mitigationCloseTime = mitigationTime == null ? null : mitigationTime + Math.max(0, Number(zone.timeframe) || 0) * 60;
+    if (mitigationCloseTime != null && Number.isFinite(mitigationCloseTime) && mitigationCloseTime <= Number(cutoff)) {
       mitigated = { ...zone, isIFVG: true };
     } else {
       active = { ...zone, isIFVG: false };
