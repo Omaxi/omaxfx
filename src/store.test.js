@@ -662,7 +662,7 @@ test('newly filled pending positions are marked at the candle close for equity c
     ],
     pendingOrders: [{
       id: 'close-mark', type: 'buy', orderType: 'limit', entryPrice: 99,
-      sl: 90, tp: 110, size: 0.001, riskAmount: 90, symbol: 'EURUSD',
+      sl: 90, tp: 110, size: 0.001, riskAmount: 900, symbol: 'EURUSD',
     }],
   });
   try {
