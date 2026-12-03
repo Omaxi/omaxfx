@@ -762,6 +762,21 @@ export const useStore = create((set, get) => ({
     pendingOrders: state.pendingOrders.filter(o => o.id !== orderId)
   })),
 
+  clearPositionLevel: (id, field) => set((state) => {
+    if (!['sl', 'tp'].includes(field)) return state;
+    return { positions: state.positions.map(pos => pos.id === id ? { ...pos, [field]: null } : pos) };
+  }),
+
+  clearPendingOrderLevel: (orderId, field) => set((state) => {
+    if (!['sl', 'tp'].includes(field)) return state;
+    return { pendingOrders: state.pendingOrders.map(order => order.id === orderId ? { ...order, [field]: null } : order) };
+  }),
+
+  clearDraftLevel: (field) => set((state) => {
+    if (!['sl', 'tp'].includes(field) || !state.draftPosition) return state;
+    return { draftPosition: { ...state.draftPosition, [field]: null } };
+  }),
+
   updatePositionSl: (id, price) => set((state) => {
     const pos = state.positions.find(p => p.id === id);
     if (!pos || !state.rawData[state.currentIndex]) return state;
