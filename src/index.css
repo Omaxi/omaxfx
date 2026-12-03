@@ -3600,3 +3600,45 @@ html[data-ui-theme="light"] body .ui-theme-select {
   background: #ffffff !important;
   color: #334155 !important;
 }
+
+
+/* Pure-black indicator dialog: explicit component-scoped override for the
+   portal-rendered panel and every nested control surface. */
+html[data-ui-theme="pure-black"] body .indicators-panel.pure-black-indicators,
+html[data-ui-theme="pure-black"] body .indicators-panel.pure-black-indicators .indicators-panel-header,
+html[data-ui-theme="pure-black"] body .indicators-panel.pure-black-indicators [class*="bg-[#1e222d]"],
+html[data-ui-theme="pure-black"] body .indicators-panel.pure-black-indicators [class*="bg-[#131722]"],
+html[data-ui-theme="pure-black"] body .indicators-panel.pure-black-indicators [class*="bg-[#0b0e11]"],
+html[data-ui-theme="pure-black"] body .indicators-panel.pure-black-indicators .indicator-option:not(.indicator-option-selected),
+html[data-ui-theme="pure-black"] body .indicators-panel.pure-black-indicators label.rounded {
+  background: #000000 !important;
+  background-color: #000000 !important;
+  background-image: none !important;
+}
+html[data-ui-theme="pure-black"] body .indicators-panel.pure-black-indicators {
+  border-color: #242424 !important;
+  color: #e5e7eb !important;
+}
+html[data-ui-theme="pure-black"] body .indicators-panel.pure-black-indicators .indicators-panel-header {
+  border-color: #242424 !important;
+}
+html[data-ui-theme="pure-black"] body .indicators-panel.pure-black-indicators .indicator-option:not(.indicator-option-selected):hover {
+  background: #111111 !important;
+}
+html[data-ui-theme="pure-black"] body .indicators-panel.pure-black-indicators input:not([type="checkbox"]):not([type="color"]),
+html[data-ui-theme="pure-black"] body .indicators-panel.pure-black-indicators select,
+html[data-ui-theme="pure-black"] body .indicator-select-menu {
+  background: #000000 !important;
+  background-color: #000000 !important;
+  color: #e5e7eb !important;
+  border-color: #242424 !important;
+}
+html[data-ui-theme="pure-black"] body .indicator-select-menu .indicator-select-heading,
+html[data-ui-theme="pure-black"] body .indicator-select-menu .indicator-select-option {
+  background: #000000 !important;
+  color: #e5e7eb !important;
+}
+html[data-ui-theme="pure-black"] body .indicator-select-menu .indicator-select-option:hover,
+html[data-ui-theme="pure-black"] body .indicator-select-menu .indicator-select-option:focus-visible {
+  background: #171717 !important;
+}
