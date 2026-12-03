@@ -34,7 +34,7 @@ const DEFAULT_CONFIG = {
   fvg: { showCurrent: true, showHigher: true, higherTimeframe: 15 },
   htfCandleViewer: { timeframe: 240 },
   pdhPdl: { timeframe: 1440, showHigh: true, showLow: true, showOpen: false, showClose: true },
-  ichimoku: { tenkan: 9, kijun: 26, senkouB: 52, displacement: 26, showTenkan: true, showKijun: true, showChikou: true, showCloud: true },
+  ichimoku: { tenkan: 9, kijun: 26, senkouB: 52, displacement: 26, showTenkan: true, showKijun: true, showChikou: true, showCloud: true, showCloudOutlines: false },
 };
 
 function IndicatorSelect({ value, onChange, options }) {
@@ -556,7 +556,7 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
         const ichi = { ...DEFAULT_CONFIG.ichimoku, ...(config.ichimoku || {}) };
         if (ichi.showTenkan) add('ichimokuTenkan', '#2962ff', 0, 1.4);
         if (ichi.showKijun) add('ichimokuKijun', '#f23645', 0, 1.4);
-        if (ichi.showCloud) {
+        if (ichi.showCloudOutlines) {
           add('ichimokuSenkouA', '#26a69a', 0, 1.2);
           add('ichimokuSenkouB', '#ef5350', 0, 1.2);
         }
@@ -726,6 +726,13 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
     timeScale.subscribeVisibleLogicalRangeChange(draw);
     priceScale.subscribeVisiblePriceRangeChange?.(draw);
     chart.subscribeSizeChange?.(draw);
+    chart.subscribeCrosshairMove?.(draw);
+    // Lightweight Charts does not emit a price-range event for every browser
+    // drag/scale gesture in all versions. Track the active gesture too so the
+    // cloud is redrawn on the same animation frame as vertical chart movement.
+    window.addEventListener('pointermove', draw, { passive: true });
+    window.addEventListener('pointerup', draw, { passive: true });
+    window.addEventListener('wheel', draw, { passive: true });
     window.addEventListener('resize', draw);
     const observer = new ResizeObserver(draw);
     observer.observe(canvas);
@@ -734,6 +741,10 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
       timeScale.unsubscribeVisibleLogicalRangeChange(draw);
       priceScale.unsubscribeVisiblePriceRangeChange?.(draw);
       chart.unsubscribeSizeChange?.(draw);
+      chart.unsubscribeCrosshairMove?.(draw);
+      window.removeEventListener('pointermove', draw);
+      window.removeEventListener('pointerup', draw);
+      window.removeEventListener('wheel', draw);
       window.removeEventListener('resize', draw);
       observer.disconnect();
     };
@@ -1262,12 +1273,15 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
   }));
 
   return (
+    <>
     <div className="absolute inset-0 z-10 pointer-events-none">
       <canvas ref={fvgCanvasRef} className="absolute inset-0 h-full w-full pointer-events-none" aria-hidden="true"/>
       <canvas ref={ichimokuCanvasRef} className="absolute inset-0 h-full w-full pointer-events-none" aria-hidden="true"/>
       <canvas ref={htfCandleCanvasRef} className="absolute inset-0 h-full w-full pointer-events-none" aria-hidden="true"/>
       <canvas ref={sessionCanvasRef} className="absolute inset-0 h-full w-full pointer-events-none" aria-hidden="true"/>
-      <div className="absolute top-2 left-12 z-40 pointer-events-auto" onPointerDown={event => event.stopPropagation()}>
+    </div>
+    {typeof document !== 'undefined' && document.getElementById('header-indicators-slot') && createPortal(
+      <div className="flex items-center pointer-events-auto" onPointerDown={event => event.stopPropagation()}>
       <button ref={panelButtonRef} onClick={() => setOpen(value => !value)} aria-expanded={open} aria-haspopup="dialog" className={`indicators-panel-trigger flex items-center gap-1 rounded-md border border-[#2a2e39] px-2 py-1 text-[10px] font-bold text-gray-200 shadow-none ${isPureBlack ? 'bg-black hover:bg-black' : 'bg-[#131722] hover:bg-[#1e222d]'}`}>
         Indicators <ChevronDown size={11} className={open ? 'rotate-180' : ''}/>
         {selected.length > 0 && <span className="indicator-count-badge rounded bg-blue-600 px-1 text-white">{selected.length}</span>}
@@ -1386,10 +1400,11 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
                 {[
                   ['showTenkan', 'Show Tenkan-sen'],
                   ['showKijun', 'Show Kijun-sen'],
-                  ['showCloud', 'Show Senkou cloud boundaries'],
+                  ['showCloud', 'Show Senkou cloud fill'],
+                  ['showCloudOutlines', 'Show cloud outlines'],
                   ['showChikou', 'Show Chikou span'],
                 ].map(([field, label]) => <label key={field} className="mb-1 flex items-center gap-2 text-[10px] text-gray-300">
-                  <input type="checkbox" checked={config.ichimoku?.[field] ?? true} onChange={event => updateConfig('ichimoku', field, event.target.checked)} className="accent-blue-500"/>
+                  <input type="checkbox" checked={field === 'showCloudOutlines' ? !!config.ichimoku?.[field] : (config.ichimoku?.[field] ?? true)} onChange={event => updateConfig('ichimoku', field, event.target.checked)} className="accent-blue-500"/>
                   {label}
                 </label>)}
                 <p className="mt-1 text-[9px] leading-4 text-gray-500">Uses completed candles only. Senkou spans project forward and Chikou is plotted backward by the selected displacement.</p>
@@ -1441,7 +1456,7 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
         </div>
       , document.body
       )}
-      </div>
-    </div>
+      </div>, document.getElementById('header-indicators-slot'))}
+    </>
   );
 }
