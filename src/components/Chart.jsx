@@ -1011,6 +1011,107 @@ export default function Chart({ chartId = 'main' }) {
       rafId = requestAnimationFrame(draw);
     };
     scheduleDrawRef.current = scheduleDraw;
+
+    // Redraw every chart-attached layer while the viewport is moving. Chart
+    // scrolling can continue with kinetic momentum after pointerup, and wheel
+    // zoom can update the chart after the wheel event itself. Do not stop on
+    // pointerup: watch the actual time/price ranges and stop only after they
+    // have remained unchanged for several rendered frames.
+    let interactionRafId = null;
+    let interactionActive = false;
+    let interactionEnded = false;
+    let pointerIsDown = false;
+    let stableViewportFrames = 0;
+    let lastViewportSignature = '';
+    const getViewportSignature = () => {
+      try {
+        const chart = chartRef.current;
+        if (!chart) return '';
+        const logical = chart.timeScale().getVisibleLogicalRange();
+        const price = chart.priceScale('right').getVisibleRange?.();
+        const rect = container.getBoundingClientRect();
+        return [
+          logical?.from, logical?.to,
+          price?.from, price?.to,
+          rect.width, rect.height,
+        ].map(value => Number.isFinite(Number(value)) ? Number(value).toFixed(4) : String(value)).join('|');
+      } catch (error) {
+        return '';
+      }
+    };
+    const paintDuringInteraction = () => {
+      if (!interactionActive || disposed) {
+        interactionRafId = null;
+        return;
+      }
+
+      // Recompute every drawing from market time/price coordinates on every
+      // frame of active viewport movement. This covers user drawings, pencil
+      // strokes, trade-history regions, pending orders, open positions and
+      // their price-axis tags through the same rendering path.
+      draw();
+
+      const signature = getViewportSignature();
+      if (interactionEnded && signature === lastViewportSignature) {
+        stableViewportFrames += 1;
+      } else {
+        stableViewportFrames = 0;
+      }
+      lastViewportSignature = signature;
+
+      if (interactionEnded && stableViewportFrames >= 5) {
+        interactionActive = false;
+        interactionRafId = null;
+        scheduleDraw();
+        return;
+      }
+      interactionRafId = requestAnimationFrame(paintDuringInteraction);
+    };
+    const startInteractionPaint = () => {
+      if (disposed) return;
+      pointerIsDown = true;
+      interactionEnded = false;
+      stableViewportFrames = 0;
+      if (!interactionActive) {
+        interactionActive = true;
+        lastViewportSignature = getViewportSignature();
+      }
+      if (interactionRafId === null) {
+        interactionRafId = requestAnimationFrame(paintDuringInteraction);
+      }
+    };
+    const finishPointerInteraction = () => {
+      pointerIsDown = false;
+      interactionEnded = true;
+      stableViewportFrames = 0;
+      if (!interactionActive) {
+        interactionActive = true;
+        lastViewportSignature = getViewportSignature();
+      }
+      if (interactionRafId === null) {
+        interactionRafId = requestAnimationFrame(paintDuringInteraction);
+      }
+    };
+    const handleOverlayWheel = () => {
+      // Wheel zoom is frequently applied by the chart after this event. Keep
+      // painting until the actual visible ranges settle, not just one frame.
+      if (!interactionActive) {
+        interactionActive = true;
+        lastViewportSignature = getViewportSignature();
+      }
+      interactionEnded = !pointerIsDown;
+      stableViewportFrames = 0;
+      if (interactionRafId === null) {
+        interactionRafId = requestAnimationFrame(paintDuringInteraction);
+      }
+    };
+
+    container.addEventListener('pointerdown', startInteractionPaint, { passive: true });
+    window.addEventListener('pointerup', finishPointerInteraction, { passive: true });
+    window.addEventListener('pointercancel', finishPointerInteraction, { passive: true });
+    window.addEventListener('blur', finishPointerInteraction, { passive: true });
+    container.addEventListener('wheel', handleOverlayWheel, { passive: true });
+
     ro = new ResizeObserver(() => { resizeCanvas(); scheduleDraw(); });
     ro.observe(container);
     const unsubscribeStore = useStore.subscribe((state, previous) => {
@@ -1037,6 +1138,13 @@ export default function Chart({ chartId = 'main' }) {
       disposed = true;
       scheduleDrawRef.current = () => {};
       if (rafId !== null) cancelAnimationFrame(rafId);
+      interactionActive = false;
+      if (interactionRafId !== null) cancelAnimationFrame(interactionRafId);
+      container.removeEventListener('pointerdown', startInteractionPaint);
+      window.removeEventListener('pointerup', finishPointerInteraction);
+      window.removeEventListener('pointercancel', finishPointerInteraction);
+      window.removeEventListener('blur', finishPointerInteraction);
+      container.removeEventListener('wheel', handleOverlayWheel);
       unsubscribeStore();
       timeScale?.unsubscribeVisibleLogicalRangeChange(scheduleDraw);
       priceScale?.unsubscribeVisiblePriceRangeChange?.(scheduleDraw);
