@@ -19,6 +19,31 @@ export const detectFairValueGaps = (candles, timeframe, thresholdPercent = 0) =>
   const threshold = Math.max(0, Number(thresholdPercent) || 0) / 100;
   const gaps = [];
 
+  // Range-min/max segment trees let each gap find its first close-through
+  // mitigation in O(log n), instead of rescanning every later candle.
+  const size = 2 ** Math.ceil(Math.log2(candles.length));
+  const minTree = new Array(size * 2).fill(Infinity);
+  const maxTree = new Array(size * 2).fill(-Infinity);
+  for (let index = 0; index < candles.length; index++) {
+    const close = Number(candles[index]?.close);
+    if (Number.isFinite(close)) {
+      minTree[size + index] = close;
+      maxTree[size + index] = close;
+    }
+  }
+  for (let node = size - 1; node > 0; node--) {
+    minTree[node] = Math.min(minTree[node * 2], minTree[node * 2 + 1]);
+    maxTree[node] = Math.max(maxTree[node * 2], maxTree[node * 2 + 1]);
+  }
+  const firstCrossing = (node, left, right, fromIndex, thresholdPrice, direction) => {
+    if (right <= fromIndex) return -1;
+    if (direction === 'below' ? minTree[node] >= thresholdPrice : maxTree[node] <= thresholdPrice) return -1;
+    if (right - left === 1) return left < candles.length ? left : -1;
+    const middle = (left + right) >> 1;
+    const first = firstCrossing(node * 2, left, middle, fromIndex, thresholdPrice, direction);
+    return first >= 0 ? first : firstCrossing(node * 2 + 1, middle, right, fromIndex, thresholdPrice, direction);
+  };
+
   for (let i = 2; i < candles.length; i++) {
     const first = candles[i - 2];
     const middle = candles[i - 1];
@@ -58,19 +83,11 @@ export const detectFairValueGaps = (candles, timeframe, thresholdPercent = 0) =>
     // Aggregated candle timestamps identify the candle OPEN. Only expose
     // formation/mitigation after that timeframe candle has fully completed.
     const candleCloseTime = candle => Number(candle?.time) + Math.max(1, Number(timeframe) || 1) * 60 - 60;
-    let mitigatedAt = null;
-    for (let j = i + 1; j < candles.length; j++) {
-      const close = Number(candles[j]?.close);
-      if (!Number.isFinite(close)) continue;
-      if (direction === 'bullish' && close < bottom) {
-        mitigatedAt = candleCloseTime(candles[j]);
-        break;
-      }
-      if (direction === 'bearish' && close > top) {
-        mitigatedAt = candleCloseTime(candles[j]);
-        break;
-      }
-    }
+    const mitigationIndex = firstCrossing(
+      1, 0, size, i + 1, direction === 'bullish' ? bottom : top,
+      direction === 'bullish' ? 'below' : 'above',
+    );
+    const mitigatedAt = mitigationIndex >= 0 ? candleCloseTime(candles[mitigationIndex]) : null;
 
     gaps.push({
       id: `${timeframe}:${Number(third.time)}:${direction}`,
