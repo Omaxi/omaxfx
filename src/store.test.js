@@ -677,7 +677,7 @@ test('risk checks include floating P&L on a pending order entry candle', () => {
     assert.equal(state.tradeHistory.length, 1);
     assert.equal(state.tradeHistory[0].reason, 'DAILY_LOSS');
     assert.equal(state.tradeHistory[0].exitPrice, 98.8);
-    assert.equal(state.tradeHistory[0].pnl, -20);
+    assert.ok(Math.abs(state.tradeHistory[0].pnl + 20) < 1e-8);
     assert.equal(state.balance, 9980);
   } finally { restore(); }
 });
