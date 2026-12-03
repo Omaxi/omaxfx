@@ -83,7 +83,7 @@ function IndicatorSelect({ value, onChange, options }) {
         <ChevronDown size={11} className={'text-gray-400 transition-transform ' + (open ? 'rotate-180' : '')}/>
       </button>
       {open && createPortal(
-        <div ref={menuRef} role="listbox" aria-label="Select indicator timeframe" className="indicator-select-menu fixed min-w-[112px] overflow-y-auto overscroll-contain rounded-lg border shadow-xl"
+        <div ref={menuRef} aria-label="Select indicator timeframe" data-indicator-select-menu className="indicator-select-menu fixed min-w-[112px] overflow-y-auto overscroll-contain rounded-lg border shadow-xl"
           style={{ zIndex: 200010, left: position.left, top: position.top, width: position.width, maxHeight: position.maxHeight }}>
           <div className="indicator-select-heading sticky top-0 border-b px-3 py-1.5 text-[9px] font-bold uppercase tracking-wide">Timeframe</div>
           {options.map(option => {
@@ -1072,7 +1072,7 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
     if (!open) return undefined;
     const close = event => {
       if (event.type === 'keydown' && event.key === 'Escape') setOpen(false);
-      if (event.type === 'pointerdown' && !panelButtonRef.current?.contains(event.target) && !panelRef.current?.contains(event.target)) setOpen(false);
+      if (event.type === 'pointerdown' && !panelButtonRef.current?.contains(event.target) && !panelRef.current?.contains(event.target) && !event.target.closest?.('[data-indicator-select-menu]')) setOpen(false);
     };
     const reposition = () => {
       const rect = panelButtonRef.current?.getBoundingClientRect();
