@@ -37,8 +37,6 @@ const DEFAULT_CONFIG = {
 
 function IndicatorSelect({ value, onChange, options }) {
   const [open, setOpen] = useState(false);
-  const uiMode = useStore(state => state.uiMode);
-  const isPureBlack = uiMode === 'pure-black';
   const buttonRef = useRef(null);
   const menuRef = useRef(null);
   const [position, setPosition] = useState({ left: 0, top: 0, width: 112, maxHeight: 240 });
@@ -290,6 +288,8 @@ function calculateIndicators(candles, config, active, timeframe, sessionCandles 
 }
 export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, chartRef, chartReady, visibleData, displayData, timeframe, priceSeriesRef, liveCandle, rawData, currentIndex }) {
   const [open, setOpen] = useState(false);
+  const uiMode = useStore(state => state.uiMode);
+  const isPureBlack = uiMode === 'pure-black';
   const [active, setActive] = useState(() => {
     try { return JSON.parse(localStorage.getItem('tradepast-indicator-active') || '{}'); }
     catch { return {}; }
