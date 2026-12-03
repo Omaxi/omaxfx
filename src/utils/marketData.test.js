@@ -77,3 +77,19 @@ test('sorts mixed-zone rows by their normalized UTC instants', () => {
   const normalized = parsed.candles.map(candle => candle.time - (candle.timestampIsUtc ? 0 : 10800));
   assert.ok(normalized[0] < normalized[1]);
 });
+
+
+test('reports missing one-minute intervals with bounded gap details', () => {
+  const csv = [
+    'Timestamp,Open,High,Low,Close',
+    '2024-12-02T09:00:00Z,1.05,1.06,1.04,1.055',
+    '2024-12-02T09:01:00Z,1.055,1.065,1.05,1.06',
+    '2024-12-02T09:05:00Z,1.06,1.07,1.05,1.065',
+    '2024-12-02T09:08:00Z,1.065,1.075,1.06,1.07',
+  ].join('\n');
+  const parsed = parseMarketCsvText(csv);
+  assert.equal(parsed.gapCount, 2);
+  assert.equal(parsed.missingMinuteCount, 5);
+  assert.equal(parsed.gaps[0].missingMinutes, 3);
+  assert.equal(parsed.gaps[1].missingMinutes, 2);
+});
