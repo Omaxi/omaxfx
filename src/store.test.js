@@ -665,7 +665,7 @@ test('risk checks include floating P&L on a pending order entry candle', () => {
     dailyLoss: { day: '1970-01-01', dayStartBalance: 10000 },
     pendingOrders: [{
       id: 'entry-bar-risk', type: 'buy', orderType: 'limit', entryPrice: 99,
-      sl: 90, tp: 110, size: 0.001, riskAmount: 100, symbol: 'EURUSD',
+      sl: 98, tp: 110, size: 0.001, riskAmount: 100, symbol: 'EURUSD',
     }],
   });
   try {
