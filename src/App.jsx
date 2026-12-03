@@ -5,7 +5,6 @@ import OrderModal from './components/OrderModal';
 import HistoryModal from './components/HistoryModal';
 import AnalyticsModal from './components/AnalyticsModal';
 import InfoModal from './components/InfoModal';
-import SoundToggle from './components/SoundToggle';
 import SettingsModal from './components/SettingsModal';
 import PeriodModal from './components/PeriodModal';
 import GameOverModal from './components/GameOverModal';
@@ -20,7 +19,7 @@ import { startSoundtrack, stopSoundtrack } from './utils/audio';
 import { fmtMoney } from './utils/format';
 import { fetchDataCatalog, loadBundledCsvFiles } from './utils/dataCatalog';
 import { getPnlMultiplier } from './utils/instrument';
-import { Info, Sparkles, AlertTriangle, LogOut, Square, Columns2, CheckCircle2, TrendingUp, X, Settings, Plus, ChevronDown, CandlestickChart, ChartLine, Check, Bookmark } from 'lucide-react';
+import { AlertTriangle, Square, Columns2, CheckCircle2, TrendingUp, X, Settings, Plus, ChevronDown, CandlestickChart, ChartLine, Check, Bookmark } from 'lucide-react';
 
 function restoreLegacyDarkCandlePalette(theme) {
   if (!theme || typeof theme !== 'object') return theme;
@@ -115,17 +114,6 @@ function App() {
     const rect = timeframeButtonRef.current?.getBoundingClientRect();
     if (rect) setTimeframeMenuPosition({ left: Math.max(8, rect.left), top: rect.bottom + 6 });
     setTimeframeMenuOpen(value => !value);
-  };
-  const [themeMenuOpen, setThemeMenuOpen] = useState(false);
-  const [themeMenuPosition, setThemeMenuPosition] = useState({ left: 0, top: 0 });
-  const themeButtonRef = useRef(null);
-  const openThemeMenu = () => {
-    const rect = themeButtonRef.current?.getBoundingClientRect();
-    if (rect) setThemeMenuPosition({
-      left: Math.max(8, Math.min(rect.left, window.innerWidth - 152)),
-      top: Math.max(8, Math.min(rect.bottom + 6, window.innerHeight - 150)),
-    });
-    setThemeMenuOpen(value => !value);
   };
   // Disable native browser hover tooltips across the entire application.
   // Watch the DOM so title attributes added by dynamically rendered controls are removed too.
@@ -366,15 +354,6 @@ function App() {
     return sum + priceDiff * getPnlMultiplier(pos.symbol || useStore.getState().symbol, useStore.getState().contractSpecs) * pos.size;
   }, 0);
 
-  const handleExitPlatform = () => {
-    useStore.setState({ isPlaying: false });
-    stopSoundtrack();
-    window.close();
-    window.setTimeout(() => {
-      if (!window.closed) window.alert('Please close this browser tab to exit the application.');
-    }, 80);
-  };
-
   return (
     <div className={`flex flex-col h-dvh overflow-hidden ${isInfoOpen ? 'quick-guide-open' : ''}`} style={{ backgroundColor: theme.background, color: uiMode === 'light' ? '#1e293b' : '#ffffff' }}>
       {/* Hidden audio element — preloaded by the browser at page load. */}
@@ -439,35 +418,7 @@ function App() {
               ${fmtMoney(unrealisedPnl)}
             </span>
           </div>
-          <button
-            ref={themeButtonRef}
-            type="button"
-            className="header-timeframe-trigger theme-switcher-trigger"
-            onClick={openThemeMenu}
-            aria-label="Choose color theme"
-            aria-haspopup="menu"
-            aria-expanded={themeMenuOpen}
-          >
-            <span>{{ 'pure-black': 'Pure black', dark: 'Dark', light: 'Light' }[uiMode] || 'Dark'}</span>
-            <ChevronDown size={12} className={themeMenuOpen ? 'rotate-180' : ''}/>
-          </button>
           <button type="button" onClick={() => useStore.getState().openPeriodModal()} className="header-utility-action px-2.5 py-1.5 rounded border border-transparent bg-transparent text-[10px] font-semibold text-current hover:bg-transparent flex items-center gap-1.5" title="New backtest" aria-label="Start a new backtest"><Plus size={12} strokeWidth={2.2}/>New Backtest</button>
-          <SoundToggle />
-          <button onClick={toggleFireworks}
-            className={`app-header-action header-action-fireworks w-7 h-7 border rounded flex items-center justify-center transition-colors ${
-              enableFireworks
-                ? 'bg-yellow-900/30 border-yellow-600/50 text-yellow-400 hover:bg-yellow-900/50'
-                : 'bg-[#1e222d] border-[#2a2e39] text-gray-500 hover:text-gray-300'
-            }`}
-            title={enableFireworks ? 'Disable Fireworks' : 'Enable Fireworks'}>
-            <Sparkles size={13} />
-          </button>
-          <button onClick={openInfo} className="app-header-action header-action-guide w-7 h-7 bg-[#1e222d] border border-[#2a2e39] hover:bg-blue-900/50 rounded flex items-center justify-center" style={{ color: "#3b82f6" }} title="Quick guide">
-            <Info size={13} />
-          </button>
-          <button onClick={handleExitPlatform} className="app-header-action header-action-exit w-7 h-7 bg-[#1e222d] border border-red-900/50 hover:bg-red-900/40 text-red-400 rounded flex items-center justify-center" title="Exit application">
-            <LogOut size={13}/>
-          </button>
         </div>
       </header>
       
@@ -479,18 +430,6 @@ function App() {
             const selected = timeframe === tf.value;
             return <button key={tf.value} type="button" role="menuitemradio" aria-checked={selected} onClick={() => { setTimeframe(tf.value); setTimeframeMenuOpen(false); }} className={`replay-speed-option timeframe-menu-option flex w-full items-center px-3 py-2 text-left text-xs cursor-pointer transition-colors ${selected ? "is-selected" : ""}`}>
               <span>{tf.label}</span>
-            </button>;
-          })}
-        </div>
-      </>}
-      {themeMenuOpen && <>
-        <div className="fixed inset-0" style={{ zIndex: 9998 }} onClick={() => setThemeMenuOpen(false)} />
-        <div className="theme-menu-surface replay-speed-menu timeframe-menu theme-switcher-menu fixed min-w-[140px] overflow-hidden rounded-lg border border-[#2a2e39] bg-[#1e222d] shadow-2xl" style={{ zIndex: 9999, left: themeMenuPosition.left, top: themeMenuPosition.top }} role="menu" aria-label="Color theme">
-          <div className="timeframe-menu-heading border-b border-[#2a2e39] px-3 py-1.5 text-[9px] font-bold uppercase tracking-wide text-gray-500">Appearance</div>
-          {[{ label: 'Pure black', value: 'pure-black' }, { label: 'Dark', value: 'dark' }, { label: 'Light', value: 'light' }].map(option => {
-            const selected = uiMode === option.value;
-            return <button key={option.value} type="button" role="menuitemradio" aria-checked={selected} onClick={() => { applyUiMode(option.value); setThemeMenuOpen(false); }} className={`replay-speed-option timeframe-menu-option flex w-full items-center px-3 py-2 text-left text-xs cursor-pointer transition-colors ${selected ? "is-selected" : ""}`}>
-              <span>{option.label}</span>
             </button>;
           })}
         </div>
@@ -564,7 +503,7 @@ function App() {
       <HistoryModal />
       <AnalyticsModal />
       <InfoModal />
-      <SettingsModal open={settingsOpen} onClose={() => setSettingsOpen(false)} />
+      <SettingsModal open={settingsOpen} onClose={() => setSettingsOpen(false)} uiMode={uiMode} onThemeChange={applyUiMode} enableFireworks={enableFireworks} toggleFireworks={toggleFireworks} onOpenGuide={openInfo} />
       <PeriodModal />
       <GameOverModal />
 
