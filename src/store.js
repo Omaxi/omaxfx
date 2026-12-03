@@ -878,7 +878,8 @@ export const useStore = create((set, get) => ({
     return { 
       balance: newBalance, 
       peakBalance: newPeak,
-      positions: [], 
+      positions: [],
+      pendingOrders: violation ? [] : state.pendingOrders,
       tradeHistory: newHistory,
       gameState: newGameState,
       isPlaying: newGameState.isOver ? false : state.isPlaying,
