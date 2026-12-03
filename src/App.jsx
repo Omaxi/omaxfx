@@ -116,6 +116,17 @@ function App() {
     if (rect) setTimeframeMenuPosition({ left: Math.max(8, rect.left), top: rect.bottom + 6 });
     setTimeframeMenuOpen(value => !value);
   };
+  const [themeMenuOpen, setThemeMenuOpen] = useState(false);
+  const [themeMenuPosition, setThemeMenuPosition] = useState({ left: 0, top: 0 });
+  const themeButtonRef = useRef(null);
+  const openThemeMenu = () => {
+    const rect = themeButtonRef.current?.getBoundingClientRect();
+    if (rect) setThemeMenuPosition({
+      left: Math.max(8, Math.min(rect.left, window.innerWidth - 152)),
+      top: Math.max(8, Math.min(rect.bottom + 6, window.innerHeight - 150)),
+    });
+    setThemeMenuOpen(value => !value);
+  };
   // Disable native browser hover tooltips across the entire application.
   // Watch the DOM so title attributes added by dynamically rendered controls are removed too.
   useEffect(() => {
@@ -428,17 +439,18 @@ function App() {
               ${fmtMoney(unrealisedPnl)}
             </span>
           </div>
-          <select
-            aria-label="Color theme"
-            title="Choose color theme"
-            value={uiMode}
-            onChange={event => applyUiMode(event.target.value)}
-            className="ui-theme-select"
+          <button
+            ref={themeButtonRef}
+            type="button"
+            className="header-timeframe-trigger theme-switcher-trigger"
+            onClick={openThemeMenu}
+            aria-label="Choose color theme"
+            aria-haspopup="menu"
+            aria-expanded={themeMenuOpen}
           >
-            <option value="pure-black">Pure black</option>
-            <option value="dark">Dark</option>
-            <option value="light">Light</option>
-          </select>
+            <span>{{ 'pure-black': 'Pure black', dark: 'Dark', light: 'Light' }[uiMode] || 'Dark'}</span>
+            <ChevronDown size={12} className={themeMenuOpen ? 'rotate-180' : ''}/>
+          </button>
           <button type="button" onClick={() => useStore.getState().openPeriodModal()} className="header-utility-action px-2.5 py-1.5 rounded border border-transparent bg-transparent text-[10px] font-semibold text-current hover:bg-transparent flex items-center gap-1.5" title="New backtest" aria-label="Start a new backtest"><Plus size={12} strokeWidth={2.2}/>New Backtest</button>
           <SoundToggle />
           <button onClick={toggleFireworks}
@@ -471,6 +483,19 @@ function App() {
           })}
         </div>
       </>}
+      {themeMenuOpen && <>
+        <div className="fixed inset-0" style={{ zIndex: 9998 }} onClick={() => setThemeMenuOpen(false)} />
+        <div className="theme-menu-surface replay-speed-menu timeframe-menu theme-switcher-menu fixed min-w-[140px] overflow-hidden rounded-lg border border-[#2a2e39] bg-[#1e222d] shadow-2xl" style={{ zIndex: 9999, left: themeMenuPosition.left, top: themeMenuPosition.top }} role="menu" aria-label="Color theme">
+          <div className="timeframe-menu-heading border-b border-[#2a2e39] px-3 py-1.5 text-[9px] font-bold uppercase tracking-wide text-gray-500">Appearance</div>
+          {[{ label: 'Pure black', value: 'pure-black' }, { label: 'Dark', value: 'dark' }, { label: 'Light', value: 'light' }].map(option => {
+            const selected = uiMode === option.value;
+            return <button key={option.value} type="button" role="menuitemradio" aria-checked={selected} onClick={() => { applyUiMode(option.value); setThemeMenuOpen(false); }} className={`replay-speed-option timeframe-menu-option flex w-full items-center px-3 py-2 text-left text-xs cursor-pointer transition-colors ${selected ? "is-selected" : ""}`}>
+              <span>{option.label}</span>
+            </button>;
+          })}
+        </div>
+      </>}
+
       <main className="tradepast-main-workspace flex flex-1 relative min-h-0 overflow-hidden">
         {gameStarted && <ChartWorkspace />}
         <OrderModal />
