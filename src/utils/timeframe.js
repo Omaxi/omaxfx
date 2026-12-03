@@ -24,7 +24,7 @@ export const aggregateData = (data, timeframeMinutes) => {
   for (const candle of data) {
     if (!candle || !Number.isFinite(candle.time)) continue;
     // All timeframe boundaries follow the broker's UTC+3 market calendar.
-    const marketOffset = minutes === 1440 ? 3 * 3600 : 0;
+    const marketOffset = 3 * 3600;
     const weekOffset = minutes === 10080 ? 4 * 86400 : 0;
     const bucketTime = Math.floor((candle.time + marketOffset - weekOffset) / interval) * interval + weekOffset - marketOffset;
     if (!current || current.time !== bucketTime) {
