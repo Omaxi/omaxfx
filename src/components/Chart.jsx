@@ -611,20 +611,40 @@ export default function Chart({ chartId = 'main' }) {
     if (data.length < 2) return null;
     const tf = useStore.getState().timeframe;
     const step = tf * 60;
-    const logical = chart.timeScale().coordinateToLogical(x);
-    if (logical == null) return null;
-    const firstTime = data[0].time;
-    const lastTime = data[data.length - 1].time;
-    let time;
-    if (logical <= 0) time = firstTime + logical * step;
-    else if (logical >= data.length - 1) time = lastTime + (logical - (data.length - 1)) * step;
-    else {
-      const lo = Math.floor(logical);
-      const hi = Math.min(lo + 1, data.length - 1);
-      const frac = logical - lo;
-      const t1 = data[lo].time;
-      const t2 = data[hi].time;
-      time = t1 + (t2 - t1) * frac;
+    const timeScale = chart.timeScale();
+    // Ask the chart's own time scale for the timestamp under the pointer.
+    // This avoids logical-index drift when the chart contains irregular
+    // session gaps or aggregated timeframes.
+    let time = null;
+    try {
+      const chartTime = timeScale.coordinateToTime(x);
+      if (typeof chartTime === 'number' && Number.isFinite(chartTime)) {
+        time = chartTime;
+      } else if (chartTime && typeof chartTime === 'object' &&
+          Number.isFinite(Number(chartTime.year)) &&
+          Number.isFinite(Number(chartTime.month)) &&
+          Number.isFinite(Number(chartTime.day))) {
+        time = Date.UTC(Number(chartTime.year), Number(chartTime.month) - 1, Number(chartTime.day)) / 1000;
+      }
+    } catch (error) {}
+
+    // Keep a safe fallback for points just outside the loaded chart range,
+    // where coordinateToTime can legitimately return null.
+    if (!Number.isFinite(time)) {
+      const logical = timeScale.coordinateToLogical(x);
+      if (logical == null) return null;
+      const firstTime = data[0].time;
+      const lastTime = data[data.length - 1].time;
+      if (logical <= 0) time = firstTime + logical * step;
+      else if (logical >= data.length - 1) time = lastTime + (logical - (data.length - 1)) * step;
+      else {
+        const lo = Math.floor(logical);
+        const hi = Math.min(lo + 1, data.length - 1);
+        const frac = logical - lo;
+        const t1 = data[lo].time;
+        const t2 = data[hi].time;
+        time = t1 + (t2 - t1) * frac;
+      }
     }
     return { time, price };
   }, []);
@@ -1304,7 +1324,16 @@ export default function Chart({ chartId = 'main' }) {
 
     const getLocalXY = (e) => {
       const rect = container.getBoundingClientRect();
-      return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+      // PointerEvent coordinates are viewport CSS pixels, while Lightweight
+      // Charts uses the chart element's untransformed layout coordinates.
+      // Convert through the rendered/layout-size ratio so drawing stays
+      // attached to the cursor even if a parent layout scales the chart.
+      const scaleX = rect.width > 0 ? container.clientWidth / rect.width : 1;
+      const scaleY = rect.height > 0 ? container.clientHeight / rect.height : 1;
+      return {
+        x: (e.clientX - rect.left) * scaleX,
+        y: (e.clientY - rect.top) * scaleY,
+      };
     };
 
     const resetTapTimer = () => { lastTapRef.current = { time: 0, x: 0, y: 0 }; };
