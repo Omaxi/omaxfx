@@ -7,6 +7,8 @@ import { useStore } from '../store';
 const useUiMode = () => useStore(state => state.uiMode);
 
 const UTC_PLUS_3_SECONDS = 3 * 60 * 60;
+const toUtcTimestamp = (candle, parsed) => Number(candle.time) -
+  ((candle.timestampIsUtc ?? parsed?.timestampsAreUtc) ? 0 : UTC_PLUS_3_SECONDS);
 
 function defaultSpecs(symbol) {
   const code = symbol.toUpperCase();
@@ -221,7 +223,7 @@ export default function DataImportModal() {
                   <span>Largest data gap</span><span className="text-right text-white">{(status.largestGapMinutes ?? customParsed.largestGapMinutes ?? 0).toLocaleString()} min</span>
                   {customParsed.mixedTimestampZones && <><span className="col-span-2 text-amber-300">Mixed UTC and broker-local timestamps detected; each row is normalized independently.</span></>}
                   <span>Detected columns</span><span className="text-right text-white">{(customParsed.fields || []).join(', ')}</span>
-                  <span>Data range (UTC+3)</span><span className="text-right text-white">{customParsed.candles.length ? `${new Date((customParsed.candles[0].time + (customParsed.timestampsAreUtc ? UTC_PLUS_3_SECONDS : 0)) * 1000).toISOString().slice(0, 16).replace('T', ' ')} → ${new Date((customParsed.candles.at(-1).time + (customParsed.timestampsAreUtc ? UTC_PLUS_3_SECONDS : 0)) * 1000).toISOString().slice(0, 16).replace('T', ' ')}` : '—'}</span>
+                  <span>Data range (UTC+3)</span><span className="text-right text-white">{customParsed.candles.length ? `${new Date((toUtcTimestamp(customParsed.candles[0], customParsed) + UTC_PLUS_3_SECONDS) * 1000).toISOString().slice(0, 16).replace('T', ' ')} → ${new Date((toUtcTimestamp(customParsed.candles.at(-1), customParsed) + UTC_PLUS_3_SECONDS) * 1000).toISOString().slice(0, 16).replace('T', ' ')}` : '—'}</span>
                 </div>
               </div>
             )}
@@ -232,6 +234,7 @@ export default function DataImportModal() {
                 const specs = defaultSpecs(code);
                 setContractSize(String(specs.contractSize)); setTickSize(String(specs.tickSize)); setPrecision(String(specs.precision));
                 setQuoteCurrency(String(specs.quoteCurrency || 'USD')); setQuoteToAccountRate(String(specs.quoteToAccountRate ?? ''));
+                if (specs.quoteCurrency && specs.quoteCurrency !== 'USD') setShowAdvanced(true);
                 if (specs.quoteCurrency && specs.quoteCurrency !== 'USD') setShowAdvanced(true);
               }} placeholder="Enter symbol"/>
             </label>
