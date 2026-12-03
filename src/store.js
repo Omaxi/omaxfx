@@ -855,7 +855,7 @@ export const useStore = create((set, get) => ({
       }
     }
     return {
-      balance: violation ? newBalance : newBalance,
+      balance: newBalance,
       peakBalance: Math.max(newPeak, newBalance),
       positions: violation ? [] : remainingPositions,
       pendingOrders: violation ? [] : state.pendingOrders,
@@ -1097,6 +1097,7 @@ export const useStore = create((set, get) => ({
       }
       const stillPending = [];
       let pendingFilledThisCandle = false;
+      const filledPositionIds = new Set();
       for (const order of newPendingOrders) {
         if (gameOverReason) { stillPending.push(order); continue; }
         const fillPrice = getPendingOrderFillPrice(order, candle);
@@ -1154,6 +1155,7 @@ export const useStore = create((set, get) => ({
             tpHit = true;
           } else {
             newPositions.push(filledPosition);
+            filledPositionIds.add(filledPosition.id);
           }
           pendingTriggered = true;
           pendingFilledThisCandle = true;
@@ -1162,9 +1164,15 @@ export const useStore = create((set, get) => ({
       newPendingOrders = stillPending;
       // A just-filled pending position is not marked against the entire entry
       // candle's extremes (those may have occurred before the entry).
-      lastEquity = pendingFilledThisCandle && newPositions.length
-        ? newBalance + calculateUnrealizedPnlAtPrice(newPositions, candle.close, state.symbol, state.contractSpecs)
-        : newBalance + calculateIntrabarUnrealizedPnl(newPositions, candle, state.symbol, state.contractSpecs);
+      if (pendingFilledThisCandle) {
+        const existingPositions = newPositions.filter(position => !filledPositionIds.has(position.id));
+        const newlyFilledPositions = newPositions.filter(position => filledPositionIds.has(position.id));
+        lastEquity = newBalance +
+          calculateIntrabarUnrealizedPnl(existingPositions, candle, state.symbol, state.contractSpecs) +
+          calculateUnrealizedPnlAtPrice(newlyFilledPositions, candle.close, state.symbol, state.contractSpecs);
+      } else {
+        lastEquity = newBalance + calculateIntrabarUnrealizedPnl(newPositions, candle, state.symbol, state.contractSpecs);
+      }
       newPeak = Math.max(newPeak, lastEquity, newBalance);
       if (gameOverReason) break;
     }
@@ -1218,7 +1226,10 @@ export const useStore = create((set, get) => ({
         const closePrice = Number(markCandle?.close);
         for (const position of newPositions) {
           const isBuy = position.type === 'buy';
-          const remainingPnl = (isBuy ? closePrice - position.entryPrice : position.entryPrice - closePrice) *
+          const exitPrice = filledPositionIds.has(position.id)
+            ? closePrice
+            : (isBuy ? Number(markCandle.low) : Number(markCandle.high));
+          const remainingPnl = (isBuy ? exitPrice - position.entryPrice : position.entryPrice - exitPrice) *
             getPnlMultiplier(position.symbol || state.symbol, state.contractSpecs) * position.size;
           const realizedPartialPnl = Number(position.realizedPnl) || 0;
           newBalance += remainingPnl;
@@ -1227,7 +1238,7 @@ export const useStore = create((set, get) => ({
             size: position.initialSize ?? position.size,
             remainingSizeAtExit: position.size,
             realizedPartialPnl,
-            exitPrice: closePrice,
+            exitPrice,
             pnl: realizedPartialPnl + remainingPnl,
             reason: closeReason,
             closeTime: markCandle.time,
