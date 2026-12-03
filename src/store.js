@@ -1054,7 +1054,6 @@ export const useStore = create((set, get) => ({
       const equity = newBalance + calculateIntrabarUnrealizedPnl(newPositions, candle, state.symbol, state.contractSpecs);
       const favorableEquity = newBalance + calculateFavorableIntrabarPnl(newPositions, candle, state.symbol, state.contractSpecs);
       newPeak = Math.max(newPeak, favorableEquity);
-      lastEquity = equity;
       if (!gameOverReason) {
         const violation = checkRuleViolations(state, equity, newPeak, newDailyLoss);
         if (violation) {
@@ -1092,7 +1091,6 @@ export const useStore = create((set, get) => ({
             }
             newPositions = [];
             newPendingOrders = [];
-            lastEquity = newBalance;
           }
         }
       }
@@ -1249,7 +1247,6 @@ export const useStore = create((set, get) => ({
         }
         newPositions = [];
         newPendingOrders = [];
-        lastEquity = newBalance;
         newPeak = Math.max(newPeak, newBalance);
       }
     }
