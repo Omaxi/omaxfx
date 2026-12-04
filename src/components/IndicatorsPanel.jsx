@@ -46,6 +46,7 @@ function IndicatorSelect({ value, onChange, options, menuLabel = 'Timeframe' }) 
   const menuRef = useRef(null);
   const [position, setPosition] = useState({ left: 0, top: 0, width: 112, maxHeight: 240 });
   const selected = options.find(option => String(option.value) === String(value));
+  const isLightTheme = typeof document !== 'undefined' && document.documentElement.getAttribute('data-ui-theme') === 'light';
 
   useEffect(() => {
     if (!open) return undefined;
@@ -83,19 +84,21 @@ function IndicatorSelect({ value, onChange, options, menuLabel = 'Timeframe' }) 
   return (
     <>
       <button ref={buttonRef} type="button" onClick={toggle} aria-haspopup="listbox" aria-expanded={open}
-        className="indicator-select-trigger flex h-8 min-w-[112px] items-center justify-between gap-2 rounded border border-[#2a2e39] bg-[#1e222d] px-3 text-xs font-bold text-white shadow-none transition-colors">
+        className="indicator-select-trigger flex h-8 min-w-[112px] items-center justify-between gap-2 rounded border border-[#2a2e39] bg-[#1e222d] px-3 text-xs font-bold text-white shadow-none transition-colors"
+        style={isLightTheme ? { background: '#ffffff', borderColor: '#cbd5e1', color: '#1f2937' } : undefined}>
         <span>{selected?.label ?? value}</span>
         <ChevronDown size={11} className={'text-gray-400 transition-transform ' + (open ? 'rotate-180' : '')}/>
       </button>
       {open && createPortal(
         <div ref={menuRef} aria-label="Select indicator timeframe" data-indicator-select-menu className="indicator-select-menu replay-speed-menu fixed min-w-[112px] overflow-y-auto overscroll-contain rounded-lg border shadow-xl"
-          style={{ zIndex: 200010, left: position.left, top: position.top, width: position.width, maxHeight: position.maxHeight }}>
-          <div className="indicator-select-heading timeframe-menu-heading sticky top-0 border-b px-3 py-1.5 text-[9px] font-bold uppercase tracking-wide">{menuLabel}</div>
+          style={{ zIndex: 200010, left: position.left, top: position.top, width: position.width, maxHeight: position.maxHeight, background: isLightTheme ? '#ffffff' : undefined, borderColor: isLightTheme ? '#cbd5e1' : undefined, color: isLightTheme ? '#1f2937' : undefined }}>
+          <div className="indicator-select-heading timeframe-menu-heading sticky top-0 border-b px-3 py-1.5 text-[9px] font-bold uppercase tracking-wide" style={isLightTheme ? { background: '#f8fafc', borderColor: '#e2e8f0', color: '#64748b' } : undefined}>{menuLabel}</div>
           {options.map(option => {
             const active = String(option.value) === String(value);
             return <button key={option.value} type="button" role="option" aria-selected={active}
               onClick={() => { onChange(option.value); setOpen(false); }}
-              className="indicator-select-option replay-speed-option flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-xs transition-colors">
+              className="indicator-select-option replay-speed-option flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-xs transition-colors"
+              style={isLightTheme ? { color: active ? '#1d4ed8' : '#334155', background: active ? '#dbeafe' : '#ffffff' } : undefined}>
               <span>{option.label}</span>
               {active && <span aria-hidden="true">✓</span>}
             </button>;
@@ -1417,6 +1420,7 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
       {open && createPortal(
         <div ref={panelRef} role="dialog" aria-label="Chart indicators" className={`indicators-panel ${isPureBlack ? 'pure-black-indicators' : ''} fixed w-80 max-w-[calc(100vw-16px)] overflow-y-auto overscroll-contain rounded-lg border p-2 shadow-2xl`}
           style={{ zIndex: 100000, left: panelPosition.left, top: panelPosition.top, maxHeight: panelPosition.maxHeight, background: isLightTheme ? '#ffffff' : isPureBlack ? '#050505' : '#131722', borderColor: isLightTheme ? '#cbd5e1' : '#2a2e39', color: isLightTheme ? '#1f2937' : '#e5e7eb' }}>
+          <style>{'.light-theme-indicators .indicators-panel-header{background:#fff;border-color:#e2e8f0!important}.light-theme-indicators .text-gray-400{color:#64748b!important}.light-theme-indicators .text-gray-300{color:#475569!important}.light-theme-indicators .text-gray-500{color:#64748b!important}.light-theme-indicators [class~="bg-[#1e222d]"],.light-theme-indicators [class~="bg-[#0b0e11]"]{background:#f8fafc!important}.light-theme-indicators [class~="border-[#343b49]"],.light-theme-indicators [class~="border-[#2a2e39]"]{border-color:#cbd5e1!important}.light-theme-indicators .text-white{color:#1f2937!important}.light-theme-indicators .indicator-option{background:#f8fafc!important;border-color:#cbd5e1!important;color:#475569!important}.light-theme-indicators .indicator-option-selected{background:#dbeafe!important;border-color:#60a5fa!important;color:#1d4ed8!important}.light-theme-indicators input:not([type=checkbox]){background:#fff!important;color:#1f2937!important;border-color:#cbd5e1!important}'}</style>
           <div className="indicators-panel-header sticky top-0 z-20 -mx-2 mb-1 flex items-center justify-between border-b px-2 py-1">
             <span className="text-[10px] font-bold uppercase tracking-wide text-gray-400">Chart indicators</span>
             <button onClick={() => setOpen(false)} className="rounded p-1 text-gray-500 hover:text-white"><X size={12}/></button>
