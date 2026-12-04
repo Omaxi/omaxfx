@@ -3818,3 +3818,46 @@ html[data-ui-theme="pure-black"] .app-header .header-status-controls .header-uti
   -webkit-text-fill-color: #ffffff !important;
   opacity: 1 !important;
 }
+
+
+/* Light theme: prevent dark-theme hover fills from leaking into top navigation. */
+html[data-ui-theme="light"] .app-header .header-primary-controls .header-utility-action,
+html[data-ui-theme="light"] .app-header .header-primary-controls .header-timeframe-trigger,
+html[data-ui-theme="light"] .app-header .header-primary-controls .header-chart-type,
+html[data-ui-theme="light"] .app-header .header-primary-controls button[aria-pressed],
+html[data-ui-theme="light"] .app-header .header-primary-controls button[title*="layout"],
+html[data-ui-theme="light"] .app-header .header-primary-controls button[aria-label*="layout"],
+html[data-ui-theme="light"] .app-header .header-status-controls .header-utility-action {
+  background: transparent !important;
+  background-color: transparent !important;
+  color: #475569 !important;
+  -webkit-text-fill-color: #475569 !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+html[data-ui-theme="light"] .app-header .header-primary-controls .header-utility-action:hover,
+html[data-ui-theme="light"] .app-header .header-primary-controls .header-utility-action:focus-visible,
+html[data-ui-theme="light"] .app-header .header-primary-controls .header-timeframe-trigger:hover,
+html[data-ui-theme="light"] .app-header .header-primary-controls .header-timeframe-trigger:focus-visible,
+html[data-ui-theme="light"] .app-header .header-primary-controls .header-chart-type:hover,
+html[data-ui-theme="light"] .app-header .header-primary-controls .header-chart-type:focus-visible,
+html[data-ui-theme="light"] .app-header .header-primary-controls button[aria-pressed]:hover,
+html[data-ui-theme="light"] .app-header .header-primary-controls button[aria-pressed]:focus-visible,
+html[data-ui-theme="light"] .app-header .header-primary-controls button[title*="layout"]:hover,
+html[data-ui-theme="light"] .app-header .header-primary-controls button[aria-label*="layout"]:hover,
+html[data-ui-theme="light"] .app-header .header-status-controls .header-utility-action:hover,
+html[data-ui-theme="light"] .app-header .header-status-controls .header-utility-action:focus-visible {
+  background: #f1f5f9 !important;
+  background-color: #f1f5f9 !important;
+  color: #1e293b !important;
+  -webkit-text-fill-color: #1e293b !important;
+  border-color: #e2e8f0 !important;
+  box-shadow: none !important;
+}
+html[data-ui-theme="light"] .app-header .header-primary-controls .header-utility-action:hover *,
+html[data-ui-theme="light"] .app-header .header-primary-controls .header-timeframe-trigger:hover *,
+html[data-ui-theme="light"] .app-header .header-primary-controls .header-chart-type:hover *,
+html[data-ui-theme="light"] .app-header .header-status-controls .header-utility-action:hover * {
+  color: #1e293b !important;
+  -webkit-text-fill-color: #1e293b !important;
+}
