@@ -22,6 +22,16 @@ const getOpaquePanelBackground = (color) => {
   return value;
 };
 
+const colorToRgba = (color, alpha, fallback) => {
+  const match = String(color || '').trim().match(/^#([0-9a-f]{6})$/i);
+  if (!match) return fallback;
+  const value = match[1];
+  const red = parseInt(value.slice(0, 2), 16);
+  const green = parseInt(value.slice(2, 4), 16);
+  const blue = parseInt(value.slice(4, 6), 16);
+  return `rgba(${red}, ${green}, ${blue}, ${Math.max(0, Math.min(1, Number(alpha) || 0) ).toFixed(3)})`;
+};
+
 const calcRRR = (entry, sl, tp) => {
   if (entry == null || sl == null || tp == null) return null;
   const risk = Math.abs(entry - sl);
@@ -750,25 +760,27 @@ export default function Chart({ chartId = 'main' }) {
             // Base risk/reward zones stay softly visible across the full marker.
             // A second, slightly stronger layer tracks only the live move from
             // entry to the latest candle, using the matching profit/loss color.
-            const baseAlpha = 0.20;
-            const greenAlpha = baseAlpha;
-            const redAlpha = baseAlpha;
+            const baseAlpha = 0.24;
+            const profitColor = state.chartOptions?.positionProfitColor || '#22c55e';
+            const lossColor = state.chartOptions?.positionLossColor || '#ef5350';
             ctx.save();
             if (Number.isFinite(slY)) {
-              ctx.fillStyle = state.uiMode === 'light' ? `rgba(239, 68, 68, ${(baseAlpha + 0.025).toFixed(3)})` : `rgba(239, 83, 80, ${redAlpha.toFixed(3)})`;
+              ctx.fillStyle = colorToRgba(lossColor, baseAlpha, 'rgba(239, 83, 80, 0.240)');
               ctx.fillRect(left, Math.min(entryY, slY), right - left, Math.max(1, Math.abs(slY - entryY)));
             }
             if (Number.isFinite(tpY)) {
-              ctx.fillStyle = state.uiMode === 'light' ? `rgba(22, 163, 74, ${(baseAlpha + 0.025).toFixed(3)})` : `rgba(34, 197, 94, ${greenAlpha.toFixed(3)})`;
+              ctx.fillStyle = colorToRgba(profitColor, baseAlpha, 'rgba(34, 197, 94, 0.240)');
               ctx.fillRect(left, Math.min(entryY, tpY), right - left, Math.max(1, Math.abs(tpY - entryY)));
             }
             if (isLivePosition && Number.isFinite(livePrice)) {
               const liveY = seriesRef.current.priceToCoordinate(livePrice);
               if (Number.isFinite(liveY) && Math.abs(liveY - entryY) > 0.5) {
                 const inProfit = favorableMove > 0;
-                ctx.fillStyle = inProfit
-                  ? 'rgba(34, 197, 94, 0.30)'
-                  : 'rgba(239, 83, 80, 0.30)';
+                ctx.fillStyle = colorToRgba(
+                  inProfit ? profitColor : lossColor,
+                  0.34,
+                  inProfit ? 'rgba(34, 197, 94, 0.340)' : 'rgba(239, 83, 80, 0.340)'
+                );
                 ctx.fillRect(left, Math.min(entryY, liveY), right - left, Math.max(1, Math.abs(liveY - entryY)));
               }
             }
@@ -877,8 +889,8 @@ export default function Chart({ chartId = 'main' }) {
         const resultBgColor = isWin
           ? `rgba(34, 197, 94, ${resultAlpha.toFixed(3)})`
           : `rgba(239, 83, 80, ${resultAlpha.toFixed(3)})`;
-        const slBgColor = 'rgba(239, 83, 80, 0.22)';
-        const tpBgColor = 'rgba(34, 197, 94, 0.22)';
+        const slBgColor = colorToRgba(state.chartOptions?.positionLossColor || '#ef5350', 0.24, 'rgba(239, 83, 80, 0.240)');
+        const tpBgColor = colorToRgba(state.chartOptions?.positionProfitColor || '#22c55e', 0.24, 'rgba(34, 197, 94, 0.240)');
 
         const minX = Math.min(x1, x2);
         const maxX = Math.max(x1, x2);
