@@ -390,7 +390,8 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
     const ftype = fourHour.close > fourHour.open ? 11 : fourHour.close < fourHour.open ? 22 : 33;
     const bullish = dtype === 1 && ftype === 11;
     const bearish = dtype === 2 && ftype === 22;
-    return { text: bullish ? 'BULLISH' : bearish ? 'BEARISH' : 'MIXED', color: bullish ? '#16a34a' : bearish ? '#dc2626' : '#808080' };
+    const text = bullish ? 'BULLISH' : bearish ? 'BEARISH' : (dtype === 3 ? 'MIXED1' : 'MIXED');
+    return { text, color: bullish ? '#16a34a' : bearish ? '#dc2626' : '#808080' };
   }, [rawData, currentIndex]);
   const contractSpecs = useStore(state => state.contractSpecs);
   const previousDailyLinesRef = useRef([]);
