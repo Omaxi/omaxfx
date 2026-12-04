@@ -30,7 +30,7 @@ export default function SettingsModal({ open, onClose, onThemeChange, enableFire
     } else {
       setTheme({ background: '#000000', upBody: '#089981', downBody: '#f23645', upWick: '#089981', downWick: '#f23645' });
     }
-    setChartOptions({ gridVisible: false, lastPriceLineVisible: true, crosshairVerticalVisible: false, crosshairHorizontalVisible: false, positionProfitColor: '#22c55e3D', positionLossColor: '#ef53503D' });
+    setChartOptions({ gridVisible: false, lastPriceLineVisible: true, crosshairVerticalVisible: false, crosshairHorizontalVisible: false, positionProfitColor: '#22c55e3D', positionLossColor: '#ef53503D', autoTakeProfitR: '2' });
   };
 
   return (
@@ -90,6 +90,27 @@ export default function SettingsModal({ open, onClose, onThemeChange, enableFire
             <p className="text-[10px] text-gray-500">Customize the profit and risk areas shown on Long Position and Short Position drawings. These colors are shared by buys and sells.</p>
             <ColorPickerField label="Profit area (TP)" value={chartOptions?.positionProfitColor ?? '#22c55e'} onChange={v => setChartOptions({ positionProfitColor: v })}/>
             <ColorPickerField label="Risk area (SL)" value={chartOptions?.positionLossColor ?? '#ef5350'} onChange={v => setChartOptions({ positionLossColor: v })}/>
+          </section>
+          <section className="space-y-2">
+            <h3 className="text-[11px] font-bold uppercase tracking-wider text-blue-400">Order defaults</h3>
+            <div className="rounded-lg bg-[#1e222d] px-3 py-2.5">
+              <label htmlFor="auto-take-profit-r" className="block text-xs font-semibold text-gray-200">Automatic Take Profit</label>
+              <p className="mt-0.5 text-[10px] text-gray-500">Automatically set TP from the entry-to-stop-loss distance for every new order</p>
+              <select
+                id="auto-take-profit-r"
+                value={String(chartOptions?.autoTakeProfitR ?? '2')}
+                onChange={e => setChartOptions({ autoTakeProfitR: e.target.value })}
+                className="mt-2 w-full rounded-md border border-[#343b49] bg-[#0b0e11] px-3 py-2 text-xs text-white outline-none transition-colors hover:border-[#4b5563] focus:border-blue-500"
+              >
+                <option value="1">1:1 (1R)</option>
+                <option value="1.5">1:1.5 (1.5R)</option>
+                <option value="2">1:2 (2R)</option>
+                <option value="3">1:3 (3R)</option>
+                <option value="4">1:4 (4R)</option>
+                <option value="5">1:5 (5R)</option>
+                <option value="none">Off</option>
+              </select>
+            </div>
           </section>
           <section className="space-y-2">
             <h3 className="text-[11px] font-bold uppercase tracking-wider text-blue-400">Chart appearance</h3>
