@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { Minus, MoveVertical, Square, Type, Undo2, Trash2, X, Pencil, Check } from 'lucide-react';
 import { useStore } from '../store';
 import { getPricePrecision } from '../utils/instrument';
+import ColorPickerField, { applyColorOpacity, getColorOpacity } from './ColorPickerField';
 import { formatMarketDateTime } from '../utils/marketClock';
 
 const EMPTY = [];
@@ -442,9 +443,9 @@ export default function MiniChartDrawingLayer({ chartRef, seriesRef, chartReady,
         <div className="drawing-style-panel fixed right-3 top-24 z-[10050] w-56 rounded-lg border border-[#2a2e39] bg-[#131722] p-3 text-white shadow-none" onPointerDown={e=>e.stopPropagation()}>
           <div className="mb-2 flex items-center justify-between"><span className="text-[11px] font-bold uppercase">Drawing style</span><button onClick={()=>setPanelOpen(false)}><X size={14}/></button></div>
           <div className="mb-2 text-[10px] text-gray-400">Line color</div>
-          <div className="grid grid-cols-6 gap-1">{COLORS.map(color=><button key={color} onClick={()=>patchSelected({color,borderColor:color})} title={color} className="h-6 rounded" style={{background:color}}/>)}</div>
-          <div className="my-2 flex items-center gap-2"><input aria-label="Custom drawing color" type="color" value={(selected.color||'#f59e0b').slice(0,7)} onChange={e=>patchSelected({color:e.target.value,borderColor:e.target.value})}/><input aria-label="Drawing color hex" className="min-w-0 flex-1 rounded border border-[#394150] bg-[#1e222d] px-2 py-1 text-xs" value={selected.color||'#f59e0b'} onChange={e=>{if(/^#[0-9a-fA-F]{6}$/.test(e.target.value))patchSelected({color:e.target.value,borderColor:e.target.value});}}/></div>
-          {['rectangle','fibonacci'].includes(selected.type)&&<><div className="mb-1 text-[10px] text-gray-400">Fill color</div><input className="w-full" type="color" value={(selected.fillColor||'#f59e0b33').slice(0,7)} onChange={e=>patchSelected({fillColor:e.target.value+'33'})}/><label className="mt-2 flex items-center gap-2 text-xs"><input type="checkbox" checked={selected.showBorder===true} onChange={e=>patchSelected({showBorder:e.target.checked})}/> Show border</label></>}
+          <div className="grid grid-cols-6 gap-1">{COLORS.map(color=><button key={color} onClick={()=>{const next=applyColorOpacity(color,getColorOpacity(selected.color||'#f59e0b'));patchSelected({color:next,borderColor:next});}} title={color} className="h-6 rounded" style={{background:color}}/>)}</div>
+          <ColorPickerField label="Line opacity / color" value={selected.color||'#f59e0b'} onChange={color=>patchSelected({color,borderColor:color})} className="my-2"/>
+          {['rectangle','fibonacci'].includes(selected.type)&&<><div className="mb-1 text-[10px] text-gray-400">Fill color</div><ColorPickerField label="Fill opacity / color" value={selected.fillColor||applyColorOpacity('#f59e0b',20)} onChange={fillColor=>patchSelected({fillColor})}/><label className="mt-2 flex items-center gap-2 text-xs"><input type="checkbox" checked={selected.showBorder===true} onChange={e=>patchSelected({showBorder:e.target.checked})}/> Show border</label></>}
           <div className="my-2 flex items-center gap-2 text-xs"><span>Width</span><input className="flex-1" type="range" min="1" max="6" value={selected.lineWidth||1} onChange={e=>patchSelected({lineWidth:Number(e.target.value)})}/><span>{selected.lineWidth||1}px</span></div>
           {selected.type==='text'&&<button className="mb-2 w-full rounded bg-blue-600 py-1 text-xs" onClick={()=>{const value=window.prompt('Edit chart note',selected.text||'');if(value!=null)patchSelected({text:value});}}>Edit text</button>}
           <div className="flex gap-2"><button className="flex-1 rounded bg-red-600 py-1.5 text-xs" onClick={deleteSelected}><Trash2 size={12} className="mr-1 inline"/>Delete</button><button className="flex-1 rounded bg-[#303746] py-1.5 text-xs" onClick={()=>setPanelOpen(false)}>Close</button></div>
