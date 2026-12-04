@@ -217,7 +217,7 @@ export default function MiniChart({ timeframe, onTimeframeChange, chartId = 'min
     <div className="absolute inset-0" style={{ backgroundColor: uiMode === 'light' ? '#f8fafc' : (theme?.background || '#171a27') }}>
       <div ref={containerRef} className="absolute inset-0" />
       <MiniChartDrawingLayer chartRef={chartRef} seriesRef={seriesRef} chartReady={chartReady} chartId={chartId} candles={candles} timeframe={timeframe} containerRef={containerRef} />
-      <div id={`mini-indicators-slot-${chartId}`} className="absolute left-2 top-2 z-30 flex items-center pointer-events-auto" aria-label="Secondary chart indicators" />
+      <div id={`mini-indicators-slot-${chartId}`} className="absolute left-[56px] top-2 z-40 flex items-center pointer-events-auto" aria-label="Secondary chart indicators" />
       <IndicatorsPanel portalTargetId={`mini-indicators-slot-${chartId}`} chartRef={chartRef} chartReady={chartReady} visibleData={candles} displayData={aggregatedData} timeframe={timeframe} priceSeriesRef={seriesRef} liveCandle={rawData[currentIndex] || null} rawData={rawData} currentIndex={currentIndex} />
       {candleCountdown !== null && (
         <div aria-live="polite" aria-label={`Candle closes in ${candleCountdown}`}
