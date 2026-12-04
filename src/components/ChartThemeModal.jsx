@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useStore } from '../store';
+import ColorPickerField from './ColorPickerField';
 import { X, Palette, RotateCcw } from 'lucide-react';
 
 const BACKGROUND_PRESETS = [
@@ -100,23 +101,7 @@ export default function ChartThemeModal() {
 
               <div>
                 <div className="text-[10px] text-gray-400 uppercase font-bold mb-2">Custom</div>
-                <div className="flex items-center gap-3">
-                  <input
-                    type="color"
-                    value={theme.background}
-                    onChange={(e) => setTheme({ background: e.target.value })}
-                    className="w-12 h-10 rounded bg-transparent cursor-pointer"
-                  />
-                  <input
-                    type="text"
-                    value={theme.background}
-                    onChange={(e) => {
-                      const v = e.target.value;
-                      if (/^#[0-9a-fA-F]{0,6}$/.test(v)) setTheme({ background: v });
-                    }}
-                    className="flex-1 bg-[#1e222d] text-white text-xs font-mono px-3 py-2 rounded border border-[#2a2e39] outline-none"
-                  />
-                </div>
+                <ColorPickerField label="Background" value={theme.background} onChange={background => setTheme({ background })} className="bg-transparent px-0 py-0"/>
               </div>
             </>
           )}
@@ -130,23 +115,13 @@ export default function ChartThemeModal() {
                   { key: 'london', label: 'London' },
                   { key: 'newyork', label: 'New York' },
                 ].map(item => (
-                  <label key={item.key} className="flex items-center justify-between rounded bg-[#1e222d] px-3 py-2">
-                    <span className="text-xs text-gray-200">{item.label}</span>
-                    <input type="color" value={sessionColors?.[item.key] || '#64748b'}
-                      onChange={event => setSessionColor(item.key, event.target.value)}
-                      className="h-7 w-9 bg-transparent"/>
-                  </label>
+                  <ColorPickerField key={item.key} label={item.label} value={sessionColors?.[item.key] || '#64748b'} onChange={color => setSessionColor(item.key, color)}/>
                 ))}
               </section>
               {['vertical', 'horizontal'].map(key => (
                 <section key={key} className="space-y-2 border-t border-[#2a2e39] pt-3">
                   <h3 className="text-[10px] font-bold uppercase text-gray-400">{key} line</h3>
-                  <div className="flex items-center justify-between rounded bg-[#1e222d] px-3 py-2">
-                    <span className="text-xs text-gray-200">Color</span>
-                    <input type="color" value={drawingStyles?.[key]?.color || '#f59e0b'}
-                      onChange={event => setDrawingStyle(key, { color: event.target.value })}
-                      className="h-7 w-9 bg-transparent"/>
-                  </div>
+                  <ColorPickerField label="Color" value={drawingStyles?.[key]?.color || '#f59e0b'} onChange={color => setDrawingStyle(key, { color })}/>
                   <label className="flex items-center justify-between rounded bg-[#1e222d] px-3 py-2 text-xs text-gray-200">
                     Width — {drawingStyles?.[key]?.lineWidth || 1}px
                     <input type="range" min="1" max="6" step="1"
@@ -202,24 +177,7 @@ export default function ChartThemeModal() {
                   { key: 'downBody', label: 'Bear Body' },
                   { key: 'downWick', label: 'Bear Wick' },
                 ].map(({ key, label }) => (
-                  <div key={key} className="flex items-center gap-3">
-                    <span className="text-[11px] text-gray-300 w-24">{label}</span>
-                    <input
-                      type="color"
-                      value={theme[key]}
-                      onChange={(e) => setTheme({ [key]: e.target.value })}
-                      className="w-10 h-7 rounded bg-transparent cursor-pointer"
-                    />
-                    <input
-                      type="text"
-                      value={theme[key]}
-                      onChange={(e) => {
-                        const v = e.target.value;
-                        if (/^#[0-9a-fA-F]{0,6}$/.test(v)) setTheme({ [key]: v });
-                      }}
-                      className="flex-1 bg-[#1e222d] text-white text-[11px] font-mono px-2 py-1 rounded border border-[#2a2e39] outline-none"
-                    />
-                  </div>
+                  <ColorPickerField key={key} label={label} value={theme[key]} onChange={color => setTheme({ [key]: color })}/>
                 ))}
               </div>
 
