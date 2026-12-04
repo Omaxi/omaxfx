@@ -217,7 +217,7 @@ export default function MiniChart({ timeframe, onTimeframeChange, chartId = 'min
     <div className="absolute inset-0" style={{ backgroundColor: uiMode === 'light' ? '#f8fafc' : (theme?.background || '#171a27') }}>
       <div ref={containerRef} className="absolute inset-0" />
       <MiniChartDrawingLayer chartRef={chartRef} seriesRef={seriesRef} chartReady={chartReady} chartId={chartId} candles={candles} timeframe={timeframe} containerRef={containerRef} />
-      <div className="mini-chart-controls absolute left-[56px] top-2 z-40 flex h-8 items-center rounded-md border border-[#2a2e39] bg-[#1e222d] px-2 pointer-events-auto" aria-label="Secondary chart controls">
+      <div className="mini-chart-controls absolute left-[56px] top-2 z-40 flex h-8 items-center rounded-md border border-transparent bg-transparent px-2 pointer-events-auto" aria-label="Secondary chart controls">
         <div id={`mini-indicators-slot-${chartId}`} className="flex items-center" aria-label="Secondary chart indicators" />
         <span className="mx-2 h-4 w-px bg-[#343b49]" aria-hidden="true" />
         <button ref={timeframeButtonRef} type="button" onClick={toggleTimeframeMenu}
