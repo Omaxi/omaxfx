@@ -4018,3 +4018,78 @@ html[data-ui-theme="light"] .app-header #header-indicators-slot button:hover .in
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
 }
+
+
+/* Consistent secondary-chart toolbar hover and dropdown treatment (light theme). */
+html[data-ui-theme="light"] body .mini-chart-controls button,
+html[data-ui-theme="light"] body #header-indicators-slot button,
+html[data-ui-theme="light"] body [id^="mini-indicators-slot-"] button,
+html[data-ui-theme="light"] body .indicator-select-trigger {
+  transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease !important;
+}
+html[data-ui-theme="light"] body .mini-chart-controls button:hover,
+html[data-ui-theme="light"] body .mini-chart-controls button:focus-visible,
+html[data-ui-theme="light"] body #header-indicators-slot .header-timeframe-trigger:hover,
+html[data-ui-theme="light"] body #header-indicators-slot .header-timeframe-trigger:focus-visible,
+html[data-ui-theme="light"] body [id^="mini-indicators-slot-"] .header-timeframe-trigger:hover,
+html[data-ui-theme="light"] body [id^="mini-indicators-slot-"] .header-timeframe-trigger:focus-visible,
+html[data-ui-theme="light"] body .indicator-select-trigger:hover,
+html[data-ui-theme="light"] body .indicator-select-trigger:focus-visible {
+  background: #e9edf2 !important;
+  background-color: #e9edf2 !important;
+  background-image: none !important;
+  color: #334155 !important;
+  -webkit-text-fill-color: #334155 !important;
+  border-color: #dbe2ea !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+html[data-ui-theme="light"] body .mini-chart-controls button:hover *,
+html[data-ui-theme="light"] body .mini-chart-controls button:focus-visible *,
+html[data-ui-theme="light"] body #header-indicators-slot .header-timeframe-trigger:hover > *,
+html[data-ui-theme="light"] body [id^="mini-indicators-slot-"] .header-timeframe-trigger:hover > *,
+html[data-ui-theme="light"] body .indicator-select-trigger:hover * {
+  color: #334155 !important;
+  -webkit-text-fill-color: #334155 !important;
+}
+/* Preserve blue indicator badges and white numerals while their controls are hovered. */
+html[data-ui-theme="light"] body #header-indicators-slot .indicator-count-badge,
+html[data-ui-theme="light"] body [id^="mini-indicators-slot-"] .indicator-count-badge,
+html[data-ui-theme="light"] body #header-indicators-slot .indicator-count-badge *,
+html[data-ui-theme="light"] body [id^="mini-indicators-slot-"] .indicator-count-badge *,
+html[data-ui-theme="light"] body #header-indicators-slot .header-timeframe-trigger:hover .indicator-count-badge,
+html[data-ui-theme="light"] body [id^="mini-indicators-slot-"] .header-timeframe-trigger:hover .indicator-count-badge {
+  background: #2563eb !important;
+  background-color: #2563eb !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+/* Secondary dropdowns use the same neutral hover and selected-row styling. */
+html[data-ui-theme="light"] body .mini-chart-timeframe-menu .replay-speed-option:hover:not([aria-selected="true"]),
+html[data-ui-theme="light"] body .mini-chart-timeframe-menu .replay-speed-option:focus-visible:not([aria-selected="true"]),
+html[data-ui-theme="light"] body .indicator-select-menu .indicator-select-option:hover:not([aria-selected="true"]),
+html[data-ui-theme="light"] body .indicator-select-menu .indicator-select-option:focus-visible:not([aria-selected="true"]) {
+  background: #e9edf2 !important;
+  background-color: #e9edf2 !important;
+  color: #334155 !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+html[data-ui-theme="light"] body .mini-chart-timeframe-menu .replay-speed-option[aria-selected="true"],
+html[data-ui-theme="light"] body .mini-chart-timeframe-menu .replay-speed-option[aria-selected="true"]:hover,
+html[data-ui-theme="light"] body .indicator-select-menu .indicator-select-option[aria-selected="true"],
+html[data-ui-theme="light"] body .indicator-select-menu .indicator-select-option[aria-selected="true"]:hover {
+  background: #dbeafe !important;
+  background-color: #dbeafe !important;
+  color: #1d4ed8 !important;
+}
+html[data-ui-theme="light"] body .mini-chart-timeframe-menu .replay-speed-option[aria-selected="true"] *,
+html[data-ui-theme="light"] body .indicator-select-menu .indicator-select-option[aria-selected="true"] * {
+  color: #1d4ed8 !important;
+}
+html[data-ui-theme="light"] body .indicators-panel .indicator-option:not(.indicator-option-selected):hover,
+html[data-ui-theme="light"] body .indicators-panel .indicator-option:not(.indicator-option-selected):focus-visible {
+  background: #e9edf2 !important;
+  color: #334155 !important;
+  outline: none !important;
+}
