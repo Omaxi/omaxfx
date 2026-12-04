@@ -104,7 +104,7 @@ export default function MiniChart({ timeframe, onTimeframeChange, chartId = 'min
       width: container.clientWidth,
       height: container.clientHeight,
       layout: { background: { type: 'solid', color: uiMode === 'light' ? '#f8fafc' : (theme?.background || '#171a27') }, textColor: uiMode === 'light' ? '#475467' : '#6b7280', fontSize: 10, attributionLogo: false },
-      grid: { vertLines: { visible: true, color: uiMode === 'light' ? '#e2e8f0' : '#202433' }, horzLines: { visible: true, color: uiMode === 'light' ? '#e2e8f0' : '#202433' } },
+      grid: { vertLines: { visible: false, color: uiMode === 'light' ? '#e2e8f0' : '#202433' }, horzLines: { visible: false, color: uiMode === 'light' ? '#e2e8f0' : '#202433' } },
       rightPriceScale: { borderVisible: true, borderColor: uiMode === 'light' ? '#dbe2ea' : '#2a2e39' },
       timeScale: { timeVisible: true, secondsVisible: false, borderVisible: false, rightOffset: 3, tickMarkFormatter: (time, type) => formatMarketTick(time, type) },
       localization: { timeFormatter: time => formatMarketDateTime(time) },
@@ -160,8 +160,8 @@ export default function MiniChart({ timeframe, onTimeframeChange, chartId = 'min
         },
         rightPriceScale: { borderVisible: true, borderColor: light ? '#dbe2ea' : '#2a2e39' },
         grid: {
-          vertLines: { visible: true, color: gridColor },
-          horzLines: { visible: true, color: gridColor },
+          vertLines: { visible: false, color: gridColor },
+          horzLines: { visible: false, color: gridColor },
         },
       });
       series.applyOptions({
@@ -217,7 +217,8 @@ export default function MiniChart({ timeframe, onTimeframeChange, chartId = 'min
     <div className="absolute inset-0" style={{ backgroundColor: uiMode === 'light' ? '#f8fafc' : (theme?.background || '#171a27') }}>
       <div ref={containerRef} className="absolute inset-0" />
       <MiniChartDrawingLayer chartRef={chartRef} seriesRef={seriesRef} chartReady={chartReady} chartId={chartId} candles={candles} timeframe={timeframe} containerRef={containerRef} />
-      <IndicatorsPanel chartRef={chartRef} chartReady={chartReady} visibleData={candles} displayData={aggregatedData} timeframe={timeframe} priceSeriesRef={seriesRef} liveCandle={rawData[currentIndex] || null} rawData={rawData} currentIndex={currentIndex} />
+      <div id={`mini-indicators-slot-${chartId}`} className="absolute left-2 top-2 z-30 flex items-center pointer-events-auto" aria-label="Secondary chart indicators" />
+      <IndicatorsPanel portalTargetId={`mini-indicators-slot-${chartId}`} chartRef={chartRef} chartReady={chartReady} visibleData={candles} displayData={aggregatedData} timeframe={timeframe} priceSeriesRef={seriesRef} liveCandle={rawData[currentIndex] || null} rawData={rawData} currentIndex={currentIndex} />
       {candleCountdown !== null && (
         <div aria-live="polite" aria-label={`Candle closes in ${candleCountdown}`}
           className="mini-chart-countdown absolute right-2 top-2 z-20 rounded-md border border-amber-500/30 bg-[#1e222d]/90 px-2 py-1 text-[10px] font-semibold tabular-nums text-amber-400 shadow-sm pointer-events-none">
@@ -225,7 +226,7 @@ export default function MiniChart({ timeframe, onTimeframeChange, chartId = 'min
         </div>
       )}
       {/* Keep each pane's timeframe control beside its own Indicators button. */}
-      <div className="absolute left-[148px] top-2 z-30 pointer-events-auto">
+      <div className="absolute left-[140px] top-2 z-30 pointer-events-auto border-l border-[#2a2e39] pl-2">
         <button ref={timeframeButtonRef} type="button" onClick={toggleTimeframeMenu}
           aria-label="Chart timeframe" aria-haspopup="listbox" aria-expanded={timeframeMenuOpen}
           className="mini-chart-timeframe-button flex h-8 min-w-[56px] items-center justify-center gap-1.5 rounded-md border border-[#2a2e39] bg-[#1e222d] px-2 text-[10px] font-bold text-white shadow-none transition-colors hover:bg-[#2a2e39] focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">
