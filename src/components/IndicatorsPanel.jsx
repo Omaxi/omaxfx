@@ -854,6 +854,29 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
         }
         ctx.restore();
 
+        // Full calendar-date stamp centered at the top of each UTC+3 day range.
+        ctx.save();
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = lightTheme ? '#475569' : '#a1a1aa';
+        ctx.font = '600 12px Arial, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+        for (let day = firstDay; day <= cursorDay; day += 86400000) {
+          const midnight = day / 1000 - 3 * 3600;
+          const nextMidnight = midnight + 86400;
+          const dayLeft = timeToX(midnight);
+          const dayRight = timeToX(nextMidnight);
+          if (dayLeft == null || dayRight == null || !Number.isFinite(dayLeft) || !Number.isFinite(dayRight)) continue;
+          if (dayRight < 0 || dayLeft > paneWidth) continue;
+          const centerX = (dayLeft + dayRight) / 2;
+          const date = new Date(day);
+          const stamp = date.toLocaleDateString('en-GB', {
+            day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'
+          });
+          ctx.fillText(stamp, centerX, 3);
+        }
+        ctx.restore();
+
         for (let day = firstDay; day <= cursorDay; day += 86400000) {
           defs.forEach(session => {
             const startHour = Number(starts[session.key]);
