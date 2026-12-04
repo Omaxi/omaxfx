@@ -842,8 +842,8 @@ export default function Chart({ chartId = 'main' }) {
       ctx.clip();
       const state = useStore.getState();
 
-      // Trade fills are rendered by a native pane primitive at zOrder 'bottom':
-      // above the chart background and below every candle body and wick.
+      // Trade fills are rendered by a native pane primitive at zOrder 'top':
+      // keep pending and active risk/reward areas visible over the candle layer.
       const latestTradeCandle = state.rawData?.[state.currentIndex] ?? visibleDataRef.current[visibleDataRef.current.length - 1];
       tradeFillPrimitiveRef.current?.setData({
         pendingOrders: state.pendingOrders || [],
