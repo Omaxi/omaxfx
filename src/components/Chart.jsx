@@ -312,7 +312,7 @@ class TradeFillPanePrimitive {
     this._data = null;
     this._requestUpdate = null;
     this._renderer = { draw: target => target.useMediaCoordinateSpace(({ context, mediaSize }) => this._draw(context, mediaSize)) };
-    this._view = { zOrder: () => 'bottom', renderer: () => this._renderer };
+    this._view = { zOrder: () => 'top', renderer: () => this._renderer };
     this._views = [this._view];
   }
   attached({ requestUpdate }) { this._requestUpdate = requestUpdate; }
@@ -340,9 +340,14 @@ class TradeFillPanePrimitive {
         const startX = Number.isFinite(startTime) ? timeToX(startTime) : null;
         const endX = Number.isFinite(endTime) ? timeToX(endTime) : null;
         const entryY = priceToY(entry);
-        if (!Number.isFinite(startX) || !Number.isFinite(endX) || !Number.isFinite(entryY) || endX <= startX) return;
-        const left = Math.max(0, Math.min(mediaSize.width, startX));
-        const right = Math.max(0, Math.min(mediaSize.width, endX));
+        if (!Number.isFinite(startX) || !Number.isFinite(endX) || !Number.isFinite(entryY)) return;
+        // A newly placed order can share the current replay candle's timestamp,
+        // which otherwise creates a zero-width fill that is invisible. Keep a
+        // small visible minimum width while preserving the real time span.
+        const rawLeft = Math.min(startX, endX);
+        const rawRight = Math.max(startX, endX);
+        const left = Math.max(0, Math.min(mediaSize.width, rawLeft));
+        const right = Math.max(0, Math.min(mediaSize.width, Math.max(rawRight, rawLeft + 24)));
         if (right <= left) return;
         const slY = tool.sl == null ? null : priceToY(Number(tool.sl));
         const tpY = tool.tp == null ? null : priceToY(Number(tool.tp));
@@ -839,7 +844,7 @@ export default function Chart({ chartId = 'main' }) {
 
       // Trade fills are rendered by a native pane primitive at zOrder 'bottom':
       // above the chart background and below every candle body and wick.
-      const latestTradeCandle = visibleDataRef.current[visibleDataRef.current.length - 1] ?? state.rawData?.[state.currentIndex];
+      const latestTradeCandle = state.rawData?.[state.currentIndex] ?? visibleDataRef.current[visibleDataRef.current.length - 1];
       tradeFillPrimitiveRef.current?.setData({
         pendingOrders: state.pendingOrders || [],
         positions: state.positions || [],
