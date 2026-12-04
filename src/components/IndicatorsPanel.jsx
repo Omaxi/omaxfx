@@ -857,7 +857,7 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
 
         // Full calendar-date stamp centered at the top of each UTC+3 day range.
         ctx.save();
-        ctx.globalAlpha = 1;
+        ctx.globalAlpha = 0.45;
         ctx.fillStyle = lightTheme ? '#475569' : '#a1a1aa';
         ctx.font = '600 12px Arial, sans-serif';
         ctx.textAlign = 'center';
