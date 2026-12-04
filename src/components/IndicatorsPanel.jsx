@@ -36,7 +36,6 @@ const DEFAULT_CONFIG = {
   fvg: { showCurrent: true, showHigher: true, higherTimeframe: 15 },
   htfCandleViewer: { timeframe: 240 },
   pdhPdl: { timeframe: 1440, showHigh: true, showLow: true, showOpen: false, showClose: true },
-  sessionBias: { location: 'TOP LEFT' },
   ichimoku: { tenkan: 9, kijun: 26, senkouB: 52, displacement: 26, showTenkan: true, showKijun: true, showChikou: true, showCloud: true, showCloudOutlines: false },
 };
 
@@ -361,12 +360,6 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
         vwap: { ...DEFAULT_CONFIG.vwap, ...(saved.vwap || {}) },
         fractals: { ...DEFAULT_CONFIG.fractals, ...(saved.fractals || {}) },
         pdhPdl: { ...DEFAULT_CONFIG.pdhPdl, ...(saved.pdhPdl || {}) },
-        sessionBias: {
-          ...DEFAULT_CONFIG.sessionBias,
-          ...(saved.sessionBias || {}),
-          // Migrate the previous built-in TOP RIGHT default to TOP LEFT.
-          location: !saved.sessionBias?.location || saved.sessionBias.location === 'TOP RIGHT' ? 'TOP LEFT' : saved.sessionBias.location,
-        },
         ichimoku: { ...DEFAULT_CONFIG.ichimoku, ...(saved.ichimoku || {}) },
       };
     } catch { return DEFAULT_CONFIG; }
@@ -1404,15 +1397,12 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
       <canvas ref={htfCandleCanvasRef} className="absolute inset-0 h-full w-full pointer-events-none" aria-hidden="true"/>
       <canvas ref={sessionCanvasRef} className="absolute inset-0 h-full w-full pointer-events-none" aria-hidden="true"/>
       {active.sessionBias && (() => {
-        const location = config.sessionBias?.location || 'TOP LEFT';
-        // The chart's left drawing toolbar overlays the plot edge. Keep the
-        // bias table clear of that rail so its full label remains visible.
-        const placement = location === 'TOP RIGHT' ? { top: 12, right: 12 } : location === 'BOTTOM RIGHT' ? { bottom: 28, right: 12 } : location === 'BOTTOM LEFT' ? { bottom: 28, left: 64 } : { top: 12, left: 64 };
+        const placement = { bottom: 28, right: 12 };
         const background = isLightTheme ? '#ffffff' : isPureBlack ? '#090909' : '#171a23';
         const labelBackground = isLightTheme ? '#f1f5f9' : isPureBlack ? '#111111' : '#202532';
         const foreground = isLightTheme ? '#334155' : '#e5e7eb';
         const border = isLightTheme ? '#cbd5e1' : '#343b49';
-        return <div className="absolute z-20 pointer-events-none" style={placement}>
+        return <div className="absolute z-20 pointer-events-none" style={{ ...placement, opacity: 0.75 }}>
           <table style={{ borderCollapse: 'collapse', background, color: foreground, border: `1px solid ${border}`, fontFamily: 'Arial, sans-serif', fontSize: 12 }}>
             <tbody><tr>
               <td style={{ padding: '7px 9px', color: foreground, background: labelBackground, border: `1px solid ${border}`, fontWeight: 400, whiteSpace: 'nowrap' }}>SESSION BIAS</td>
@@ -1443,7 +1433,7 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
               </button>
             ))}
           </div>
-          {selected.some(item => ['ma', 'bb', 'rsi', 'atr', 'adx', 'vwap', 'fractals', 'fvg', 'htfCandleViewer', 'pdhPdl', 'sessions', 'sessionBias', 'ichimoku'].includes(item.key)) && (
+          {selected.some(item => ['ma', 'bb', 'rsi', 'atr', 'adx', 'vwap', 'fractals', 'fvg', 'htfCandleViewer', 'pdhPdl', 'sessions', 'ichimoku'].includes(item.key)) && (
             <div className="mt-2 border-t border-[#2a2e39] pt-2">
               <div className="mb-1 flex items-center gap-1 text-[10px] font-bold text-gray-400"><Settings2 size={11}/> Indicator instances</div>
               {selected.some(item => item.key === 'vwap') && <div className="mb-2 rounded bg-[#1e222d] p-2">
@@ -1474,14 +1464,6 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
                 <ColorPickerField label="Swing low color" value={config.fractals?.lowColor || '#26a69a'} onChange={color => updateConfig('fractals', 'lowColor', color)}/>
                 <p className="mt-1 text-[9px] leading-4 text-gray-500">A swing is marked only after the selected number of candles to its right have closed.</p>
               </div>}
-              {selected.some(item => item.key === 'sessionBias') && <div className="mb-2 rounded border border-[#343b49] bg-[#1e222d] p-2">
-                 <div className={`mb-2 text-[10px] font-semibold ${isLightTheme ? 'text-gray-800' : 'text-white'}`}>Session Bias — TradeSharpe</div>
-                 <label className="flex items-center justify-between gap-2 text-[10px] text-gray-300">
-                   Table location
-                   <IndicatorSelect value={config.sessionBias?.location || 'TOP LEFT'} onChange={value => updateConfig('sessionBias', 'location', value)} menuLabel="Table location" options={[{ value: 'TOP LEFT', label: 'Top left' }, { value: 'TOP RIGHT', label: 'Top right' }, { value: 'BOTTOM LEFT', label: 'Bottom left' }, { value: 'BOTTOM RIGHT', label: 'Bottom right' }]}/>
-                 </label>
-                 <p className="mt-1 text-[9px] leading-4 text-gray-500">Uses only the previous completed daily and 4-hour candles. The table updates as replay advances.</p>
-               </div>}
                {selected.some(item => item.key === 'sessions') && <div className="mb-2 rounded bg-[#1e222d] p-2">
                 <div className="mb-2 text-[10px] font-semibold text-white">Session Ranges</div>
                 <label className="mb-2 flex items-center gap-2 text-[10px] text-gray-300">
