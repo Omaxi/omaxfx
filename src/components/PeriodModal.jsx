@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { useStore } from '../store';
 import { Calendar, Play, Shield, Target, TrendingDown, User, Sparkles, Upload } from 'lucide-react';
 
@@ -111,8 +112,8 @@ export default function PeriodModal() {
     });
   };
 
-  return (
-    <div className={`period-modal-overlay fixed inset-0 ${uiMode === "light" ? "bg-white" : "bg-[#0b0e11]/95 backdrop-blur"} flex items-center justify-center z-50 p-2 overflow-y-auto`}>
+  return createPortal(
+    <div className={`period-modal-overlay fixed inset-0 ${uiMode === "light" ? "bg-white" : "bg-[#0b0e11]/95 backdrop-blur"} flex items-center justify-center z-[20000] p-2 overflow-y-auto`} style={{ isolation: 'isolate' }}>
       <div className="period-modal-shell bg-[#131722] rounded-xl w-full max-w-sm border border-[#2a2e39] overflow-hidden shadow-2xl my-2">
         
         <div className="period-modal-header p-3 border-b border-[#2a2e39] flex justify-between items-start">
@@ -287,6 +288,7 @@ export default function PeriodModal() {
           </button>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
