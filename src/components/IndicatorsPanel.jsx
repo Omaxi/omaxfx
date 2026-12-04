@@ -932,17 +932,25 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
             ctx.globalAlpha = 0.20;
             ctx.fillStyle = session.color;
             ctx.fillRect(left, top, right - left, Math.max(1, bottom - top));
+            // Draw only the top and bottom edges. Round line caps plus a
+            // short dash pattern create distinct dots (not long dashed segments).
             ctx.globalAlpha = 0.88;
             ctx.strokeStyle = session.color;
-            ctx.lineWidth = 1.25;
-            ctx.setLineDash([4, 3]);
-            ctx.strokeRect(
-              Math.round(left) + 0.5,
-              Math.round(top) + 0.5,
-              Math.max(0, Math.round(right - left) - 1),
-              Math.max(0, Math.round(bottom - top) - 1)
-            );
+            ctx.lineWidth = 1.5;
+            ctx.lineCap = 'round';
+            ctx.setLineDash([1, 3]);
+            const outlineLeft = Math.round(left);
+            const outlineRight = Math.round(right);
+            const outlineTop = Math.round(top) + 0.5;
+            const outlineBottom = Math.round(bottom) - 0.5;
+            ctx.beginPath();
+            ctx.moveTo(outlineLeft, outlineTop);
+            ctx.lineTo(outlineRight, outlineTop);
+            ctx.moveTo(outlineLeft, outlineBottom);
+            ctx.lineTo(outlineRight, outlineBottom);
+            ctx.stroke();
             ctx.setLineDash([]);
+            ctx.lineCap = 'butt';
             if (state.sessionLabelsVisible) {
               // Labels must remain readable independently of the very subtle
               // session-range fill. Use opaque, theme-aware high-contrast text.
