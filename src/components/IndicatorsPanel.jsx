@@ -80,19 +80,19 @@ function IndicatorSelect({ value, onChange, options }) {
   return (
     <>
       <button ref={buttonRef} type="button" onClick={toggle} aria-haspopup="listbox" aria-expanded={open}
-        className="flex h-8 min-w-[112px] items-center justify-between gap-2 rounded border border-[#2a2e39] bg-[#1e222d] px-3 text-xs font-bold text-white shadow-none transition-colors hover:bg-[#2a2e39]">
+        className="indicator-select-trigger flex h-8 min-w-[112px] items-center justify-between gap-2 rounded border border-[#2a2e39] bg-[#1e222d] px-3 text-xs font-bold text-white shadow-none transition-colors">
         <span>{selected?.label ?? value}</span>
         <ChevronDown size={11} className={'text-gray-400 transition-transform ' + (open ? 'rotate-180' : '')}/>
       </button>
       {open && createPortal(
-        <div ref={menuRef} aria-label="Select indicator timeframe" data-indicator-select-menu className="indicator-select-menu fixed min-w-[112px] overflow-y-auto overscroll-contain rounded-lg border shadow-xl"
+        <div ref={menuRef} aria-label="Select indicator timeframe" data-indicator-select-menu className="indicator-select-menu replay-speed-menu fixed min-w-[112px] overflow-y-auto overscroll-contain rounded-lg border shadow-xl"
           style={{ zIndex: 200010, left: position.left, top: position.top, width: position.width, maxHeight: position.maxHeight }}>
-          <div className="indicator-select-heading sticky top-0 border-b px-3 py-1.5 text-[9px] font-bold uppercase tracking-wide">Timeframe</div>
+          <div className="indicator-select-heading timeframe-menu-heading sticky top-0 border-b px-3 py-1.5 text-[9px] font-bold uppercase tracking-wide">Timeframe</div>
           {options.map(option => {
             const active = Number(option.value) === Number(value);
             return <button key={option.value} type="button" role="option" aria-selected={active}
               onClick={() => { onChange(option.value); setOpen(false); }}
-              className="indicator-select-option flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-xs transition-colors">
+              className="indicator-select-option replay-speed-option flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-xs transition-colors">
               <span>{option.label}</span>
               {active && <span aria-hidden="true">✓</span>}
             </button>;
