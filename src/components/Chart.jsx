@@ -309,6 +309,7 @@ const TRADE_ACTION_SIZE = 22;
 export default function Chart({ chartId = 'main' }) {
   const chartContainerRef = useRef();
   const canvasRef = useRef();
+  const tradeBackgroundCanvasRef = useRef();
   const crosshairCanvasRef = useRef();
   const chartRef = useRef();
   const seriesRef = useRef();
@@ -416,7 +417,8 @@ export default function Chart({ chartId = 'main' }) {
     
     chartRef.current = createChart(chartContainerRef.current, {
       layout: {
-        background: { type: 'solid', color: t.background || '#171a27' },
+        // Transparent chart surface lets the dedicated trade-fill canvas sit behind candles.
+      background: { type: 'solid', color: 'rgba(0, 0, 0, 0)' },
         textColor: uiMode === 'light' ? '#64748b' : '#6b7280',
         fontSize: 9,
         attributionLogo: false,
@@ -550,7 +552,7 @@ export default function Chart({ chartId = 'main' }) {
     if (!chartRef.current) return;
     const background = theme.background || '#171a27';
     try {
-      chartRef.current.applyOptions({ layout: { background: { type: 'solid', color: background } } });
+      chartRef.current.applyOptions({ layout: { background: { type: 'solid', color: 'rgba(0, 0, 0, 0)' } } });
       if (chartContainerRef.current) chartContainerRef.current.style.backgroundColor = background;
     } catch (e) {}
   }, [theme.background]);
@@ -678,8 +680,9 @@ export default function Chart({ chartId = 'main' }) {
 
   useEffect(() => {
     const canvas = canvasRef.current;
+    const tradeBackgroundCanvas = tradeBackgroundCanvasRef.current;
     const container = chartContainerRef.current;
-    if (!canvas || !container) return;
+    if (!canvas || !tradeBackgroundCanvas || !container) return;
     const resizeCanvas = () => {
       const rect = container.getBoundingClientRect();
       const dpr = Math.max(1, window.devicePixelRatio || 1);
@@ -687,6 +690,10 @@ export default function Chart({ chartId = 'main' }) {
       canvas.height = Math.round(rect.height * dpr);
       canvas.style.width = `${rect.width}px`;
       canvas.style.height = `${rect.height}px`;
+      tradeBackgroundCanvas.width = Math.round(rect.width * dpr);
+      tradeBackgroundCanvas.height = Math.round(rect.height * dpr);
+      tradeBackgroundCanvas.style.width = `${rect.width}px`;
+      tradeBackgroundCanvas.style.height = `${rect.height}px`;
     };
     resizeCanvas();
     let ro;
@@ -710,10 +717,13 @@ export default function Chart({ chartId = 'main' }) {
       rafId = null;
       if (disposed) return;
       const ctx = canvas.getContext('2d');
+      const backgroundCtx = tradeBackgroundCanvas.getContext('2d');
       const dpr = Math.max(1, window.devicePixelRatio || 1);
       const rect = canvas.getBoundingClientRect();
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, rect.width, rect.height);
+      backgroundCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      backgroundCtx.clearRect(0, 0, rect.width, rect.height);
       let paneW = rect.width, paneH = rect.height;
       if (chartRef.current) {
         try {
@@ -727,7 +737,84 @@ export default function Chart({ chartId = 'main' }) {
       ctx.beginPath();
       ctx.rect(0, 0, paneW, paneH);
       ctx.clip();
+      backgroundCtx.save();
+      backgroundCtx.beginPath();
+      backgroundCtx.rect(0, 0, paneW, paneH);
+      backgroundCtx.clip();
       const state = useStore.getState();
+
+      // Trade risk/reward fills live on a separate canvas below Lightweight Charts,
+      // ensuring every candle body and wick is drawn in front of these fills.
+      const latestTradeCandle = visibleDataRef.current[visibleDataRef.current.length - 1] ?? state.rawData?.[state.currentIndex];
+      const latestTradePrice = Number(latestTradeCandle?.close ?? latestTradeCandle?.value);
+      const drawTradeFill = (tool, target) => {
+        const entry = Number(target === 'draft' ? tool.entry : tool.entryPrice);
+        if (!Number.isFinite(entry)) return;
+        const long = tool.type === 'buy';
+        const startTime = Number(tool.startTime ?? tool.openTime ?? latestTradeCandle?.time);
+        const endTime = Number(latestTradeCandle?.time);
+        const startX = Number.isFinite(startTime) ? timeToX(startTime) : null;
+        const endX = Number.isFinite(endTime) ? timeToX(endTime) : null;
+        const entryY = seriesRef.current?.priceToCoordinate(entry);
+        if (startX == null || endX == null || !Number.isFinite(entryY) || endX <= startX) return;
+        const left = Math.max(0, Math.min(paneW, startX));
+        const right = Math.max(0, Math.min(paneW, endX));
+        if (right <= left) return;
+        const lossColor = state.chartOptions?.positionLossColor || '#ef5350';
+        const profitColor = state.chartOptions?.positionProfitColor || '#22c55e';
+        const slY = tool.sl == null ? null : seriesRef.current?.priceToCoordinate(Number(tool.sl));
+        const tpY = tool.tp == null ? null : seriesRef.current?.priceToCoordinate(Number(tool.tp));
+        if (Number.isFinite(slY)) {
+          backgroundCtx.fillStyle = colorToRgba(lossColor, 0.24, 'rgba(239, 83, 80, 0.240)');
+          backgroundCtx.fillRect(left, Math.min(entryY, slY), right - left, Math.max(1, Math.abs(slY - entryY)));
+        }
+        if (Number.isFinite(tpY)) {
+          backgroundCtx.fillStyle = colorToRgba(profitColor, 0.24, 'rgba(34, 197, 94, 0.240)');
+          backgroundCtx.fillRect(left, Math.min(entryY, tpY), right - left, Math.max(1, Math.abs(tpY - entryY)));
+        }
+        if (target === 'position' && Number.isFinite(latestTradePrice)) {
+          const liveY = seriesRef.current?.priceToCoordinate(latestTradePrice);
+          if (Number.isFinite(liveY) && Math.abs(liveY - entryY) > 0.5) {
+            const inProfit = (long ? latestTradePrice - entry : entry - latestTradePrice) > 0;
+            backgroundCtx.fillStyle = colorToRgba(inProfit ? profitColor : lossColor, 0.34, inProfit ? 'rgba(34, 197, 94, 0.340)' : 'rgba(239, 83, 80, 0.340)');
+            backgroundCtx.fillRect(left, Math.min(entryY, liveY), right - left, Math.max(1, Math.abs(liveY - entryY)));
+          }
+        }
+      };
+      (state.pendingOrders || []).forEach(order => drawTradeFill(order, 'pending'));
+      (state.positions || []).forEach(position => drawTradeFill(position, 'position'));
+
+      // Completed-trade risk, reward and realized-result blocks use the same back layer.
+      (state.tradeHistory || []).forEach(trade => {
+        const openTime = findClosestCandleTime(trade.openTime);
+        const closeTime = findClosestCandleTime(trade.closeTime);
+        const x1 = timeToX(openTime), x2 = timeToX(closeTime);
+        const yEntry = seriesRef.current?.priceToCoordinate(trade.entryPrice);
+        const yExit = seriesRef.current?.priceToCoordinate(trade.exitPrice);
+        const ySL = trade.sl != null ? seriesRef.current?.priceToCoordinate(trade.sl) : null;
+        const yTP = trade.tp != null ? seriesRef.current?.priceToCoordinate(trade.tp) : null;
+        if (x1 == null || x2 == null || !Number.isFinite(yEntry) || !Number.isFinite(yExit)) return;
+        if ((x1 > paneW && x2 > paneW) || (x1 < 0 && x2 < 0)) return;
+        const minX = Math.min(x1, x2), maxX = Math.max(x1, x2), width = Math.max(2, maxX - minX);
+        const lossColor = state.chartOptions?.positionLossColor || '#ef5350';
+        const profitColor = state.chartOptions?.positionProfitColor || '#22c55e';
+        if (Number.isFinite(ySL)) {
+          backgroundCtx.fillStyle = colorToRgba(lossColor, 0.24, 'rgba(239, 83, 80, 0.240)');
+          backgroundCtx.fillRect(minX, Math.min(yEntry, ySL), width, Math.max(2, Math.abs(ySL - yEntry)));
+        }
+        if (Number.isFinite(yTP)) {
+          backgroundCtx.fillStyle = colorToRgba(profitColor, 0.24, 'rgba(34, 197, 94, 0.240)');
+          backgroundCtx.fillRect(minX, Math.min(yEntry, yTP), width, Math.max(2, Math.abs(yTP - yEntry)));
+        }
+        const won = trade.pnl >= 0;
+        const resultColor = won ? profitColor : lossColor;
+        const risk = Math.abs(Number(trade.entryPrice) - Number(trade.sl));
+        const move = Math.abs(Number(trade.exitPrice) - Number(trade.entryPrice));
+        const progress = Number.isFinite(risk) && risk > 0 && Number.isFinite(move) ? Math.max(0, Math.min(1, move / risk)) : 0;
+        const alpha = 0.24 + 0.08 * progress;
+        backgroundCtx.fillStyle = colorToRgba(resultColor, alpha, won ? `rgba(34, 197, 94, ${alpha})` : `rgba(239, 83, 80, ${alpha})`);
+        backgroundCtx.fillRect(minX, Math.min(yEntry, yExit), width, Math.max(2, Math.abs(yExit - yEntry)));
+      });
 
       // Session shading is rendered only by the Sessions indicator canvas.
       // Keeping one renderer prevents duplicate bands/boxes and color mismatches.
@@ -754,39 +841,7 @@ export default function Chart({ chartId = 'main' }) {
           const left = Math.max(0, Math.min(paneW, startX));
           const right = Math.max(0, Math.min(paneW, endX));
           if (right > left) {
-            // Keep the TradingView-style risk/reward blocks very subtle at rest.
-            // As the live trade moves toward TP or SL, only the relevant zone
-            // gains a little opacity so progress is visible without a solid fill.
-            const favorableMove = long ? livePrice - entry : entry - livePrice;
-            const isLivePosition = target === 'position' && Number.isFinite(livePrice);
-            // Base risk/reward zones stay softly visible across the full marker.
-            // A second, slightly stronger layer tracks only the live move from
-            // entry to the latest candle, using the matching profit/loss color.
-            const baseAlpha = 0.24;
-            const profitColor = state.chartOptions?.positionProfitColor || '#22c55e';
-            const lossColor = state.chartOptions?.positionLossColor || '#ef5350';
-            ctx.save();
-            if (Number.isFinite(slY)) {
-              ctx.fillStyle = colorToRgba(lossColor, baseAlpha, 'rgba(239, 83, 80, 0.240)');
-              ctx.fillRect(left, Math.min(entryY, slY), right - left, Math.max(1, Math.abs(slY - entryY)));
-            }
-            if (Number.isFinite(tpY)) {
-              ctx.fillStyle = colorToRgba(profitColor, baseAlpha, 'rgba(34, 197, 94, 0.240)');
-              ctx.fillRect(left, Math.min(entryY, tpY), right - left, Math.max(1, Math.abs(tpY - entryY)));
-            }
-            if (isLivePosition && Number.isFinite(livePrice)) {
-              const liveY = seriesRef.current.priceToCoordinate(livePrice);
-              if (Number.isFinite(liveY) && Math.abs(liveY - entryY) > 0.5) {
-                const inProfit = favorableMove > 0;
-                ctx.fillStyle = colorToRgba(
-                  inProfit ? profitColor : lossColor,
-                  0.34,
-                  inProfit ? 'rgba(34, 197, 94, 0.340)' : 'rgba(239, 83, 80, 0.340)'
-                );
-                ctx.fillRect(left, Math.min(entryY, liveY), right - left, Math.max(1, Math.abs(liveY - entryY)));
-              }
-            }
-            ctx.restore();
+            // Risk/reward fills are painted on the dedicated background canvas.
           }
         }
         const size = Math.max(0, Number(tool.size) || 0);
@@ -883,42 +938,9 @@ export default function Chart({ chartId = 'main' }) {
 
         const isWin = trade.pnl >= 0;
         const resultColor = isWin ? '#22c55e' : '#ef5350';
-        const tradeRisk = Math.abs(Number(trade.entryPrice) - Number(trade.sl));
-        const realizedMove = Math.abs(Number(trade.exitPrice) - Number(trade.entryPrice));
-        const outcomeProgress = Number.isFinite(tradeRisk) && tradeRisk > 0 && Number.isFinite(realizedMove)
-          ? Math.max(0, Math.min(1, realizedMove / tradeRisk)) : 0;
-        const resultAlpha = 0.24 + 0.08 * outcomeProgress;
-        const resultBgColor = isWin
-          ? `rgba(34, 197, 94, ${resultAlpha.toFixed(3)})`
-          : `rgba(239, 83, 80, ${resultAlpha.toFixed(3)})`;
-        const slBgColor = colorToRgba(state.chartOptions?.positionLossColor || '#ef5350', 0.24, 'rgba(239, 83, 80, 0.240)');
-        const tpBgColor = colorToRgba(state.chartOptions?.positionProfitColor || '#22c55e', 0.24, 'rgba(34, 197, 94, 0.240)');
-
         const minX = Math.min(x1, x2);
         const maxX = Math.max(x1, x2);
         const w = Math.max(2, maxX - minX);
-
-        if (ySL != null) {
-          const minY_SL = Math.min(yEntry, ySL);
-          const maxY_SL = Math.max(yEntry, ySL);
-          const h_SL = Math.max(2, maxY_SL - minY_SL);
-          ctx.fillStyle = slBgColor;
-          ctx.fillRect(minX, minY_SL, w, h_SL);
-        }
-
-        if (yTP != null) {
-          const minY_TP = Math.min(yEntry, yTP);
-          const maxY_TP = Math.max(yEntry, yTP);
-          const h_TP = Math.max(2, maxY_TP - minY_TP);
-          ctx.fillStyle = tpBgColor;
-          ctx.fillRect(minX, minY_TP, w, h_TP);
-        }
-
-        const minY_Result = Math.min(yEntry, yExit);
-        const maxY_Result = Math.max(yEntry, yExit);
-        const h_Result = Math.max(2, maxY_Result - minY_Result);
-        ctx.fillStyle = resultBgColor;
-        ctx.fillRect(minX, minY_Result, w, h_Result);
 
         if (w > 12) {
           ctx.save();
@@ -969,6 +991,7 @@ export default function Chart({ chartId = 'main' }) {
       // Position levels are rendered as full-width horizontal draggable guides.
 
       ctx.restore();
+      backgroundCtx.restore();
 
       // Trade levels also receive outlined price tags on the right price scale.
       const axisWidth = Math.max(0, rect.width - paneW);
@@ -2438,7 +2461,8 @@ export default function Chart({ chartId = 'main' }) {
 
   return (
     <div className="chart-root relative w-full h-full" style={{ backgroundColor: theme.background, visibility: startupViewReady ? 'visible' : 'hidden' }}>
-      <div ref={chartContainerRef} className="absolute inset-0 chart-no-touch" style={{ zIndex: 1, touchAction: 'none', cursor: isPencilMode ? 'crosshair' : 'default' }} />
+      <canvas ref={tradeBackgroundCanvasRef} className="absolute inset-0 pointer-events-none" style={{ width: '100%', height: '100%', zIndex: 0 }} aria-hidden="true" />
+      <div ref={chartContainerRef} className="absolute inset-0 chart-no-touch" style={{ zIndex: 1, backgroundColor: 'transparent', touchAction: 'none', cursor: isPencilMode ? 'crosshair' : 'default' }} />
       <canvas ref={canvasRef} className="absolute inset-0 pointer-events-none" style={{ width: '100%', height: '100%', zIndex: 2 }} />
       <canvas ref={crosshairCanvasRef} className="absolute inset-0 pointer-events-none" style={{ width: '100%', height: '100%', zIndex: 25 }} aria-hidden="true" />
 
