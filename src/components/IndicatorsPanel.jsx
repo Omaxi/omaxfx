@@ -960,7 +960,7 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
                 : { asian: '#e2e8f0', london: '#7dd3fc', newyork: '#fdba74' };
               ctx.globalAlpha = 0.74;
               ctx.fillStyle = labelColors[session.key] || (lightTheme ? '#334155' : '#f1f5f9');
-              ctx.font = '700 12px Arial, sans-serif';
+              ctx.font = '400 12px Arial, sans-serif';
               ctx.textAlign = 'center';
               ctx.textBaseline = 'top';
               ctx.shadowColor = lightTheme ? 'rgba(255,255,255,0.9)' : 'rgba(15,23,42,0.9)';
