@@ -217,7 +217,7 @@ export default function MiniChart({ timeframe, onTimeframeChange, chartId = 'min
     <div className="absolute inset-0" style={{ backgroundColor: uiMode === 'light' ? '#f8fafc' : (theme?.background || '#171a27') }}>
       <div ref={containerRef} className="absolute inset-0" />
       <MiniChartDrawingLayer chartRef={chartRef} seriesRef={seriesRef} chartReady={chartReady} chartId={chartId} candles={candles} timeframe={timeframe} containerRef={containerRef} />
-      <div className="absolute left-[56px] top-2 z-40 flex h-8 items-center rounded-md border border-[#2a2e39] bg-[#1e222d] px-2 pointer-events-auto" aria-label="Secondary chart controls">
+      <div className="mini-chart-controls absolute left-[56px] top-2 z-40 flex h-8 items-center rounded-md border border-[#2a2e39] bg-[#1e222d] px-2 pointer-events-auto" aria-label="Secondary chart controls">
         <div id={`mini-indicators-slot-${chartId}`} className="flex items-center" aria-label="Secondary chart indicators" />
         <span className="mx-2 h-4 w-px bg-[#343b49]" aria-hidden="true" />
         <button ref={timeframeButtonRef} type="button" onClick={toggleTimeframeMenu}
@@ -231,9 +231,9 @@ export default function MiniChart({ timeframe, onTimeframeChange, chartId = 'min
       {timeframeMenuOpen && <>
         <div className="fixed inset-0" style={{ zIndex: 9998 }} onClick={() => setTimeframeMenuOpen(false)} />
         <div data-mini-timeframe-menu role="listbox" aria-label="Select chart timeframe"
-          className="mini-chart-timeframe-menu theme-menu-surface fixed min-w-[140px] overflow-hidden rounded-lg border border-[#2a2e39] bg-[#1e222d] shadow-none"
+          className="mini-chart-timeframe-menu theme-menu-surface replay-speed-menu fixed min-w-[140px] overflow-hidden rounded-lg border border-[#2a2e39] bg-[#1e222d] shadow-none"
           style={{ zIndex: 9999, left: timeframeMenuPosition.left, top: timeframeMenuPosition.top, maxHeight: timeframeMenuPosition.maxHeight, overflowY: 'auto' }}>
-          <div className="sticky top-0 border-b border-[#2a2e39] bg-[#1e222d] px-3 py-1.5 text-[9px] font-bold uppercase tracking-wide text-gray-500">Timeframe</div>
+          <div className="timeframe-menu-heading sticky top-0 border-b border-[#2a2e39] bg-[#1e222d] px-3 py-1.5 text-[9px] font-bold uppercase tracking-wide text-gray-500">Timeframe</div>
           {OPTIONS.map(option => {
             const selected = Number(timeframe) === option.value;
             return <button key={option.value} type="button" role="option" aria-selected={selected}
