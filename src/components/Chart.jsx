@@ -759,7 +759,7 @@ export default function Chart({ chartId = 'main' }) {
               ctx.fillRect(left, Math.min(entryY, slY), right - left, Math.max(1, Math.abs(slY - entryY)));
             }
             if (Number.isFinite(tpY)) {
-              ctx.fillStyle = state.uiMode === 'light' ? `rgba(22, 163, 74, ${(baseAlpha + 0.025).toFixed(3)})` : `rgba(38, 166, 154, ${greenAlpha.toFixed(3)})`;
+              ctx.fillStyle = state.uiMode === 'light' ? `rgba(22, 163, 74, ${(baseAlpha + 0.025).toFixed(3)})` : `rgba(34, 197, 94, ${greenAlpha.toFixed(3)})`;
               ctx.fillRect(left, Math.min(entryY, tpY), right - left, Math.max(1, Math.abs(tpY - entryY)));
             }
             if (isLivePosition && Number.isFinite(livePrice)) {
@@ -767,7 +767,7 @@ export default function Chart({ chartId = 'main' }) {
               if (Number.isFinite(liveY) && Math.abs(liveY - entryY) > 0.5) {
                 const inProfit = favorableMove > 0;
                 ctx.fillStyle = inProfit
-                  ? (state.uiMode === 'light' ? 'rgba(22, 163, 74, 0.22)' : 'rgba(38, 166, 154, 0.19)')
+                  ? (state.uiMode === 'light' ? 'rgba(22, 163, 74, 0.22)' : 'rgba(34, 197, 94, 0.19)')
                   : (state.uiMode === 'light' ? 'rgba(239, 68, 68, 0.22)' : 'rgba(239, 83, 80, 0.19)');
                 ctx.fillRect(left, Math.min(entryY, liveY), right - left, Math.max(1, Math.abs(liveY - entryY)));
               }
@@ -782,9 +782,9 @@ export default function Chart({ chartId = 'main' }) {
         const rrrValue = calcRRR(entry, tool.sl, tool.tp);
         const rrrText = rrrValue == null ? 'RRR —' : `RRR 1:${Number(rrrValue).toFixed(1).replace(/\.0$/, '')}`;
         const levels = [
-          { type: 'entry', price: entry, color: target === 'pending' ? '#ef4444' : '#2962ff', label: `${rrrText} Stop`, dash: target === 'pending' ? [7, 5] : [2, 3] },
-          { type: 'sl', price: tool.sl == null ? NaN : Number(tool.sl), color: '#f5a623', label: 'Stop loss', dash: [2, 3] },
-          { type: 'tp', price: tool.tp == null ? NaN : Number(tool.tp), color: '#14b8a6', label: 'Take profit', dash: [2, 3] },
+          { type: 'entry', price: entry, color: target === 'pending' ? '#f59e0b' : '#2962ff', label: `${rrrText} Stop`, dash: target === 'pending' ? [7, 5] : [2, 3] },
+          { type: 'sl', price: tool.sl == null ? NaN : Number(tool.sl), color: '#ef4444', label: 'Stop loss', dash: [2, 3] },
+          { type: 'tp', price: tool.tp == null ? NaN : Number(tool.tp), color: '#22c55e', label: 'Take profit', dash: [2, 3] },
         ];
         levels.forEach(level => {
           if (!Number.isFinite(level.price)) return;
@@ -833,7 +833,7 @@ export default function Chart({ chartId = 'main' }) {
           if (level.type === 'entry') {
             const sideLabel = long ? 'Buy' : 'Sell';
             const sideX = badgeX - 46;
-            ctx.fillStyle = '#2962ff';
+            ctx.fillStyle = level.color;
             ctx.beginPath();
             ctx.roundRect(sideX, badgeY, 42, badgeHeight, 10);
             ctx.fill();
@@ -979,14 +979,14 @@ export default function Chart({ chartId = 'main' }) {
         ctx.restore();
       };
       (state.pendingOrders || []).forEach(tool => {
-        drawTradeAxisTag(tool.entryPrice ?? tool.entry, '#ef4444');
-        drawTradeAxisTag(tool.sl, '#f5a623');
-        drawTradeAxisTag(tool.tp, '#14b8a6');
+        drawTradeAxisTag(tool.entryPrice ?? tool.entry, '#f59e0b');
+        drawTradeAxisTag(tool.sl, '#ef4444');
+        drawTradeAxisTag(tool.tp, '#22c55e');
       });
       (state.positions || []).forEach(tool => {
-        drawTradeAxisTag(tool.entryPrice ?? tool.entry, '#f5a623');
+        drawTradeAxisTag(tool.entryPrice ?? tool.entry, '#2962ff');
         drawTradeAxisTag(tool.sl, '#ef4444');
-        drawTradeAxisTag(tool.tp, '#14b8a6');
+        drawTradeAxisTag(tool.tp, '#22c55e');
       });
 
       // Axis labels for user-placed price/time lines (TradingView-style tags).
