@@ -782,7 +782,8 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
         const defs = [
           { key: 'asian', label: 'ASIA', color: state.sessionColors?.asia || '#f59e0b' },
           { key: 'london', label: 'LONDON', color: state.sessionColors?.london || '#38bdf8' },
-          { key: 'newyork', label: 'NEW YORK', color: state.sessionColors?.newyork || '#f59e0b' },
+          // New York is intentionally orange for clear visual distinction.
+          { key: 'newyork', label: 'NEW YORK', color: '#f97316' },
         ];
         const starts = { asian: 3, london: 11, newyork: 16, ...(state.sessionTimes || {}) };
         const ends = { asian: 8, london: 13, newyork: 18, ...(state.sessionEndTimes || {}) };
@@ -926,9 +927,22 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
             if (right <= left || bottom <= top) return;
 
             ctx.save();
+            // Keep the session fill visible, then outline the exact range with
+            // a dotted border so adjacent session zones remain easy to distinguish.
             ctx.globalAlpha = 0.20;
             ctx.fillStyle = session.color;
             ctx.fillRect(left, top, right - left, Math.max(1, bottom - top));
+            ctx.globalAlpha = 0.88;
+            ctx.strokeStyle = session.color;
+            ctx.lineWidth = 1.25;
+            ctx.setLineDash([4, 3]);
+            ctx.strokeRect(
+              Math.round(left) + 0.5,
+              Math.round(top) + 0.5,
+              Math.max(0, Math.round(right - left) - 1),
+              Math.max(0, Math.round(bottom - top) - 1)
+            );
+            ctx.setLineDash([]);
             if (state.sessionLabelsVisible) {
               // Labels must remain readable independently of the very subtle
               // session-range fill. Use opaque, theme-aware high-contrast text.
