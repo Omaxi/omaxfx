@@ -828,22 +828,6 @@ export default function Chart({ chartId = 'main' }) {
         if (!Number.isFinite(entry)) return;
         const long = tool.type === 'buy';
         const precision = getPricePrecision(state.symbol, state.contractSpecs);
-        const entryY = seriesRef.current.priceToCoordinate(entry);
-        const slY = tool.sl == null ? null : seriesRef.current.priceToCoordinate(Number(tool.sl));
-        const tpY = tool.tp == null ? null : seriesRef.current.priceToCoordinate(Number(tool.tp));
-        const startTime = Number(tool.startTime ?? tool.openTime ?? state.rawData?.[state.currentIndex]?.time);
-        const latestCandle = visibleDataRef.current[visibleDataRef.current.length - 1] ?? state.rawData?.[state.currentIndex];
-        const latestTime = Number(latestCandle?.time);
-        const livePrice = Number(latestCandle?.close ?? latestCandle?.value);
-        const startX = Number.isFinite(startTime) ? timeToX(startTime) : null;
-        const endX = Number.isFinite(latestTime) ? timeToX(latestTime) : null;
-        if (startX != null && endX != null && Number.isFinite(entryY) && endX > startX) {
-          const left = Math.max(0, Math.min(paneW, startX));
-          const right = Math.max(0, Math.min(paneW, endX));
-          if (right > left) {
-            // Risk/reward fills are painted on the dedicated background canvas.
-          }
-        }
         const size = Math.max(0, Number(tool.size) || 0);
         const multiplier = Number(getPnlMultiplier(tool.symbol || state.symbol, state.contractSpecs)) || 1;
         const pnlAt = price => (long ? Number(price) - entry : entry - Number(price)) * multiplier * size;
@@ -928,8 +912,6 @@ export default function Chart({ chartId = 'main' }) {
         const x2 = timeToX(closeTime);
         const yEntry = seriesRef.current?.priceToCoordinate(trade.entryPrice);
         const yExit = seriesRef.current?.priceToCoordinate(trade.exitPrice);
-        const ySL = trade.sl != null ? seriesRef.current?.priceToCoordinate(trade.sl) : null;
-        const yTP = trade.tp != null ? seriesRef.current?.priceToCoordinate(trade.tp) : null;
 
         if (x1 == null || x2 == null || yEntry == null || yExit == null) return;
         
