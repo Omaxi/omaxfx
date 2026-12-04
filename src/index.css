@@ -4261,3 +4261,41 @@ html[data-ui-theme="pure-black"] body .mini-chart-controls .mini-chart-timeframe
   border-color: transparent !important;
   box-shadow: none !important;
 }
+
+
+/* Pure Black theme — Place Order controls use one quiet, consistent outline.
+   Focus must not introduce the browser's bright white ring. */
+html[data-ui-theme="pure-black"] body .order-modal-shell .order-price-input {
+  background: #080808 !important;
+  background-color: #080808 !important;
+  border: 1px solid #242424 !important;
+  outline: none !important;
+  box-shadow: none !important;
+  -webkit-appearance: none;
+  appearance: none;
+}
+html[data-ui-theme="pure-black"] body .order-modal-shell .order-price-input:focus,
+html[data-ui-theme="pure-black"] body .order-modal-shell .order-price-input:focus-visible,
+html[data-ui-theme="pure-black"] body .order-modal-shell .order-price-input:active {
+  background: #080808 !important;
+  background-color: #080808 !important;
+  border: 1px solid #242424 !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+html[data-ui-theme="pure-black"] body .order-modal-shell .order-risk-preset-button:not(.bg-blue-600) {
+  background: #080808 !important;
+  background-color: #080808 !important;
+  border: 1px solid #242424 !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+html[data-ui-theme="pure-black"] body .order-modal-shell .order-risk-preset-button:not(.bg-blue-600):hover,
+html[data-ui-theme="pure-black"] body .order-modal-shell .order-risk-preset-button:not(.bg-blue-600):focus,
+html[data-ui-theme="pure-black"] body .order-modal-shell .order-risk-preset-button:not(.bg-blue-600):focus-visible {
+  background: #080808 !important;
+  background-color: #080808 !important;
+  border: 1px solid #242424 !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
