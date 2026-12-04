@@ -3885,3 +3885,29 @@ html[data-ui-theme="light"] .indicators-panel-trigger .indicator-count-badge * {
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
 }
+
+
+/* Secondary chart indicator control: subtle neutral hover, never cyan, in light theme. */
+html[data-ui-theme="light"] .header-timeframe-trigger:hover,
+html[data-ui-theme="light"] .header-timeframe-trigger:focus-visible {
+  background-color: #eef1f5 !important;
+  color: #334155 !important;
+  -webkit-text-fill-color: #334155 !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+html[data-ui-theme="light"] .header-timeframe-trigger:hover .indicator-count-badge,
+html[data-ui-theme="light"] .header-timeframe-trigger:focus-visible .indicator-count-badge {
+  background-color: #2563eb !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+/* The count badge is rendered inside .header-timeframe-trigger. */
+.header-timeframe-trigger .indicator-count-badge,
+.header-timeframe-trigger .indicator-count-badge *,
+html[data-ui-theme="light"] .header-timeframe-trigger .indicator-count-badge,
+html[data-ui-theme="light"] .header-timeframe-trigger .indicator-count-badge * {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
