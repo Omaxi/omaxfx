@@ -3911,3 +3911,29 @@ html[data-ui-theme="light"] .header-timeframe-trigger .indicator-count-badge * {
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
 }
+
+
+/* Light-theme Indicators hover: neutral visible grey fill with white label and badge text. */
+html[data-ui-theme="light"] .header-timeframe-trigger:hover,
+html[data-ui-theme="light"] .header-timeframe-trigger:focus-visible {
+  background: #cbd5e1 !important;
+  background-color: #cbd5e1 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  border-color: #cbd5e1 !important;
+  box-shadow: none !important;
+}
+html[data-ui-theme="light"] .header-timeframe-trigger:hover svg,
+html[data-ui-theme="light"] .header-timeframe-trigger:focus-visible svg,
+html[data-ui-theme="light"] .header-timeframe-trigger:hover span,
+html[data-ui-theme="light"] .header-timeframe-trigger:focus-visible span {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+html[data-ui-theme="light"] .header-timeframe-trigger:hover .indicator-count-badge,
+html[data-ui-theme="light"] .header-timeframe-trigger:focus-visible .indicator-count-badge {
+  background: #2563eb !important;
+  background-color: #2563eb !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
