@@ -3971,3 +3971,50 @@ html[data-ui-theme="light"] #header-indicators-slot .indicator-count-badge * {
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
 }
+
+
+/* Unified light-theme top-bar hover: subtle neutral grey for every control. */
+html[data-ui-theme="light"] .app-header .header-primary-controls button,
+html[data-ui-theme="light"] .app-header .header-status-controls button,
+html[data-ui-theme="light"] .app-header #header-indicators-slot button,
+html[data-ui-theme="light"] .app-header [aria-label="Chart layout"] button {
+  transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+html[data-ui-theme="light"] .app-header .header-primary-controls button:hover,
+html[data-ui-theme="light"] .app-header .header-primary-controls button:focus-visible,
+html[data-ui-theme="light"] .app-header .header-status-controls button:hover,
+html[data-ui-theme="light"] .app-header .header-status-controls button:focus-visible,
+html[data-ui-theme="light"] .app-header #header-indicators-slot button:hover,
+html[data-ui-theme="light"] .app-header #header-indicators-slot button:focus-visible,
+html[data-ui-theme="light"] .app-header [aria-label="Chart layout"] button:hover,
+html[data-ui-theme="light"] .app-header [aria-label="Chart layout"] button:focus-visible {
+  background: #e9edf2 !important;
+  background-color: #e9edf2 !important;
+  background-image: none !important;
+  color: #334155 !important;
+  -webkit-text-fill-color: #334155 !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  filter: none !important;
+  border-radius: 5px !important;
+}
+html[data-ui-theme="light"] .app-header .header-primary-controls button:hover *,
+html[data-ui-theme="light"] .app-header .header-primary-controls button:focus-visible *,
+html[data-ui-theme="light"] .app-header .header-status-controls button:hover *,
+html[data-ui-theme="light"] .app-header .header-status-controls button:focus-visible *,
+html[data-ui-theme="light"] .app-header #header-indicators-slot button:hover > :not(.indicator-count-badge),
+html[data-ui-theme="light"] .app-header #header-indicators-slot button:focus-visible > :not(.indicator-count-badge),
+html[data-ui-theme="light"] .app-header [aria-label="Chart layout"] button:hover *,
+html[data-ui-theme="light"] .app-header [aria-label="Chart layout"] button:focus-visible * {
+  color: #334155 !important;
+  -webkit-text-fill-color: #334155 !important;
+}
+/* Preserve the blue indicator-count badge and its white numeral on hover. */
+html[data-ui-theme="light"] .app-header #header-indicators-slot .indicator-count-badge,
+html[data-ui-theme="light"] .app-header #header-indicators-slot .indicator-count-badge *,
+html[data-ui-theme="light"] .app-header #header-indicators-slot button:hover .indicator-count-badge,
+html[data-ui-theme="light"] .app-header #header-indicators-slot button:hover .indicator-count-badge * {
+  background-color: #2563eb !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
