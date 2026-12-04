@@ -236,9 +236,9 @@ export default function MiniChart({ timeframe, onTimeframeChange, chartId = 'min
           <div className="timeframe-menu-heading sticky top-0 border-b border-[#2a2e39] bg-[#1e222d] px-3 py-1.5 text-[9px] font-bold uppercase tracking-wide text-gray-500">Timeframe</div>
           {OPTIONS.map(option => {
             const selected = Number(timeframe) === option.value;
-            return <button key={option.value} type="button" role="option" aria-selected={selected}
+            return <button key={option.value} type="button" role="option" aria-selected={selected} aria-checked={selected}
               onClick={() => { onTimeframeChange(option.value); setTimeframeMenuOpen(false); }}
-              className={`flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-xs text-white transition-colors hover:bg-[#2a2e39] ${selected ? 'bg-blue-600/15' : ''}`}>
+              className={`replay-speed-option timeframe-menu-option flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-xs text-white transition-colors ${selected ? 'is-selected' : ''}`}>
               <span className="flex items-center gap-2">
                 <span className="flex w-3 items-center justify-center">{selected && <Check size={10} className="text-blue-400"/>}</span>
                 <span className={selected ? 'font-bold' : ''}>{option.label}</span>
