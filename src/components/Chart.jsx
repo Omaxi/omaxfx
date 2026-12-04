@@ -750,7 +750,7 @@ export default function Chart({ chartId = 'main' }) {
             // Base risk/reward zones stay softly visible across the full marker.
             // A second, slightly stronger layer tracks only the live move from
             // entry to the latest candle, using the matching profit/loss color.
-            const baseAlpha = 0.10;
+            const baseAlpha = 0.20;
             const greenAlpha = baseAlpha;
             const redAlpha = baseAlpha;
             ctx.save();
@@ -767,8 +767,8 @@ export default function Chart({ chartId = 'main' }) {
               if (Number.isFinite(liveY) && Math.abs(liveY - entryY) > 0.5) {
                 const inProfit = favorableMove > 0;
                 ctx.fillStyle = inProfit
-                  ? (state.uiMode === 'light' ? 'rgba(22, 163, 74, 0.22)' : 'rgba(34, 197, 94, 0.19)')
-                  : (state.uiMode === 'light' ? 'rgba(239, 68, 68, 0.22)' : 'rgba(239, 83, 80, 0.19)');
+                  ? 'rgba(34, 197, 94, 0.30)'
+                  : 'rgba(239, 83, 80, 0.30)';
                 ctx.fillRect(left, Math.min(entryY, liveY), right - left, Math.max(1, Math.abs(liveY - entryY)));
               }
             }
@@ -868,17 +868,17 @@ export default function Chart({ chartId = 'main' }) {
         if (x1 < 0 && x2 < 0) return;
 
         const isWin = trade.pnl >= 0;
-        const resultColor = isWin ? '#26a69a' : '#ef5350';
+        const resultColor = isWin ? '#22c55e' : '#ef5350';
         const tradeRisk = Math.abs(Number(trade.entryPrice) - Number(trade.sl));
         const realizedMove = Math.abs(Number(trade.exitPrice) - Number(trade.entryPrice));
         const outcomeProgress = Number.isFinite(tradeRisk) && tradeRisk > 0 && Number.isFinite(realizedMove)
           ? Math.max(0, Math.min(1, realizedMove / tradeRisk)) : 0;
-        const resultAlpha = 0.08 + 0.08 * outcomeProgress;
+        const resultAlpha = 0.24 + 0.08 * outcomeProgress;
         const resultBgColor = isWin
-          ? `rgba(38, 166, 154, ${resultAlpha.toFixed(3)})`
+          ? `rgba(34, 197, 94, ${resultAlpha.toFixed(3)})`
           : `rgba(239, 83, 80, ${resultAlpha.toFixed(3)})`;
-        const slBgColor = 'rgba(239, 83, 80, 0.08)';
-        const tpBgColor = 'rgba(38, 166, 154, 0.08)';
+        const slBgColor = 'rgba(239, 83, 80, 0.22)';
+        const tpBgColor = 'rgba(34, 197, 94, 0.22)';
 
         const minX = Math.min(x1, x2);
         const maxX = Math.max(x1, x2);
