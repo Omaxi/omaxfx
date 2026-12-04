@@ -3802,3 +3802,19 @@ html[data-ui-theme="pure-black"] .app-header .header-primary-controls .header-ch
   outline: 0 !important;
   box-shadow: none !important;
 }
+
+
+/* Pure-black header utility hover: the New Backtest label lives in the status-controls group. */
+html[data-ui-theme="pure-black"] .app-header .header-status-controls .header-utility-action:hover,
+html[data-ui-theme="pure-black"] .app-header .header-status-controls .header-utility-action:focus-visible {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  background-color: #171717 !important;
+  opacity: 1 !important;
+}
+html[data-ui-theme="pure-black"] .app-header .header-status-controls .header-utility-action:hover *,
+html[data-ui-theme="pure-black"] .app-header .header-status-controls .header-utility-action:focus-visible * {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  opacity: 1 !important;
+}
