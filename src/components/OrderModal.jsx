@@ -263,7 +263,7 @@ export default function OrderModal() {
                     key={pct}
                     type="button"
                     onClick={() => { setRiskPercent(pct); setCustomRiskInput(''); }}
-                    className={`w-full min-w-0 min-h-[34px] py-1.5 rounded text-xs font-bold ${riskPercent === pct && !customRiskInput ? 'bg-blue-600 text-white' : 'bg-[#1e222d] text-gray-300'}`}
+                    className={`order-risk-preset-button w-full min-w-0 min-h-[34px] py-1.5 rounded text-xs font-bold border ${riskPercent === pct && !customRiskInput ? 'bg-blue-600 text-white border-blue-600' : 'bg-[#1e222d] text-gray-300 border-[#2a2e39]'}`}
                   >{pct}%</button>
                 ))}
                 {isCustomPreset && (
@@ -386,7 +386,7 @@ export default function OrderModal() {
                 value={entryPrice}
                 step={inputStep}
                 onChange={(e) => setEntryPrice(Number(e.target.value))}
-                className="w-full mt-1 px-2.5 py-1.5 text-sm bg-[#1e222d] rounded border border-[#2a2e39]"
+                className="order-price-input w-full mt-1 px-2.5 py-1.5 text-sm bg-[#1e222d] rounded border border-[#2a2e39]"
               />
               <p className="mt-1 text-[10px] text-gray-500">Current replay price: {currentPrice.toFixed(precision)}. Order type is detected automatically.</p>
             </div>
@@ -399,7 +399,7 @@ export default function OrderModal() {
                   value={slPrice} 
                   step={inputStep}
                   onChange={(e) => setSlPrice(Number(e.target.value))} 
-                  className={`w-full mt-1 px-2.5 py-1.5 text-sm bg-[#1e222d] rounded border ${
+                  className={`order-price-input w-full mt-1 px-2.5 py-1.5 text-sm bg-[#1e222d] rounded border ${
                     validation.errors.some(e => e.includes('Stop Loss')) ? 'border-red-500' : 'border-[#2a2e39]'
                   }`}
                 />
