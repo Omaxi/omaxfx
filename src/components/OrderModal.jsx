@@ -24,6 +24,7 @@ export default function OrderModal() {
     balance, rawData, currentIndex, draftPosition, clearDraft, rules,
     symbol,
     uiMode,
+    chartOptions,
   } = useStore();
 
   const meta = { pointSize: getPriceTickSize(symbol, contractSpecs), precision: getPricePrecision(symbol, contractSpecs) };
@@ -37,7 +38,7 @@ export default function OrderModal() {
   const [customRiskInput, setCustomRiskInput] = useState('');
   const [slPrice, setSlPrice] = useState(0);
   const [tpPrice, setTpPrice] = useState(0);
-  const [riskReward, setRiskReward] = useState('2');
+  const [riskReward, setRiskReward] = useState(String(chartOptions?.autoTakeProfitR ?? '2'));
   const [entryPrice, setEntryPrice] = useState(0);
   const [breakevenEnabled, setBreakevenEnabled] = useState(false);
   const [breakevenTriggerR, setBreakevenTriggerR] = useState('1');
@@ -65,8 +66,13 @@ export default function OrderModal() {
     const draft = useStore.getState().draftPosition;
     const risk = draft?.entry != null && draft?.sl != null ? Math.abs(Number(draft.entry) - Number(draft.sl)) : 0;
     const reward = draft?.entry != null && draft?.tp != null ? Math.abs(Number(draft.tp) - Number(draft.entry)) : 0;
-    setRiskReward(risk > 0 && reward > 0 ? (reward / risk).toFixed(1) : '2');
-  }, [isOrderModalOpen]);
+    const configuredAutoTp = String(chartOptions?.autoTakeProfitR ?? '2');
+    // Preserve a TP explicitly drawn on the chart. Otherwise use the saved
+    // automatic TP preference for this new order.
+    setRiskReward(risk > 0 && reward > 0
+      ? (reward / risk).toFixed(1)
+      : configuredAutoTp);
+  }, [isOrderModalOpen, chartOptions?.autoTakeProfitR]);
 
   // Whenever the modal opens (or the side / symbol / current price changes
   // while it's open), recompute the default entry / SL / TP.
