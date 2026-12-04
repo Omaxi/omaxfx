@@ -36,16 +36,20 @@ const DEFAULT_CONFIG = {
   fvg: { showCurrent: true, showHigher: true, higherTimeframe: 15 },
   htfCandleViewer: { timeframe: 240 },
   pdhPdl: { timeframe: 1440, showHigh: true, showLow: true, showOpen: false, showClose: true },
-  sessionBias: { location: 'TOP RIGHT' },
   ichimoku: { tenkan: 9, kijun: 26, senkouB: 52, displacement: 26, showTenkan: true, showKijun: true, showChikou: true, showCloud: true, showCloudOutlines: false },
 };
 
-function IndicatorSelect({ value, onChange, options }) {
+function IndicatorSelect({ value, onChange, options, menuLabel = 'Timeframe' }) {
   const [open, setOpen] = useState(false);
+  const [hovered, setHovered] = useState(null);
   const buttonRef = useRef(null);
   const menuRef = useRef(null);
-  const [position, setPosition] = useState({ left: 0, top: 0, width: 112, maxHeight: 240 });
-  const selected = options.find(option => Number(option.value) === Number(value));
+  const [position, setPosition] = useState({ left: 0, top: 0, width: 144, maxHeight: 220 });
+  const selected = options.find(option => String(option.value) === String(value));
+  const isLightTheme = typeof document !== 'undefined' && document.documentElement.getAttribute('data-ui-theme') === 'light';
+  const palette = isLightTheme
+    ? { surface: '#ffffff', border: '#cbd5e1', text: '#1f2937', muted: '#64748b', hover: '#f1f5f9', selected: '#dbeafe', selectedText: '#1d4ed8', divider: '#e2e8f0' }
+    : { surface: '#171a23', border: '#343b49', text: '#e5e7eb', muted: '#9ca3af', hover: '#252b38', selected: '#172b4d', selectedText: '#60a5fa', divider: '#2a2e39' };
 
   useEffect(() => {
     if (!open) return undefined;
@@ -64,11 +68,11 @@ function IndicatorSelect({ value, onChange, options }) {
   const toggle = () => {
     if (!open && buttonRef.current) {
       const rect = buttonRef.current.getBoundingClientRect();
-      const width = Math.max(112, rect.width);
-      const maxHeight = Math.min(240, window.innerHeight - 24);
+      const width = Math.max(144, rect.width);
+      const maxHeight = Math.min(220, window.innerHeight - 24);
       const below = window.innerHeight - rect.bottom - 12;
       const above = rect.top - 12;
-      const useBelow = below >= Math.min(160, maxHeight) || below >= above;
+      const useBelow = below >= Math.min(140, maxHeight) || below >= above;
       const height = Math.max(96, Math.min(maxHeight, useBelow ? below : above));
       setPosition({
         left: Math.max(8, Math.min(rect.left, window.innerWidth - width - 8)),
@@ -83,21 +87,28 @@ function IndicatorSelect({ value, onChange, options }) {
   return (
     <>
       <button ref={buttonRef} type="button" onClick={toggle} aria-haspopup="listbox" aria-expanded={open}
-        className="indicator-select-trigger flex h-8 min-w-[112px] items-center justify-between gap-2 rounded border border-[#2a2e39] bg-[#1e222d] px-3 text-xs font-bold text-white shadow-none transition-colors">
+        className="flex h-8 min-w-[144px] items-center justify-between gap-3 rounded-md border px-3 text-xs font-medium shadow-none transition-colors"
+        style={{ background: palette.surface, borderColor: palette.border, color: palette.text }}>
         <span>{selected?.label ?? value}</span>
-        <ChevronDown size={11} className={'text-gray-400 transition-transform ' + (open ? 'rotate-180' : '')}/>
+        <ChevronDown size={13} color={palette.muted} className={'transition-transform ' + (open ? 'rotate-180' : '')}/>
       </button>
       {open && createPortal(
-        <div ref={menuRef} aria-label="Select indicator timeframe" data-indicator-select-menu className="indicator-select-menu replay-speed-menu fixed min-w-[112px] overflow-y-auto overscroll-contain rounded-lg border shadow-xl"
-          style={{ zIndex: 200010, left: position.left, top: position.top, width: position.width, maxHeight: position.maxHeight }}>
-          <div className="indicator-select-heading timeframe-menu-heading sticky top-0 border-b px-3 py-1.5 text-[9px] font-bold uppercase tracking-wide">Timeframe</div>
+        <div ref={menuRef} role="listbox" aria-label={menuLabel} data-indicator-select-menu
+          className="fixed overflow-y-auto overscroll-contain rounded-lg border py-1 shadow-2xl"
+          style={{ zIndex: 200010, left: position.left, top: position.top, width: position.width, maxHeight: position.maxHeight, background: palette.surface, borderColor: palette.border, color: palette.text, boxShadow: '0 12px 32px rgba(0,0,0,0.32)' }}>
+          <div className="sticky top-0 px-3 py-2 text-[9px] font-semibold uppercase tracking-wider"
+            style={{ background: palette.surface, color: palette.muted, borderBottom: '1px solid ' + palette.divider }}>{menuLabel}</div>
           {options.map(option => {
-            const active = Number(option.value) === Number(value);
+            const active = String(option.value) === String(value);
+            const isHovered = String(option.value) === String(hovered);
             return <button key={option.value} type="button" role="option" aria-selected={active}
+              onMouseEnter={() => setHovered(option.value)}
+              onMouseLeave={() => setHovered(null)}
               onClick={() => { onChange(option.value); setOpen(false); }}
-              className="indicator-select-option replay-speed-option flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-xs transition-colors">
+              className="flex w-full items-center justify-between gap-2 px-3 py-2.5 text-left text-xs transition-colors"
+              style={{ color: active ? palette.selectedText : palette.text, background: active ? palette.selected : isHovered ? palette.hover : 'transparent', fontWeight: active ? 600 : 400 }}>
               <span>{option.label}</span>
-              {active && <span aria-hidden="true">✓</span>}
+              {active && <span aria-hidden="true" style={{ color: palette.selectedText }}>✓</span>}
             </button>;
           })}
         </div>,
@@ -335,6 +346,7 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
   const [open, setOpen] = useState(false);
   const uiMode = useStore(state => state.uiMode);
   const isPureBlack = uiMode === 'pure-black';
+  const isLightTheme = typeof document !== 'undefined' && document.documentElement.getAttribute('data-ui-theme') === 'light';
   const [active, setActive] = useState(() => {
     try { return JSON.parse(localStorage.getItem('tradepast-indicator-active') || '{}'); }
     catch { return {}; }
@@ -348,7 +360,6 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
         vwap: { ...DEFAULT_CONFIG.vwap, ...(saved.vwap || {}) },
         fractals: { ...DEFAULT_CONFIG.fractals, ...(saved.fractals || {}) },
         pdhPdl: { ...DEFAULT_CONFIG.pdhPdl, ...(saved.pdhPdl || {}) },
-        sessionBias: { ...DEFAULT_CONFIG.sessionBias, ...(saved.sessionBias || {}) },
         ichimoku: { ...DEFAULT_CONFIG.ichimoku, ...(saved.ichimoku || {}) },
       };
     } catch { return DEFAULT_CONFIG; }
@@ -1318,13 +1329,15 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
     const rect = panelButtonRef.current?.getBoundingClientRect();
     if (!rect) return null;
     const width = Math.min(320, window.innerWidth - 16);
-    const top = rect.bottom + 6;
-    const maxHeight = Math.max(180, Math.min(window.innerHeight - 24, window.innerHeight - top - 8));
-    return {
-      left: Math.max(8, Math.min(rect.left, window.innerWidth - width - 8)),
-      top,
-      maxHeight,
-    };
+    const padding = 8;
+    const preferredTop = rect.bottom + 6;
+    const below = Math.max(0, window.innerHeight - preferredTop - padding);
+    const above = Math.max(0, rect.top - 14);
+    const placeAbove = below < Math.min(360, above) && above > below;
+    const available = placeAbove ? above : below;
+    const maxHeight = Math.max(120, Math.min(560, available));
+    const top = placeAbove ? Math.max(padding, rect.top - maxHeight - 6) : Math.min(preferredTop, window.innerHeight - maxHeight - padding);
+    return { left: Math.max(padding, Math.min(rect.left, window.innerWidth - width - padding)), top, maxHeight };
   };
   const togglePanel = () => {
     if (!open) {
@@ -1384,13 +1397,16 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
       <canvas ref={htfCandleCanvasRef} className="absolute inset-0 h-full w-full pointer-events-none" aria-hidden="true"/>
       <canvas ref={sessionCanvasRef} className="absolute inset-0 h-full w-full pointer-events-none" aria-hidden="true"/>
       {active.sessionBias && (() => {
-        const location = config.sessionBias?.location || 'TOP RIGHT';
-        const placement = location === 'TOP LEFT' ? { top: 12, left: 12 } : location === 'BOTTOM RIGHT' ? { bottom: 28, right: 12 } : location === 'BOTTOM LEFT' ? { bottom: 28, left: 12 } : { top: 12, right: 12 };
-        return <div className="absolute z-20 pointer-events-none" style={placement}>
-          <table style={{ borderCollapse: 'collapse', background: '#ffffff', border: '1px solid #111111', fontFamily: 'Arial, sans-serif', fontSize: 12 }}>
+        const placement = { bottom: 28, right: 12 };
+        const background = isLightTheme ? '#ffffff' : isPureBlack ? '#090909' : '#171a23';
+        const labelBackground = isLightTheme ? '#f1f5f9' : isPureBlack ? '#111111' : '#202532';
+        const foreground = isLightTheme ? '#334155' : '#e5e7eb';
+        const border = isLightTheme ? '#cbd5e1' : '#343b49';
+        return <div className="absolute z-20 pointer-events-none" style={{ ...placement, opacity: 0.75 }}>
+          <table style={{ borderCollapse: 'collapse', background, color: foreground, border: `1px solid ${border}`, fontFamily: 'Arial, sans-serif', fontSize: 12 }}>
             <tbody><tr>
-              <td style={{ padding: '7px 9px', color: '#111111', background: '#ffffff', border: '1px solid #111111', fontWeight: 400, whiteSpace: 'nowrap' }}>SESSION BIAS</td>
-              <td style={{ padding: '7px 9px', color: '#ffffff', background: sessionBias.color, border: '1px solid #111111', fontWeight: 600, whiteSpace: 'nowrap' }}>{sessionBias.text}</td>
+              <td style={{ padding: '7px 9px', color: foreground, background: labelBackground, border: `1px solid ${border}`, fontWeight: 400, whiteSpace: 'nowrap' }}>SESSION BIAS</td>
+              <td style={{ padding: '7px 9px', color: '#ffffff', background: sessionBias.color, border: `1px solid ${border}`, fontWeight: 600, whiteSpace: 'nowrap' }}>{sessionBias.text}</td>
             </tr></tbody>
           </table>
         </div>;
@@ -1403,8 +1419,9 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
         {selected.length > 0 && <span className="indicator-count-badge rounded bg-blue-600 px-1 text-white">{selected.length}</span>}
       </button>
       {open && createPortal(
-        <div ref={panelRef} role="dialog" aria-label="Chart indicators" className={`indicators-panel ${isPureBlack ? 'pure-black-indicators' : ''} fixed w-80 max-w-[calc(100vw-16px)] overflow-y-auto overscroll-contain rounded-lg border border-[#2a2e39] p-2 shadow-2xl ${isPureBlack ? 'bg-black' : 'bg-[#131722]'}`}
-          style={{ zIndex: 100000, left: panelPosition.left, top: panelPosition.top, maxHeight: panelPosition.maxHeight }}>
+        <div ref={panelRef} role="dialog" aria-label="Chart indicators" className={`indicators-panel ${isPureBlack ? 'pure-black-indicators' : ''} ${isLightTheme ? 'light-theme-indicators' : ''} fixed w-80 max-w-[calc(100vw-16px)] overflow-y-auto overscroll-contain rounded-lg border p-2 shadow-2xl`}
+          style={{ zIndex: 100000, left: panelPosition.left, top: panelPosition.top, maxHeight: panelPosition.maxHeight, background: isLightTheme ? '#ffffff' : isPureBlack ? '#050505' : '#131722', borderColor: isLightTheme ? '#cbd5e1' : '#2a2e39', color: isLightTheme ? '#1f2937' : '#e5e7eb' }}>
+          <style>{'.light-theme-indicators .indicators-panel-header{background:#fff;border-color:#e2e8f0!important}.light-theme-indicators .text-gray-400{color:#64748b!important}.light-theme-indicators .text-gray-300{color:#475569!important}.light-theme-indicators .text-gray-500{color:#64748b!important}.light-theme-indicators [class~="bg-[#1e222d]"],.light-theme-indicators [class~="bg-[#0b0e11]"]{background:#f8fafc!important}.light-theme-indicators [class~="border-[#343b49]"],.light-theme-indicators [class~="border-[#2a2e39]"]{border-color:#cbd5e1!important}.light-theme-indicators .text-white{color:#1f2937!important}.light-theme-indicators .indicator-option{background:#f8fafc!important;border-color:#cbd5e1!important;color:#475569!important}.light-theme-indicators .indicator-option-selected{background:#dbeafe!important;border-color:#60a5fa!important;color:#1d4ed8!important}.light-theme-indicators input:not([type=checkbox]){background:#fff!important;color:#1f2937!important;border-color:#cbd5e1!important}'}</style>
           <div className="indicators-panel-header sticky top-0 z-20 -mx-2 mb-1 flex items-center justify-between border-b px-2 py-1">
             <span className="text-[10px] font-bold uppercase tracking-wide text-gray-400">Chart indicators</span>
             <button onClick={() => setOpen(false)} className="rounded p-1 text-gray-500 hover:text-white"><X size={12}/></button>
@@ -1447,16 +1464,6 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
                 <ColorPickerField label="Swing low color" value={config.fractals?.lowColor || '#26a69a'} onChange={color => updateConfig('fractals', 'lowColor', color)}/>
                 <p className="mt-1 text-[9px] leading-4 text-gray-500">A swing is marked only after the selected number of candles to its right have closed.</p>
               </div>}
-              {selected.some(item => item.key === 'sessionBias') && <div className="mb-2 rounded bg-[#1e222d] p-2">
-                 <div className="mb-2 text-[10px] font-semibold text-white">Session Bias — TradeSharpe</div>
-                 <label className="flex items-center justify-between gap-2 text-[10px] text-gray-300">
-                   Table location
-                   <select value={config.sessionBias?.location || 'TOP RIGHT'} onChange={event => updateConfig('sessionBias', 'location', event.target.value)} className="rounded border border-[#343b49] bg-[#0b0e11] px-2 py-1 text-white">
-                     <option>TOP RIGHT</option><option>TOP LEFT</option><option>BOTTOM RIGHT</option><option>BOTTOM LEFT</option>
-                   </select>
-                 </label>
-                 <p className="mt-1 text-[9px] leading-4 text-gray-500">Uses only the previous completed daily and 4-hour candles. The table updates as replay advances.</p>
-               </div>}
                {selected.some(item => item.key === 'sessions') && <div className="mb-2 rounded bg-[#1e222d] p-2">
                 <div className="mb-2 text-[10px] font-semibold text-white">Session Ranges</div>
                 <label className="mb-2 flex items-center gap-2 text-[10px] text-gray-300">
