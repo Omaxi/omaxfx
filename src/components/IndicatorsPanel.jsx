@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { LineSeries, createSeriesMarkers } from 'lightweight-charts';
 import { ChevronDown, Settings2, X } from 'lucide-react';
 import { useStore } from '../store';
+import ColorPickerField from './ColorPickerField';
 import { aggregateData, getTimeframeBucketStart } from '../utils/timeframe';
 import { detectFairValueGaps, formatFvgTimeframe, latestFairValueGapPair } from '../utils/fvg';
 import { getPricePrecision, getPriceTickSize } from '../utils/instrument';
@@ -1382,10 +1383,7 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
               <div className="mb-1 flex items-center gap-1 text-[10px] font-bold text-gray-400"><Settings2 size={11}/> Indicator instances</div>
               {selected.some(item => item.key === 'vwap') && <div className="mb-2 rounded bg-[#1e222d] p-2">
                 <div className="mb-2 text-[10px] font-semibold text-white">VWAP</div>
-                <label className="mb-2 flex items-center justify-between gap-2 text-[10px] text-gray-300">
-                  Main line color
-                  <input aria-label="VWAP line color" type="color" value={config.vwap?.color || '#f59e0b'} onChange={event => updateConfig('vwap', 'color', event.target.value)} className="h-6 w-8 cursor-pointer bg-transparent"/>
-                </label>
+                <ColorPickerField label="VWAP main line" value={config.vwap?.color || '#f59e0b'} onChange={color => updateConfig('vwap', 'color', color)} className="mb-2"/>
                 <label className="mb-2 flex items-center gap-2 text-[10px] text-gray-300">
                   <input type="checkbox" checked={!!config.vwap?.showDeviationBands} onChange={event => updateConfig('vwap', 'showDeviationBands', event.target.checked)} className="accent-blue-500"/>
                   Show deviation bands
@@ -1395,10 +1393,7 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
                   ['lower1Color', 'Lower -1σ', '#f59e0b'],
                   ['upper2Color', 'Upper +2σ', '#c084fc'],
                   ['lower2Color', 'Lower -2σ', '#c084fc'],
-                ].map(([field, label, fallback]) => <label key={field} className="mb-1 flex items-center justify-between gap-2 text-[10px] text-gray-300">
-                  <span>{label}</span>
-                  <input aria-label={label + ' VWAP color'} type="color" value={config.vwap?.[field] || fallback} disabled={!config.vwap?.showDeviationBands} onChange={event => updateConfig('vwap', field, event.target.value)} className="h-6 w-8 cursor-pointer bg-transparent disabled:opacity-40"/>
-                </label>)}
+                ].map(([field, label, fallback]) => <ColorPickerField key={field} label={label} value={config.vwap?.[field] || fallback} disabled={!config.vwap?.showDeviationBands} onChange={color => updateConfig('vwap', field, color)} className="mb-1"/> )
               </div>}
               {selected.some(item => item.key === 'fractals') && <div className="mb-2 rounded bg-[#1e222d] p-2">
                 <div className="mb-2 text-[10px] font-semibold text-white">Fractal swing points</div>
@@ -1410,14 +1405,8 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
                   Bars right
                   <input type="number" min="1" max="10" value={config.fractals?.rightBars || 2} onChange={event => updateConfig('fractals', 'rightBars', Math.max(1, Math.min(10, Number(event.target.value) || 2)))} className="w-14 rounded bg-[#0b0e11] px-1.5 py-1 text-right text-white"/>
                 </label>
-                <label className="mb-1 flex items-center justify-between gap-2 text-[10px] text-gray-300">
-                  Swing high color
-                  <input type="color" value={config.fractals?.highColor || '#ef5350'} onChange={event => updateConfig('fractals', 'highColor', event.target.value)} className="h-6 w-8 cursor-pointer bg-transparent"/>
-                </label>
-                <label className="flex items-center justify-between gap-2 text-[10px] text-gray-300">
-                  Swing low color
-                  <input type="color" value={config.fractals?.lowColor || '#26a69a'} onChange={event => updateConfig('fractals', 'lowColor', event.target.value)} className="h-6 w-8 cursor-pointer bg-transparent"/>
-                </label>
+                <ColorPickerField label="Swing high color" value={config.fractals?.highColor || '#ef5350'} onChange={color => updateConfig('fractals', 'highColor', color)} className="mb-1"/>
+                <ColorPickerField label="Swing low color" value={config.fractals?.lowColor || '#26a69a'} onChange={color => updateConfig('fractals', 'lowColor', color)}/>
                 <p className="mt-1 text-[9px] leading-4 text-gray-500">A swing is marked only after the selected number of candles to its right have closed.</p>
               </div>}
               {selected.some(item => item.key === 'sessions') && <div className="mb-2 rounded bg-[#1e222d] p-2">
@@ -1430,10 +1419,7 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
                   ['asia', 'Asia'],
                   ['london', 'London'],
                   ['newyork', 'New York'],
-                ].map(([key, label]) => <label key={key} className="mb-1 flex items-center justify-between gap-2 text-[10px] text-gray-300">
-                  <span>{label} range color</span>
-                  <input aria-label={label + ' session range color'} type="color" value={sessionColors?.[key] || '#64748b'} onChange={event => setSessionColor(key, event.target.value)} className="h-6 w-8 cursor-pointer bg-transparent"/>
-                </label>)}
+                ].map(([key, label]) => <ColorPickerField key={key} label={label + ' range color'} value={sessionColors?.[key] || '#64748b'} onChange={color => setSessionColor(key, color)} className="mb-1"/> )
                 <p className="mt-1 text-[9px] leading-4 text-gray-500">Labels are hidden by default. Session colors are saved automatically.</p>
               </div>}
               {selected.some(item => item.key === 'pdhPdl') && <div className="mb-2 rounded bg-[#1e222d] p-2">
@@ -1504,20 +1490,20 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
               </div>}
               {selected.some(item => item.key === 'ma') && <div className="mb-2 rounded bg-[#1e222d] p-2">
                 <div className="mb-1 flex items-center justify-between text-[10px] font-semibold text-white">Moving averages <button onClick={() => addInstance('ma')} className="text-blue-400">+ Add</button></div>
-                {(config.ma.instances || []).map(instance => <div key={instance.id} className="mb-1 flex items-center gap-1">
+                {(config.ma.instances || []).map(instance => <div key={instance.id} className="mb-2 flex flex-wrap items-center gap-1">
                   <input aria-label="MA period" type="number" min="2" max="500" value={instance.period} onChange={e => updateInstance('ma', instance.id, 'period', Math.max(2, Math.min(500, Number(e.target.value) || 2)))} className="w-14 rounded bg-[#0b0e11] px-1.5 py-1 text-[10px] text-white"/>
                   <select value={instance.method} onChange={e => updateInstance('ma', instance.id, 'method', e.target.value)} className="flex-1 rounded bg-[#0b0e11] px-1.5 py-1 text-[10px] text-white"><option>EMA</option><option>SMA</option></select>
-                  <input aria-label="MA color" type="color" value={instance.color} onChange={e => updateInstance('ma', instance.id, 'color', e.target.value)} className="h-6 w-7 bg-transparent"/>
                   <button onClick={() => removeInstance('ma', instance.id)} className="px-1 text-red-400">×</button>
+                  <ColorPickerField label="MA line color" value={instance.color} onChange={color => updateInstance('ma', instance.id, 'color', color)} className="basis-full"/>
                 </div>)}
               </div>}
               {selected.some(item => item.key === 'bb') && <div className="rounded bg-[#1e222d] p-2">
                 <div className="mb-1 flex items-center justify-between text-[10px] font-semibold text-white">Bollinger bands <button onClick={() => addInstance('bb')} className="text-blue-400">+ Add</button></div>
-                {(config.bb.instances || []).map(instance => <div key={instance.id} className="mb-1 flex items-center gap-1">
+                {(config.bb.instances || []).map(instance => <div key={instance.id} className="mb-2 flex flex-wrap items-center gap-1">
                   <input aria-label="BB period" type="number" min="2" max="500" value={instance.period} onChange={e => updateInstance('bb', instance.id, 'period', Math.max(2, Math.min(500, Number(e.target.value) || 2)))} className="w-14 rounded bg-[#0b0e11] px-1.5 py-1 text-[10px] text-white"/>
                   <input aria-label="BB deviation" type="number" min="0.1" max="10" step="0.1" value={instance.multiplier} onChange={e => updateInstance('bb', instance.id, 'multiplier', Math.max(0.1, Math.min(10, Number(e.target.value) || 2)))} className="w-14 rounded bg-[#0b0e11] px-1.5 py-1 text-[10px] text-white"/>
-                  <input aria-label="BB color" type="color" value={instance.color} onChange={e => updateInstance('bb', instance.id, 'color', e.target.value)} className="h-6 w-7 bg-transparent"/>
                   <button onClick={() => removeInstance('bb', instance.id)} className="px-1 text-red-400">×</button>
+                  <ColorPickerField label="Bollinger band color" value={instance.color} onChange={color => updateInstance('bb', instance.id, 'color', color)} className="basis-full"/>
                 </div>)}
               </div>}
               {selected.filter(item => ['rsi', 'atr', 'adx'].includes(item.key)).map(item => (
