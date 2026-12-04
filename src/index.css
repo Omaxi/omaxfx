@@ -4134,3 +4134,72 @@ html[data-ui-theme="light"] body .drawing-toolbar button.bg-blue-600 svg,
 html[data-ui-theme="light"] body .mini-chart-drawing-toolbar button.bg-blue-600 svg {
   color: #ffffff !important;
 }
+
+
+/* Secondary-chart controls: both Indicators and timeframe are transparent at rest
+   and share the same neutral hover treatment. Keep the count badge blue. */
+html[data-ui-theme="light"] body .mini-chart-controls .header-timeframe-trigger,
+html[data-ui-theme="light"] body .mini-chart-controls .mini-chart-timeframe-button {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  color: #475569 !important;
+  -webkit-text-fill-color: #475569 !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  border-radius: 5px !important;
+  transition: background-color 120ms ease, color 120ms ease !important;
+}
+html[data-ui-theme="light"] body .mini-chart-controls .header-timeframe-trigger:hover,
+html[data-ui-theme="light"] body .mini-chart-controls .header-timeframe-trigger:focus-visible,
+html[data-ui-theme="light"] body .mini-chart-controls .mini-chart-timeframe-button:hover,
+html[data-ui-theme="light"] body .mini-chart-controls .mini-chart-timeframe-button:focus-visible {
+  background: #e9edf2 !important;
+  background-color: #e9edf2 !important;
+  background-image: none !important;
+  color: #334155 !important;
+  -webkit-text-fill-color: #334155 !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+html[data-ui-theme="light"] body .mini-chart-controls .header-timeframe-trigger:hover > *,
+html[data-ui-theme="light"] body .mini-chart-controls .header-timeframe-trigger:focus-visible > *,
+html[data-ui-theme="light"] body .mini-chart-controls .mini-chart-timeframe-button:hover > *,
+html[data-ui-theme="light"] body .mini-chart-controls .mini-chart-timeframe-button:focus-visible > * {
+  color: #334155 !important;
+  -webkit-text-fill-color: #334155 !important;
+}
+html[data-ui-theme="light"] body .mini-chart-controls .indicator-count-badge,
+html[data-ui-theme="light"] body .mini-chart-controls .indicator-count-badge * {
+  background-color: #2563eb !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+html[data-ui-theme="dark"] body .mini-chart-controls .header-timeframe-trigger,
+html[data-ui-theme="dark"] body .mini-chart-controls .mini-chart-timeframe-button,
+html[data-ui-theme="pure-black"] body .mini-chart-controls .header-timeframe-trigger,
+html[data-ui-theme="pure-black"] body .mini-chart-controls .mini-chart-timeframe-button {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  border-radius: 5px !important;
+  transition: background-color 120ms ease, color 120ms ease !important;
+}
+html[data-ui-theme="dark"] body .mini-chart-controls .header-timeframe-trigger:hover,
+html[data-ui-theme="dark"] body .mini-chart-controls .header-timeframe-trigger:focus-visible,
+html[data-ui-theme="dark"] body .mini-chart-controls .mini-chart-timeframe-button:hover,
+html[data-ui-theme="dark"] body .mini-chart-controls .mini-chart-timeframe-button:focus-visible,
+html[data-ui-theme="pure-black"] body .mini-chart-controls .header-timeframe-trigger:hover,
+html[data-ui-theme="pure-black"] body .mini-chart-controls .header-timeframe-trigger:focus-visible,
+html[data-ui-theme="pure-black"] body .mini-chart-controls .mini-chart-timeframe-button:hover,
+html[data-ui-theme="pure-black"] body .mini-chart-controls .mini-chart-timeframe-button:focus-visible {
+  background: #252b36 !important;
+  background-color: #252b36 !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
