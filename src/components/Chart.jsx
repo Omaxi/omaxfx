@@ -949,6 +949,10 @@ export default function Chart({ chartId = 'main' }) {
         const x2 = timeToX(closeTime);
         const yEntry = seriesRef.current?.priceToCoordinate(trade.entryPrice);
         const yExit = seriesRef.current?.priceToCoordinate(trade.exitPrice);
+        // Include the complete risk/reward marker when positioning the PnL label.
+        // These coordinates must be calculated locally for each historical trade.
+        const ySL = trade.sl != null ? seriesRef.current?.priceToCoordinate(Number(trade.sl)) : null;
+        const yTP = trade.tp != null ? seriesRef.current?.priceToCoordinate(Number(trade.tp)) : null;
 
         if (x1 == null || x2 == null || yEntry == null || yExit == null) return;
         
@@ -1515,7 +1519,9 @@ export default function Chart({ chartId = 'main' }) {
             const side = updated.drawingSide || updated.draftPosition?.type || 'buy';
             const entry = Number(updated.draftPosition?.entry);
             const stop = Number(updated.draftPosition?.sl);
-            const market = Number(getExecutionCandle(updated.rawData, updated.displayData, updated.currentIndex, updated.timeframe)?.close);
+            // Replay execution is driven by the current underlying candle.
+            // currentIndex indexes rawData (the source 1-minute candles), not displayData.
+            const market = Number(updated.rawData?.[updated.currentIndex]?.close);
             const isStop = Number.isFinite(entry) && Number.isFinite(market) && (side === 'buy' ? entry > market : entry < market);
             const risk = Math.abs(entry - stop);
             const target = side === 'buy' ? entry + risk * 2 : entry - risk * 2;
