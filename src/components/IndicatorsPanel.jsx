@@ -18,6 +18,7 @@ const INDICATORS = [
   { key: 'vwap', label: 'VWAP', color: '#f59e0b', pane: 'price' },
   { key: 'fractals', label: 'Fractals', color: '#ef5350', pane: 'price' },
   { key: 'sessions', label: 'Sessions', color: '#64748b', pane: 'price' },
+  { key: 'sessionBias', label: 'Session Bias (TradeSharpe)', color: '#22c55e', pane: 'price' },
   { key: 'fvg', label: 'Fair Value Gaps', color: '#38bdf8', pane: 'price' },
   { key: 'htfCandleViewer', label: 'HTF Candle Viewer', color: '#22c55e', pane: 'price' },
   { key: 'pdhPdl', label: 'Previous Candle High/Low', color: '#3b82f6', pane: 'price' },
@@ -35,6 +36,7 @@ const DEFAULT_CONFIG = {
   fvg: { showCurrent: true, showHigher: true, higherTimeframe: 15 },
   htfCandleViewer: { timeframe: 240 },
   pdhPdl: { timeframe: 1440, showHigh: true, showLow: true, showOpen: false, showClose: true },
+  sessionBias: { location: 'TOP RIGHT' },
   ichimoku: { tenkan: 9, kijun: 26, senkouB: 52, displacement: 26, showTenkan: true, showKijun: true, showChikou: true, showCloud: true, showCloudOutlines: false },
 };
 
@@ -346,6 +348,7 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
         vwap: { ...DEFAULT_CONFIG.vwap, ...(saved.vwap || {}) },
         fractals: { ...DEFAULT_CONFIG.fractals, ...(saved.fractals || {}) },
         pdhPdl: { ...DEFAULT_CONFIG.pdhPdl, ...(saved.pdhPdl || {}) },
+        sessionBias: { ...DEFAULT_CONFIG.sessionBias, ...(saved.sessionBias || {}) },
         ichimoku: { ...DEFAULT_CONFIG.ichimoku, ...(saved.ichimoku || {}) },
       };
     } catch { return DEFAULT_CONFIG; }
@@ -367,6 +370,28 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
   const allRawData = useStore(state => state.allRawData);
   const pdhTimeframe = Number(config.pdhPdl?.timeframe) || 1440;
   const pdhCandles = useMemo(() => aggregateData(allRawData || [], pdhTimeframe), [allRawData, pdhTimeframe]);
+  // TradeSharpe Session Bias: previous completed daily and 4-hour candles only.
+  const sessionBias = useMemo(() => {
+    const replayCandles = Array.isArray(rawData) ? rawData.slice(0, Math.max(0, Number(currentIndex) + 1)) : [];
+    const cursor = replayCandles[replayCandles.length - 1];
+    if (!cursor) return { text: 'WAITING', color: '#808080' };
+    const cutoff = Number(cursor.time) + 60;
+    const previousCompleted = minutes => {
+      const bars = aggregateData(replayCandles, minutes);
+      for (let i = bars.length - 1; i >= 0; i--) {
+        if (Number(bars[i].time) + minutes * 60 <= cutoff) return bars[i];
+      }
+      return null;
+    };
+    const daily = previousCompleted(1440);
+    const fourHour = previousCompleted(240);
+    if (!daily || !fourHour) return { text: 'WAITING', color: '#808080' };
+    const dtype = daily.close > daily.open ? 1 : daily.close < daily.open ? 2 : 3;
+    const ftype = fourHour.close > fourHour.open ? 11 : fourHour.close < fourHour.open ? 22 : 33;
+    const bullish = dtype === 1 && ftype === 11;
+    const bearish = dtype === 2 && ftype === 22;
+    return { text: bullish ? 'BULLISH' : bearish ? 'BEARISH' : 'MIXED', color: bullish ? '#16a34a' : bearish ? '#dc2626' : '#808080' };
+  }, [rawData, currentIndex]);
   const contractSpecs = useStore(state => state.contractSpecs);
   const previousDailyLinesRef = useRef([]);
 
@@ -1357,6 +1382,18 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
       <canvas ref={ichimokuCanvasRef} className="absolute inset-0 h-full w-full pointer-events-none" aria-hidden="true"/>
       <canvas ref={htfCandleCanvasRef} className="absolute inset-0 h-full w-full pointer-events-none" aria-hidden="true"/>
       <canvas ref={sessionCanvasRef} className="absolute inset-0 h-full w-full pointer-events-none" aria-hidden="true"/>
+      {active.sessionBias && (() => {
+        const location = config.sessionBias?.location || 'TOP RIGHT';
+        const placement = location === 'TOP LEFT' ? { top: 12, left: 12 } : location === 'BOTTOM RIGHT' ? { bottom: 28, right: 12 } : location === 'BOTTOM LEFT' ? { bottom: 28, left: 12 } : { top: 12, right: 12 };
+        return <div className="absolute z-20 pointer-events-none" style={placement}>
+          <table style={{ borderCollapse: 'collapse', background: '#ffffff', border: '1px solid #111111', fontFamily: 'Arial, sans-serif', fontSize: 12 }}>
+            <tbody><tr>
+              <td style={{ padding: '7px 9px', color: '#111111', background: '#ffffff', border: '1px solid #111111', fontWeight: 400, whiteSpace: 'nowrap' }}>SESSION BIAS</td>
+              <td style={{ padding: '7px 9px', color: '#ffffff', background: sessionBias.color, border: '1px solid #111111', fontWeight: 600, whiteSpace: 'nowrap' }}>{sessionBias.text}</td>
+            </tr></tbody>
+          </table>
+        </div>;
+      })()}
     </div>
     {typeof document !== 'undefined' && document.getElementById(portalTargetId) && createPortal(
       <div className="flex items-center pointer-events-auto" onPointerDown={event => event.stopPropagation()}>
@@ -1409,7 +1446,17 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
                 <ColorPickerField label="Swing low color" value={config.fractals?.lowColor || '#26a69a'} onChange={color => updateConfig('fractals', 'lowColor', color)}/>
                 <p className="mt-1 text-[9px] leading-4 text-gray-500">A swing is marked only after the selected number of candles to its right have closed.</p>
               </div>}
-              {selected.some(item => item.key === 'sessions') && <div className="mb-2 rounded bg-[#1e222d] p-2">
+              {selected.some(item => item.key === 'sessionBias') && <div className="mb-2 rounded bg-[#1e222d] p-2">
+                 <div className="mb-2 text-[10px] font-semibold text-white">Session Bias — TradeSharpe</div>
+                 <label className="flex items-center justify-between gap-2 text-[10px] text-gray-300">
+                   Table location
+                   <select value={config.sessionBias?.location || 'TOP RIGHT'} onChange={event => updateConfig('sessionBias', 'location', event.target.value)} className="rounded border border-[#343b49] bg-[#0b0e11] px-2 py-1 text-white">
+                     <option>TOP RIGHT</option><option>TOP LEFT</option><option>BOTTOM RIGHT</option><option>BOTTOM LEFT</option>
+                   </select>
+                 </label>
+                 <p className="mt-1 text-[9px] leading-4 text-gray-500">Uses only the previous completed daily and 4-hour candles. The table updates as replay advances.</p>
+               </div>}
+               {selected.some(item => item.key === 'sessions') && <div className="mb-2 rounded bg-[#1e222d] p-2">
                 <div className="mb-2 text-[10px] font-semibold text-white">Session Ranges</div>
                 <label className="mb-2 flex items-center gap-2 text-[10px] text-gray-300">
                   <input type="checkbox" checked={sessionLabelsVisible} onChange={event => setSessionLabelsVisible(event.target.checked)} className="accent-blue-500"/>
