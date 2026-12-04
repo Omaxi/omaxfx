@@ -1,6 +1,7 @@
 import { X, RotateCcw, Sparkles, Info } from 'lucide-react';
 import SoundToggle from './SoundToggle';
 import { useStore } from '../store';
+import ColorPickerField from './ColorPickerField';
 
 const Toggle = ({ label, description, checked, onChange }) => (
   <label className="flex items-center justify-between gap-4 rounded-lg bg-[#1e222d] px-3 py-2.5 cursor-pointer">
@@ -10,17 +11,6 @@ const Toggle = ({ label, description, checked, onChange }) => (
     </span>
     <input type="checkbox" checked={!!checked} onChange={e => onChange(e.target.checked)}
       className="h-4 w-4 shrink-0 accent-blue-500" />
-  </label>
-);
-
-const ColorField = ({ label, value, onChange }) => (
-  <label className="flex items-center justify-between gap-3 rounded-lg bg-[#1e222d] px-3 py-2">
-    <span className="text-xs text-gray-300">{label}</span>
-    <span className="flex items-center gap-2">
-      <span className="font-mono text-[10px] text-gray-500">{value}</span>
-      <input type="color" value={value || '#000000'} onChange={e => onChange(e.target.value)}
-        className="h-7 w-9 cursor-pointer appearance-none rounded border-0 bg-transparent p-0 outline-none ring-0 focus:outline-none focus:ring-0 [&::-webkit-color-swatch-wrapper]:p-0 [&::-webkit-color-swatch]:rounded [&::-webkit-color-swatch]:border-0 [&::-moz-color-swatch]:rounded [&::-moz-color-swatch]:border-0" aria-label={label} />
-    </span>
   </label>
 );
 
@@ -40,7 +30,7 @@ export default function SettingsModal({ open, onClose, onThemeChange, enableFire
     } else {
       setTheme({ background: '#000000', upBody: '#089981', downBody: '#f23645', upWick: '#089981', downWick: '#f23645' });
     }
-    setChartOptions({ gridVisible: false, lastPriceLineVisible: true, crosshairVerticalVisible: false, crosshairHorizontalVisible: false, positionProfitColor: '#22c55e', positionLossColor: '#ef5350' });
+    setChartOptions({ gridVisible: false, lastPriceLineVisible: true, crosshairVerticalVisible: false, crosshairHorizontalVisible: false, positionProfitColor: '#22c55e3D', positionLossColor: '#ef53503D' });
   };
 
   return (
@@ -89,21 +79,21 @@ export default function SettingsModal({ open, onClose, onThemeChange, enableFire
           <section className="space-y-2">
             <h3 className="text-[11px] font-bold uppercase tracking-wider text-blue-400">Candlestick colors</h3>
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-              <ColorField label="Bullish candle body" value={theme.upBody} onChange={v => setTheme({ upBody: v })}/>
-              <ColorField label="Bearish candle body" value={theme.downBody} onChange={v => setTheme({ downBody: v })}/>
-              <ColorField label="Bullish candle wick" value={theme.upWick} onChange={v => setTheme({ upWick: v })}/>
-              <ColorField label="Bearish candle wick" value={theme.downWick} onChange={v => setTheme({ downWick: v })}/>
+              <ColorPickerField label="Bullish candle body" value={theme.upBody} onChange={v => setTheme({ upBody: v })}/>
+              <ColorPickerField label="Bearish candle body" value={theme.downBody} onChange={v => setTheme({ downBody: v })}/>
+              <ColorPickerField label="Bullish candle wick" value={theme.upWick} onChange={v => setTheme({ upWick: v })}/>
+              <ColorPickerField label="Bearish candle wick" value={theme.downWick} onChange={v => setTheme({ downWick: v })}/>
             </div>
           </section>
           <section className="space-y-2">
             <h3 className="text-[11px] font-bold uppercase tracking-wider text-blue-400">Long / Short position colors</h3>
             <p className="text-[10px] text-gray-500">Customize the profit and risk areas shown on Long Position and Short Position drawings. These colors are shared by buys and sells.</p>
-            <ColorField label="Profit area (TP)" value={chartOptions?.positionProfitColor ?? '#22c55e'} onChange={v => setChartOptions({ positionProfitColor: v })}/>
-            <ColorField label="Risk area (SL)" value={chartOptions?.positionLossColor ?? '#ef5350'} onChange={v => setChartOptions({ positionLossColor: v })}/>
+            <ColorPickerField label="Profit area (TP)" value={chartOptions?.positionProfitColor ?? '#22c55e'} onChange={v => setChartOptions({ positionProfitColor: v })}/>
+            <ColorPickerField label="Risk area (SL)" value={chartOptions?.positionLossColor ?? '#ef5350'} onChange={v => setChartOptions({ positionLossColor: v })}/>
           </section>
           <section className="space-y-2">
             <h3 className="text-[11px] font-bold uppercase tracking-wider text-blue-400">Chart appearance</h3>
-            <ColorField label="Background color" value={theme.background} onChange={v => setTheme({ background: v })}/>
+            <ColorPickerField label="Background color" value={theme.background} onChange={v => setTheme({ background: v })}/>
             <Toggle label="Background grid" description="Show horizontal and vertical chart grid lines" checked={chartOptions?.gridVisible ?? false} onChange={v => setChartOptions({ gridVisible: v })}/>
             <Toggle label="Last price line" description="Dotted line from the latest candle to the price axis" checked={chartOptions?.lastPriceLineVisible ?? true} onChange={v => setChartOptions({ lastPriceLineVisible: v })}/>
           </section>
