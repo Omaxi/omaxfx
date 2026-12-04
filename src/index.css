@@ -4093,3 +4093,44 @@ html[data-ui-theme="light"] body .indicators-panel .indicator-option:not(.indica
   color: #334155 !important;
   outline: none !important;
 }
+
+
+/* Match every vertical drawing-toolbar button to the main top-bar hover.
+   Apply to the primary chart and all secondary chart drawing toolbars. */
+html[data-ui-theme="light"] body .drawing-toolbar button:not(:disabled):not(.bg-blue-600):hover,
+html[data-ui-theme="light"] body .drawing-toolbar button:not(:disabled):not(.bg-blue-600):focus-visible,
+html[data-ui-theme="light"] body .mini-chart-drawing-toolbar button:not(:disabled):not(.bg-blue-600):hover,
+html[data-ui-theme="light"] body .mini-chart-drawing-toolbar button:not(:disabled):not(.bg-blue-600):focus-visible {
+  background: #e9edf2 !important;
+  background-color: #e9edf2 !important;
+  background-image: none !important;
+  color: #334155 !important;
+  -webkit-text-fill-color: #334155 !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+  border-radius: 5px !important;
+  filter: none !important;
+}
+html[data-ui-theme="light"] body .drawing-toolbar button:not(:disabled):not(.bg-blue-600):hover svg,
+html[data-ui-theme="light"] body .drawing-toolbar button:not(:disabled):not(.bg-blue-600):focus-visible svg,
+html[data-ui-theme="light"] body .mini-chart-drawing-toolbar button:not(:disabled):not(.bg-blue-600):hover svg,
+html[data-ui-theme="light"] body .mini-chart-drawing-toolbar button:not(:disabled):not(.bg-blue-600):focus-visible svg {
+  color: #334155 !important;
+  stroke: currentColor !important;
+}
+html[data-ui-theme="light"] body .drawing-toolbar button:not(:disabled),
+html[data-ui-theme="light"] body .mini-chart-drawing-toolbar button:not(:disabled) {
+  transition: background-color 120ms ease, color 120ms ease !important;
+}
+/* Keep active/selected drawing tools blue; hover styling must not wash them out. */
+html[data-ui-theme="light"] body .drawing-toolbar button.bg-blue-600,
+html[data-ui-theme="light"] body .mini-chart-drawing-toolbar button.bg-blue-600 {
+  background: #2563eb !important;
+  background-color: #2563eb !important;
+  color: #ffffff !important;
+}
+html[data-ui-theme="light"] body .drawing-toolbar button.bg-blue-600 svg,
+html[data-ui-theme="light"] body .mini-chart-drawing-toolbar button.bg-blue-600 svg {
+  color: #ffffff !important;
+}
