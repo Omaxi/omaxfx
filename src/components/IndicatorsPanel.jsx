@@ -926,7 +926,7 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
             if (right <= left || bottom <= top) return;
 
             ctx.save();
-            ctx.globalAlpha = 0.11;
+            ctx.globalAlpha = 0.20;
             ctx.fillStyle = session.color;
             ctx.fillRect(left, top, right - left, Math.max(1, bottom - top));
             if (state.sessionLabelsVisible) {
@@ -936,7 +936,7 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
               const labelColors = lightTheme
                 ? { asian: '#475569', london: '#0369a1', newyork: '#c2410c' }
                 : { asian: '#e2e8f0', london: '#7dd3fc', newyork: '#fdba74' };
-              ctx.globalAlpha = 1;
+              ctx.globalAlpha = 0.74;
               ctx.fillStyle = labelColors[session.key] || (lightTheme ? '#334155' : '#f1f5f9');
               ctx.font = '700 12px Arial, sans-serif';
               ctx.textAlign = 'center';
