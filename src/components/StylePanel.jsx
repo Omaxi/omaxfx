@@ -210,7 +210,7 @@ export default function StylePanel({ selectedId, onClose, onDelete }) {
                 <div className="text-[10px] text-gray-400 uppercase font-bold mb-1.5">Fill Color</div>
                 <div className="grid grid-cols-6 gap-1">
                   {PRESET_COLORS.map(c => {
-                    const fillVariant = c + '33';
+                    const fillVariant = applyColorOpacity(c, getColorOpacity(currentFill));
                     return (
                       <button
                         key={c}
