@@ -3937,3 +3937,37 @@ html[data-ui-theme="light"] .header-timeframe-trigger:focus-visible .indicator-c
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
 }
+
+
+/* FINAL OVERRIDE — light theme main Indicators control.
+   Scope to its actual portal mount so generic button/theme hover rules cannot win. */
+html[data-ui-theme="light"] #header-indicators-slot button.header-timeframe-trigger {
+  color: #475569 !important;
+  -webkit-text-fill-color: #475569 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+html[data-ui-theme="light"] #header-indicators-slot button.header-timeframe-trigger:hover,
+html[data-ui-theme="light"] #header-indicators-slot button.header-timeframe-trigger:focus-visible {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  background: #9ca3af !important;
+  background-color: #9ca3af !important;
+  background-image: none !important;
+  border-color: #9ca3af !important;
+  box-shadow: none !important;
+}
+html[data-ui-theme="light"] #header-indicators-slot button.header-timeframe-trigger:hover > *,
+html[data-ui-theme="light"] #header-indicators-slot button.header-timeframe-trigger:focus-visible > * {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+#header-indicators-slot .indicator-count-badge,
+#header-indicators-slot .indicator-count-badge *,
+html[data-ui-theme="light"] #header-indicators-slot .indicator-count-badge,
+html[data-ui-theme="light"] #header-indicators-slot .indicator-count-badge * {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
