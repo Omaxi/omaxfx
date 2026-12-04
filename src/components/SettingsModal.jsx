@@ -40,7 +40,7 @@ export default function SettingsModal({ open, onClose, onThemeChange, enableFire
     } else {
       setTheme({ background: '#000000', upBody: '#089981', downBody: '#f23645', upWick: '#089981', downWick: '#f23645' });
     }
-    setChartOptions({ gridVisible: false, lastPriceLineVisible: true, crosshairVerticalVisible: false, crosshairHorizontalVisible: false });
+    setChartOptions({ gridVisible: false, lastPriceLineVisible: true, crosshairVerticalVisible: false, crosshairHorizontalVisible: false, positionProfitColor: '#22c55e', positionLossColor: '#ef5350' });
   };
 
   return (
@@ -94,6 +94,12 @@ export default function SettingsModal({ open, onClose, onThemeChange, enableFire
               <ColorField label="Bullish candle wick" value={theme.upWick} onChange={v => setTheme({ upWick: v })}/>
               <ColorField label="Bearish candle wick" value={theme.downWick} onChange={v => setTheme({ downWick: v })}/>
             </div>
+          </section>
+          <section className="space-y-2">
+            <h3 className="text-[11px] font-bold uppercase tracking-wider text-blue-400">Long / Short position colors</h3>
+            <p className="text-[10px] text-gray-500">Customize the profit and risk areas shown on Long Position and Short Position drawings. These colors are shared by buys and sells.</p>
+            <ColorField label="Profit area (TP)" value={chartOptions?.positionProfitColor ?? '#22c55e'} onChange={v => setChartOptions({ positionProfitColor: v })}/>
+            <ColorField label="Risk area (SL)" value={chartOptions?.positionLossColor ?? '#ef5350'} onChange={v => setChartOptions({ positionLossColor: v })}/>
           </section>
           <section className="space-y-2">
             <h3 className="text-[11px] font-bold uppercase tracking-wider text-blue-400">Chart appearance</h3>
