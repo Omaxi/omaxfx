@@ -1393,7 +1393,7 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
                   ['lower1Color', 'Lower -1σ', '#f59e0b'],
                   ['upper2Color', 'Upper +2σ', '#c084fc'],
                   ['lower2Color', 'Lower -2σ', '#c084fc'],
-                ].map(([field, label, fallback]) => <ColorPickerField key={field} label={label} value={config.vwap?.[field] || fallback} disabled={!config.vwap?.showDeviationBands} onChange={color => updateConfig('vwap', field, color)} className="mb-1"/> )
+                ].map(([field, label, fallback]) => <ColorPickerField key={field} label={label} value={config.vwap?.[field] || fallback} disabled={!config.vwap?.showDeviationBands} onChange={color => updateConfig('vwap', field, color)} className="mb-1"/> )}
               </div>}
               {selected.some(item => item.key === 'fractals') && <div className="mb-2 rounded bg-[#1e222d] p-2">
                 <div className="mb-2 text-[10px] font-semibold text-white">Fractal swing points</div>
@@ -1419,7 +1419,7 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
                   ['asia', 'Asia'],
                   ['london', 'London'],
                   ['newyork', 'New York'],
-                ].map(([key, label]) => <ColorPickerField key={key} label={label + ' range color'} value={sessionColors?.[key] || '#64748b'} onChange={color => setSessionColor(key, color)} className="mb-1"/> )
+                ].map(([key, label]) => <ColorPickerField key={key} label={label + ' range color'} value={sessionColors?.[key] || '#64748b'} onChange={color => setSessionColor(key, color)} className="mb-1"/> )}
                 <p className="mt-1 text-[9px] leading-4 text-gray-500">Labels are hidden by default. Session colors are saved automatically.</p>
               </div>}
               {selected.some(item => item.key === 'pdhPdl') && <div className="mb-2 rounded bg-[#1e222d] p-2">
