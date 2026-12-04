@@ -328,7 +328,7 @@ function calculateIndicators(candles, config, active, timeframe, sessionCandles 
   }
   return result;
 }
-export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, chartRef, chartReady, visibleData, displayData, timeframe, priceSeriesRef, liveCandle, rawData, currentIndex }) {
+export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, chartRef, chartReady, visibleData, displayData, timeframe, priceSeriesRef, liveCandle, rawData, currentIndex, portalTargetId = 'header-indicators-slot' }) {
   const [open, setOpen] = useState(false);
   const uiMode = useStore(state => state.uiMode);
   const isPureBlack = uiMode === 'pure-black';
@@ -1293,7 +1293,7 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
       <canvas ref={htfCandleCanvasRef} className="absolute inset-0 h-full w-full pointer-events-none" aria-hidden="true"/>
       <canvas ref={sessionCanvasRef} className="absolute inset-0 h-full w-full pointer-events-none" aria-hidden="true"/>
     </div>
-    {typeof document !== 'undefined' && document.getElementById('header-indicators-slot') && createPortal(
+    {typeof document !== 'undefined' && document.getElementById(portalTargetId) && createPortal(
       <div className="flex items-center pointer-events-auto" onPointerDown={event => event.stopPropagation()}>
       <button ref={panelButtonRef} onClick={togglePanel} aria-expanded={open} aria-haspopup="dialog" className="header-timeframe-trigger flex items-center gap-1 px-1 text-[10px] font-semibold text-gray-400 shadow-none">
         Indicators <ChevronDown size={11} className={open ? 'rotate-180' : ''}/>
@@ -1469,7 +1469,7 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
         </div>
       , document.body
       )}
-      </div>, document.getElementById('header-indicators-slot'))}
+      </div>, document.getElementById(portalTargetId))}
     </>
   );
 }
