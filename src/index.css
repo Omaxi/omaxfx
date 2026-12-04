@@ -3780,3 +3780,25 @@ html[data-ui-theme="pure-black"] .app-header .header-primary-controls .header-ch
   color: inherit !important;
   -webkit-text-fill-color: inherit !important;
 }
+
+
+/* Bottom PLACE ORDER action: use the requested solid blue active state in every theme. */
+.tradepast-bottom-toolbar .place-order-primary:not(:disabled),
+.tradepast-bottom-toolbar .place-order-primary:not(:disabled):visited {
+  background: #2563eb !important;
+  background-color: #2563eb !important;
+  color: #ffffff !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+.tradepast-bottom-toolbar .place-order-primary:not(:disabled):hover,
+.tradepast-bottom-toolbar .place-order-primary:not(:disabled):focus,
+.tradepast-bottom-toolbar .place-order-primary:not(:disabled):focus-visible {
+  background: #1d4ed8 !important;
+  background-color: #1d4ed8 !important;
+  color: #ffffff !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
