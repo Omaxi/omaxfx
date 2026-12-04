@@ -42,11 +42,15 @@ const DEFAULT_CONFIG = {
 
 function IndicatorSelect({ value, onChange, options, menuLabel = 'Timeframe' }) {
   const [open, setOpen] = useState(false);
+  const [hovered, setHovered] = useState(null);
   const buttonRef = useRef(null);
   const menuRef = useRef(null);
-  const [position, setPosition] = useState({ left: 0, top: 0, width: 112, maxHeight: 240 });
+  const [position, setPosition] = useState({ left: 0, top: 0, width: 144, maxHeight: 220 });
   const selected = options.find(option => String(option.value) === String(value));
   const isLightTheme = typeof document !== 'undefined' && document.documentElement.getAttribute('data-ui-theme') === 'light';
+  const palette = isLightTheme
+    ? { surface: '#ffffff', border: '#cbd5e1', text: '#1f2937', muted: '#64748b', hover: '#f1f5f9', selected: '#dbeafe', selectedText: '#1d4ed8', divider: '#e2e8f0' }
+    : { surface: '#171a23', border: '#343b49', text: '#e5e7eb', muted: '#9ca3af', hover: '#252b38', selected: '#172b4d', selectedText: '#60a5fa', divider: '#2a2e39' };
 
   useEffect(() => {
     if (!open) return undefined;
@@ -65,11 +69,11 @@ function IndicatorSelect({ value, onChange, options, menuLabel = 'Timeframe' }) 
   const toggle = () => {
     if (!open && buttonRef.current) {
       const rect = buttonRef.current.getBoundingClientRect();
-      const width = Math.max(112, rect.width);
-      const maxHeight = Math.min(240, window.innerHeight - 24);
+      const width = Math.max(144, rect.width);
+      const maxHeight = Math.min(220, window.innerHeight - 24);
       const below = window.innerHeight - rect.bottom - 12;
       const above = rect.top - 12;
-      const useBelow = below >= Math.min(160, maxHeight) || below >= above;
+      const useBelow = below >= Math.min(140, maxHeight) || below >= above;
       const height = Math.max(96, Math.min(maxHeight, useBelow ? below : above));
       setPosition({
         left: Math.max(8, Math.min(rect.left, window.innerWidth - width - 8)),
@@ -84,23 +88,28 @@ function IndicatorSelect({ value, onChange, options, menuLabel = 'Timeframe' }) 
   return (
     <>
       <button ref={buttonRef} type="button" onClick={toggle} aria-haspopup="listbox" aria-expanded={open}
-        className="indicator-select-trigger flex h-8 min-w-[112px] items-center justify-between gap-2 rounded border border-[#2a2e39] bg-[#1e222d] px-3 text-xs font-bold text-white shadow-none transition-colors"
-        style={isLightTheme ? { background: '#ffffff', borderColor: '#cbd5e1', color: '#1f2937' } : undefined}>
+        className="flex h-8 min-w-[144px] items-center justify-between gap-3 rounded-md border px-3 text-xs font-medium shadow-none transition-colors"
+        style={{ background: palette.surface, borderColor: palette.border, color: palette.text }}>
         <span>{selected?.label ?? value}</span>
-        <ChevronDown size={11} className={'text-gray-400 transition-transform ' + (open ? 'rotate-180' : '')}/>
+        <ChevronDown size={13} color={palette.muted} className={'transition-transform ' + (open ? 'rotate-180' : '')}/>
       </button>
       {open && createPortal(
-        <div ref={menuRef} aria-label="Select indicator timeframe" data-indicator-select-menu className="indicator-select-menu replay-speed-menu fixed min-w-[112px] overflow-y-auto overscroll-contain rounded-lg border shadow-xl"
-          style={{ zIndex: 200010, left: position.left, top: position.top, width: position.width, maxHeight: position.maxHeight, background: isLightTheme ? '#ffffff' : undefined, borderColor: isLightTheme ? '#cbd5e1' : undefined, color: isLightTheme ? '#1f2937' : undefined }}>
-          <div className="indicator-select-heading timeframe-menu-heading sticky top-0 border-b px-3 py-1.5 text-[9px] font-bold uppercase tracking-wide" style={isLightTheme ? { background: '#f8fafc', borderColor: '#e2e8f0', color: '#64748b' } : undefined}>{menuLabel}</div>
+        <div ref={menuRef} role="listbox" aria-label={menuLabel} data-indicator-select-menu
+          className="fixed overflow-y-auto overscroll-contain rounded-lg border py-1 shadow-2xl"
+          style={{ zIndex: 200010, left: position.left, top: position.top, width: position.width, maxHeight: position.maxHeight, background: palette.surface, borderColor: palette.border, color: palette.text, boxShadow: '0 12px 32px rgba(0,0,0,0.32)' }}>
+          <div className="sticky top-0 px-3 py-2 text-[9px] font-semibold uppercase tracking-wider"
+            style={{ background: palette.surface, color: palette.muted, borderBottom: '1px solid ' + palette.divider }}>{menuLabel}</div>
           {options.map(option => {
             const active = String(option.value) === String(value);
+            const isHovered = String(option.value) === String(hovered);
             return <button key={option.value} type="button" role="option" aria-selected={active}
+              onMouseEnter={() => setHovered(option.value)}
+              onMouseLeave={() => setHovered(null)}
               onClick={() => { onChange(option.value); setOpen(false); }}
-              className="indicator-select-option replay-speed-option flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-xs transition-colors"
-              style={isLightTheme ? { color: active ? '#1d4ed8' : '#334155', background: active ? '#dbeafe' : '#ffffff' } : undefined}>
+              className="flex w-full items-center justify-between gap-2 px-3 py-2.5 text-left text-xs transition-colors"
+              style={{ color: active ? palette.selectedText : palette.text, background: active ? palette.selected : isHovered ? palette.hover : 'transparent', fontWeight: active ? 600 : 400 }}>
               <span>{option.label}</span>
-              {active && <span aria-hidden="true">✓</span>}
+              {active && <span aria-hidden="true" style={{ color: palette.selectedText }}>✓</span>}
             </button>;
           })}
         </div>,
@@ -1396,7 +1405,9 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
       <canvas ref={sessionCanvasRef} className="absolute inset-0 h-full w-full pointer-events-none" aria-hidden="true"/>
       {active.sessionBias && (() => {
         const location = config.sessionBias?.location || 'TOP LEFT';
-        const placement = location === 'TOP RIGHT' ? { top: 12, right: 12 } : location === 'BOTTOM RIGHT' ? { bottom: 28, right: 12 } : location === 'BOTTOM LEFT' ? { bottom: 28, left: 12 } : { top: 12, left: 12 };
+        // The chart's left drawing toolbar overlays the plot edge. Keep the
+        // bias table clear of that rail so its full label remains visible.
+        const placement = location === 'TOP RIGHT' ? { top: 12, right: 12 } : location === 'BOTTOM RIGHT' ? { bottom: 28, right: 12 } : location === 'BOTTOM LEFT' ? { bottom: 28, left: 64 } : { top: 12, left: 64 };
         const background = isLightTheme ? '#ffffff' : isPureBlack ? '#090909' : '#171a23';
         const labelBackground = isLightTheme ? '#f1f5f9' : isPureBlack ? '#111111' : '#202532';
         const foreground = isLightTheme ? '#334155' : '#e5e7eb';
