@@ -228,15 +228,6 @@ export default function MiniChart({ timeframe, onTimeframeChange, chartId = 'min
         </button>
       </div>
       <IndicatorsPanel portalTargetId={`mini-indicators-slot-${chartId}`} chartRef={chartRef} chartReady={chartReady} visibleData={candles} displayData={aggregatedData} timeframe={timeframe} priceSeriesRef={seriesRef} liveCandle={rawData[currentIndex] || null} rawData={rawData} currentIndex={currentIndex} />
-      {/* Keep each pane's timeframe control beside its own Indicators button. */}
-      <div className="absolute left-[140px] top-2 z-30 pointer-events-auto border-l border-[#2a2e39] pl-2">
-        <button ref={timeframeButtonRef} type="button" onClick={toggleTimeframeMenu}
-          aria-label="Chart timeframe" aria-haspopup="listbox" aria-expanded={timeframeMenuOpen}
-          className="mini-chart-timeframe-button flex h-8 min-w-[56px] items-center justify-center gap-1.5 rounded-md border border-[#2a2e39] bg-[#1e222d] px-2 text-[10px] font-bold text-white shadow-none transition-colors hover:bg-[#2a2e39] focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">
-          <span>{timeframeLabel(timeframe)}</span>
-          <ChevronDown size={10} className={`transition-transform ${timeframeMenuOpen ? 'rotate-180' : ''}`}/>
-        </button>
-      </div>
       {timeframeMenuOpen && <>
         <div className="fixed inset-0" style={{ zIndex: 9998 }} onClick={() => setTimeframeMenuOpen(false)} />
         <div data-mini-timeframe-menu role="listbox" aria-label="Select chart timeframe"
