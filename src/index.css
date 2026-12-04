@@ -4203,3 +4203,61 @@ html[data-ui-theme="pure-black"] body .mini-chart-controls .mini-chart-timeframe
   box-shadow: none !important;
   outline: none !important;
 }
+
+
+/* Final secondary-chart hover fix:
+   the control GROUP must not paint a permanent pill/background.
+   Only the individual hovered button receives the same steady grey hover fill. */
+html[data-ui-theme="light"] body .mini-chart-controls {
+  background: transparent !important;
+  background-color: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+html[data-ui-theme="light"] body .mini-chart-controls .header-timeframe-trigger,
+html[data-ui-theme="light"] body .mini-chart-controls .mini-chart-timeframe-button {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+  transition: none !important;
+}
+html[data-ui-theme="light"] body .mini-chart-controls .header-timeframe-trigger:hover,
+html[data-ui-theme="light"] body .mini-chart-controls .mini-chart-timeframe-button:hover {
+  background-color: #e2e8f0 !important;
+  background-image: none !important;
+  border-color: #e2e8f0 !important;
+  color: #334155 !important;
+  -webkit-text-fill-color: #334155 !important;
+  box-shadow: none !important;
+}
+html[data-ui-theme="light"] body .mini-chart-controls .header-timeframe-trigger:hover > *,
+html[data-ui-theme="light"] body .mini-chart-controls .mini-chart-timeframe-button:hover > * {
+  color: #334155 !important;
+  -webkit-text-fill-color: #334155 !important;
+}
+html[data-ui-theme="light"] body .mini-chart-controls .header-timeframe-trigger .indicator-count-badge,
+html[data-ui-theme="light"] body .mini-chart-controls .header-timeframe-trigger .indicator-count-badge *,
+html[data-ui-theme="light"] body .mini-chart-controls .header-timeframe-trigger:hover .indicator-count-badge,
+html[data-ui-theme="light"] body .mini-chart-controls .header-timeframe-trigger:hover .indicator-count-badge * {
+  background: #2563eb !important;
+  background-color: #2563eb !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+html[data-ui-theme="dark"] body .mini-chart-controls,
+html[data-ui-theme="pure-black"] body .mini-chart-controls {
+  background: transparent !important;
+  background-color: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+html[data-ui-theme="dark"] body .mini-chart-controls .header-timeframe-trigger:hover,
+html[data-ui-theme="dark"] body .mini-chart-controls .mini-chart-timeframe-button:hover,
+html[data-ui-theme="pure-black"] body .mini-chart-controls .header-timeframe-trigger:hover,
+html[data-ui-theme="pure-black"] body .mini-chart-controls .mini-chart-timeframe-button:hover {
+  background: #252b36 !important;
+  background-color: #252b36 !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
