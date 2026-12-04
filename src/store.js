@@ -453,7 +453,7 @@ export const useStore = create((set, get) => ({
   enableFireworks: true,
   toggleFireworks: () => set((state) => ({ enableFireworks: !state.enableFireworks })),
 
-  chartOptions: { gridVisible: false, lastPriceLineVisible: true, crosshairVerticalVisible: false, crosshairHorizontalVisible: false, positionProfitColor: '#22c55e', positionLossColor: '#ef5350' },
+  chartOptions: { gridVisible: false, lastPriceLineVisible: true, crosshairVerticalVisible: false, crosshairHorizontalVisible: false, positionProfitColor: '#22c55e3D', positionLossColor: '#ef53503D' },
   setChartOptions: (patch) => set((state) => ({ chartOptions: { ...state.chartOptions, ...patch } })),
 
   uiMode: 'dark',
