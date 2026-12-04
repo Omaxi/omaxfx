@@ -8,6 +8,7 @@ import { X, Trash2, Lock, ChevronDown, Minus } from 'lucide-react';
 import IndicatorsPanel from './IndicatorsPanel';
 import DrawingToolbar from './DrawingToolbar';
 import StylePanel from './StylePanel';
+import ColorPickerField, { applyColorOpacity, getColorOpacity } from './ColorPickerField';
 
 // The Live Information panel must be an opaque surface so chart layers never show through it.
 const getOpaquePanelBackground = (color) => {
@@ -23,13 +24,14 @@ const getOpaquePanelBackground = (color) => {
 };
 
 const colorToRgba = (color, alpha, fallback) => {
-  const match = String(color || '').trim().match(/^#([0-9a-f]{6})$/i);
+  const match = String(color || '').trim().match(/^#([0-9a-f]{6})([0-9a-f]{2})?$/i);
   if (!match) return fallback;
   const value = match[1];
   const red = parseInt(value.slice(0, 2), 16);
   const green = parseInt(value.slice(2, 4), 16);
   const blue = parseInt(value.slice(4, 6), 16);
-  return `rgba(${red}, ${green}, ${blue}, ${Math.max(0, Math.min(1, Number(alpha) || 0) ).toFixed(3)})`;
+  const colorAlpha = match[2] ? parseInt(match[2], 16) / 255 : 1;
+  return `rgba(${red}, ${green}, ${blue}, ${colorAlpha.toFixed(3)})`;
 };
 
 const calcRRR = (entry, sl, tp) => {
@@ -56,7 +58,7 @@ const distToSegment = (px, py, x1, y1, x2, y2) => {
 
 const drawShape = (ctx, drawing, pointToXY, isDraft, isSelected) => {
   const borderColor = drawing.borderColor || drawing.color || '#3b82f6';
-  const fillColor = drawing.fillColor || (borderColor + '33');
+  const fillColor = drawing.fillColor || applyColorOpacity(borderColor, 20);
   const lineWidth = drawing.lineWidth ?? 1;
   const showBorder = drawing.showBorder === true;
   const pts = drawing.points.map(p => pointToXY(p)).filter(Boolean);
@@ -2717,7 +2719,7 @@ export default function Chart({ chartId = 'main' }) {
             {PENCIL_COLORS.map(c => (
               <button
                 key={c}
-                onClick={() => setPencilColor(c)}
+                onClick={() => setPencilColor(applyColorOpacity(c, getColorOpacity(pencilColor)))}
                 className={`w-6 h-6 rounded border-2 transition-transform hover:scale-110 ${
                   pencilColor === c ? 'border-white' : 'border-transparent'
                 }`}
@@ -2726,6 +2728,7 @@ export default function Chart({ chartId = 'main' }) {
               />
             ))}
           </div>
+          <ColorPickerField label="Pencil color" value={pencilColor} onChange={setPencilColor} className="!bg-transparent !px-0 !py-1"/>
           <div className="text-[8px] text-gray-500 text-center pt-1 border-t border-[#2a2e39]">
             Exit pencil to clear
           </div>
