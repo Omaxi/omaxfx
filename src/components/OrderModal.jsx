@@ -25,6 +25,7 @@ export default function OrderModal() {
     symbol,
     uiMode,
     chartOptions,
+    setChartOptions,
   } = useStore();
 
   const meta = { pointSize: getPriceTickSize(symbol, contractSpecs), precision: getPricePrecision(symbol, contractSpecs) };
@@ -63,15 +64,9 @@ export default function OrderModal() {
 
   useEffect(() => {
     if (!isOrderModalOpen) return;
-    const draft = useStore.getState().draftPosition;
-    const risk = draft?.entry != null && draft?.sl != null ? Math.abs(Number(draft.entry) - Number(draft.sl)) : 0;
-    const reward = draft?.entry != null && draft?.tp != null ? Math.abs(Number(draft.tp) - Number(draft.entry)) : 0;
-    const configuredAutoTp = String(chartOptions?.autoTakeProfitR ?? '2');
-    // Preserve a TP explicitly drawn on the chart. Otherwise use the saved
-    // automatic TP preference for this new order.
-    setRiskReward(risk > 0 && reward > 0
-      ? (reward / risk).toFixed(1)
-      : configuredAutoTp);
+    // Always start with the last RR selected in Place Order (also persisted
+    // through chartOptions). A chart draft must not silently replace it.
+    setRiskReward(String(chartOptions?.autoTakeProfitR ?? '2'));
   }, [isOrderModalOpen, chartOptions?.autoTakeProfitR]);
 
   // Whenever the modal opens (or the side / symbol / current price changes
@@ -445,7 +440,11 @@ export default function OrderModal() {
                             type="button"
                             role="option"
                             aria-selected={isSelected}
-                            onClick={() => { setRiskReward(option.value); setRiskRewardOpen(false); }}
+                            onClick={() => {
+                              setRiskReward(option.value);
+                              setChartOptions({ autoTakeProfitR: option.value });
+                              setRiskRewardOpen(false);
+                            }}
                             className={`w-full flex items-center justify-between gap-2 px-3 py-2 text-xs text-left text-white hover:bg-[#2a2e39] cursor-pointer ${isSelected ? 'bg-blue-600/15' : ''}`}
                           >
                             <span className={isSelected ? 'font-bold' : ''}>{option.label}</span>
