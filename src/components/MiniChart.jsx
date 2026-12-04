@@ -217,14 +217,17 @@ export default function MiniChart({ timeframe, onTimeframeChange, chartId = 'min
     <div className="absolute inset-0" style={{ backgroundColor: uiMode === 'light' ? '#f8fafc' : (theme?.background || '#171a27') }}>
       <div ref={containerRef} className="absolute inset-0" />
       <MiniChartDrawingLayer chartRef={chartRef} seriesRef={seriesRef} chartReady={chartReady} chartId={chartId} candles={candles} timeframe={timeframe} containerRef={containerRef} />
-      <div id={`mini-indicators-slot-${chartId}`} className="absolute left-[56px] top-2 z-40 flex items-center pointer-events-auto" aria-label="Secondary chart indicators" />
+      <div className="absolute left-[56px] top-2 z-40 flex h-8 items-center rounded-md border border-[#2a2e39] bg-[#1e222d] px-2 pointer-events-auto" aria-label="Secondary chart controls">
+        <div id={`mini-indicators-slot-${chartId}`} className="flex items-center" aria-label="Secondary chart indicators" />
+        <span className="mx-2 h-4 w-px bg-[#343b49]" aria-hidden="true" />
+        <button ref={timeframeButtonRef} type="button" onClick={toggleTimeframeMenu}
+          aria-label="Chart timeframe" aria-haspopup="listbox" aria-expanded={timeframeMenuOpen}
+          className="mini-chart-timeframe-button flex h-full min-w-[42px] items-center justify-center gap-1.5 px-1 text-[10px] font-bold text-white shadow-none transition-colors hover:text-blue-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">
+          <span>{timeframeLabel(timeframe)}</span>
+          <ChevronDown size={10} className={`transition-transform ${timeframeMenuOpen ? "rotate-180" : ""}`}/>
+        </button>
+      </div>
       <IndicatorsPanel portalTargetId={`mini-indicators-slot-${chartId}`} chartRef={chartRef} chartReady={chartReady} visibleData={candles} displayData={aggregatedData} timeframe={timeframe} priceSeriesRef={seriesRef} liveCandle={rawData[currentIndex] || null} rawData={rawData} currentIndex={currentIndex} />
-      {candleCountdown !== null && (
-        <div aria-live="polite" aria-label={`Candle closes in ${candleCountdown}`}
-          className="mini-chart-countdown absolute right-2 top-2 z-20 rounded-md border border-amber-500/30 bg-[#1e222d]/90 px-2 py-1 text-[10px] font-semibold tabular-nums text-amber-400 shadow-sm pointer-events-none">
-          Closes in {candleCountdown}
-        </div>
-      )}
       {/* Keep each pane's timeframe control beside its own Indicators button. */}
       <div className="absolute left-[140px] top-2 z-30 pointer-events-auto border-l border-[#2a2e39] pl-2">
         <button ref={timeframeButtonRef} type="button" onClick={toggleTimeframeMenu}
