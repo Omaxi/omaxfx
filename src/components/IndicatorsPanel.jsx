@@ -835,6 +835,25 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
         ctx.rect(0, 0, paneWidth, paneHeight);
         ctx.clip();
 
+        // Subtle day separators follow the broker's UTC+3 calendar midnight.
+        // They are replay-aware and only appear for days reached by the cursor.
+        const lightTheme = document.documentElement.getAttribute('data-ui-theme') === 'light';
+        ctx.save();
+        ctx.strokeStyle = lightTheme ? 'rgba(100,116,139,0.48)' : 'rgba(148,163,184,0.34)';
+        ctx.lineWidth = 1;
+        ctx.setLineDash([4, 5]);
+        for (let day = firstDay; day <= cursorDay; day += 86400000) {
+          const midnightTime = day / 1000 - 3 * 3600;
+          if (midnightTime > cursorTime) continue;
+          const x = timeToX(midnightTime);
+          if (x == null || !Number.isFinite(x) || x < 0 || x > paneWidth) continue;
+          ctx.beginPath();
+          ctx.moveTo(Math.round(x) + 0.5, 0);
+          ctx.lineTo(Math.round(x) + 0.5, paneHeight);
+          ctx.stroke();
+        }
+        ctx.restore();
+
         for (let day = firstDay; day <= cursorDay; day += 86400000) {
           defs.forEach(session => {
             const startHour = Number(starts[session.key]);
