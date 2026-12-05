@@ -1484,10 +1484,10 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
                   <IndicatorSelect value={config.htfCandleViewer.timeframe} onChange={value => updateConfig('htfCandleViewer', 'timeframe', Number(value))} options={[{ value: 5, label: '5m' }, { value: 15, label: '15m' }, { value: 60, label: '1h' }, { value: 240, label: '4h' }, { value: 1440, label: 'Daily' }]}/>
                 </label>
                 <label className="flex items-center justify-between gap-2 text-[10px] text-gray-300">
-                  Broker/server timezone
+                  Broker candle alignment
                   <IndicatorSelect value={htfMarketOffsetHours} onChange={value => updateConfig('htfCandleViewer', 'marketOffsetHours', Number(value))} options={Array.from({ length: 27 }, (_, index) => { const offset = index - 12; return { value: offset, label: 'UTC' + (offset >= 0 ? '+' : '') + offset }; })}/>
                 </label>
-                <p className="mt-2 text-[9px] leading-4 text-gray-500">Candle boundaries follow the selected broker/server UTC offset. Default UTC+3 gives 4H opens at 00:00, 04:00, 08:00, and so on. Original CSV timestamps are not shifted.</p>
+                <p className="mt-2 text-[9px] leading-4 text-gray-500">4H candle boundaries follow this broker UTC offset. Default UTC+3 gives opens at 00:00, 04:00, 08:00, and so on. CSV timestamps remain unchanged.</p>
               </div>}
               {selected.some(item => item.key === 'ichimoku') && <div className="mb-2 rounded bg-[#1e222d] p-2">
                 <div className="mb-2 text-[10px] font-semibold text-white">Ichimoku Cloud</div>
