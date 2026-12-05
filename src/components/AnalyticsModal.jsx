@@ -398,6 +398,52 @@ export default function AnalyticsModal() {
 }
 
 
+function Metric({ title, value, color, detail, gauge, ring, streak }) {
+  const progress = Number.isFinite(Number(gauge)) ? Math.max(0, Math.min(100, Number(gauge))) : null;
+  return (
+    <div className="min-w-0 rounded-md border border-[#2a2e39] bg-[#1a1e29] px-2 py-1.5 flex flex-col justify-center">
+      <div className="text-[9px] leading-tight text-gray-400 truncate">{title}</div>
+      <div className="mt-0.5 text-[15px] leading-tight font-bold tabular-nums truncate" style={{ color: color || '#f4f4f5' }}>{value}</div>
+      {detail && <div className="mt-0.5 text-[8px] leading-tight text-gray-500 truncate">{detail}</div>}
+      {progress != null && <div className="mt-1 h-1 rounded-full bg-[#303644] overflow-hidden"><div className="h-full rounded-full bg-blue-500" style={{ width: progress + '%' }}/></div>}
+      {ring != null && !Number.isFinite(Number(gauge)) && <div className="mt-1 h-1 rounded-full bg-[#303644] overflow-hidden"><div className="h-full rounded-full bg-emerald-500" style={{ width: Math.max(0, Math.min(100, Number(ring) / (1 + Number(ring)) * 100)) + '%' }}/></div>}
+      {streak && <div className="mt-0.5 text-[8px] text-gray-500">Consecutive result streak</div>}
+    </div>
+  );
+}
+
+function Stat({ label, value, color = 'text-gray-200' }) {
+  return (
+    <div className="min-w-0 flex items-center justify-between gap-2 text-[9px]">
+      <span className="truncate text-gray-500">{label}</span>
+      <span className={`shrink-0 font-semibold tabular-nums ${color}`}>{value}</span>
+    </div>
+  );
+}
+
+function CalendarDay({ day, selected, onClick }) {
+  if (!day) return <div className="rounded border border-transparent bg-transparent"/>;
+  const pnl = Number(day.pnl) || 0;
+  const hasTrades = Number(day.trades) > 0;
+  const tone = hasTrades
+    ? pnl > 0 ? 'bg-emerald-900/45 border-emerald-800/70'
+      : pnl < 0 ? 'bg-red-950/45 border-red-900/70'
+      : 'bg-[#202530] border-[#343a46]'
+    : 'bg-[#191d26] border-[#2a2e39]';
+  return (
+    <button type="button" onClick={onClick}
+      className={`min-w-0 min-h-0 rounded border px-1 py-0.5 flex flex-col items-center justify-center overflow-hidden transition-colors ${tone} ${selected ? 'ring-1 ring-blue-500 border-blue-500' : 'hover:border-gray-500'}`}>
+      <span className="text-[8px] leading-none text-gray-400">{day.day}</span>
+      {hasTrades && <>
+        <span className={`mt-1 text-[9px] leading-tight font-bold tabular-nums ${pnl > 0 ? 'text-emerald-400' : pnl < 0 ? 'text-red-400' : 'text-gray-300'}`}>
+          {pnl > 0 ? '+' : pnl < 0 ? '-' : ''}{money(pnl)}
+        </span>
+        <span className="text-[7px] leading-tight text-gray-500">{day.trades} trades</span>
+      </>}
+    </button>
+  );
+}
+
 function Empty({ text }) {
   return <div className="h-full grid place-items-center text-[10px] text-gray-500">{text}</div>;
 }
