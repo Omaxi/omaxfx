@@ -36,7 +36,7 @@ const DEFAULT_CONFIG = {
   fvg: { showCurrent: true, showHigher: true, higherTimeframe: 15 },
   htfCandleViewer: { timeframe: 240 },
   pdhPdl: { timeframe: 1440, showHigh: true, showLow: true, showOpen: false, showClose: true },
-  sessionBias: { location: 'TOP RIGHT' },
+  sessionBias: {},
   ichimoku: { tenkan: 9, kijun: 26, senkouB: 52, displacement: 26, showTenkan: true, showKijun: true, showChikou: true, showCloud: true, showCloudOutlines: false },
 };
 
@@ -1384,15 +1384,9 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
       <canvas ref={htfCandleCanvasRef} className="absolute inset-0 h-full w-full pointer-events-none" aria-hidden="true"/>
       <canvas ref={sessionCanvasRef} className="absolute inset-0 h-full w-full pointer-events-none" aria-hidden="true"/>
       {active.sessionBias && (() => {
-        const location = config.sessionBias?.location || 'TOP RIGHT';
-        const placement = location === 'TOP LEFT' ? { top: 12, left: 12 } : location === 'BOTTOM RIGHT' ? { bottom: 28, right: 12 } : location === 'BOTTOM LEFT' ? { bottom: 28, left: 12 } : { top: 12, right: 12 };
-        return <div className="absolute z-20 pointer-events-none" style={placement}>
-          <table style={{ borderCollapse: 'collapse', background: '#ffffff', border: '1px solid #111111', fontFamily: 'Arial, sans-serif', fontSize: 12 }}>
-            <tbody><tr>
-              <td style={{ padding: '7px 9px', color: '#111111', background: '#ffffff', border: '1px solid #111111', fontWeight: 400, whiteSpace: 'nowrap' }}>SESSION BIAS</td>
-              <td style={{ padding: '7px 9px', color: '#ffffff', background: sessionBias.color, border: '1px solid #111111', fontWeight: 600, whiteSpace: 'nowrap' }}>{sessionBias.text}</td>
-            </tr></tbody>
-          </table>
+        return <div className="absolute z-20 pointer-events-none flex items-center gap-1.5 whitespace-nowrap" style={{ bottom: 28, right: 88, opacity: 0.78, fontFamily: 'inherit', fontSize: 11, letterSpacing: '0.025em' }}>
+          <span style={{ color: 'rgba(148, 163, 184, 0.78)', fontWeight: 600 }}>SESSION BIAS</span>
+          <span style={{ color: sessionBias.color, fontWeight: 700 }}>{sessionBias.text}</span>
         </div>;
       })()}
     </div>
@@ -1416,7 +1410,7 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
               </button>
             ))}
           </div>
-          {selected.some(item => ['ma', 'bb', 'rsi', 'atr', 'adx', 'vwap', 'fractals', 'fvg', 'htfCandleViewer', 'pdhPdl', 'sessions', 'ichimoku'].includes(item.key)) && (
+          {selected.some(item => ['ma', 'bb', 'rsi', 'atr', 'adx', 'vwap', 'fractals', 'fvg', 'htfCandleViewer', 'pdhPdl', 'sessions', 'sessionBias', 'ichimoku'].includes(item.key)) && (
             <div className="mt-2 border-t border-[#2a2e39] pt-2">
               <div className="mb-1 flex items-center gap-1 text-[10px] font-bold text-gray-400"><Settings2 size={11}/> Indicator instances</div>
               {selected.some(item => item.key === 'vwap') && <div className="mb-2 rounded bg-[#1e222d] p-2">
@@ -1449,13 +1443,7 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
               </div>}
               {selected.some(item => item.key === 'sessionBias') && <div className="mb-2 rounded bg-[#1e222d] p-2">
                  <div className="mb-2 text-[10px] font-semibold text-white">Session Bias — TradeSharpe</div>
-                 <label className="flex items-center justify-between gap-2 text-[10px] text-gray-300">
-                   Table location
-                   <select value={config.sessionBias?.location || 'TOP RIGHT'} onChange={event => updateConfig('sessionBias', 'location', event.target.value)} className="rounded border border-[#343b49] bg-[#0b0e11] px-2 py-1 text-white">
-                     <option>TOP RIGHT</option><option>TOP LEFT</option><option>BOTTOM RIGHT</option><option>BOTTOM LEFT</option>
-                   </select>
-                 </label>
-                 <p className="mt-1 text-[9px] leading-4 text-gray-500">Uses only the previous completed daily and 4-hour candles. The table updates as replay advances.</p>
+                 <p className="text-[9px] leading-4 text-gray-500">Fixed at the bottom-right of the chart. Uses only the previous completed daily and 4-hour candles; updates as replay advances.</p>
                </div>}
                {selected.some(item => item.key === 'sessions') && <div className="mb-2 rounded bg-[#1e222d] p-2">
                 <div className="mb-2 text-[10px] font-semibold text-white">Session Ranges</div>
