@@ -4398,3 +4398,52 @@ html[data-ui-theme="dark"] .analytics-modal-shell .analytics-calendar-day.analyt
 html[data-ui-theme="pure-black"] .analytics-modal-shell .analytics-calendar-day.analytics-day-positive .text-emerald-400 {
   color: #48a889 !important;
 }
+
+
+/* TradePast unified semantic palette — one muted tone for each result/action
+   across the workspace, Analytics, calendars, dialogs and chart overlays. */
+:root {
+  --tp-profit: #4F987F;
+  --tp-loss: #B86B73;
+  --tp-blue: #6486B5;
+  --tp-profit-bg: #1C3029;
+  --tp-loss-bg: #302126;
+  --tp-profit-border: #35604F;
+  --tp-loss-border: #70434A;
+}
+html body [class*="text-emerald-"], html body [class*="text-green-"] {
+  color: var(--tp-profit) !important;
+  -webkit-text-fill-color: var(--tp-profit) !important;
+}
+html body [class*="text-red-"], html body [class*="text-rose-"] {
+  color: var(--tp-loss) !important;
+  -webkit-text-fill-color: var(--tp-loss) !important;
+}
+html body [class*="text-blue-"] {
+  color: var(--tp-blue) !important;
+  -webkit-text-fill-color: var(--tp-blue) !important;
+}
+html body [class~="bg-emerald-500"], html body [class~="bg-green-500"] {
+  background-color: var(--tp-profit) !important;
+}
+html body [class~="bg-red-500"], html body [class~="bg-rose-500"] {
+  background-color: var(--tp-loss) !important;
+}
+html body [class~="bg-blue-400"], html body [class~="bg-blue-500"],
+html body [class~="bg-blue-600"], html body [class~="bg-blue-700"] {
+  background-color: var(--tp-blue) !important;
+}
+html body .analytics-modal-shell .analytics-calendar-day.analytics-day-positive {
+  background: var(--tp-profit-bg) !important;
+  border-color: var(--tp-profit-border) !important;
+}
+html body .analytics-modal-shell .analytics-calendar-day.analytics-day-negative {
+  background: var(--tp-loss-bg) !important;
+  border-color: var(--tp-loss-border) !important;
+}
+html body .analytics-modal-shell .analytics-calendar-day.analytics-day-positive .text-emerald-400 {
+  color: var(--tp-profit) !important;
+}
+html body .analytics-modal-shell .analytics-calendar-day.analytics-day-negative .text-red-400 {
+  color: var(--tp-loss) !important;
+}
