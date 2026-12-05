@@ -58,14 +58,14 @@ function buildCurveSvg(curve) {
   const startTime=Number(curve[ddStart]?.timestamp||0),endTime=Number(curve[ddEnd]?.timestamp||curve[curve.length-1]?.timestamp||0),elapsedSeconds=Math.max(0,endTime-startTime);
   const elapsed=elapsedSeconds>=86400?Math.floor(elapsedSeconds/86400)+'d '+Math.floor(elapsedSeconds%86400/3600)+'h':elapsedSeconds>=3600?Math.floor(elapsedSeconds/3600)+'h '+Math.floor(elapsedSeconds%3600/60)+'m':Math.floor(elapsedSeconds/60)+'m';
   const ticks=Array.from({length:5},(_,i)=>min+(max-min)*i/4);
-  const grid=ticks.map(value=>{const yy=y(value);return '<line x1="'+left+'" y1="'+yy+'" x2="'+(width-right)+'" y2="'+yy+'" stroke="#354052" stroke-dasharray="4 5"/><text x="'+(left-10)+'" y="'+(yy+4)+'" text-anchor="end" fill="#929db0" font-size="12">'+money(value)+'</text>';}).join('');
+  const grid=ticks.map(value=>{const yy=y(value);return '<line x1="'+left+'" y1="'+yy+'" x2="'+(width-right)+'" y2="'+yy+'" stroke="#354052" stroke-dasharray="4 5"/><text x="'+(left-10)+'" y="'+(yy+4)+'" text-anchor="end" fill="#64748b" font-size="12">'+money(value)+'</text>';}).join('');
   const labels=curve.map((point,index)=>({point,index})).filter(({index})=>curve.length<=12||index%Math.ceil(curve.length/10)===0||index===curve.length-1);
   const xLabels=labels.map(({point,index})=>'<text x="'+x(index)+'" y="'+(height-18)+'" text-anchor="middle" fill="#929db0" font-size="10">'+escapeHtml(point.label||point.date?.slice(5)||'')+'</text>').join('');
   // The drawdown badge is rendered as normal HTML above the SVG, never
   // inside the plotting coordinate system where it could cover the curve.
   const ddAnnotation=ddRect?'<rect x="'+ddRect.x+'" y="'+top+'" width="'+ddRect.width+'" height="'+(height-top-bottom)+'" fill="url(#drawdownFill)" stroke="none"/>':'';
-  const legend='<g transform="translate('+(left+10)+',14)"><line x1="0" y1="0" x2="22" y2="0" stroke="#6486B5" stroke-width="3"/><text x="28" y="4" fill="#d5d9e2" font-size="10">Strategy equity</text></g>';
-  return '<svg viewBox="0 0 '+width+' '+height+'" role="img" aria-label="Trade-by-trade strategy equity curve"><defs><linearGradient id="equityBlueFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6486B5" stop-opacity=".34"/><stop offset="100%" stop-color="#0b0e11" stop-opacity=".18"/></linearGradient><linearGradient id="drawdownFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#B86B73" stop-opacity=".20"/><stop offset="100%" stop-color="#B86B73" stop-opacity=".18"/></linearGradient></defs>'+legend+grid+ddAnnotation+'<path d="'+areaPath+'" fill="url(#equityBlueFill)" stroke="none"/><path d="'+linePath+'" fill="none" stroke="#6486B5" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>'+coords.map(p=>'<circle cx="'+p.x+'" cy="'+p.y+'" r="2.5" fill="#6486B5"/>').join('')+xLabels+'</svg>';
+  const legend='<g transform="translate('+(left+10)+',14)"><line x1="0" y1="0" x2="22" y2="0" stroke="#6486B5" stroke-width="3"/><text x="28" y="4" fill="#334155" font-size="10">Strategy equity</text></g>';
+  return '<svg viewBox="0 0 '+width+' '+height+'" role="img" aria-label="Trade-by-trade strategy equity curve"><defs><linearGradient id="equityBlueFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6486B5" stop-opacity=".34"/><stop offset="100%" stop-color="#ffffff" stop-opacity=".08"/></linearGradient><linearGradient id="drawdownFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#B86B73" stop-opacity=".20"/><stop offset="100%" stop-color="#B86B73" stop-opacity=".18"/></linearGradient></defs>'+legend+grid+ddAnnotation+'<path d="'+areaPath+'" fill="url(#equityBlueFill)" stroke="none"/><path d="'+linePath+'" fill="none" stroke="#6486B5" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>'+coords.map(p=>'<circle cx="'+p.x+'" cy="'+p.y+'" r="2.5" fill="#6486B5"/>').join('')+xLabels+'</svg>';
 }
 
 function buildCurveDrawdownLabel(curve) {
@@ -236,7 +236,7 @@ export function buildAnalyticsPrintHtml({ traderName, symbol, startBalance, bala
       }).join('')}
     </section>`).join('');
   return `<!doctype html><html><head><meta charset="utf-8"><title>${escapeHtml(reportTitle)}</title><style>
-    @page{size:A4 portrait;margin:9mm 9mm 10mm;background:#0b0e11}
+    @page{size:A4 portrait;margin:12mm 12mm 13mm;background:#ffffff}
     *{box-sizing:border-box}
     html{background:#0b0e11}
     body{font:9px/1.4 Arial,sans-serif;color:#d5d9e2;margin:0;background:#0b0e11;color-scheme:dark;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -309,7 +309,75 @@ export function buildAnalyticsPrintHtml({ traderName, symbol, startBalance, bala
     .month-histogram{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:7px;min-height:172px;padding:12px 10px 8px}.month-hist-item{min-width:0;display:grid;grid-template-rows:18px 1fr 14px 12px;gap:4px;text-align:center;position:relative;z-index:1}.month-hist-value{font-size:8px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.month-hist-plot{height:100%;min-height:88px;display:flex;align-items:center;justify-content:center;position:relative;background:linear-gradient(to bottom,transparent 49.5%,#657084 49.5%,#657084 50.5%,transparent 50.5%)}.month-hist-bar{display:block;width:58%;height:var(--bar-height);position:absolute;bottom:50%;max-height:50%;border-radius:3px 3px 0 0}.month-hist-bar.gain-bar{background:#4F987F;box-shadow:0 0 8px #4F987F33}.month-hist-bar.loss-bar{background:#B86B73;border-radius:0 0 3px 3px;bottom:auto;top:50%}.month-hist-item b{font-size:8px;color:#aeb8ca}.month-hist-item small{font-size:6px;color:#8993a5}.month-hist-ytd{border-left:1px solid #6486B5;padding-left:6px}.month-hist-total{height:100%;min-height:88px;display:flex;align-items:center;justify-content:center;background:linear-gradient(to bottom,transparent 49.5%,#657084 49.5%,#657084 50.5%,transparent 50.5%)}.month-hist-total span{display:block;width:58%;height:5px;border-radius:3px;background:#4F987F}.month-hist-total span.loss-bar{background:#B86B73}
     .page-break{break-before:page}.footer{margin-top:12px;border-top:1px solid #293142;padding-top:6px;color:#8993a5;font-size:7px}
     @media print{html,body{background:#0b0e11!important;color:#d5d9e2!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.dashboard-grid{grid-template-columns:34% 1fr}.trade-card,.month-card{break-inside:avoid}.month-histogram{min-height:155px}.month-hist-plot,.month-hist-total{min-height:76px}}
-    @media screen{body{max-width:1400px;margin:20px auto;padding:0 20px}}</style></head><body>
+    @media screen{body{max-width:1120px;margin:28px auto;padding:0 28px}}
+    /* TradePast professional white report theme */
+    html,body{background:#f4f7fb;color:#172033;color-scheme:light}
+    body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-size:10px;line-height:1.5}
+    h1{color:#0f172a;font-size:26px;letter-spacing:-.55px}
+    h2{color:#172033;font-size:16px;letter-spacing:-.2px}
+    h3{color:#1e293b}
+    .muted,small{color:#64748b}
+    .report-title{color:#0f172a;border-color:#dbe4f0}
+    .cover{border-bottom:2px solid #2563eb;padding-bottom:14px}
+    .range-line{background:#eff6ff;border:1px solid #dbeafe;color:#475569;border-radius:9px;padding:10px 12px}
+    .range-line b{color:#1e293b}.range-duration{color:#2563eb}
+    .meta{color:#64748b}
+    .section{margin:16px 0}
+    .section h2{color:#0f172a}
+    .top-metrics{gap:10px;margin:14px 0 18px}
+    .summary-card{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:13px 14px;box-shadow:0 2px 7px rgb(15 23 42 / 4%)}
+    .summary-card small{color:#64748b;font-size:8px}
+    .summary-card b{color:#0f172a;font-size:17px}
+    .summary-card b.gain,.gain{color:#059669}.summary-card b.loss,.loss{color:#dc2626}
+    .summary-card b.blue{color:#2563eb}.summary-card b.warn{color:#d97706}
+    .dashboard-panel,.curve{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:14px;box-shadow:0 2px 7px rgb(15 23 42 / 3%)}
+    .curve{padding:14px 16px}
+    .curve svg{width:100%;max-width:100%;height:auto;max-height:330px}
+    .curve-dd-badge{border-color:#fecaca;background:#fef2f2;color:#b91c1c}
+    .calendar-wrap{gap:12px}
+    .month-card{background:#fff;border-color:#e2e8f0;border-radius:9px}
+    .month-heading{border-color:#e2e8f0}
+    .month-heading h3{color:#0f172a}
+    .month-stats-label{color:#64748b}
+    .month-heading .active-days{background:#eff6ff;color:#2563eb}
+    .calendar-weekday{background:#f1f5f9;color:#64748b}
+    .calendar-day{background:#fff;border-color:#e2e8f0;color:#334155}
+    .calendar-day .day-number{color:#64748b}
+    .calendar-day small{color:#64748b}
+    .calendar-day.positive{background:#ecfdf5;border-color:#a7f3d0}
+    .calendar-day.negative{background:#fef2f2;border-color:#fecaca}
+    .calendar-day.flat{background:#f8fafc;border-color:#e2e8f0}
+    .calendar-day.inactive{background:#fff;border-color:#e2e8f0}
+    .calendar-day.blank{background:#f8fafc;border-color:#e2e8f0}
+    .week-item{background:#f8fafc;border-color:#e2e8f0}
+    .week-item small,.week-item span{color:#64748b}
+    .month-footer{border-color:#e2e8f0;color:#64748b}
+    .journal-date{color:#0f172a}.journal-value{color:#334155}.journal-value.blue{color:#2563eb}
+    .journal-value.gain{color:#059669}.journal-value.loss{color:#dc2626}.journal-value.warn{color:#d97706}
+    .section-title{border-color:#dbe4f0}
+    .trade-card{background:#fff;border-color:#e2e8f0;border-radius:9px}
+    .trade-head{border-color:#e2e8f0}.trade-head h3{color:#172033}
+    .trade-grid>div{background:#f8fafc;border-color:#e2e8f0}
+    .trade-grid small{color:#64748b}.trade-grid b{color:#334155}
+    .trade-image{background:#f8fafc;border-color:#e2e8f0}
+    .no-image{background:#fffbeb;border-color:#fcd34d;color:#92400e}
+    .winner-panel{border-color:#a7f3d0}.loser-panel{border-color:#fecaca}
+    .compact-stat{border-color:#e2e8f0}.compact-stat span{color:#64748b}.compact-stat b{color:#334155}
+    .donut:after{background:#fff}.donut span{color:#172033}
+    .legend-stats span{color:#475569}.legend-stats b{color:#172033}
+    .day-track{background:#f1f5f9}.day-zero{background:#94a3b8}
+    .month-hist-plot,.month-hist-total{background:linear-gradient(to bottom,transparent 49.5%,#cbd5e1 49.5%,#cbd5e1 50.5%,transparent 50.5%)}
+    .month-hist-item b{color:#475569}.month-hist-item small{color:#64748b}
+    .month-hist-ytd{border-color:#2563eb}
+    .footer{border-color:#e2e8f0;color:#64748b}
+    .empty{background:#f8fafc;border-color:#e2e8f0;color:#64748b}
+    @media print{
+      html,body{background:#fff!important;color:#172033!important;color-scheme:light!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+      body{max-width:none!important;margin:0!important;padding:0!important}
+      .dashboard-panel,.curve,.summary-card,.trade-card{box-shadow:none}
+      .dashboard-grid{grid-template-columns:34% 1fr}
+      .trade-card,.month-card{break-inside:avoid}
+    }</style></head><body>
     <header class="cover"><h1>${escapeHtml(reportTitle)}</h1><div class="range-line"><b>Backtest range</b><span>${escapeHtml(backtestRange?.from || "—")}</span><span>TO</span><span>${escapeHtml(backtestRange?.to || "—")}</span><span class="range-duration">${escapeHtml(backtestRange?.elapsed || "")}</span></div><div class="meta"><span>Symbol: <b>${escapeHtml(symbol||'—')}</b></span><span>Timezone: ${escapeHtml(timezone||'UTC+3')}</span><span>Generated: ${escapeHtml(generated)}</span></div></header>
     <div class="top-metrics">${summaryCards.map(([label,value,tone,detail])=>`<div class="summary-card"><small>${escapeHtml(label)}</small><b class="${tone}">${escapeHtml(value)}</b>${detail ? `<small class="metric-detail">${escapeHtml(detail)}</small>` : ''}</div>`).join('')}</div>
     <section class="section"><div class="section-heading-row"><h2>Profit and loss · Over time</h2>${buildCurveDrawdownLabel(curve)}</div><div class="curve">${buildCurveSvg(curve)}</div></section>
