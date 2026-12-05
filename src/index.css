@@ -267,3 +267,23 @@ html[data-ui-theme="dark"] .indicators-panel .text-gray-300 {
 @media (prefers-reduced-motion: reduce) {
   .omax-tooltip { transition: none; }
 }
+
+
+/* Seamless analytics calendar: contiguous square day cells with fine dividers. */
+.analytics-calendar-grid {
+  gap: 0 !important;
+  border-top: 1px solid #2a2e39;
+  border-left: 1px solid #2a2e39;
+}
+.analytics-calendar-grid .analytics-calendar-day,
+.analytics-calendar-grid .analytics-calendar-empty {
+  border-radius: 0 !important;
+  border-width: 0 1px 1px 0 !important;
+}
+html[data-ui-theme="light"] .analytics-calendar-grid {
+  border-color: #e4e7ec;
+}
+html[data-ui-theme="light"] .analytics-calendar-grid .analytics-calendar-day,
+html[data-ui-theme="light"] .analytics-calendar-grid .analytics-calendar-empty {
+  border-color: #e4e7ec !important;
+}
