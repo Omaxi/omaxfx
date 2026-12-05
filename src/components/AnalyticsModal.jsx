@@ -309,11 +309,11 @@ export default function AnalyticsModal() {
           <div className="flex-1 min-h-0 overflow-y-auto p-3 sm:p-5 space-y-3">
             <div className="grid grid-cols-2 lg:grid-cols-3 gap-3">
               <HoboMetric title="Total P&L" value={(netPnl < 0 ? '-' : '') + money(netPnl)} detail={(returnPct >= 0 ? '+' : '') + returnPct.toFixed(2) + '% return'} color={netPnl >= 0 ? '#35d18a' : '#f16a70'} surface={surface} muted={mutedText} primaryText={primaryText}/>
-              <HoboMetric title="Trade Win %" value={fmtPct(winRate)} detail={wins.length + ' wins · ' + losses.length + ' losses'} gauge={winRate} surface={surface} muted={mutedText}/>
-              <HoboMetric title="Avg Win / Avg Loss" value={avgRatio.toFixed(2)} detail={money(avgWin) + ' avg win · ' + money(avgLoss) + ' avg loss'} surface={surface} muted={mutedText}/>
-              <HoboMetric title="Day Win %" value={(totalActiveDays ? (profitableDays / totalActiveDays * 100).toFixed(1) : '0.0') + '%'} detail={profitableDays + ' profitable days of ' + totalActiveDays} gauge={totalActiveDays ? profitableDays / totalActiveDays * 100 : 0} surface={surface} muted={mutedText}/>
-              <HoboMetric title="Profit Factor" value={profitFactor === Infinity ? '∞' : profitFactor.toFixed(2)} detail={trades.length + ' closed trades'} ring={profitFactor} surface={surface} muted={mutedText}/>
-              <HoboMetric title="Average R" value={(averageR >= 0 ? '+' : '') + averageR.toFixed(2) + 'R'} detail="Average realized R multiple" color={averageR >= 0 ? '#35d18a' : '#f16a70'} surface={surface} muted={mutedText}/>
+              <HoboMetric title="Trade Win %" value={fmtPct(winRate)} detail={wins.length + ' wins · ' + losses.length + ' losses'} gauge={winRate} surface={surface} muted={mutedText} primaryText={primaryText}/>
+              <HoboMetric title="Avg Win / Avg Loss" value={avgRatio.toFixed(2)} detail={money(avgWin) + ' avg win · ' + money(avgLoss) + ' avg loss'} surface={surface} muted={mutedText} primaryText={primaryText}/>
+              <HoboMetric title="Day Win %" value={(totalActiveDays ? (profitableDays / totalActiveDays * 100).toFixed(1) : '0.0') + '%'} detail={profitableDays + ' profitable days of ' + totalActiveDays} gauge={totalActiveDays ? profitableDays / totalActiveDays * 100 : 0} surface={surface} muted={mutedText} primaryText={primaryText}/>
+              <HoboMetric title="Profit Factor" value={profitFactor === Infinity ? '∞' : profitFactor.toFixed(2)} detail={trades.length + ' closed trades'} ring={profitFactor} surface={surface} muted={mutedText} primaryText={primaryText}/>
+              <HoboMetric title="Average R" value={(averageR >= 0 ? '+' : '') + averageR.toFixed(2) + 'R'} detail="Average realized R multiple" color={averageR >= 0 ? '#35d18a' : '#f16a70'} surface={surface} muted={mutedText} primaryText={primaryText}/>
             </div>
             <section className="rounded-xl p-4 sm:p-5" style={{ background: surface, border: '1px solid ' + border }}>
               <div className="flex items-center justify-between gap-3 mb-3"><div><h3 className="text-xs font-semibold">Account Balance</h3><p className="mt-1 text-[10px]" style={{ color: mutedText }}>Equity calculated from closed trades</p></div>
@@ -332,15 +332,15 @@ export default function AnalyticsModal() {
               </div>
             </section>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-              <HoboInfoCard title="Most Active Day" value={mostActiveWeekday?.trades ? mostActiveWeekday.label : '—'} detail={mostActiveWeekday?.trades ? mostActiveWeekday.trades + ' trades' : 'No closed trades'} surface={surface} muted={mutedText}/>
-              <HoboInfoCard title="Most Profitable Day" value={mostProfitableWeekday?.label || '—'} detail={mostProfitableWeekday ? money(mostProfitableWeekday.pnl) : 'No closed trades'} valueColor="#35d18a" surface={surface} muted={mutedText}/>
-              <HoboInfoCard title="Least Profitable Day" value={leastProfitableWeekday?.label || '—'} detail={leastProfitableWeekday ? money(leastProfitableWeekday.pnl) : 'No closed trades'} valueColor={leastProfitableWeekday?.pnl < 0 ? '#f16a70' : primaryText} surface={surface} muted={mutedText}/>
+              <HoboInfoCard title="Most Active Day" value={mostActiveWeekday?.trades ? mostActiveWeekday.label : '—'} detail={mostActiveWeekday?.trades ? mostActiveWeekday.trades + ' trades' : 'No closed trades'} surface={surface} muted={mutedText} primaryText={primaryText}/>
+              <HoboInfoCard title="Most Profitable Day" value={mostProfitableWeekday?.label || '—'} detail={mostProfitableWeekday ? money(mostProfitableWeekday.pnl) : 'No closed trades'} valueColor="#35d18a" surface={surface} muted={mutedText} primaryText={primaryText}/>
+              <HoboInfoCard title="Least Profitable Day" value={leastProfitableWeekday?.label || '—'} detail={leastProfitableWeekday ? money(leastProfitableWeekday.pnl) : 'No closed trades'} valueColor={leastProfitableWeekday?.pnl < 0 ? '#f16a70' : primaryText} surface={surface} muted={mutedText} primaryText={primaryText}/>
             </div>
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-              <HoboInfoCard title="Total Number of Trades" value={trades.length} surface={surface} muted={mutedText}/>
-              <HoboInfoCard title="Total Number of Losing Trades" value={losses.length} surface={surface} muted={mutedText}/>
-              <HoboInfoCard title="Average Trade Duration" value={averageDurationLabel} surface={surface} muted={mutedText}/>
-              <HoboInfoCard title="Maximum Drawdown" value={maxClosedDrawdown.toFixed(2) + '%'} valueColor="#f16a70" surface={surface} muted={mutedText}/>
+              <HoboInfoCard title="Total Number of Trades" value={trades.length} surface={surface} muted={mutedText} primaryText={primaryText}/>
+              <HoboInfoCard title="Total Number of Losing Trades" value={losses.length} surface={surface} muted={mutedText} primaryText={primaryText}/>
+              <HoboInfoCard title="Average Trade Duration" value={averageDurationLabel} surface={surface} muted={mutedText} primaryText={primaryText}/>
+              <HoboInfoCard title="Maximum Drawdown" value={maxClosedDrawdown.toFixed(2) + '%'} valueColor="#f16a70" surface={surface} muted={mutedText} primaryText={primaryText}/>
             </div>
             <section className="rounded-xl p-4" style={{ background: surface, border: '1px solid ' + border }}>
               <div className="flex items-center justify-between gap-3 mb-3"><h3 className="text-xs font-semibold">Trading Details</h3><span className="text-[10px]" style={{ color: mutedText }}>{trades.length} closed trades</span></div>
