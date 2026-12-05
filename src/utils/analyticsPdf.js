@@ -58,7 +58,7 @@ function buildCurveSvg(curve) {
   const startTime=Number(curve[ddStart]?.timestamp||0),endTime=Number(curve[ddEnd]?.timestamp||curve[curve.length-1]?.timestamp||0),elapsedSeconds=Math.max(0,endTime-startTime);
   const elapsed=elapsedSeconds>=86400?Math.floor(elapsedSeconds/86400)+'d '+Math.floor(elapsedSeconds%86400/3600)+'h':elapsedSeconds>=3600?Math.floor(elapsedSeconds/3600)+'h '+Math.floor(elapsedSeconds%3600/60)+'m':Math.floor(elapsedSeconds/60)+'m';
   const ticks=Array.from({length:5},(_,i)=>min+(max-min)*i/4);
-  const grid=ticks.map(value=>{const yy=y(value);return '<line x1="'+left+'" y1="'+yy+'" x2="'+(width-right)+'" y2="'+yy+'" stroke="#354052" stroke-dasharray="4 5"/><text x="'+(left-10)+'" y="'+(yy+4)+'" text-anchor="end" fill="#64748b" font-size="12">'+money(value)+'</text>';}).join('');
+  const grid=ticks.map(value=>{const yy=y(value);return '<line x1="'+left+'" y1="'+yy+'" x2="'+(width-right)+'" y2="'+yy+'" stroke="#dbe4f0" stroke-dasharray="4 5"/><text x="'+(left-10)+'" y="'+(yy+4)+'" text-anchor="end" fill="#64748b" font-size="12">'+money(value)+'</text>';}).join('');
   const labels=curve.map((point,index)=>({point,index})).filter(({index})=>curve.length<=12||index%Math.ceil(curve.length/10)===0||index===curve.length-1);
   const xLabels=labels.map(({point,index})=>'<text x="'+x(index)+'" y="'+(height-18)+'" text-anchor="middle" fill="#929db0" font-size="10">'+escapeHtml(point.label||point.date?.slice(5)||'')+'</text>').join('');
   // The drawdown badge is rendered as normal HTML above the SVG, never
@@ -332,7 +332,7 @@ export function buildAnalyticsPrintHtml({ traderName, symbol, startBalance, bala
     .summary-card b.blue{color:#2563eb}.summary-card b.warn{color:#d97706}
     .dashboard-panel,.curve{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:14px;box-shadow:0 2px 7px rgb(15 23 42 / 3%)}
     .curve{padding:14px 16px}
-    .curve svg{width:100%;max-width:100%;height:auto;max-height:330px}
+    .curve svg{display:block;width:100%;max-width:920px;height:auto;max-height:330px;margin:0 auto}
     .curve-dd-badge{border-color:#fecaca;background:#fef2f2;color:#b91c1c}
     .calendar-wrap{gap:12px}
     .month-card{background:#fff;border-color:#e2e8f0;border-radius:9px}
