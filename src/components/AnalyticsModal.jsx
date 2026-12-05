@@ -369,10 +369,10 @@ export default function AnalyticsModal() {
             <div className="flex-1 min-h-0 p-1.5 flex flex-col">
               <div className="grid grid-cols-[minmax(0,1fr)_74px] gap-1.5 h-full min-h-0">
                 <div className="min-w-0 min-h-0 flex flex-col">
-                  <div className="grid grid-cols-7 gap-1 h-5 shrink-0 mb-1">
-                    {['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d => <div key={d} className="rounded bg-[#1e222d] text-center text-[9px] leading-5 font-semibold text-gray-400">{d}</div>)}
+                  <div className="grid grid-cols-7 gap-0 h-5 shrink-0 mb-1">
+                    {['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d => <div key={d} className="rounded-none bg-[#1e222d] text-center text-[9px] leading-5 font-semibold text-gray-400">{d}</div>)}
                   </div>
-                  <div className="grid grid-cols-7 grid-rows-6 gap-1 flex-1 min-h-0">
+                  <div className="analytics-calendar-grid grid grid-cols-7 grid-rows-6 gap-0 flex-1 min-h-0">
                     {cells.map((d, i) => <CalendarDay key={d?.key || `empty-${i}`} day={d} selected={selectedDate === d?.key} onClick={() => d && setSelectedDate(d.key)}/>)}
                   </div>
                 </div>
@@ -422,7 +422,7 @@ function Stat({ label, value, color = 'text-gray-200' }) {
 }
 
 function CalendarDay({ day, selected, onClick }) {
-  if (!day) return <div className="rounded border border-transparent bg-transparent"/>;
+  if (!day) return <div className="analytics-calendar-empty border border-[#2a2e39] bg-[#191d26]"/>;
   const pnl = Number(day.pnl) || 0;
   const hasTrades = Number(day.trades) > 0;
   const tone = hasTrades
@@ -432,7 +432,7 @@ function CalendarDay({ day, selected, onClick }) {
     : 'bg-[#191d26] border-[#2a2e39]';
   return (
     <button type="button" onClick={onClick}
-      className={`min-w-0 min-h-0 rounded border px-1 py-0.5 flex flex-col items-center justify-center overflow-hidden transition-colors ${tone} ${selected ? 'ring-1 ring-blue-500 border-blue-500' : 'hover:border-gray-500'}`}>
+      className={`analytics-calendar-day min-w-0 min-h-0 rounded-none border px-1 py-0.5 flex flex-col items-center justify-center overflow-hidden transition-colors ${tone} ${hasTrades ? (pnl > 0 ? 'analytics-day-positive' : pnl < 0 ? 'analytics-day-negative' : 'analytics-day-neutral') : 'analytics-day-empty'} ${selected ? 'ring-1 ring-blue-500 border-blue-500' : 'hover:border-gray-500'}`}>
       <span className="text-[8px] leading-none text-gray-400">{day.day}</span>
       {hasTrades && <>
         <span className={`mt-1 text-[9px] leading-tight font-bold tabular-nums ${pnl > 0 ? 'text-emerald-400' : pnl < 0 ? 'text-red-400' : 'text-gray-300'}`}>
