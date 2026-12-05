@@ -160,12 +160,9 @@ export function buildAnalyticsPrintHtml({ traderName, symbol, startBalance, bala
   const generated = new Date().toLocaleString();
   const summaryCards = [
     ['Net P&L', money(metrics.netPnl), metrics.netPnl >= 0 ? 'gain' : 'loss'],
-    ['Trade win rate', percent(metrics.winRate), metrics.winRate >= 50 ? 'gain' : 'loss'],
-    ['Avg win/loss', Number(metrics.avgRatio || 0).toFixed(2), 'blue'],
+    ['Win rate', percent(metrics.winRate), metrics.winRate >= 50 ? 'gain' : 'loss'],
     ['Profit factor', metrics.profitFactor === Infinity ? '∞' : Number(metrics.profitFactor || 0).toFixed(2), metrics.profitFactor >= 1 ? 'gain' : 'loss'],
-    ['Average R', Number(metrics.averageR || 0).toFixed(2) + 'R', metrics.averageR >= 0 ? 'gain' : 'loss'],
-    ['Closed DD', percent(metrics.maxClosedDrawdown), 'loss'],
-    ['Current streak', metrics.currentStreak, String(metrics.currentStreak).toLowerCase().includes('winning') ? 'gain' : String(metrics.currentStreak).toLowerCase().includes('losing') ? 'loss' : 'neutral'],
+    ['Max drawdown', percent(metrics.maxClosedDrawdown), 'loss', 'Duration: ' + (metrics.maxDrawdownDurationLabel || '0m')],
   ];
   const winningTrades = trades.filter(trade => Number(trade.pnl) > 0);
   const losingTrades = trades.filter(trade => Number(trade.pnl) < 0);
@@ -272,10 +269,11 @@ export function buildAnalyticsPrintHtml({ traderName, symbol, startBalance, bala
     .range-line b{color:#e5eaf3}.range-duration{margin-left:auto;font-weight:bold;color:#72a7ff}
     .meta{display:flex;gap:14px;flex-wrap:wrap;color:#8993a5;margin-top:6px}
     .section{margin:10px 0}.section h2{margin-bottom:6px;color:#e5e7eb}
-    .top-metrics{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:8px 0 10px}
+    .top-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:8px 0 10px}
     .summary-card{min-width:0;background:#131923;border:1px solid #293142;border-radius:5px;padding:7px}
     .summary-card small{display:block;font-size:7px;color:#8993a5;margin-bottom:3px}
     .summary-card b{display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#e5eaf3}.summary-card b.gain{color:#27c99a}.summary-card b.loss{color:#ff6969}.summary-card b.blue{color:#72a7ff}.summary-card b.warn{color:#f5b84b}.summary-card b.neutral{color:#c2cad7}
+    .summary-card .metric-detail{display:block;margin-top:3px;font-size:7px;color:#8993a5}
     .dashboard-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;align-items:stretch;margin:8px 0 12px}
     .dashboard-panel{min-width:0;border:1px solid #293142;border-radius:6px;background:#111722;padding:8px;break-inside:avoid}
     .dashboard-panel h2{margin-bottom:7px}
@@ -334,7 +332,7 @@ export function buildAnalyticsPrintHtml({ traderName, symbol, startBalance, bala
     @media print{html,body{background:#0b0e11!important;color:#d5d9e2!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.dashboard-grid{grid-template-columns:34% 1fr}.trade-card,.month-card{break-inside:avoid}.month-histogram{min-height:155px}.month-hist-plot,.month-hist-total{min-height:76px}}
     @media screen{body{max-width:1400px;margin:20px auto;padding:0 20px}}</style></head><body>
     <header class="cover"><h1>${escapeHtml(reportTitle)}</h1><div class="range-line"><b>Backtest range</b><span>${escapeHtml(backtestRange?.from || "—")}</span><span>TO</span><span>${escapeHtml(backtestRange?.to || "—")}</span><span class="range-duration">${escapeHtml(backtestRange?.elapsed || "")}</span></div><div class="meta"><span>Symbol: <b>${escapeHtml(symbol||'—')}</b></span><span>Timezone: ${escapeHtml(timezone||'UTC+3')}</span><span>Generated: ${escapeHtml(generated)}</span></div></header>
-    <div class="top-metrics">${summaryCards.map(([label,value,tone])=>`<div class="summary-card"><small>${escapeHtml(label)}</small><b class="${tone}">${escapeHtml(value)}</b></div>`).join('')}</div>
+    <div class="top-metrics">${summaryCards.map(([label,value,tone,detail])=>`<div class="summary-card"><small>${escapeHtml(label)}</small><b class="${tone}">${escapeHtml(value)}</b>${detail ? `<small class="metric-detail">${escapeHtml(detail)}</small>` : ''}</div>`).join('')}</div>
     <section class="section"><div class="section-heading-row"><h2>Profit and loss · Over time</h2>${buildCurveDrawdownLabel(curve)}</div><div class="curve">${buildCurveSvg(curve)}</div></section>
     <section class="dashboard-panel calendar-report-panel"><h2>Trading calendar · All active months</h2><p class="muted">Daily realized net P&amp;L and closed trade count · UTC+3</p><div class="calendar-wrap ${new Set(dailyEntries.map(([key])=>key.slice(0,7))).size===1?'single-month':''}">${buildCalendar(dailyEntries)}</div></section>
     ${performanceSections}
