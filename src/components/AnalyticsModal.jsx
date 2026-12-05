@@ -354,8 +354,6 @@ export default function AnalyticsModal() {
                 <Stat label="Breakeven" value={breakeven.length}/>
                 <Stat label="Long trades" value={`${longTrades.length} · ${longTrades.length ? Math.round(longWins / longTrades.length * 100) : 0}% win`} color="text-emerald-400"/>
                 <Stat label="Short trades" value={`${shortTrades.length} · ${shortTrades.length ? Math.round(shortWins / shortTrades.length * 100) : 0}% win`} color="text-red-400"/>
-                <Stat label="Final balance" value={money(balance)}/>
-                <Stat label="Max balance" value={money(maxBalance)}/>
                 <Stat label="Best session" value={bestSession ? `${bestSession.label} · +${money(bestSession.pnl)}` : '—'} color={bestSession?.pnl >= 0 ? 'text-emerald-400' : 'text-red-400'}/>
                 <Stat label="Worst session" value={worstSession ? `${worstSession.label} · ${worstSession.pnl > 0 ? '+' : '-'}${money(worstSession.pnl)}` : '—'} color={worstSession?.pnl >= 0 ? 'text-emerald-400' : 'text-red-400'}/>
               </div>
