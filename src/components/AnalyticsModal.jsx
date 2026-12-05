@@ -426,9 +426,9 @@ function CalendarDay({ day, selected, onClick }) {
   const pnl = Number(day.pnl) || 0;
   const hasTrades = Number(day.trades) > 0;
   const tone = hasTrades
-    ? pnl > 0 ? 'bg-emerald-900/45 border-emerald-800/70'
-      : pnl < 0 ? 'bg-red-950/45 border-red-900/70'
-      : 'bg-[#202530] border-[#343a46]'
+    ? pnl > 0 ? 'bg-emerald-900/45 border-[#2a2e39]'
+      : pnl < 0 ? 'bg-red-950/45 border-[#2a2e39]'
+      : 'bg-[#202530] border-[#2a2e39]'
     : 'bg-[#191d26] border-[#2a2e39]';
   return (
     <button type="button" onClick={onClick}
