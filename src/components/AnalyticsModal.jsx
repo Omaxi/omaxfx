@@ -398,53 +398,6 @@ export default function AnalyticsModal() {
 }
 
 
-function HoboMetric({ title, value, detail, color, gauge, ring, surface, muted, primaryText }) {
-  return <div className="min-h-[104px] rounded-xl p-4 flex items-center justify-between gap-3" style={{ background: surface }}>
-    <div className="min-w-0"><div className="text-[10px] font-semibold uppercase tracking-wide truncate" style={{ color: muted }}>{title}</div><div className="mt-2 text-xl sm:text-2xl font-bold leading-tight truncate" style={{ color: color || primaryText || '#f1f2f4' }}>{value}</div><div className="mt-1 text-[10px] truncate" style={{ color: muted }}>{detail}</div></div>
-    {gauge != null && <div className="w-12 h-12 rounded-full shrink-0 grid place-items-center" style={{ background: 'conic-gradient(#35d18a ' + gauge + '%, #e85d66 0)' }}><div className="w-9 h-9 rounded-full" style={{ background: surface }}/></div>}
-    {ring != null && <div className="w-12 h-12 rounded-full shrink-0 grid place-items-center" style={{ background: 'conic-gradient(#35d18a ' + Math.max(0, Math.min(100, ring / (1 + ring) * 100)) + '%, #e85d66 0)' }}><div className="w-9 h-9 rounded-full grid place-items-center text-[9px] font-bold" style={{ background: surface, color: muted }}>{ring === Infinity ? '∞' : ring.toFixed(1)}</div></div>}
-  </div>;
-}
-function HoboInfoCard({ title, value, detail, valueColor, surface, muted, primaryText }) {
-  return <div className="min-h-[88px] rounded-xl p-4 flex flex-col justify-center" style={{ background: surface }}>
-    <div className="text-[10px] font-semibold" style={{ color: muted }}>{title}</div><div className="mt-2 text-lg font-bold truncate" style={{ color: valueColor || primaryText || '#f1f2f4' }}>{value}</div>{detail && <div className="mt-1 text-[10px]" style={{ color: muted }}>{detail}</div>}
-  </div>;
-}
-function HoboDetail({ label, value, positive, negative }) {
-  return <div className="flex items-center justify-between gap-2 border-b border-white/10 py-2 text-[11px]"><span className="text-gray-400">{label}</span><b className={positive ? 'text-emerald-400' : negative ? 'text-red-400' : 'text-gray-200'}>{value}</b></div>;
-}
-
-function Metric({ title, value, color, detail, gauge, ring, streak }) {
-  return <div className="h-[58px] min-w-0 rounded-md bg-[#1e222d] border border-[#2a2e39] px-2.5 py-1.5 flex items-center justify-between gap-1">
-    <div className="min-w-0">
-      <div className="text-[8px] text-gray-500 truncate">{title}</div>
-      <div className="text-[15px] font-bold leading-5 truncate" style={{ color }}>{value}</div>
-      <div className="text-[8px] text-gray-500 truncate">{detail}</div>
-    </div>
-    {gauge != null && <div className="w-8 h-8 rounded-full shrink-0 grid place-items-center" style={{ background: `conic-gradient(#20bd89 ${gauge}%, #ef5350 0)` }}><div className="w-6 h-6 rounded-full bg-[#1e222d]"/></div>}
-    {ring != null && <div className="w-8 h-8 rounded-full shrink-0 border-[3px]" style={{ borderColor: ring >= 1 ? '#20bd89' : '#ef5350', opacity: 0.9 }}/>}
-    {streak && <Activity size={20} className="shrink-0 text-emerald-400"/>}
-  </div>;
-}
-function Stat({ label, value, color = 'text-gray-200' }) {
-  return <div className="flex items-center justify-between gap-1 text-[9px] border-b border-[#2a2e39]/70 py-0.5"><span className="text-gray-500 truncate">{label}</span><b className={`font-mono ${color}`}>{value}</b></div>;
-}
-function CalendarDay({ day, selected, onClick }) {
-  if (!day) return <div className="analytics-calendar-empty rounded"/>;
-  const positive = day.pnl > 0, negative = day.pnl < 0;
-  const active = day.trades > 0;
-  const background = !active ? '#1e222d' : positive ? '#003a2b' : negative ? '#551b1b' : '#1d2d4b';
-  const border = selected ? '#60a5fa' : !active ? '#2a2e39' : positive ? '#087b5a' : negative ? '#a33b3b' : '#4268ad';
-  const primary = positive ? '#6ee7b7' : negative ? '#fca5a5' : '#bfdbfe';
-  return <button type="button" onClick={onClick} title={day.trades + ' trades · click to open day journal'} className={`analytics-calendar-day ${!active ? 'analytics-day-empty' : positive ? 'analytics-day-positive' : negative ? 'analytics-day-negative' : 'analytics-day-neutral'} rounded border min-w-0 p-1 flex flex-col items-end overflow-hidden text-left hover:brightness-95 focus:outline-none focus:ring-1 focus:ring-blue-400`} style={{ background, borderColor: border, color: '#d1d5db' }}>
-    <span style={{ color: '#9ca3af' }} className="text-[8px]">{day.day}</span>
-    {active && <div className="mt-auto mb-auto w-full text-center min-w-0">
-      <b style={{ color: primary }} className="block text-[10px] leading-3 truncate">{day.pnl >= 0 ? '' : '-'}{money(day.pnl)}</b>
-      <span style={{ color: '#d1d5db' }} className="block text-[8px]">{day.trades} {day.trades === 1 ? 'trade' : 'trades'}</span>
-      <span style={{ color: '#9ca3af' }} className="block text-[7px]">{Math.round(day.wins / day.trades * 100)}% win</span>
-    </div>}
-  </button>;
-}
 function Empty({ text }) {
   return <div className="h-full grid place-items-center text-[10px] text-gray-500">{text}</div>;
 }
