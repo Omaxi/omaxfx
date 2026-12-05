@@ -1,17 +1,18 @@
 // Return the UTC-aligned start timestamp for a selected timeframe bucket.
-export const getTimeframeBucketStart = (time, timeframeMinutes) => {
+export const getTimeframeBucketStart = (time, timeframeMinutes, marketOffsetHours = 3) => {
   const minutes = Number(timeframeMinutes);
   if (!Number.isFinite(minutes) || minutes <= 1) return Number(time);
   const interval = Math.round(minutes * 60);
-  // Source timestamps are stored three hours behind the UTC+3 market clock.
-  // Align intraday, daily and weekly buckets to the broker's UTC+3 market clock.
-  const marketOffset = 3 * 3600;
+  // Source timestamps are UTC instants. Apply the selected broker/server offset
+  // only while calculating bucket boundaries; never mutate the source timestamps.
+  const offsetHours = Number.isFinite(Number(marketOffsetHours)) ? Math.max(-12, Math.min(14, Number(marketOffsetHours))) : 3;
+  const marketOffset = offsetHours * 3600;
   const weekOffset = minutes === 10080 ? 4 * 86400 : 0;
   return Math.floor((Number(time) + marketOffset - weekOffset) / interval) * interval + weekOffset - marketOffset;
 };
 
 // Aggregate sorted OHLC candles into UTC-aligned timeframe buckets.
-export const aggregateData = (data, timeframeMinutes) => {
+export const aggregateData = (data, timeframeMinutes, marketOffsetHours = 3) => {
   if (!Array.isArray(data) || data.length === 0) return [];
   const minutes = Number(timeframeMinutes);
   if (!Number.isFinite(minutes) || minutes <= 0) return data;
@@ -23,8 +24,9 @@ export const aggregateData = (data, timeframeMinutes) => {
 
   for (const candle of data) {
     if (!candle || !Number.isFinite(candle.time)) continue;
-    // All timeframe boundaries follow the broker's UTC+3 market calendar.
-    const marketOffset = 3 * 3600;
+    // Bucket in broker/server wall-clock time without shifting source candles.
+    const offsetHours = Number.isFinite(Number(marketOffsetHours)) ? Math.max(-12, Math.min(14, Number(marketOffsetHours))) : 3;
+    const marketOffset = offsetHours * 3600;
     const weekOffset = minutes === 10080 ? 4 * 86400 : 0;
     const bucketTime = Math.floor((candle.time + marketOffset - weekOffset) / interval) * interval + weekOffset - marketOffset;
     if (!current || current.time !== bucketTime) {
