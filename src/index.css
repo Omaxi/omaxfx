@@ -4498,3 +4498,36 @@ html[data-ui-theme] body .order-modal-shell .order-risk-preset-button.bg-blue-60
   -webkit-text-fill-color: #ffffff !important;
   box-shadow: none !important;
 }
+
+
+/* User-requested primary controls only: consistent TradePast blue with white labels.
+   Deliberately scoped to the circled controls; other buttons retain their existing styles. */
+.tp-highlight-blue,
+.tp-highlight-blue:hover,
+.tp-highlight-blue:focus,
+.tp-highlight-blue:focus-visible,
+.tp-highlight-blue:active {
+  background: #2563eb !important;
+  background-color: #2563eb !important;
+  border-color: #2563eb !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  opacity: 1 !important;
+}
+.tp-highlight-blue *,
+.tp-highlight-blue:hover *,
+.tp-highlight-blue:focus *,
+.tp-highlight-blue:focus-visible *,
+.tp-highlight-blue:active * {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+.tp-highlight-blue:hover,
+.tp-highlight-blue:focus-visible {
+  background: #1d4ed8 !important;
+  background-color: #1d4ed8 !important;
+  border-color: #1d4ed8 !important;
+}
+.tp-highlight-blue:disabled {
+  cursor: not-allowed !important;
+}
