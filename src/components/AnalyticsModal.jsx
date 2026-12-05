@@ -456,7 +456,7 @@ function Metric({ title, value, color, detail, gauge, ring, streak }) {
       <div className="text-[9px] leading-tight text-gray-400 truncate">{title}</div>
       <div className="mt-0.5 text-[15px] leading-tight font-bold tabular-nums truncate" style={{ color: color || '#f4f4f5' }}>{value}</div>
       {detail && <div className="mt-0.5 text-[8px] leading-tight text-gray-500 truncate">{detail}</div>}
-      {progress != null && <div className="mt-1 h-1 rounded-full bg-[#303644] overflow-hidden"><div className="h-full rounded-full bg-blue-500" style={{ width: progress + '%' }}/></div>}
+      {progress != null && <div className="mt-1 h-1 rounded-full bg-[#303644] overflow-hidden"><div className="h-full rounded-full bg-emerald-500" style={{ width: progress + '%' }}/></div>}
       {ring != null && !Number.isFinite(Number(gauge)) && <div className="mt-1 h-1 rounded-full bg-[#303644] overflow-hidden"><div className="h-full rounded-full bg-emerald-500" style={{ width: Math.max(0, Math.min(100, Number(ring) / (1 + Number(ring)) * 100)) + '%' }}/></div>}
       {streak && <div className="mt-0.5 text-[8px] text-gray-500">Consecutive result streak</div>}
     </div>
