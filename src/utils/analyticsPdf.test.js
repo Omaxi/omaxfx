@@ -106,12 +106,12 @@ test('exports a consistently professional white report regardless of the applica
     curve: [{ timestamp: 1793600400, label: '11-02 02:00', pnl: 0, benchmarkPnl: 0 }],
   });
 
-  assert.match(html, /@page\\{size:A4 portrait;margin:12mm 12mm 13mm;background:#ffffff\\}/);
-  assert.match(html, /html,body\\{background:#f4f7fb;color:#172033;color-scheme:light/);
-  assert.match(html, /\.summary-card\\{background:#fff/);
-  assert.match(html, /\.curve\\{[^}]*background:#fff/);
-  assert.match(html, /\.curve svg\\{display:block;width:100%;max-width:920px/);
-  assert.match(html, /@media print[\\s\\S]*color-scheme:light!important/);
+  assert.match(html, /@page\{size:A4 portrait;margin:12mm 12mm 13mm;background:#ffffff\}/);
+  assert.match(html, /html,body\{background:#f4f7fb;color:#172033;color-scheme:light/);
+  assert.match(html, /\.summary-card\{background:#fff/);
+  assert.match(html, /\.dashboard-panel,\.curve\{background:#fff/);
+  assert.match(html, /\.curve svg\{display:block;width:100%;max-width:920px/);
+  assert.match(html, /@media print[\s\S]*color-scheme:light!important/);
 });
 
 
