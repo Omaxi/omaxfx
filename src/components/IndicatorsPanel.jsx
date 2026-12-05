@@ -1394,7 +1394,7 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
       <div className="flex items-center pointer-events-auto" onPointerDown={event => event.stopPropagation()}>
       <button ref={panelButtonRef} onClick={togglePanel} aria-expanded={open} aria-haspopup="dialog" className="header-timeframe-trigger flex items-center gap-1 px-1 text-[10px] font-semibold text-gray-400 shadow-none">
         Indicators <ChevronDown size={11} className={open ? 'rotate-180' : ''}/>
-        {selected.length > 0 && <span className="indicator-count-badge rounded bg-blue-600 px-1 text-white">{selected.length}</span>}
+        {selected.length > 0 && <span className="indicator-count-badge tp-highlight-blue rounded bg-blue-600 px-1 text-white">{selected.length}</span>}
       </button>
       {open && createPortal(
         <div ref={panelRef} role="dialog" aria-label="Chart indicators" className={`indicators-panel ${isPureBlack ? 'pure-black-indicators' : ''} fixed w-80 max-w-[calc(100vw-16px)] overflow-y-auto overscroll-contain rounded-lg border border-[#2a2e39] p-2 shadow-2xl ${isPureBlack ? 'bg-black' : 'bg-[#131722]'}`}
