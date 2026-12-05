@@ -42,6 +42,9 @@ export default function AnalyticsModal() {
   const screenshotCandles = rawData.length ? rawData : (store.allRawDataBySymbol?.[store.symbol] || []);
   const [selectedDate, setSelectedDate] = useState(null);
   const [isExportingPdf, setIsExportingPdf] = useState(false);
+  // PDF calendar cell dimensions are user-adjustable in millimetres.
+  const [pdfCellWidthMm, setPdfCellWidthMm] = useState(23);
+  const [pdfCellHeightMm, setPdfCellHeightMm] = useState(13);
   const [monthCursor, setMonthCursor] = useState(() => {
     const marketTime = rawData?.[currentIndex]?.time;
     const latest = tradeHistory.reduce((value, trade) => Math.max(value, Number(trade.closeTime || trade.openTime || 0)), 0);
@@ -318,6 +321,8 @@ export default function AnalyticsModal() {
         dailyEntries,
         curve,
         screenshots,
+        calendarCellWidthMm: pdfCellWidthMm,
+        calendarCellHeightMm: pdfCellHeightMm,
       });
       if (isDesktop) {
         const result = await window.tradePastDesktop.exportAnalyticsPdf(html);
@@ -341,6 +346,8 @@ export default function AnalyticsModal() {
         <div className="h-8 shrink-0 flex items-center justify-between px-3 border-b border-[#2a2e39]">
           <div className="flex items-center gap-2 text-xs font-bold"><span className="tp-highlight-blue inline-flex h-6 w-6 items-center justify-center rounded"><BarChart3 size={14}/></span> TradePast <span className="text-gray-400 font-medium">Performance analytics</span></div>
           <div className="flex items-center gap-2">
+            <label className="hidden sm:flex items-center gap-1 text-[9px] text-gray-400" title="PDF calendar day-cell width in millimetres">Cell W <input aria-label="PDF calendar cell width in millimetres" type="number" min="10" max="40" step="1" value={pdfCellWidthMm} onChange={e => setPdfCellWidthMm(Math.max(10, Math.min(40, Number(e.target.value) || 23)))} className="w-10 rounded border border-[#2a2e39] bg-[#1a1e29] px-1 py-1 text-center text-[10px] text-current"/> mm</label>
+            <label className="hidden sm:flex items-center gap-1 text-[9px] text-gray-400" title="PDF calendar day-cell height in millimetres">Cell H <input aria-label="PDF calendar cell height in millimetres" type="number" min="6" max="30" step="1" value={pdfCellHeightMm} onChange={e => setPdfCellHeightMm(Math.max(6, Math.min(30, Number(e.target.value) || 13)))} className="w-10 rounded border border-[#2a2e39] bg-[#1a1e29] px-1 py-1 text-center text-[10px] text-current"/> mm</label>
             <button onClick={exportAnalyticsPdf} disabled={isExportingPdf} className="theme-action-contrast tp-highlight-blue inline-flex items-center gap-1.5 rounded bg-blue-600 px-2.5 py-1 text-[10px] font-semibold text-white hover:bg-blue-500 disabled:cursor-wait"><Download size={12}/>{isExportingPdf ? 'Preparing PDF…' : 'Export PDF'}</button>
             <button onClick={closeAnalytics} className={`!bg-transparent rounded p-1 transition-colors ${uiMode === 'light' ? 'text-slate-500 hover:!bg-slate-100 hover:text-slate-900' : 'text-gray-400 hover:!bg-[#2a2e39] hover:text-white'}`} aria-label="Close analytics"><X size={15}/></button>
           </div>
