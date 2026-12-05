@@ -142,3 +142,16 @@ test('numbers trade screenshots sequentially across dates, not from one on each 
   assert.equal((html.match(/Trade #2/g) || []).length, 1);
   assert.equal((html.match(/Trade #3/g) || []).length, 1);
 });
+
+
+test('uses the user-selected PDF calendar cell width and height', () => {
+  const html = buildAnalyticsPrintHtml({
+    ...base,
+    dailyEntries: [['2026-11-02', { pnl: 10, trades: 1, wins: 1 }]],
+    calendarCellWidthMm: 27,
+    calendarCellHeightMm: 11,
+    curve: [],
+  });
+  assert.match(html, /--calendar-cell-width:27mm;--calendar-cell-height:11mm/);
+  assert.match(html, /grid-template-rows:repeat\(6,var\(--calendar-cell-height,13mm\)\)/);
+});
