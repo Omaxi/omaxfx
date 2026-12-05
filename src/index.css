@@ -591,21 +591,21 @@ html[data-ui-theme="light"] .analytics-calendar-day span {
 }
 html[data-ui-theme="light"] .analytics-calendar-day[style*="#003a2b"] {
   background: #dcfce7 !important;
-  border-color: #86efac !important;
+  border-color: #dbe2ea !important;
 }
 html[data-ui-theme="light"] .analytics-calendar-day[style*="#003a2b"] b {
   color: #166534 !important;
 }
 html[data-ui-theme="light"] .analytics-calendar-day[style*="#551b1b"] {
   background: #fee2e2 !important;
-  border-color: #fca5a5 !important;
+  border-color: #dbe2ea !important;
 }
 html[data-ui-theme="light"] .analytics-calendar-day[style*="#551b1b"] b {
   color: #b91c1c !important;
 }
 html[data-ui-theme="light"] .analytics-calendar-day[style*="#1d2d4b"] {
   background: #dbeafe !important;
-  border-color: #93c5fd !important;
+  border-color: #dbe2ea !important;
 }
 html[data-ui-theme="light"] .analytics-calendar-day[style*="#1d2d4b"] b {
   color: #1d4ed8 !important;
