@@ -89,8 +89,8 @@ export function renderTradeScreenshot(trade, candles, timeframe = 1, uiTheme = '
   if (!windowData || typeof document === 'undefined') return null;
   const { data, entryIndex, exitIndex } = windowData;
   const palette = uiTheme === 'light'
-    ? { background: '#f8fafc', text: '#64748b' }
-    : { background: '#0d1117', text: '#9aa4b2' };
+    ? { background: '#ffffff', text: '#64748b', grid: '#e2e8f0' }
+    : { background: '#0d1117', text: '#9aa4b2', grid: '#252b36' };
   const width = 1280, height = 640;
   const canvas = document.createElement('canvas');
   canvas.width = width; canvas.height = height;
@@ -138,6 +138,24 @@ export function renderTradeScreenshot(trade, candles, timeframe = 1, uiTheme = '
     return index == null || !Number.isFinite(price) ? null : { x: x(index), y: y(price) };
   };
   ctx.fillStyle = palette.background; ctx.fillRect(0, 0, width, height);
+
+  // Subtle horizontal and vertical guides keep the exported chart readable
+  // in the white report theme without competing with candles or trade zones.
+  ctx.save();
+  ctx.strokeStyle = palette.grid;
+  ctx.lineWidth = 1;
+  for (let i = 0; i <= 4; i++) {
+    const gy = top + (plotH * i) / 4;
+    ctx.beginPath(); ctx.moveTo(left, gy); ctx.lineTo(width - right, gy); ctx.stroke();
+  }
+  for (let i = 0; i <= 8; i++) {
+    const gx = left + (plotW * i) / 8;
+    ctx.beginPath(); ctx.moveTo(gx, top); ctx.lineTo(gx, height - bottom); ctx.stroke();
+  }
+  ctx.strokeStyle = palette.grid;
+  ctx.beginPath(); ctx.moveTo(left, top); ctx.lineTo(left, height - bottom); ctx.lineTo(width - right, height - bottom); ctx.stroke();
+  ctx.restore();
+
   const boxLeft = x(entryIndex), boxRight = x(exitIndex);
   if (Number.isFinite(entry) && Number.isFinite(sl)) {
     ctx.fillStyle = 'rgba(239,83,80,0.14)';
