@@ -367,7 +367,7 @@ export default function AnalyticsModal() {
               <div className="flex items-center gap-2 text-[9px]"><span className="text-gray-400">Monthly stats:</span><b className={monthlyPnl >= 0 ? 'text-emerald-400' : 'text-red-400'}>{monthlyPnl >= 0 ? '+' : '-'}{money(monthlyPnl)}</b><span className="rounded-full bg-[#1e222d] px-2 py-0.5 text-violet-300">{activeDays} days</span></div>
             </div>
             <div className="flex-1 min-h-0 p-1.5 flex flex-col">
-              <div className="grid grid-cols-[minmax(0,1fr)_74px] gap-1.5 h-full min-h-0">
+              <div className="grid grid-cols-[minmax(0,1fr)_74px] gap-0 h-full min-h-0">
                 <div className="min-w-0 min-h-0 flex flex-col">
                   <div className="grid grid-cols-7 gap-0 h-5 shrink-0 mb-1">
                     {['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d => <div key={d} className="rounded-none bg-[#1e222d] text-center text-[9px] leading-5 font-semibold text-gray-400">{d}</div>)}
@@ -376,8 +376,8 @@ export default function AnalyticsModal() {
                     {cells.map((d, i) => <CalendarDay key={d?.key || `empty-${i}`} day={d} selected={selectedDate === d?.key} onClick={() => d && setSelectedDate(d.key)}/>)}
                   </div>
                 </div>
-                <div className="min-h-0 flex flex-col pt-6 gap-1">
-                  {weeks.map((w, i) => <div key={i} className="flex-1 min-h-0 rounded border border-[#2a2e39] bg-[#1e222d] px-1.5 py-1 flex flex-col justify-center">
+                <div className="min-h-0 flex flex-col pt-6 gap-0">
+                  {weeks.map((w, i) => <div key={i} className="flex-1 min-h-0 rounded-none border border-[#2a2e39] bg-[#1e222d] px-1.5 py-1 flex flex-col justify-center">
                     <span className="text-[8px] text-gray-500">Week {i + 1}</span>
                     <b className={`text-[11px] leading-tight ${w.pnl > 0 ? 'text-emerald-400' : w.pnl < 0 ? 'text-red-400' : 'text-gray-300'}`}>{money(w.pnl)}</b>
                     <span className="text-[8px] text-gray-500">{w.trades} trades · {w.days} days</span>
@@ -422,7 +422,7 @@ function Stat({ label, value, color = 'text-gray-200' }) {
 }
 
 function CalendarDay({ day, selected, onClick }) {
-  if (!day) return <div className="analytics-calendar-empty border border-[#2a2e39] bg-[#191d26]"/>;
+  if (!day) return <div className="analytics-calendar-empty border border-[#2a2e39] bg-[#131722]"/>;
   const pnl = Number(day.pnl) || 0;
   const hasTrades = Number(day.trades) > 0;
   const tone = hasTrades
