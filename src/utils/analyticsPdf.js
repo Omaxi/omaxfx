@@ -87,7 +87,7 @@ function buildCurveDrawdownLabel(curve) {
   return '<span class="curve-dd-badge">Max DD '+money(worst.depth)+' · '+elapsed+'</span>';
 }
 
-function buildCalendar(dailyEntries) {
+function buildCalendar(dailyEntries, cellWidthMm = 23, cellHeightMm = 13) {
   if (!dailyEntries.length) return '<div class="empty">No trading days to display.</div>';
   const daily = Object.fromEntries(dailyEntries.map(([key, value]) => [key, value]));
   const first = new Date(dailyEntries[0][0] + 'T12:00:00Z');
@@ -143,7 +143,7 @@ function buildCalendar(dailyEntries) {
       '</h3><span class="month-stats-label">Monthly stats:</span><b class="' + (monthPnl >= 0 ? 'gain' : 'loss') + '">' +
       (monthPnl > 0 ? '+' : monthPnl < 0 ? '-' : '') + money(Math.abs(monthPnl)) +
       '</b><span class="active-days">' + activeDays + ' days</span></div>' +
-      '<div class="month-content"><div class="calendar-main"><div class="calendar-weekdays">' + weekdayHeader +
+      '<div class="month-content" style="--calendar-cell-width:' + cellWidthMm + 'mm;--calendar-cell-height:' + cellHeightMm + 'mm"><div class="calendar-main"><div class="calendar-weekdays">' + weekdayHeader +
       '</div><div class="calendar-grid">' + cells.join('') + '</div></div>' +
       '<aside class="week-summary">' + weekSummaries.join('') + '</aside></div>' +
       '<div class="month-footer"><span>' + monthTrades + ' trades in ' +
@@ -154,7 +154,9 @@ function buildCalendar(dailyEntries) {
   return months.join('');
 }
 
-export function buildAnalyticsPrintHtml({ traderName, symbol, startBalance, balance, timezone, backtestRange, trades, metrics, dailyEntries, curve, screenshots }) {
+export function buildAnalyticsPrintHtml({ traderName, symbol, startBalance, balance, timezone, backtestRange, trades, metrics, dailyEntries, curve, screenshots, calendarCellWidthMm = 23, calendarCellHeightMm = 13 }) {
+  const safeCellWidthMm = Math.max(10, Math.min(40, Number(calendarCellWidthMm) || 23));
+  const safeCellHeightMm = Math.max(6, Math.min(30, Number(calendarCellHeightMm) || 13));
   const traderLabel = String(traderName || '').trim() || 'Trader';
   const reportTitle = `${traderLabel} - Performance Reports`;
   const generated = new Date().toLocaleString();
@@ -265,11 +267,11 @@ export function buildAnalyticsPrintHtml({ traderName, symbol, startBalance, bala
     .month-heading h3{flex:1;font-size:10px;font-weight:700;margin:0}
     .month-stats-label{color:#9ca3af;font-size:8px}.month-heading>b{font-size:9px}
     .month-heading .active-days{border-radius:999px;background:#1e222d;color:#c4b5fd;padding:3px 8px;font-size:8px}
-    .month-content{display:grid;grid-template-columns:minmax(0,1fr) 74px;gap:0;padding:6px 6px 5px;align-items:stretch}
-    .calendar-main{min-width:0;display:flex;flex-direction:column}
-    .calendar-weekdays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));height:20px;flex:none;margin-bottom:4px}
+    .month-content{display:grid;grid-template-columns:minmax(0,1fr) 74px;gap:0;padding:6px 6px 5px;align-items:start}
+    .calendar-main{min-width:0;width:min(100%,calc(var(--calendar-cell-width,23mm)*7));display:flex;flex-direction:column}
+    .calendar-weekdays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));width:100%;height:20px;flex:none;margin-bottom:4px}
     .calendar-weekday{background:#1e222d;text-align:center;font-size:8px;line-height:20px;font-weight:600;color:#9ca3af}
-    .calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:repeat(6,minmax(0,1fr));aspect-ratio:7 / 6;min-height:0;width:100%}
+    .calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:repeat(6,var(--calendar-cell-height,13mm));aspect-ratio:auto;min-height:0;width:100%}
     .calendar-day{box-sizing:border-box;min-width:0;min-height:0;border:1px solid #2a2e39;background:#191d26;color:#d1d5db;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;padding:2px}
     .calendar-day .day-number{font-size:8px;line-height:1;color:#9ca3af}
     .calendar-day .day-pnl{font-size:9px;line-height:1.15;margin-top:4px;font-weight:700;white-space:nowrap}
@@ -279,7 +281,7 @@ export function buildAnalyticsPrintHtml({ traderName, symbol, startBalance, bala
     .calendar-day.flat{background:#202530;border-color:#2a2e39}
     .calendar-day.inactive{background:#191d26;border-color:#2a2e39}
     .calendar-day.blank{background:#131722;border-color:#2a2e39}
-    .week-summary{display:flex;flex-direction:column;padding-top:24px;min-height:0}
+    .week-summary{display:flex;flex-direction:column;padding-top:24px;height:calc(24px + 6 * var(--calendar-cell-height,13mm));min-height:0}
     .week-item{flex:1;min-height:0;border-radius:0;background:#1e222d;border:1px solid #2a2e39;padding:4px 5px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
     .week-item small{font-size:8px;color:#6b7280}.week-item b{font-size:10px;line-height:1.2}.week-item span{font-size:7px;color:#6b7280;white-space:nowrap}
     .month-footer{height:23px;border-top:1px solid #2a2e39;padding:0 8px;display:flex;align-items:center;justify-content:space-between;font-size:8px;color:#6b7280}
@@ -381,7 +383,7 @@ export function buildAnalyticsPrintHtml({ traderName, symbol, startBalance, bala
     <header class="cover"><h1>${escapeHtml(reportTitle)}</h1><div class="range-line"><b>Backtest range</b><span>${escapeHtml(backtestRange?.from || "—")}</span><span>TO</span><span>${escapeHtml(backtestRange?.to || "—")}</span><span class="range-duration">${escapeHtml(backtestRange?.elapsed || "")}</span></div><div class="meta"><span>Symbol: <b>${escapeHtml(symbol||'—')}</b></span><span>Timezone: ${escapeHtml(timezone||'UTC+3')}</span><span>Generated: ${escapeHtml(generated)}</span></div></header>
     <div class="top-metrics">${summaryCards.map(([label,value,tone,detail])=>`<div class="summary-card"><small>${escapeHtml(label)}</small><b class="${tone}">${escapeHtml(value)}</b>${detail ? `<small class="metric-detail">${escapeHtml(detail)}</small>` : ''}</div>`).join('')}</div>
     <section class="section"><div class="section-heading-row"><h2>Profit and loss · Over time</h2>${buildCurveDrawdownLabel(curve)}</div><div class="curve">${buildCurveSvg(curve)}</div></section>
-    <section class="dashboard-panel calendar-report-panel"><h2>Trading calendar · All active months</h2><p class="muted">Daily realized net P&amp;L and closed trade count · UTC+3</p><div class="calendar-wrap ${new Set(dailyEntries.map(([key])=>key.slice(0,7))).size===1?'single-month':''}">${buildCalendar(dailyEntries)}</div></section>
+    <section class="dashboard-panel calendar-report-panel"><h2>Trading calendar · All active months</h2><p class="muted">Daily realized net P&amp;L and closed trade count · UTC+3</p><div class="calendar-wrap ${new Set(dailyEntries.map(([key])=>key.slice(0,7))).size===1?'single-month':''}">${buildCalendar(dailyEntries, safeCellWidthMm, safeCellHeightMm)}</div></section>
     ${performanceSections}
     <section class="page-break"><h2>Daily trade journal · All trades and chart screenshots</h2><p class="muted">${trades.length} closed trades across ${dailyEntries.length} active trading days.</p>${tradePages||'<div class="empty">No closed trades in this session.</div>'}</section>
     <div class="footer">TradePast · Report generated ${escapeHtml(generated)} · Values are based on the current trade history.</div>
