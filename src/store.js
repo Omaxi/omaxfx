@@ -455,9 +455,6 @@ export const useStore = create((set, get) => ({
 
   chartOptions: { gridVisible: false, lastPriceLineVisible: true, crosshairVerticalVisible: false, crosshairHorizontalVisible: false, positionProfitColor: '#22c55e3D', positionLossColor: '#ef53503D', autoTakeProfitR: '2' },
 
-  // Analytics and reporting page layout preference (persisted with appearance settings).
-  analyticsDesign: 'basic',
-  setAnalyticsDesign: (design) => set({ analyticsDesign: ['basic', 'hobo', 'xxxx'].includes(design) ? design : 'basic' }),
   setChartOptions: (patch) => set((state) => ({ chartOptions: { ...state.chartOptions, ...patch } })),
 
   uiMode: 'dark',
