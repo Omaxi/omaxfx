@@ -163,7 +163,7 @@ export default function DataImportModal() {
   if (!open) return null;
 
   const inputClass = 'mt-1 w-full rounded-lg border border-[#303846] bg-[#0b0e11] px-3 py-2.5 text-sm text-white outline-none focus:border-blue-500';
-  const buttonClass = 'theme-action-contrast w-full rounded-lg bg-blue-600 hover:bg-blue-500 disabled:cursor-not-allowed disabled:opacity-50 px-4 py-3 text-sm font-bold text-white';
+  const buttonClass = 'theme-action-contrast tp-highlight-blue w-full rounded-lg bg-blue-600 hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-100 px-4 py-3 text-sm font-bold text-white';
 
   return (
     <div className={`data-import-modal fixed inset-0 z-[150] ${uiMode === "light" ? "bg-white/80" : "bg-black/85"} backdrop-blur-sm flex items-center justify-center p-3`}>
@@ -234,7 +234,7 @@ export default function DataImportModal() {
           {status.loading && (
             <div className="mt-2 space-y-1" aria-live="polite">
               <div className="data-import-progress-track h-1.5 w-full overflow-hidden rounded-full bg-[#202938]">
-                <div className="h-full rounded-full bg-blue-500 transition-[width] duration-200" style={{ width: `${status.progress || 0}%` }} />
+                <div className="h-full rounded-full bg-blue-600 transition-[width] duration-200" style={{ width: `${status.progress || 0}%` }} />
               </div>
               <p className="text-[10px] text-gray-500">{status.stage === 'detecting' ? 'Detecting file format' : 'Validating OHLC data'} · {status.fileName || 'CSV data'} · {status.progress || 0}%</p>
             </div>
