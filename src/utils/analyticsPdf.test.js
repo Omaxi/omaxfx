@@ -155,3 +155,11 @@ test('uses the user-selected PDF calendar cell width and height', () => {
   assert.match(html, /--calendar-cell-width:27mm;--calendar-cell-height:11mm/);
   assert.match(html, /grid-template-rows:repeat\(6,var\(--calendar-cell-height,13mm\)\)/);
 });
+
+
+test('centers the fixed-width calendar and weekly summaries as one group', () => {
+  const html = buildAnalyticsPrintHtml({ ...base, dailyEntries: [['2026-11-02', { pnl: 10, trades: 1, wins: 1 }]], curve: [] });
+  assert.match(html, /\.month-content\{display:flex;justify-content:center;align-items:flex-start;gap:0;width:100%/);
+  assert.match(html, /\.calendar-main\{flex:0 0 calc\(var\(--calendar-cell-width,23mm\)\*7\)/);
+  assert.match(html, /\.week-summary\{flex:0 0 74px;width:74px/);
+});
