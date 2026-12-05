@@ -325,8 +325,8 @@ export default function AnalyticsModal() {
         <div className="flex-1 min-h-0 grid grid-cols-[minmax(220px,34%)_minmax(0,1fr)] gap-1.5 px-1.5 pb-1.5">
           <div className="min-h-0 grid grid-rows-[minmax(0,1fr)_minmax(0,1fr)] gap-1.5">
             <section className="min-h-0 rounded-md border border-[#2a2e39] bg-[#131722] flex flex-col overflow-hidden">
-              <div className="h-7 shrink-0 flex items-center justify-between px-2 border-b border-[#2a2e39]">
-                <span className="text-[10px] font-semibold text-gray-200">Equity Curve</span>
+              <div className="h-7 shrink-0 flex items-center gap-1.5 px-2 border-b border-[#2a2e39]">
+                <span className="text-[10px] font-semibold text-gray-100">Equity Curve</span>
                 <span className="rounded bg-[#242333] px-1 py-0.5 text-[8px] font-semibold text-violet-300">{equityUnit}</span>
               </div>
               <div className="flex-1 min-h-0 p-1">
