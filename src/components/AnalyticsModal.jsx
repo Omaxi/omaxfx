@@ -284,12 +284,14 @@ export default function AnalyticsModal() {
         // Prefer the immutable image captured at trade close; later drawing edits
         // must not rewrite the historical journal screenshot.
         const saved = await getTradeScreenshot(trade.id, sessionId || 'unsaved-session');
-        const image = saved || renderTradeScreenshot(trade, screenshotCandles, timeframe, 'dark', {
+        // PDF reports always use a light chart, regardless of the app theme.
+        // Keep the immutable journal screenshot untouched; use it only if a
+        // fresh light render cannot be produced on this device.
+        const image = renderTradeScreenshot(trade, screenshotCandles, timeframe, 'light', {
           drawings: trade.drawingSnapshot?.drawings || [],
           chartDrawings: trade.drawingSnapshot?.chartDrawings || {},
           pencilStrokes: trade.drawingSnapshot?.pencilStrokes || [],
-        });
-        if (!saved && image) await saveTradeScreenshot(trade.id, image, sessionId || 'unsaved-session').catch(() => false);
+        }) || saved;
         if (image) screenshots[key] = image;
       }));
       const metrics = {
