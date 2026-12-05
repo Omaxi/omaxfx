@@ -337,9 +337,9 @@ export default function AnalyticsModal() {
     <div className="analytics-modal-overlay fixed inset-0 z-[300] bg-[#0b0e11] p-1.5 sm:p-2" onClick={closeAnalytics}>
       <div className="analytics-modal-shell h-full w-full overflow-hidden rounded-lg border border-[#2a2e39] bg-[#131722] text-white flex flex-col" onClick={e => e.stopPropagation()}>
         <div className="h-8 shrink-0 flex items-center justify-between px-3 border-b border-[#2a2e39]">
-          <div className="flex items-center gap-2 text-xs font-bold"><BarChart3 size={14} className="text-blue-400"/> TradePast <span className="text-gray-400 font-medium">Performance analytics</span></div>
+          <div className="flex items-center gap-2 text-xs font-bold"><span className="tp-highlight-blue inline-flex h-6 w-6 items-center justify-center rounded"><BarChart3 size={14}/></span> TradePast <span className="text-gray-400 font-medium">Performance analytics</span></div>
           <div className="flex items-center gap-2">
-            <button onClick={exportAnalyticsPdf} disabled={isExportingPdf} className="theme-action-contrast inline-flex items-center gap-1.5 rounded bg-blue-600 px-2.5 py-1 text-[10px] font-semibold text-white hover:bg-blue-500 disabled:cursor-wait disabled:opacity-60"><Download size={12}/>{isExportingPdf ? 'Preparing PDF…' : 'Export PDF'}</button>
+            <button onClick={exportAnalyticsPdf} disabled={isExportingPdf} className="theme-action-contrast tp-highlight-blue inline-flex items-center gap-1.5 rounded bg-blue-600 px-2.5 py-1 text-[10px] font-semibold text-white hover:bg-blue-500 disabled:cursor-wait"><Download size={12}/>{isExportingPdf ? 'Preparing PDF…' : 'Export PDF'}</button>
             <button onClick={closeAnalytics} className={`!bg-transparent rounded p-1 transition-colors ${uiMode === 'light' ? 'text-slate-500 hover:!bg-slate-100 hover:text-slate-900' : 'text-gray-400 hover:!bg-[#2a2e39] hover:text-white'}`} aria-label="Close analytics"><X size={15}/></button>
           </div>
         </div>
