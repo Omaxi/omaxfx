@@ -1384,7 +1384,7 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
       <canvas ref={htfCandleCanvasRef} className="absolute inset-0 h-full w-full pointer-events-none" aria-hidden="true"/>
       <canvas ref={sessionCanvasRef} className="absolute inset-0 h-full w-full pointer-events-none" aria-hidden="true"/>
       {active.sessionBias && (() => {
-        return <div className="absolute z-20 pointer-events-none flex items-center gap-1.5 whitespace-nowrap" style={{ bottom: 28, right: 48, opacity: 0.78, fontFamily: 'inherit', fontSize: 11, letterSpacing: '0.025em' }}>
+        return <div className="absolute z-20 pointer-events-none flex items-center gap-1.5 whitespace-nowrap" style={{ bottom: 28, right: 88, opacity: 0.78, fontFamily: 'inherit', fontSize: 11, letterSpacing: '0.025em' }}>
           <span style={{ color: 'rgba(148, 163, 184, 0.78)', fontWeight: 600 }}>SESSION BIAS</span>
           <span style={{ color: sessionBias.color, fontWeight: 700 }}>{sessionBias.text}</span>
         </div>;
