@@ -1096,7 +1096,7 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
 
         const precision = getPricePrecision(useStore.getState().symbol, useStore.getState().contractSpecs);
         const fmt = value => Number(value).toFixed(precision);
-        const drawCandle = (candle, x, opacity = 1) => {
+        const drawCandle = (candle, x) => {
           if (!candle || x < -bodyWidth || x > paneWidth + bodyWidth) return;
           const yHigh = priceSeries.priceToCoordinate(candle.high);
           const yLow = priceSeries.priceToCoordinate(candle.low);
@@ -1109,16 +1109,18 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
           const bodyTop = Math.min(yOpen, yClose);
           const bodyHeight = Math.max(1.5, Math.abs(yClose - yOpen));
 
+          // Use one fully opaque color for both parts. Draw the wick after the
+          // body so anti-aliasing/overlap cannot make the center look darker.
           ctx.save();
-          ctx.globalAlpha = opacity;
+          ctx.globalAlpha = 1;
+          ctx.fillStyle = color;
+          ctx.fillRect(x - bodyWidth / 2, bodyTop, bodyWidth, bodyHeight);
           ctx.strokeStyle = color;
           ctx.lineWidth = 1.2;
           ctx.beginPath();
           ctx.moveTo(x, yHigh);
           ctx.lineTo(x, yLow);
           ctx.stroke();
-          ctx.fillStyle = color;
-          ctx.fillRect(x - bodyWidth / 2, bodyTop, bodyWidth, bodyHeight);
           ctx.restore();
           return { yHigh, yLow, yOpen, yClose, color };
         };
@@ -1128,10 +1130,9 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
         ctx.rect(0, 0, paneWidth, paneHeight);
         ctx.clip();
 
-        // Previous completed candle is intentionally slightly muted; the
-        // current developing candle remains the strongest visual element.
-        drawCandle(htfPreviousCandle, previousX, 0.68);
-        const currentGeometry = drawCandle(htfViewerCandle, candleX, 1);
+        // Both HTF candles use the same full-strength bullish/bearish palette.
+        drawCandle(htfPreviousCandle, previousX);
+        const currentGeometry = drawCandle(htfViewerCandle, candleX);
 
         // Keep price labels only on the current candle. The previous candle
         // remains a clean visual comparison without any connector lines.
