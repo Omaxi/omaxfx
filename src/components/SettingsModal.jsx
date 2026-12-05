@@ -19,6 +19,8 @@ export default function SettingsModal({ open, onClose, onThemeChange, enableFire
   const theme = useStore(state => state.theme);
   const setTheme = useStore(state => state.setTheme);
   const chartOptions = useStore(state => state.chartOptions);
+  const analyticsDesign = useStore(state => state.analyticsDesign || 'basic');
+  const setAnalyticsDesign = useStore(state => state.setAnalyticsDesign);
   const setChartOptions = useStore(state => state.setChartOptions);
   if (!open) return null;
 
@@ -75,6 +77,24 @@ export default function SettingsModal({ open, onClose, onThemeChange, enableFire
             <button type="button" onClick={onOpenGuide} className="flex w-full items-center gap-2 rounded-lg bg-[#1e222d] px-3 py-2.5 text-left text-xs font-semibold text-gray-200 transition-colors hover:bg-[#2a2e39]">
               <Info size={14} className="text-blue-400"/> Open quick guide
             </button>
+          </section>
+          <section className="space-y-2">
+            <h3 className="text-[11px] font-bold uppercase tracking-wider text-blue-400">Analytics &amp; Reporting design</h3>
+            <p className="text-[10px] text-gray-500">Choose the layout used by both the Analytics dashboard and Reporting / Trade History pages. Your choice is saved automatically.</p>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              {[
+                { value: 'basic', label: 'Basic', description: 'Keep the current TradePast layouts.' },
+                { value: 'hobo', label: 'Hobo', description: 'Use the new dashboard and calendar-led report design.' },
+                { value: 'xxxx', label: 'XXXX', description: 'Reserved for a future design.', disabled: true },
+              ].map(option => (
+                <button key={option.value} type="button" disabled={option.disabled} aria-pressed={analyticsDesign === option.value}
+                  onClick={() => setAnalyticsDesign?.(option.value)}
+                  className={`rounded-lg border px-3 py-3 text-left transition-colors ${analyticsDesign === option.value ? 'border-blue-500 bg-blue-600/20' : 'border-[#343b49] bg-[#0b0e11] hover:border-[#526078]'} ${option.disabled ? 'cursor-not-allowed opacity-45' : 'cursor-pointer'}`}>
+                  <span className={`block text-xs font-bold ${analyticsDesign === option.value ? 'text-blue-300' : 'text-gray-200'}`}>{option.label}{analyticsDesign === option.value ? ' · Selected' : ''}</span>
+                  <span className="mt-1 block text-[10px] leading-relaxed text-gray-500">{option.description}</span>
+                </button>
+              ))}
+            </div>
           </section>
           <section className="space-y-2">
             <h3 className="text-[11px] font-bold uppercase tracking-wider text-blue-400">Candlestick colors</h3>
