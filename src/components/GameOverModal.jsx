@@ -112,7 +112,7 @@ export default function GameOverModal() {
           </button>
           <button 
             onClick={openPeriodModal}
-            className="flex-1 min-w-[140px] py-3 bg-blue-600 hover:bg-blue-700 rounded-xl font-bold text-sm flex items-center justify-center gap-2"
+            className="tp-highlight-blue flex-1 min-w-[140px] py-3 bg-blue-600 hover:bg-blue-700 rounded-xl font-bold text-sm flex items-center justify-center gap-2"
           >
             <Plus size={16} /> New Backtest
           </button>
