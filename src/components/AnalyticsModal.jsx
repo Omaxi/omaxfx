@@ -308,7 +308,7 @@ export default function AnalyticsModal() {
           </div>
           <div className="flex-1 min-h-0 overflow-y-auto p-3 sm:p-5 space-y-3">
             <div className="grid grid-cols-2 lg:grid-cols-3 gap-3">
-              <HoboMetric title="Total P&L" value={(netPnl < 0 ? '-' : '') + money(netPnl)} detail={(returnPct >= 0 ? '+' : '') + returnPct.toFixed(2) + '% return'} color={netPnl >= 0 ? '#35d18a' : '#f16a70'} surface={surface} muted={mutedText}/>
+              <HoboMetric title="Total P&L" value={(netPnl < 0 ? '-' : '') + money(netPnl)} detail={(returnPct >= 0 ? '+' : '') + returnPct.toFixed(2) + '% return'} color={netPnl >= 0 ? '#35d18a' : '#f16a70'} surface={surface} muted={mutedText} primaryText={primaryText}/>
               <HoboMetric title="Trade Win %" value={fmtPct(winRate)} detail={wins.length + ' wins · ' + losses.length + ' losses'} gauge={winRate} surface={surface} muted={mutedText}/>
               <HoboMetric title="Avg Win / Avg Loss" value={avgRatio.toFixed(2)} detail={money(avgWin) + ' avg win · ' + money(avgLoss) + ' avg loss'} surface={surface} muted={mutedText}/>
               <HoboMetric title="Day Win %" value={(totalActiveDays ? (profitableDays / totalActiveDays * 100).toFixed(1) : '0.0') + '%'} detail={profitableDays + ' profitable days of ' + totalActiveDays} gauge={totalActiveDays ? profitableDays / totalActiveDays * 100 : 0} surface={surface} muted={mutedText}/>
@@ -474,16 +474,16 @@ export default function AnalyticsModal() {
 }
 
 
-function HoboMetric({ title, value, detail, color, gauge, ring, surface, muted }) {
+function HoboMetric({ title, value, detail, color, gauge, ring, surface, muted, primaryText }) {
   return <div className="min-h-[104px] rounded-xl p-4 flex items-center justify-between gap-3" style={{ background: surface }}>
-    <div className="min-w-0"><div className="text-[10px] font-semibold uppercase tracking-wide truncate" style={{ color: muted }}>{title}</div><div className="mt-2 text-xl sm:text-2xl font-bold leading-tight truncate" style={{ color: color || '#f1f2f4' }}>{value}</div><div className="mt-1 text-[10px] truncate" style={{ color: muted }}>{detail}</div></div>
+    <div className="min-w-0"><div className="text-[10px] font-semibold uppercase tracking-wide truncate" style={{ color: muted }}>{title}</div><div className="mt-2 text-xl sm:text-2xl font-bold leading-tight truncate" style={{ color: color || primaryText || '#f1f2f4' }}>{value}</div><div className="mt-1 text-[10px] truncate" style={{ color: muted }}>{detail}</div></div>
     {gauge != null && <div className="w-12 h-12 rounded-full shrink-0 grid place-items-center" style={{ background: 'conic-gradient(#35d18a ' + gauge + '%, #e85d66 0)' }}><div className="w-9 h-9 rounded-full" style={{ background: surface }}/></div>}
     {ring != null && <div className="w-12 h-12 rounded-full shrink-0 grid place-items-center" style={{ background: 'conic-gradient(#35d18a ' + Math.max(0, Math.min(100, ring / (1 + ring) * 100)) + '%, #e85d66 0)' }}><div className="w-9 h-9 rounded-full grid place-items-center text-[9px] font-bold" style={{ background: surface, color: muted }}>{ring === Infinity ? '∞' : ring.toFixed(1)}</div></div>}
   </div>;
 }
-function HoboInfoCard({ title, value, detail, valueColor, surface, muted }) {
+function HoboInfoCard({ title, value, detail, valueColor, surface, muted, primaryText }) {
   return <div className="min-h-[88px] rounded-xl p-4 flex flex-col justify-center" style={{ background: surface }}>
-    <div className="text-[10px] font-semibold" style={{ color: muted }}>{title}</div><div className="mt-2 text-lg font-bold truncate" style={{ color: valueColor || '#f1f2f4' }}>{value}</div>{detail && <div className="mt-1 text-[10px]" style={{ color: muted }}>{detail}</div>}
+    <div className="text-[10px] font-semibold" style={{ color: muted }}>{title}</div><div className="mt-2 text-lg font-bold truncate" style={{ color: valueColor || primaryText || '#f1f2f4' }}>{value}</div>{detail && <div className="mt-1 text-[10px]" style={{ color: muted }}>{detail}</div>}
   </div>;
 }
 function HoboDetail({ label, value, positive, negative }) {
