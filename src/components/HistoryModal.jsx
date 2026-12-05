@@ -17,7 +17,7 @@ export default function HistoryModal() {
   const sortedTrades = [...tradeHistory].sort((a, b) =>
     (Number(b.closeTime || b.openTime) || 0) - (Number(a.closeTime || a.openTime) || 0)
   );
-  const displayedTrades = selectedDate ? sortedTrades.filter(trade => {
+  const displayedTrades = analyticsDesign === 'hobo' && selectedDate ? sortedTrades.filter(trade => {
     const timestamp = Number(trade.closeTime || trade.openTime || 0);
     if (!timestamp) return false;
     const date = new Date((timestamp + 10800) * 1000);
