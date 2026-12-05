@@ -179,11 +179,43 @@ export default function AnalyticsModal() {
   let maxBalance = startBalance;
   let runningBalance = startBalance;
   let maxClosedDrawdown = 0;
+  let maxDrawdownDurationSeconds = 0;
+  let peakTimestamp = trades.length ? Number(trades[0].openTime || trades[0].closeTime || 0) : null;
+  let drawdownStartTimestamp = null;
+  let activeEpisodeMaxDrawdown = 0;
+  let lastTradeTimestamp = peakTimestamp;
   trades.forEach(t => {
-    runningBalance += t.pnl;
-    maxBalance = Math.max(maxBalance, runningBalance);
-    if (maxBalance > 0) maxClosedDrawdown = Math.max(maxClosedDrawdown, (maxBalance - runningBalance) / maxBalance * 100);
+    const timestamp = Number(t.closeTime || t.openTime || 0);
+    lastTradeTimestamp = timestamp || lastTradeTimestamp;
+    runningBalance += Number(t.pnl) || 0;
+    if (runningBalance >= maxBalance) {
+      if (drawdownStartTimestamp !== null && activeEpisodeMaxDrawdown >= maxClosedDrawdown) {
+        maxDrawdownDurationSeconds = Math.max(maxDrawdownDurationSeconds, (timestamp - drawdownStartTimestamp));
+      }
+      maxBalance = runningBalance;
+      peakTimestamp = timestamp || peakTimestamp;
+      drawdownStartTimestamp = null;
+      activeEpisodeMaxDrawdown = 0;
+    } else {
+      if (drawdownStartTimestamp === null) drawdownStartTimestamp = peakTimestamp ?? timestamp;
+      const drawdown = maxBalance > 0 ? (maxBalance - runningBalance) / maxBalance * 100 : 0;
+      activeEpisodeMaxDrawdown = Math.max(activeEpisodeMaxDrawdown, drawdown);
+      if (drawdown > maxClosedDrawdown) {
+        maxClosedDrawdown = drawdown;
+        maxDrawdownDurationSeconds = Math.max(0, timestamp - drawdownStartTimestamp);
+      }
+    }
   });
+  if (drawdownStartTimestamp !== null && activeEpisodeMaxDrawdown >= maxClosedDrawdown) {
+    maxDrawdownDurationSeconds = Math.max(maxDrawdownDurationSeconds, (lastTradeTimestamp || drawdownStartTimestamp) - drawdownStartTimestamp);
+  }
+  const maxDrawdownDurationLabel = (() => {
+    const seconds = Math.max(0, maxDrawdownDurationSeconds);
+    const days = Math.floor(seconds / 86400);
+    const hours = Math.floor(seconds % 86400 / 3600);
+    const minutes = Math.floor(seconds % 3600 / 60);
+    return days ? `${days}d ${hours}h` : hours ? `${hours}h ${minutes}m` : `${minutes}m`;
+  })();
   const rTrades = trades.filter(t => Number.isFinite(Number(t.riskAmount)) && Number(t.riskAmount) > 0);
   const averageR = rTrades.length
     ? rTrades.reduce((sum, trade) => sum + Number(trade.pnl) / Number(trade.riskAmount), 0) / rTrades.length
@@ -312,14 +344,11 @@ export default function AnalyticsModal() {
           </div>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-7 gap-1.5 p-1.5 shrink-0">
+        <div className="grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-4 gap-1.5 p-1.5 shrink-0">
           <Metric title="Net P&L" value={`${netPnl >= 0 ? '+' : '-'}${money(netPnl)}`} color={netPnl >= 0 ? '#21c58b' : '#f05252'} detail={`${returnPct >= 0 ? '+' : ''}${returnPct.toFixed(2)}% return`}/>
           <Metric title="Trade win %" value={fmtPct(winRate)} color={uiMode === 'light' ? '#1e293b' : '#f4f4f5'} detail={`${wins.length} wins · ${losses.length} losses`} gauge={winRate}/>
-          <Metric title="Avg win/loss trade" value={avgRatio.toFixed(2)} color={uiMode === 'light' ? '#1e293b' : '#f4f4f5'} detail={`${money(avgWin)} avg win / -${money(avgLoss)} avg loss`}/>
           <Metric title="Profit factor" value={profitFactor === Infinity ? '∞' : profitFactor.toFixed(2)} color={uiMode === 'light' ? '#1e293b' : '#f4f4f5'} detail={`${trades.length} closed trades`} ring={profitFactor}/>
-          <Metric title="Average R" value={`${averageR >= 0 ? '+' : ''}${averageR.toFixed(2)}R`} color={averageR >= 0 ? '#21c58b' : '#f05252'} detail="Average realized R multiple"/>
-          <Metric title="Closed DD" value={`${maxClosedDrawdown.toFixed(2)}%`} color="#f05252" detail="Closed-trade equity curve"/>
-          <Metric title="Current streak" value={`${currentTradeStreak} trades`} color={uiMode === 'light' ? '#1e293b' : '#f4f4f5'} detail={streakText} streak/>
+          <Metric title="Max drawdown" value={`${maxClosedDrawdown.toFixed(2)}%`} color="#f05252" detail={`Duration: ${maxDrawdownDurationLabel}`}/>
         </div>
 
         <div className="flex-1 min-h-0 grid grid-cols-[minmax(220px,34%)_minmax(0,1fr)] gap-1.5 px-1.5 pb-1.5">
