@@ -4334,3 +4334,27 @@ html[data-ui-theme="light"] .analytics-calendar-grid .analytics-calendar-empty {
   background: #f8fafc !important;
   border-color: #dbe2ea !important;
 }
+
+
+/* Analytics: soften loss red to roughly half the previous visual intensity.
+   Keep loss states readable while reducing the neon/bright red appearance. */
+html[data-ui-theme="dark"] .analytics-modal-shell .text-red-400,
+html[data-ui-theme="dark"] .analytics-modal-shell [style*="#f05252"],
+html[data-ui-theme="pure-black"] .analytics-modal-shell .text-red-400,
+html[data-ui-theme="pure-black"] .analytics-modal-shell [style*="#f05252"] {
+  color: #b45a62 !important;
+  -webkit-text-fill-color: #b45a62 !important;
+}
+html[data-ui-theme="dark"] .analytics-modal-shell .bg-red-500,
+html[data-ui-theme="pure-black"] .analytics-modal-shell .bg-red-500 {
+  background-color: #a63d49 !important;
+}
+html[data-ui-theme="dark"] .analytics-modal-shell .analytics-calendar-day.analytics-day-negative,
+html[data-ui-theme="pure-black"] .analytics-modal-shell .analytics-calendar-day.analytics-day-negative {
+  background-color: #301b22 !important;
+  border-color: rgba(180, 76, 88, 0.5) !important;
+}
+html[data-ui-theme="dark"] .analytics-modal-shell .analytics-calendar-day.analytics-day-negative .text-red-400,
+html[data-ui-theme="pure-black"] .analytics-modal-shell .analytics-calendar-day.analytics-day-negative .text-red-400 {
+  color: #b45a62 !important;
+}
