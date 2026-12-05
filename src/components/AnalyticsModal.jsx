@@ -295,7 +295,7 @@ export default function AnalyticsModal() {
       const metrics = {
         netPnl, returnPct, totalTrades: trades.length, wins: wins.length, losses: losses.length,
         breakeven: breakeven.length, winRate, grossProfit, grossLoss, avgWin, avgLoss, avgRatio,
-        profitFactor, averageR, maxClosedDrawdown, largestWin, largestLoss, maxWins, maxLosses,
+        profitFactor, averageR, maxClosedDrawdown, maxDrawdownDurationLabel, largestWin, largestLoss, maxWins, maxLosses,
         currentStreak: `${currentTradeStreak} ${streakText.toLowerCase()}`,
         longTrades: longTrades.length, longWinRate: longTrades.length ? longWins / longTrades.length * 100 : 0,
         shortTrades: shortTrades.length, shortWinRate: shortTrades.length ? shortWins / shortTrades.length * 100 : 0,
@@ -346,7 +346,7 @@ export default function AnalyticsModal() {
 
         <div className="grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-4 gap-1.5 p-1.5 shrink-0">
           <Metric title="Net P&L" value={`${netPnl >= 0 ? '+' : '-'}${money(netPnl)}`} color={netPnl >= 0 ? '#21c58b' : '#f05252'} detail={`${returnPct >= 0 ? '+' : ''}${returnPct.toFixed(2)}% return`}/>
-          <Metric title="Trade win %" value={fmtPct(winRate)} color={uiMode === 'light' ? '#1e293b' : '#f4f4f5'} detail={`${wins.length} wins · ${losses.length} losses`} gauge={winRate}/>
+          <Metric title="Win rate" value={fmtPct(winRate)} color={uiMode === 'light' ? '#1e293b' : '#f4f4f5'} detail={`${wins.length} wins · ${losses.length} losses`} gauge={winRate}/>
           <Metric title="Profit factor" value={profitFactor === Infinity ? '∞' : profitFactor.toFixed(2)} color={uiMode === 'light' ? '#1e293b' : '#f4f4f5'} detail={`${trades.length} closed trades`} ring={profitFactor}/>
           <Metric title="Max drawdown" value={`${maxClosedDrawdown.toFixed(2)}%`} color="#f05252" detail={`Duration: ${maxDrawdownDurationLabel}`}/>
         </div>
