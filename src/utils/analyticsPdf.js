@@ -172,17 +172,6 @@ export function buildAnalyticsPrintHtml({ traderName, symbol, startBalance, bala
     const mins = Math.round(seconds / 60), hours = Math.floor(mins / 60), days = Math.floor(hours / 24);
     return days ? days + 'd ' + (hours % 24) + 'h' : hours ? hours + 'h ' + (mins % 60) + 'm' : mins + 'm';
   };
-  const buyTrades = trades.filter(trade => String(trade.type || '').toLowerCase() === 'buy');
-  const sellTrades = trades.filter(trade => String(trade.type || '').toLowerCase() === 'sell');
-  const sideStats = list => ({ total: list.length, wins: list.filter(trade => Number(trade.pnl) > 0).length, pnl: list.reduce((sum, trade) => sum + (Number(trade.pnl) || 0), 0) });
-  const buyStats = sideStats(buyTrades), sellStats = sideStats(sellTrades);
-  const sessionSummary = session => session
-    ? '<div class="dashboard-panel"><h3>' + escapeHtml(session.label) + '</h3><h2 class="' + (session.pnl >= 0 ? 'gain' : 'loss') + '">' + money(session.pnl) + '</h2><div class="compact-stat"><span>Closed trades</span><b>' + session.trades + '</b></div></div>'
-    : '<div class="dashboard-panel"><h3>Not enough data</h3><p class="muted">Close trades during a configured session to see its performance.</p></div>';
-  const donut = (first, second, firstColor, secondColor) => {
-    const total = first + second, ratio = total ? first / total * 100 : 0;
-    return '<div class="donut" style="background:conic-gradient(' + firstColor + ' 0 ' + ratio + '%, ' + secondColor + ' ' + ratio + '% 100%)"><span>' + total + '</span></div>';
-  };
   const weekdayStats = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map((day, index) => {
     const entries = dailyEntries.filter(([key]) => new Date(key + 'T12:00:00Z').getUTCDay() === index);
     return { day, pnl: entries.reduce((sum, [, value]) => sum + (Number(value.pnl) || 0), 0), trades: entries.reduce((sum, [, value]) => sum + (Number(value.trades) || 0), 0), wins: entries.reduce((sum, [, value]) => sum + (Number(value.wins) || 0), 0) };
@@ -210,21 +199,11 @@ export function buildAnalyticsPrintHtml({ traderName, symbol, startBalance, bala
     const barHeight = item ? Math.max(2, Math.abs(pnl) / maxMonthlyAbs * 100) : 0;
     return '<div class="month-hist-item"><div class="month-hist-value ' + (pnl >= 0 ? 'gain' : 'loss') + '">' + (item ? money(pnl) : '—') + '</div><div class="month-hist-plot"><i class="month-hist-bar ' + (pnl >= 0 ? 'gain-bar' : 'loss-bar') + '" style="--bar-height:' + barHeight + '%"></i></div><b>' + new Date(Date.UTC(reportYear,index,1)).toLocaleDateString(undefined,{month:'short',timeZone:'UTC'}) + '</b><small>' + (item ? item.trades + ' trades' : 'No trades') + '</small></div>';
   }).join('');
-  const expectancy = trades.length ? metrics.netPnl / trades.length : 0;
   const performanceSections = `
-    <section class="section"><h2>Expectancy &amp; Profit Factor</h2><div class="two-panels">
-      <div class="dashboard-panel"><small>Expectancy per trade</small><h2 class="${expectancy >= 0 ? 'gain' : 'loss'}">${money(expectancy)}</h2><div class="expectancy-track"><i style="width:${Math.min(100, Math.max(0, metrics.winRate || 0))}%"></i></div><p class="muted">Average realized P&amp;L per closed trade</p></div>
-      <div class="dashboard-panel"><small>Profit factor</small><h2 class="${metrics.profitFactor >= 1 ? 'gain' : 'loss'}">${metrics.profitFactor === Infinity ? '∞' : Number(metrics.profitFactor || 0).toFixed(2)}</h2><p class="muted">Gross profit divided by gross loss</p></div>
-    </div></section>
     <section class="section"><h2>Winners and Losers</h2><div class="two-panels">
       <div class="dashboard-panel winner-panel"><h3>Winners</h3><div class="compact-stat"><span>Total winners</span><b>${winningTrades.length}</b></div><div class="compact-stat"><span>Best win</span><b class="gain">${money(metrics.largestWin)}</b></div><div class="compact-stat"><span>Average win</span><b class="gain">${money(metrics.avgWin)}</b></div><div class="compact-stat"><span>Average duration</span><b>${durationText(avgDuration(winningTrades))}</b></div><div class="compact-stat"><span>Max consecutive wins</span><b>${metrics.maxWins}</b></div></div>
       <div class="dashboard-panel loser-panel"><h3>Losers</h3><div class="compact-stat"><span>Total losers</span><b>${losingTrades.length}</b></div><div class="compact-stat"><span>Worst loss</span><b class="loss">-${money(metrics.largestLoss)}</b></div><div class="compact-stat"><span>Average loss</span><b class="loss">-${money(metrics.avgLoss)}</b></div><div class="compact-stat"><span>Average duration</span><b>${durationText(avgDuration(losingTrades))}</b></div><div class="compact-stat"><span>Max consecutive losses</span><b>${metrics.maxLosses}</b></div></div>
     </div></section>
-    <section class="section"><h2>Performance by side</h2><div class="two-panels">
-      <div class="dashboard-panel"><h3>Total trades</h3><div class="donut-row">${donut(buyStats.total,sellStats.total,'#20bd89','#2c67c5')}<div class="legend-stats"><span><i class="dot buy-dot"></i>Buy <b>${buyStats.total}</b></span><span><i class="dot sell-dot"></i>Sell <b>${sellStats.total}</b></span></div></div></div>
-      <div class="dashboard-panel"><h3>Win rate</h3><div class="donut-row">${donut(buyStats.wins,sellStats.wins,'#20bd89','#2c67c5')}<div class="legend-stats"><span><i class="dot buy-dot"></i>Buy <b>${buyStats.total ? Math.round(buyStats.wins/buyStats.total*100) : 0}%</b></span><span><i class="dot sell-dot"></i>Sell <b>${sellStats.total ? Math.round(sellStats.wins/sellStats.total*100) : 0}%</b></span></div></div></div>
-    </div></section>
-    <section class="section"><h2>Performance by session</h2><div class="two-panels">${sessionSummary(metrics.bestSession ? { ...metrics.bestSession, label: 'Best · ' + metrics.bestSession.label } : null)}${sessionSummary(metrics.worstSession ? { ...metrics.worstSession, label: 'Worst · ' + metrics.worstSession.label } : null)}</div></section>
     <section class="section"><h2>Performance by day</h2><div class="dashboard-panel day-bars">${dayBars}</div></section>
     <section class="section"><h2>Performance by month</h2><div class="dashboard-panel month-histogram">${monthlyBars}<div class="month-hist-item month-hist-ytd"><div class="month-hist-value ${yearPnl >= 0 ? 'gain' : 'loss'}">${money(yearPnl)}</div><div class="month-hist-total"><span class="${yearPnl >= 0 ? 'gain-bar' : 'loss-bar'}"></span></div><b>YTD ${reportYear}</b><small>${yearTrades} trades</small></div></div></section>
   `;
