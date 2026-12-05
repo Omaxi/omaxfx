@@ -161,7 +161,6 @@ function App() {
       useStore.setState(state => ({
         ...(saved.theme && typeof saved.theme === 'object' ? { theme: { ...state.theme, ...(localStorage.getItem('tradepast-ui-mode') === 'dark' ? restoreLegacyDarkCandlePalette(saved.theme) : saved.theme) } } : {}),
         ...(saved.chartOptions && typeof saved.chartOptions === 'object' ? { chartOptions: { ...state.chartOptions, ...saved.chartOptions } } : {}),
-        ...(saved.analyticsDesign && ['basic', 'hobo', 'xxxx'].includes(saved.analyticsDesign) ? { analyticsDesign: saved.analyticsDesign } : {}),
         ...(saved.drawingStyles && typeof saved.drawingStyles === 'object' ? {
           drawingStyles: Object.fromEntries(Object.entries({ ...state.drawingStyles, ...saved.drawingStyles }).map(([name, style]) => [name, { ...(state.drawingStyles[name] || {}), ...style }]))
         } : {}),
@@ -183,7 +182,6 @@ function App() {
     const unsubscribe = useStore.subscribe((state, previous) => {
       if (state.theme !== previous.theme ||
           state.chartOptions !== previous.chartOptions ||
-          state.analyticsDesign !== previous.analyticsDesign ||
           state.drawingStyles !== previous.drawingStyles ||
           state.sessionColors !== previous.sessionColors ||
           state.sessionTimes !== previous.sessionTimes ||
@@ -194,7 +192,6 @@ function App() {
           localStorage.setItem(key, JSON.stringify({
             theme: state.theme,
             chartOptions: state.chartOptions,
-            analyticsDesign: state.analyticsDesign,
             drawingStyles: state.drawingStyles,
             sessionColors: state.sessionColors,
             sessionTimes: state.sessionTimes,
