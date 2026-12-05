@@ -39,7 +39,6 @@ export default function AnalyticsModal() {
   const sessionId = store.sessionId;
   const timeframe = store.timeframe;
   const uiMode = store.uiMode;
-  const analyticsDesign = store.analyticsDesign || 'basic';
   const screenshotCandles = rawData.length ? rawData : (store.allRawDataBySymbol?.[store.symbol] || []);
   const [selectedDate, setSelectedDate] = useState(null);
   const [isExportingPdf, setIsExportingPdf] = useState(false);
@@ -287,81 +286,6 @@ export default function AnalyticsModal() {
     }
   };
 
-
-  if (analyticsDesign === 'hobo') {
-    const surface = uiMode === 'light' ? '#ffffff' : '#292a31';
-    const panel = uiMode === 'light' ? '#f8fafc' : '#202127';
-    const border = uiMode === 'light' ? '#dbe2ea' : '#383941';
-    const primaryText = uiMode === 'light' ? '#1e293b' : '#f1f2f4';
-    const mutedText = uiMode === 'light' ? '#64748b' : '#a0a1a8';
-    const balanceCurve = curve.map(point => ({ ...point, accountBalance: startBalance + point.pnl }));
-    return (
-      <div className="analytics-modal-overlay fixed inset-0 z-[300] p-3 sm:p-5" style={{ background: uiMode === 'light' ? '#eef1f5' : '#1d1e23' }} onClick={closeAnalytics}>
-        <div className="analytics-modal-shell h-full w-full overflow-hidden rounded-xl flex flex-col" style={{ background: panel, color: primaryText }} onClick={e => e.stopPropagation()}>
-          <div className="shrink-0 flex flex-wrap items-center justify-between gap-3 px-5 py-3 border-b" style={{ borderColor: border }}>
-            <div><div className="text-sm font-bold tracking-wide">TRADEPAST <span className="ml-2 text-xs font-medium" style={{ color: mutedText }}>Performance overview</span></div>
-              <div className="mt-1 text-[10px]" style={{ color: mutedText }}>{store.symbol} · {backtestRange.from} — {backtestRange.to} · {backtestRange.elapsed}</div></div>
-            <div className="flex items-center gap-2">
-              <button onClick={exportAnalyticsPdf} disabled={isExportingPdf} className="theme-action-contrast inline-flex items-center gap-1.5 rounded-md bg-blue-600 px-3 py-2 text-[11px] font-semibold text-white hover:bg-blue-500 disabled:opacity-60"><Download size={13}/>{isExportingPdf ? 'Preparing PDF…' : 'Export PDF'}</button>
-              <button onClick={closeAnalytics} className="rounded-md p-2 hover:bg-white/10" style={{ color: mutedText }} aria-label="Close analytics"><X size={17}/></button>
-            </div>
-          </div>
-          <div className="flex-1 min-h-0 overflow-y-auto p-3 sm:p-5 space-y-3">
-            <div className="grid grid-cols-2 lg:grid-cols-3 gap-3">
-              <HoboMetric title="Total P&L" value={(netPnl < 0 ? '-' : '') + money(netPnl)} detail={(returnPct >= 0 ? '+' : '') + returnPct.toFixed(2) + '% return'} color={netPnl >= 0 ? '#35d18a' : '#f16a70'} surface={surface} muted={mutedText} primaryText={primaryText}/>
-              <HoboMetric title="Trade Win %" value={fmtPct(winRate)} detail={wins.length + ' wins · ' + losses.length + ' losses'} gauge={winRate} surface={surface} muted={mutedText} primaryText={primaryText}/>
-              <HoboMetric title="Avg Win / Avg Loss" value={avgRatio.toFixed(2)} detail={money(avgWin) + ' avg win · ' + money(avgLoss) + ' avg loss'} surface={surface} muted={mutedText} primaryText={primaryText}/>
-              <HoboMetric title="Day Win %" value={(totalActiveDays ? (profitableDays / totalActiveDays * 100).toFixed(1) : '0.0') + '%'} detail={profitableDays + ' profitable days of ' + totalActiveDays} gauge={totalActiveDays ? profitableDays / totalActiveDays * 100 : 0} surface={surface} muted={mutedText} primaryText={primaryText}/>
-              <HoboMetric title="Profit Factor" value={profitFactor === Infinity ? '∞' : profitFactor.toFixed(2)} detail={trades.length + ' closed trades'} ring={profitFactor} surface={surface} muted={mutedText} primaryText={primaryText}/>
-              <HoboMetric title="Average R" value={(averageR >= 0 ? '+' : '') + averageR.toFixed(2) + 'R'} detail="Average realized R multiple" color={averageR >= 0 ? '#35d18a' : '#f16a70'} surface={surface} muted={mutedText} primaryText={primaryText}/>
-            </div>
-            <section className="rounded-xl p-4 sm:p-5" style={{ background: surface, border: '1px solid ' + border }}>
-              <div className="flex items-center justify-between gap-3 mb-3"><div><h3 className="text-xs font-semibold">Account Balance</h3><p className="mt-1 text-[10px]" style={{ color: mutedText }}>Equity calculated from closed trades</p></div>
-                <div className="text-right"><div className="text-lg font-bold" style={{ color: balance >= startBalance ? '#35d18a' : '#f16a70' }}>{money(balance)}</div><div className="text-[9px]" style={{ color: mutedText }}>Final balance</div></div></div>
-              <div className="h-[230px] sm:h-[290px]">
-                {balanceCurve.length ? <ResponsiveContainer width="100%" height="100%">
-                  <AreaChart data={balanceCurve} margin={{ top: 8, right: 14, left: 4, bottom: 2 }}>
-                    <defs><linearGradient id="hoboBalanceFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#85858d" stopOpacity={0.28}/><stop offset="100%" stopColor="#85858d" stopOpacity={0.02}/></linearGradient></defs>
-                    <CartesianGrid stroke={border} strokeDasharray="3 4" vertical={false}/>
-                    <XAxis dataKey="label" tick={{ fill: mutedText, fontSize: 9 }} axisLine={{ stroke: border }} tickLine={false} minTickGap={28}/>
-                    <YAxis tick={{ fill: mutedText, fontSize: 9 }} axisLine={false} tickLine={false} width={58} tickFormatter={v => (v / 1000).toFixed(1) + 'k'}/>
-                    <Tooltip contentStyle={{ background: surface, border: '1px solid ' + border, borderRadius: 8, fontSize: 11, color: primaryText }} labelStyle={{ color: mutedText }} formatter={v => [money(v), 'Account balance']}/>
-                    <Area type="monotone" dataKey="accountBalance" stroke="#85858d" strokeWidth={2.2} fill="url(#hoboBalanceFill)" isAnimationActive={false}/>
-                  </AreaChart>
-                </ResponsiveContainer> : <Empty text="Close trades to build your account balance curve"/>}
-              </div>
-            </section>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-              <HoboInfoCard title="Most Active Day" value={mostActiveWeekday?.trades ? mostActiveWeekday.label : '—'} detail={mostActiveWeekday?.trades ? mostActiveWeekday.trades + ' trades' : 'No closed trades'} surface={surface} muted={mutedText} primaryText={primaryText}/>
-              <HoboInfoCard title="Most Profitable Day" value={mostProfitableWeekday?.label || '—'} detail={mostProfitableWeekday ? money(mostProfitableWeekday.pnl) : 'No closed trades'} valueColor="#35d18a" surface={surface} muted={mutedText} primaryText={primaryText}/>
-              <HoboInfoCard title="Least Profitable Day" value={leastProfitableWeekday?.label || '—'} detail={leastProfitableWeekday ? money(leastProfitableWeekday.pnl) : 'No closed trades'} valueColor={leastProfitableWeekday?.pnl < 0 ? '#f16a70' : primaryText} surface={surface} muted={mutedText} primaryText={primaryText}/>
-            </div>
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-              <HoboInfoCard title="Total Number of Trades" value={trades.length} surface={surface} muted={mutedText} primaryText={primaryText}/>
-              <HoboInfoCard title="Total Number of Losing Trades" value={losses.length} surface={surface} muted={mutedText} primaryText={primaryText}/>
-              <HoboInfoCard title="Average Trade Duration" value={averageDurationLabel} surface={surface} muted={mutedText} primaryText={primaryText}/>
-              <HoboInfoCard title="Maximum Drawdown" value={maxClosedDrawdown.toFixed(2) + '%'} valueColor="#f16a70" surface={surface} muted={mutedText} primaryText={primaryText}/>
-            </div>
-            <section className="rounded-xl p-4" style={{ background: surface, border: '1px solid ' + border }}>
-              <div className="flex items-center justify-between gap-3 mb-3"><h3 className="text-xs font-semibold">Trading Details</h3><span className="text-[10px]" style={{ color: mutedText }}>{trades.length} closed trades</span></div>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-2">
-                <HoboDetail label="Gross profit" value={money(grossProfit)} positive/>
-                <HoboDetail label="Gross loss" value={'-' + money(grossLoss)}/>
-                <HoboDetail label="Largest win" value={money(largestWin)} positive/>
-                <HoboDetail label="Largest loss" value={'-' + money(largestLoss)} negative/>
-                <HoboDetail label="Consecutive wins" value={maxWins}/>
-                <HoboDetail label="Consecutive losses" value={maxLosses}/>
-                <HoboDetail label="Long trades" value={longTrades.length + ' · ' + (longTrades.length ? Math.round(longWins / longTrades.length * 100) : 0) + '% wins'}/>
-                <HoboDetail label="Short trades" value={shortTrades.length + ' · ' + (shortTrades.length ? Math.round(shortWins / shortTrades.length * 100) : 0) + '% wins'}/>
-                <HoboDetail label="Best session" value={bestSession ? bestSession.label + ' · ' + money(bestSession.pnl) : '—'}/>
-                <HoboDetail label="Worst session" value={worstSession ? worstSession.label + ' · ' + money(worstSession.pnl) : '—'}/>
-              </div>
-            </section>
-          </div>
-        </div>
-      </div>
-    );
-  }
 
   return (
     <div className="analytics-modal-overlay fixed inset-0 z-[300] bg-[#0b0e11] p-1.5 sm:p-2" onClick={closeAnalytics}>
