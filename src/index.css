@@ -4447,3 +4447,37 @@ html body .analytics-modal-shell .analytics-calendar-day.analytics-day-positive 
 html body .analytics-modal-shell .analytics-calendar-day.analytics-day-negative .text-red-400 {
   color: var(--tp-loss) !important;
 }
+
+
+/* Final theme-specific semantic overrides keep the palette identical even
+   where older light/dark component rules have higher selector specificity. */
+html[data-ui-theme] body [class*="text-emerald-"],
+html[data-ui-theme] body [class*="text-green-"] {
+  color: var(--tp-profit) !important;
+  -webkit-text-fill-color: var(--tp-profit) !important;
+}
+html[data-ui-theme] body [class*="text-red-"],
+html[data-ui-theme] body [class*="text-rose-"] {
+  color: var(--tp-loss) !important;
+  -webkit-text-fill-color: var(--tp-loss) !important;
+}
+html[data-ui-theme] body [class*="text-blue-"] {
+  color: var(--tp-blue) !important;
+  -webkit-text-fill-color: var(--tp-blue) !important;
+}
+html[data-ui-theme] body .analytics-modal-shell .analytics-calendar-day.analytics-day-positive {
+  background: var(--tp-profit-bg) !important;
+  border-color: var(--tp-profit-border) !important;
+}
+html[data-ui-theme] body .analytics-modal-shell .analytics-calendar-day.analytics-day-negative {
+  background: var(--tp-loss-bg) !important;
+  border-color: var(--tp-loss-border) !important;
+}
+html[data-ui-theme] body .analytics-modal-shell [class*="text-emerald-"] {
+  color: var(--tp-profit) !important;
+  -webkit-text-fill-color: var(--tp-profit) !important;
+}
+html[data-ui-theme] body .analytics-modal-shell [class*="text-red-"] {
+  color: var(--tp-loss) !important;
+  -webkit-text-fill-color: var(--tp-loss) !important;
+}
