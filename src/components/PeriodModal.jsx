@@ -119,7 +119,7 @@ export default function PeriodModal() {
         <div className="period-modal-header p-3 border-b border-[#2a2e39] flex justify-between items-start">
           <div>
             <div className="flex items-center gap-2 mb-0.5">
-              <div className="period-brand-icon bg-blue-600 rounded p-1.5">
+              <div className="period-brand-icon tp-highlight-blue bg-blue-600 rounded p-1.5">
                 <Calendar size={14} className="text-white" />
               </div>
               <h1 className="text-base font-bold tracking-wider">
@@ -281,7 +281,7 @@ export default function PeriodModal() {
           )}
           <button
             onClick={handleStart}
-            className="theme-action-contrast flex-[2] py-2 bg-blue-600 hover:bg-blue-700 rounded-lg font-bold text-sm text-white flex items-center justify-center gap-1.5 transition-colors"
+            className="theme-action-contrast tp-highlight-blue flex-[2] py-2 bg-blue-600 hover:bg-blue-700 rounded-lg font-bold text-sm text-white flex items-center justify-center gap-1.5 transition-colors"
           >
             <Play size={14} fill="currentColor" />
             {gameStarted ? 'Start New Backtest' : `Start ${activePreset?.name} Backtest`}
