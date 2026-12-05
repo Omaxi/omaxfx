@@ -267,8 +267,8 @@ export function buildAnalyticsPrintHtml({ traderName, symbol, startBalance, bala
     .month-heading h3{flex:1;font-size:10px;font-weight:700;margin:0}
     .month-stats-label{color:#9ca3af;font-size:8px}.month-heading>b{font-size:9px}
     .month-heading .active-days{border-radius:999px;background:#1e222d;color:#c4b5fd;padding:3px 8px;font-size:8px}
-    .month-content{display:grid;grid-template-columns:minmax(0,1fr) 74px;gap:0;padding:6px 6px 5px;align-items:start}
-    .calendar-main{min-width:0;width:min(100%,calc(var(--calendar-cell-width,23mm)*7));display:flex;flex-direction:column}
+    .month-content{display:flex;justify-content:center;align-items:flex-start;gap:0;width:100%;padding:6px 6px 5px;min-width:0}
+    .calendar-main{flex:0 0 calc(var(--calendar-cell-width,23mm)*7);width:calc(var(--calendar-cell-width,23mm)*7);min-width:0;display:flex;flex-direction:column}
     .calendar-weekdays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));width:100%;height:20px;flex:none;margin-bottom:4px}
     .calendar-weekday{background:#1e222d;text-align:center;font-size:8px;line-height:20px;font-weight:600;color:#9ca3af}
     .calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:repeat(6,var(--calendar-cell-height,13mm));aspect-ratio:auto;min-height:0;width:100%}
@@ -281,7 +281,7 @@ export function buildAnalyticsPrintHtml({ traderName, symbol, startBalance, bala
     .calendar-day.flat{background:#202530;border-color:#2a2e39}
     .calendar-day.inactive{background:#191d26;border-color:#2a2e39}
     .calendar-day.blank{background:#131722;border-color:#2a2e39}
-    .week-summary{display:flex;flex-direction:column;padding-top:24px;height:calc(24px + 6 * var(--calendar-cell-height,13mm));min-height:0}
+    .week-summary{flex:0 0 74px;width:74px;display:flex;flex-direction:column;padding-top:24px;height:calc(24px + 6 * var(--calendar-cell-height,13mm));min-height:0}
     .week-item{flex:1;min-height:0;border-radius:0;background:#1e222d;border:1px solid #2a2e39;padding:4px 5px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
     .week-item small{font-size:8px;color:#6b7280}.week-item b{font-size:10px;line-height:1.2}.week-item span{font-size:7px;color:#6b7280;white-space:nowrap}
     .month-footer{height:23px;border-top:1px solid #2a2e39;padding:0 8px;display:flex;align-items:center;justify-content:space-between;font-size:8px;color:#6b7280}
