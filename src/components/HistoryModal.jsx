@@ -113,7 +113,7 @@ export default function HistoryModal() {
         <div className="flex justify-between items-center p-3 border-b border-[#2a2e39]">
           <h2 className="text-lg font-bold">Trade History</h2>
           <div className="flex items-center gap-2">
-            <button type="button" onClick={exportCsv} disabled={!totalTrades} className="theme-action-contrast inline-flex items-center gap-1.5 rounded bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-blue-500 disabled:cursor-not-allowed disabled:opacity-50"><Download size={13}/> Export CSV</button>
+            <button type="button" onClick={exportCsv} disabled={!totalTrades} className="theme-action-contrast tp-highlight-blue inline-flex items-center gap-1.5 rounded bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-blue-500 disabled:cursor-not-allowed"><Download size={13}/> Export CSV</button>
             <button onClick={closeHistory} className="p-1 hover:bg-[#2a2e39] rounded" aria-label="Close trade history"><X size={18}/></button>
           </div>
         </div>
