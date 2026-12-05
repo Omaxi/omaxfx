@@ -345,10 +345,10 @@ export default function AnalyticsModal() {
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-4 gap-1.5 p-1.5 shrink-0">
-          <Metric title="Net P&L" value={`${netPnl >= 0 ? '+' : '-'}${money(netPnl)}`} color={netPnl >= 0 ? '#21c58b' : '#f05252'} detail={`${returnPct >= 0 ? '+' : ''}${returnPct.toFixed(2)}% return`}/>
+          <Metric title="Net P&L" value={`${netPnl >= 0 ? '+' : '-'}${money(netPnl)}`} color={netPnl >= 0 ? '#4F987F' : '#B86B73'} detail={`${returnPct >= 0 ? '+' : ''}${returnPct.toFixed(2)}% return`}/>
           <Metric title="Win rate" value={fmtPct(winRate)} color={uiMode === 'light' ? '#1e293b' : '#f4f4f5'} detail={`${wins.length} wins · ${losses.length} losses`} gauge={winRate}/>
           <Metric title="Profit factor" value={profitFactor === Infinity ? '∞' : profitFactor.toFixed(2)} color={uiMode === 'light' ? '#1e293b' : '#f4f4f5'} detail={`${trades.length} closed trades`} ring={profitFactor}/>
-          <Metric title="Max drawdown" value={`${maxClosedDrawdown.toFixed(2)}%`} color="#f05252" detail={`Duration: ${maxDrawdownDurationLabel}`}/>
+          <Metric title="Max drawdown" value={`${maxClosedDrawdown.toFixed(2)}%`} color="#B86B73" detail={`Duration: ${maxDrawdownDurationLabel}`}/>
         </div>
 
         <div className="flex-1 min-h-0 grid grid-cols-[minmax(220px,34%)_minmax(0,1fr)] gap-1.5 px-1.5 pb-1.5">
@@ -361,12 +361,12 @@ export default function AnalyticsModal() {
               <div className="flex-1 min-h-0 p-1">
                 {equityCurve.length ? <ResponsiveContainer width="100%" height="100%">
                   <AreaChart data={equityCurve} margin={{ top: 7, right: 8, left: 0, bottom: 0 }}>
-                    <defs><linearGradient id="analyticsEquityFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#3b82f6" stopOpacity={0.18}/><stop offset="100%" stopColor="#3b82f6" stopOpacity={0}/></linearGradient></defs>
+                    <defs><linearGradient id="analyticsEquityFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#6486B5" stopOpacity={0.18}/><stop offset="100%" stopColor="#6486B5" stopOpacity={0}/></linearGradient></defs>
                     <CartesianGrid vertical horizontal stroke="#252832" strokeOpacity={0.72}/>
                     <XAxis dataKey="tradeNumber" tick={{ fill: '#777d88', fontSize: 8 }} axisLine={false} tickLine={false} tickMargin={5} minTickGap={18}/>
                     <YAxis tick={{ fill: '#777d88', fontSize: 8 }} axisLine={false} tickLine={false} tickMargin={5} width={30} tickFormatter={v => hasCompleteRData ? Number(v).toFixed(0) : (v === 0 ? '$0' : `$${(v / 1000).toFixed(0)}k`)}/>
                     <Tooltip contentStyle={{ background: uiMode === 'light' ? '#ffffff' : '#131722', border: '1px solid ' + (uiMode === 'light' ? '#dbe2ea' : '#2a2e39'), borderRadius: 5, fontSize: 10, color: uiMode === 'light' ? '#1e293b' : '#f3f4f6' }} labelStyle={{ color: uiMode === 'light' ? '#64748b' : '#aab0b6' }} labelFormatter={v => `Trade ${v}`} formatter={v => [hasCompleteRData ? `${Number(v).toFixed(2)}R` : money(v), 'Equity']}/>
-                    <Area type="natural" dataKey="equity" stroke="#3b82f6" strokeWidth={1.8} fill="url(#analyticsEquityFill)" activeDot={{ r: 3, fill: '#3b82f6', stroke: '#17171d', strokeWidth: 1 }} isAnimationActive={false}/>
+                    <Area type="natural" dataKey="equity" stroke="#6486B5" strokeWidth={1.8} fill="url(#analyticsEquityFill)" activeDot={{ r: 3, fill: '#6486B5', stroke: '#17171d', strokeWidth: 1 }} isAnimationActive={false}/>
                   </AreaChart>
                 </ResponsiveContainer> : <Empty text="Close trades to build your equity curve"/>}
               </div>
@@ -477,8 +477,8 @@ function CalendarDay({ day, selected, onClick }) {
   const pnl = Number(day.pnl) || 0;
   const hasTrades = Number(day.trades) > 0;
   const tone = hasTrades
-    ? pnl > 0 ? 'bg-[#0f372e] border border-[#16a36a]/50'
-      : pnl < 0 ? 'bg-[#401f2a] border border-[#e05260]/50'
+    ? pnl > 0 ? 'bg-[#1C3029] border border-[#35604F]/50'
+      : pnl < 0 ? 'bg-[#302126] border border-[#70434A]/50'
       : 'bg-[#202530] border-[#2a2e39]'
     : 'bg-[#191d26] border-[#2a2e39]';
   return (
