@@ -125,3 +125,29 @@ test('aligns four-hour candles to UTC+3 broker session boundaries', () => {
   assert.equal(getTimeframeBucketStart(brokerMidnightUtc, 240), brokerMidnightUtc);
   assert.equal(getTimeframeBucketStart(brokerMidnightUtc + 4 * 3600, 240), brokerMidnightUtc + 4 * 3600);
 });
+
+
+test('supports broker-specific four-hour candle alignment without changing source timestamps', () => {
+  // UTC+2 broker midnight is 22:00 UTC on the previous calendar day.
+  const brokerMidnightUtc = Date.parse('2026-11-22T22:00:00Z') / 1000;
+  assert.equal(getTimeframeBucketStart(brokerMidnightUtc, 240, 2), brokerMidnightUtc);
+  assert.equal(getTimeframeBucketStart(brokerMidnightUtc + 4 * 3600, 240, 2), brokerMidnightUtc + 4 * 3600);
+  assert.equal(getTimeframeBucketStart(brokerMidnightUtc + 4 * 3600 - 60, 240, 2), brokerMidnightUtc);
+
+  const source = [
+    candle(brokerMidnightUtc, 10, 12, 9, 11),
+    candle(brokerMidnightUtc + 4 * 3600, 11, 13, 10, 12),
+  ];
+  const result = aggregateData(source, 240, 2);
+  assert.equal(result.length, 2);
+  assert.equal(result[0].time, brokerMidnightUtc);
+  assert.equal(result[1].time, brokerMidnightUtc + 4 * 3600);
+  assert.equal(source[0].time, brokerMidnightUtc);
+  assert.equal(source[1].time, brokerMidnightUtc + 4 * 3600);
+});
+
+test('clamps broker UTC offset to supported bounds', () => {
+  const time = Date.parse('2026-11-22T12:00:00Z') / 1000;
+  assert.equal(getTimeframeBucketStart(time, 240, 99), getTimeframeBucketStart(time, 240, 14));
+  assert.equal(getTimeframeBucketStart(time, 240, -99), getTimeframeBucketStart(time, 240, -12));
+});
