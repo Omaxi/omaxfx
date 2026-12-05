@@ -363,10 +363,10 @@ export default function AnalyticsModal() {
             <div className="flex-1 min-h-0 p-1.5 flex flex-col">
               <div className="grid grid-cols-[minmax(0,1fr)_74px] gap-1.5 h-full min-h-0">
                 <div className="min-w-0 min-h-0 flex flex-col">
-                  <div className="grid grid-cols-7 gap-1 h-5 shrink-0 mb-1">
-                    {['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d => <div key={d} className="rounded bg-[#1e222d] text-center text-[9px] leading-5 font-semibold text-gray-400">{d}</div>)}
+                  <div className="grid grid-cols-7 gap-0 h-5 shrink-0 mb-0">
+                    {['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d => <div key={d} className="bg-[#1e222d] text-center text-[9px] leading-5 font-semibold text-gray-400">{d}</div>)}
                   </div>
-                  <div className="grid grid-cols-7 grid-rows-6 gap-1 flex-1 min-h-0">
+                  <div className="analytics-calendar-grid grid grid-cols-7 grid-rows-6 gap-0 flex-1 min-h-0">
                     {cells.map((d, i) => <CalendarDay key={d?.key || `empty-${i}`} day={d} selected={selectedDate === d?.key} uiTheme={uiTheme} onClick={() => d && setSelectedDate(d.key)}/>)}
                   </div>
                 </div>
@@ -407,7 +407,7 @@ function Stat({ label, value, color = 'text-gray-200' }) {
   return <div className="flex items-center justify-between gap-1 text-[9px] border-b border-[#2a2e39]/70 py-0.5"><span className="text-gray-500 truncate">{label}</span><b className={`font-mono ${color}`}>{value}</b></div>;
 }
 function CalendarDay({ day, selected, uiTheme = 'dark', onClick }) {
-  if (!day) return <div className="analytics-calendar-empty rounded"/>;
+  if (!day) return <div className="analytics-calendar-empty"/>;
   const positive = day.pnl > 0, negative = day.pnl < 0;
   const active = day.trades > 0;
   const light = uiTheme === 'light';
@@ -416,7 +416,7 @@ function CalendarDay({ day, selected, uiTheme = 'dark', onClick }) {
     : (!active ? '#1e222d' : positive ? '#003a2b' : negative ? '#551b1b' : '#1d2d4b');
   const border = light ? (selected ? '#3b82f6' : '#e4e7ec') : (selected ? '#60a5fa' : !active ? '#2a2e39' : positive ? '#087b5a' : negative ? '#a33b3b' : '#4268ad');
   const primary = light ? (positive ? '#047857' : negative ? '#b42318' : '#175cd3') : (positive ? '#6ee7b7' : negative ? '#fca5a5' : '#bfdbfe');
-  return <button type="button" onClick={onClick} title={day.trades + ' trades · click to open day journal'} className="analytics-calendar-day rounded border min-w-0 p-1 flex flex-col items-end overflow-hidden text-left hover:brightness-95 focus:outline-none focus:ring-1 focus:ring-blue-400" style={{ background, borderColor: border, color: light ? '#344054' : '#d1d5db' }}>
+  return <button type="button" onClick={onClick} title={day.trades + ' trades · click to open day journal'} className="analytics-calendar-day border min-w-0 p-1 flex flex-col items-end overflow-hidden text-left hover:brightness-95 focus:outline-none focus:ring-1 focus:ring-blue-400" style={{ background, borderColor: border, color: light ? '#344054' : '#d1d5db' }}>
     <span style={{ color: light ? '#667085' : '#9ca3af' }} className="text-[8px]">{day.day}</span>
     {active && <div className="mt-auto mb-auto w-full text-center min-w-0">
       <b style={{ color: primary }} className="block text-[10px] leading-3 truncate">{day.pnl >= 0 ? '' : '-'}{money(day.pnl)}</b>
