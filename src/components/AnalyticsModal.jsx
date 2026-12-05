@@ -332,12 +332,12 @@ export default function AnalyticsModal() {
               <div className="flex-1 min-h-0 p-1">
                 {equityCurve.length ? <ResponsiveContainer width="100%" height="100%">
                   <AreaChart data={equityCurve} margin={{ top: 7, right: 8, left: 0, bottom: 0 }}>
-                    <defs><linearGradient id="analyticsEquityFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#55d6b0" stopOpacity={0.18}/><stop offset="100%" stopColor="#55d6b0" stopOpacity={0}/></linearGradient></defs>
+                    <defs><linearGradient id="analyticsEquityFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#3b82f6" stopOpacity={0.18}/><stop offset="100%" stopColor="#3b82f6" stopOpacity={0}/></linearGradient></defs>
                     <CartesianGrid vertical horizontal stroke="#252832" strokeOpacity={0.72}/>
                     <XAxis dataKey="tradeNumber" tick={{ fill: '#777d88', fontSize: 8 }} axisLine={false} tickLine={false} tickMargin={5} minTickGap={18}/>
                     <YAxis tick={{ fill: '#777d88', fontSize: 8 }} axisLine={false} tickLine={false} tickMargin={5} width={30} tickFormatter={v => hasCompleteRData ? Number(v).toFixed(0) : (v === 0 ? '$0' : `$${(v / 1000).toFixed(0)}k`)}/>
                     <Tooltip contentStyle={{ background: uiMode === 'light' ? '#ffffff' : '#131722', border: '1px solid ' + (uiMode === 'light' ? '#dbe2ea' : '#2a2e39'), borderRadius: 5, fontSize: 10, color: uiMode === 'light' ? '#1e293b' : '#f3f4f6' }} labelStyle={{ color: uiMode === 'light' ? '#64748b' : '#aab0b6' }} labelFormatter={v => `Trade ${v}`} formatter={v => [hasCompleteRData ? `${Number(v).toFixed(2)}R` : money(v), 'Equity']}/>
-                    <Area type="natural" dataKey="equity" stroke="#55d6b0" strokeWidth={1.8} fill="url(#analyticsEquityFill)" activeDot={{ r: 3, fill: '#55d6b0', stroke: '#17171d', strokeWidth: 1 }} isAnimationActive={false}/>
+                    <Area type="natural" dataKey="equity" stroke="#3b82f6" strokeWidth={1.8} fill="url(#analyticsEquityFill)" activeDot={{ r: 3, fill: '#3b82f6', stroke: '#17171d', strokeWidth: 1 }} isAnimationActive={false}/>
                   </AreaChart>
                 </ResponsiveContainer> : <Empty text="Close trades to build your equity curve"/>}
               </div>
@@ -358,6 +358,16 @@ export default function AnalyticsModal() {
                 <Stat label="Max balance" value={money(maxBalance)}/>
                 <Stat label="Best session" value={bestSession ? `${bestSession.label} · +${money(bestSession.pnl)}` : '—'} color={bestSession?.pnl >= 0 ? 'text-emerald-400' : 'text-red-400'}/>
                 <Stat label="Worst session" value={worstSession ? `${worstSession.label} · ${worstSession.pnl > 0 ? '+' : '-'}${money(worstSession.pnl)}` : '—'} color={worstSession?.pnl >= 0 ? 'text-emerald-400' : 'text-red-400'}/>
+              </div>
+              <div className="mx-2 mb-2 grid grid-cols-2 gap-3 border-t border-[#2a2e39] pt-2">
+                <div className="flex items-center justify-between gap-2 text-[10px] font-semibold">
+                  <span className="text-gray-400">Initial Balance</span>
+                  <span className="tabular-nums text-emerald-400">{money(startBalance)}</span>
+                </div>
+                <div className="flex items-center justify-between gap-2 text-[10px] font-semibold">
+                  <span className="text-gray-400">Final Balance</span>
+                  <span className={`tabular-nums ${balance >= startBalance ? 'text-emerald-400' : 'text-red-400'}`}>{money(balance)}</span>
+                </div>
               </div>
               <div className="mt-auto px-2 pb-2">
                 <div className="analytics-statistics-track h-1.5 rounded-full bg-[#2a2e39] overflow-hidden flex">
