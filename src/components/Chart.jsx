@@ -2740,6 +2740,7 @@ export default function Chart({ chartId = 'main' }) {
               <span className="font-sans text-[10px] text-blue-400">{htfDashboard.timeframe}</span>
             </div>
             <div className="flex items-center justify-between"><span className="text-gray-500">Range</span><span className="text-white">{htfDashboard.range}</span></div>
+            <div className="flex items-center justify-between"><span className="text-gray-500">Open time</span><span className="text-right text-white tabular-nums">{htfDashboard.openTime || '—'}</span></div>
             <div className="mt-1 font-sans text-[11px] font-semibold text-green-400">{htfDashboard.countdown} left</div>
           </div>}
           {indicatorDashboard.length > 0 && <div className="mt-2 border-t border-[#2a2e39] pt-2">
