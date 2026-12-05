@@ -64,8 +64,8 @@ function buildCurveSvg(curve) {
   // The drawdown badge is rendered as normal HTML above the SVG, never
   // inside the plotting coordinate system where it could cover the curve.
   const ddAnnotation=ddRect?'<rect x="'+ddRect.x+'" y="'+top+'" width="'+ddRect.width+'" height="'+(height-top-bottom)+'" fill="url(#drawdownFill)" stroke="none"/>':'';
-  const legend='<g transform="translate('+(left+10)+',14)"><line x1="0" y1="0" x2="22" y2="0" stroke="#2563eb" stroke-width="3"/><text x="28" y="4" fill="#d5d9e2" font-size="10">Strategy equity</text></g>';
-  return '<svg viewBox="0 0 '+width+' '+height+'" role="img" aria-label="Trade-by-trade strategy equity curve"><defs><linearGradient id="equityBlueFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2563eb" stop-opacity=".34"/><stop offset="100%" stop-color="#0b0e11" stop-opacity=".18"/></linearGradient><linearGradient id="drawdownFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#b42318" stop-opacity=".20"/><stop offset="100%" stop-color="#ff6969" stop-opacity=".18"/></linearGradient></defs>'+legend+grid+ddAnnotation+'<path d="'+areaPath+'" fill="url(#equityBlueFill)" stroke="none"/><path d="'+linePath+'" fill="none" stroke="#2563eb" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>'+coords.map(p=>'<circle cx="'+p.x+'" cy="'+p.y+'" r="2.5" fill="#2563eb"/>').join('')+xLabels+'</svg>';
+  const legend='<g transform="translate('+(left+10)+',14)"><line x1="0" y1="0" x2="22" y2="0" stroke="#6486B5" stroke-width="3"/><text x="28" y="4" fill="#d5d9e2" font-size="10">Strategy equity</text></g>';
+  return '<svg viewBox="0 0 '+width+' '+height+'" role="img" aria-label="Trade-by-trade strategy equity curve"><defs><linearGradient id="equityBlueFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6486B5" stop-opacity=".34"/><stop offset="100%" stop-color="#0b0e11" stop-opacity=".18"/></linearGradient><linearGradient id="drawdownFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#B86B73" stop-opacity=".20"/><stop offset="100%" stop-color="#B86B73" stop-opacity=".18"/></linearGradient></defs>'+legend+grid+ddAnnotation+'<path d="'+areaPath+'" fill="url(#equityBlueFill)" stroke="none"/><path d="'+linePath+'" fill="none" stroke="#6486B5" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>'+coords.map(p=>'<circle cx="'+p.x+'" cy="'+p.y+'" r="2.5" fill="#6486B5"/>').join('')+xLabels+'</svg>';
 }
 
 function buildCurveDrawdownLabel(curve) {
@@ -243,21 +243,21 @@ export function buildAnalyticsPrintHtml({ traderName, symbol, startBalance, bala
     h1{font-size:22px;margin:0 0 4px;color:#f3f4f6}h2{font-size:15px;margin:0;color:#e5e7eb}h3{font-size:11px;margin:0;color:#e5e7eb}
     .muted,small{color:#8993a5}
     .report-title{font-size:14px;font-weight:700;color:#dce4f2;padding:4px 0 8px;margin:0 0 9px;border-bottom:1px solid #293142}
-    .cover{border-bottom:2px solid #2c67c5;padding:0 0 9px;margin-bottom:10px}
+    .cover{border-bottom:2px solid #6486B5;padding:0 0 9px;margin-bottom:10px}
     .range-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px;padding:6px 8px;background:#171c27;border:1px solid #293142;border-radius:5px;color:#aeb8ca;font-size:9px}
-    .range-line b{color:#e5eaf3}.range-duration{margin-left:auto;font-weight:bold;color:#72a7ff}
+    .range-line b{color:#e5eaf3}.range-duration{margin-left:auto;font-weight:bold;color:#6486B5}
     .meta{display:flex;gap:14px;flex-wrap:wrap;color:#8993a5;margin-top:6px}
     .section{margin:10px 0}.section h2{margin-bottom:6px;color:#e5e7eb}
     .top-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:8px 0 10px}
     .summary-card{min-width:0;background:#131923;border:1px solid #293142;border-radius:5px;padding:7px}
     .summary-card small{display:block;font-size:7px;color:#8993a5;margin-bottom:3px}
-    .summary-card b{display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#e5eaf3}.summary-card b.gain{color:#27c99a}.summary-card b.loss{color:#ff6969}.summary-card b.blue{color:#72a7ff}.summary-card b.warn{color:#f5b84b}.summary-card b.neutral{color:#c2cad7}
+    .summary-card b{display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#e5eaf3}.summary-card b.gain{color:#4F987F}.summary-card b.loss{color:#B86B73}.summary-card b.blue{color:#6486B5}.summary-card b.warn{color:#f5b84b}.summary-card b.neutral{color:#c2cad7}
     .summary-card .metric-detail{display:block;margin-top:3px;font-size:7px;color:#8993a5}
     .dashboard-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;align-items:stretch;margin:8px 0 12px}
     .dashboard-panel{min-width:0;border:1px solid #293142;border-radius:6px;background:#111722;padding:8px;break-inside:avoid}
     .dashboard-panel h2{margin-bottom:7px}
-    .gain{color:#27c99a}
-    .loss{color:#ff6969}
+    .gain{color:#4F987F}
+    .loss{color:#B86B73}
     .calendar-wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
     .calendar-wrap.single-month{grid-template-columns:minmax(0,1fr)}
     .month-card{border:1px solid #2a2e39;border-radius:6px;padding:0;background:#131722;break-inside:avoid;overflow:hidden}
@@ -274,8 +274,8 @@ export function buildAnalyticsPrintHtml({ traderName, symbol, startBalance, bala
     .calendar-day .day-number{font-size:8px;line-height:1;color:#9ca3af}
     .calendar-day .day-pnl{font-size:9px;line-height:1.15;margin-top:4px;font-weight:700;white-space:nowrap}
     .calendar-day small{font-size:7px;line-height:1.1;color:#6b7280;margin-top:2px}
-    .calendar-day.positive{background:#0f372e;border-color:rgba(22,163,106,.5)}
-    .calendar-day.negative{background:#401f2a;border-color:rgba(224,82,96,.5)}
+    .calendar-day.positive{background:#1C3029;border-color:rgba(79,152,127,.38)}
+    .calendar-day.negative{background:#302126;border-color:rgba(184,107,115,.38)}
     .calendar-day.flat{background:#202530;border-color:#2a2e39}
     .calendar-day.inactive{background:#191d26;border-color:#2a2e39}
     .calendar-day.blank{background:#131722;border-color:#2a2e39}
@@ -286,11 +286,11 @@ export function buildAnalyticsPrintHtml({ traderName, symbol, startBalance, bala
     .curve{border:1px solid #293142;border-radius:7px;padding:8px;background:#111722}
     .section-heading-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
     .section-heading-row h2{margin:0}
-    .curve-dd-badge{display:inline-block;padding:3px 10px;border:1px solid #ff6969;border-radius:5px;background:#1a2130;color:#ff8585;font-size:10px;font-weight:700;line-height:1.2;white-space:nowrap}
+    .curve-dd-badge{display:inline-block;padding:3px 10px;border:1px solid #B86B73;border-radius:5px;background:#1a2130;color:#B86B73;font-size:10px;font-weight:700;line-height:1.2;white-space:nowrap}
     .curve svg{display:block;width:100%;height:auto}.empty{padding:18px;text-align:center;color:#8993a5;background:#171e2b;border:1px solid #293142;border-radius:6px}
-    .journal-date{color:#e5eaf3}.journal-value{color:#c2cad7}.journal-value.blue{color:#72a7ff}
-    .journal-value.gain{color:#27c99a}.journal-value.loss{color:#ff6969}.journal-value.warn{color:#f5b84b}
-    .trade-side.buy{color:#27c99a}.trade-side.sell{color:#ff6969}
+    .journal-date{color:#e5eaf3}.journal-value{color:#c2cad7}.journal-value.blue{color:#6486B5}
+    .journal-value.gain{color:#4F987F}.journal-value.loss{color:#B86B73}.journal-value.warn{color:#f5b84b}
+    .trade-side.buy{color:#4F987F}.trade-side.sell{color:#B86B73}
     .day-section{margin-top:10px}.section-title{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #293142;padding-bottom:6px;margin-bottom:8px}
     .section-title p{margin:2px 0 0;color:#8993a5}
     .trade-card{border:1px solid #293142;background:#111722;border-radius:6px;padding:8px;margin:0 0 9px;break-inside:avoid}
@@ -299,14 +299,14 @@ export function buildAnalyticsPrintHtml({ traderName, symbol, startBalance, bala
     .trade-grid>div{background:#1a2130;border:1px solid #252f40;border-radius:4px;padding:4px}
     .trade-grid small{display:block;font-size:7px;color:#8993a5;font-weight:600}
     .trade-grid b{display:block;font-size:8px;overflow-wrap:anywhere;color:#d5d9e2}
-    .trade-grid b.gain{color:#27c99a}.trade-grid b.loss{color:#ff6969}.trade-grid b.warn{color:#f5b84b}
+    .trade-grid b.gain{color:#4F987F}.trade-grid b.loss{color:#B86B73}.trade-grid b.warn{color:#f5b84b}
     .trade-image{display:block;width:100%;max-height:290px;object-fit:contain;background:#111722;border:1px solid #293142;border-radius:4px}
     .no-image{padding:14px;text-align:center;color:#f5b84b;background:#292116;border:1px dashed #8a5b20;border-radius:4px}
-    .two-panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.dashboard-panel>small{display:block;margin-bottom:5px}.dashboard-panel>h2{font-size:20px;margin:3px 0}.expectancy-track{height:7px;border-radius:9px;background:#293142;overflow:hidden;margin:9px 0}.expectancy-track i{display:block;height:100%;background:#20bd89}
-    .winner-panel{border-color:#176b56}.loser-panel{border-color:#793344}.compact-stat{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px solid #293142}.compact-stat span{color:#929db0}.compact-stat b{color:#d5d9e2}
-    .donut-row{display:flex;align-items:center;justify-content:center;gap:22px;padding:10px}.donut{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;position:relative}.donut:after{content:"";position:absolute;inset:13px;background:#111722;border-radius:50%}.donut span{position:relative;z-index:1;color:#d5d9e2;font-weight:bold}.legend-stats{display:grid;gap:8px}.legend-stats span{display:flex;align-items:center;gap:6px;color:#aeb8ca}.legend-stats b{margin-left:auto;color:#e5eaf3}.dot{width:7px;height:7px;border-radius:50%;display:inline-block}.buy-dot{background:#20bd89}.sell-dot{background:#2c67c5}
-    .day-bars{display:grid;gap:5px}.day-row{display:grid;grid-template-columns:28px minmax(0,1fr) 76px 28px;align-items:center;gap:8px;font-size:8px}.day-row>span,.day-row small{color:#929db0}.day-row>b{text-align:right;color:#d5d9e2}.day-track{height:12px;background:#171e2b;border-radius:3px;position:relative;overflow:hidden}.day-zero{position:absolute;left:50%;top:0;bottom:0;width:1px;background:#788397}.day-bar{position:absolute;top:2px;bottom:2px;border-radius:2px}.gain-bar{background:#20bd89}.loss-bar{background:#ef6262}
-    .month-histogram{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:7px;min-height:172px;padding:12px 10px 8px}.month-hist-item{min-width:0;display:grid;grid-template-rows:18px 1fr 14px 12px;gap:4px;text-align:center;position:relative;z-index:1}.month-hist-value{font-size:8px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.month-hist-plot{height:100%;min-height:88px;display:flex;align-items:center;justify-content:center;position:relative;background:linear-gradient(to bottom,transparent 49.5%,#657084 49.5%,#657084 50.5%,transparent 50.5%)}.month-hist-bar{display:block;width:58%;height:var(--bar-height);position:absolute;bottom:50%;max-height:50%;border-radius:3px 3px 0 0}.month-hist-bar.gain-bar{background:#20bd89;box-shadow:0 0 8px #20bd8933}.month-hist-bar.loss-bar{background:#ef5350;border-radius:0 0 3px 3px;bottom:auto;top:50%}.month-hist-item b{font-size:8px;color:#aeb8ca}.month-hist-item small{font-size:6px;color:#8993a5}.month-hist-ytd{border-left:1px solid #2c67c5;padding-left:6px}.month-hist-total{height:100%;min-height:88px;display:flex;align-items:center;justify-content:center;background:linear-gradient(to bottom,transparent 49.5%,#657084 49.5%,#657084 50.5%,transparent 50.5%)}.month-hist-total span{display:block;width:58%;height:5px;border-radius:3px;background:#20bd89}.month-hist-total span.loss-bar{background:#ef5350}
+    .two-panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.dashboard-panel>small{display:block;margin-bottom:5px}.dashboard-panel>h2{font-size:20px;margin:3px 0}.expectancy-track{height:7px;border-radius:9px;background:#293142;overflow:hidden;margin:9px 0}.expectancy-track i{display:block;height:100%;background:#4F987F}
+    .winner-panel{border-color:#35604F}.loser-panel{border-color:#70434A}.compact-stat{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px solid #293142}.compact-stat span{color:#929db0}.compact-stat b{color:#d5d9e2}
+    .donut-row{display:flex;align-items:center;justify-content:center;gap:22px;padding:10px}.donut{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;position:relative}.donut:after{content:"";position:absolute;inset:13px;background:#111722;border-radius:50%}.donut span{position:relative;z-index:1;color:#d5d9e2;font-weight:bold}.legend-stats{display:grid;gap:8px}.legend-stats span{display:flex;align-items:center;gap:6px;color:#aeb8ca}.legend-stats b{margin-left:auto;color:#e5eaf3}.dot{width:7px;height:7px;border-radius:50%;display:inline-block}.buy-dot{background:#4F987F}.sell-dot{background:#6486B5}
+    .day-bars{display:grid;gap:5px}.day-row{display:grid;grid-template-columns:28px minmax(0,1fr) 76px 28px;align-items:center;gap:8px;font-size:8px}.day-row>span,.day-row small{color:#929db0}.day-row>b{text-align:right;color:#d5d9e2}.day-track{height:12px;background:#171e2b;border-radius:3px;position:relative;overflow:hidden}.day-zero{position:absolute;left:50%;top:0;bottom:0;width:1px;background:#788397}.day-bar{position:absolute;top:2px;bottom:2px;border-radius:2px}.gain-bar{background:#4F987F}.loss-bar{background:#B86B73}
+    .month-histogram{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:7px;min-height:172px;padding:12px 10px 8px}.month-hist-item{min-width:0;display:grid;grid-template-rows:18px 1fr 14px 12px;gap:4px;text-align:center;position:relative;z-index:1}.month-hist-value{font-size:8px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.month-hist-plot{height:100%;min-height:88px;display:flex;align-items:center;justify-content:center;position:relative;background:linear-gradient(to bottom,transparent 49.5%,#657084 49.5%,#657084 50.5%,transparent 50.5%)}.month-hist-bar{display:block;width:58%;height:var(--bar-height);position:absolute;bottom:50%;max-height:50%;border-radius:3px 3px 0 0}.month-hist-bar.gain-bar{background:#4F987F;box-shadow:0 0 8px #4F987F33}.month-hist-bar.loss-bar{background:#B86B73;border-radius:0 0 3px 3px;bottom:auto;top:50%}.month-hist-item b{font-size:8px;color:#aeb8ca}.month-hist-item small{font-size:6px;color:#8993a5}.month-hist-ytd{border-left:1px solid #6486B5;padding-left:6px}.month-hist-total{height:100%;min-height:88px;display:flex;align-items:center;justify-content:center;background:linear-gradient(to bottom,transparent 49.5%,#657084 49.5%,#657084 50.5%,transparent 50.5%)}.month-hist-total span{display:block;width:58%;height:5px;border-radius:3px;background:#4F987F}.month-hist-total span.loss-bar{background:#B86B73}
     .page-break{break-before:page}.footer{margin-top:12px;border-top:1px solid #293142;padding-top:6px;color:#8993a5;font-size:7px}
     @media print{html,body{background:#0b0e11!important;color:#d5d9e2!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.dashboard-grid{grid-template-columns:34% 1fr}.trade-card,.month-card{break-inside:avoid}.month-histogram{min-height:155px}.month-hist-plot,.month-hist-total{min-height:76px}}
     @media screen{body{max-width:1400px;margin:20px auto;padding:0 20px}}</style></head><body>
