@@ -4299,3 +4299,38 @@ html[data-ui-theme="pure-black"] body .order-modal-shell .order-risk-preset-butt
   outline: none !important;
   box-shadow: none !important;
 }
+
+
+/* Analytics calendar: seamless, square day cells with theme-aware grid lines. */
+.analytics-calendar-grid {
+  border-top: 1px solid #2a2e39;
+  border-left: 1px solid #2a2e39;
+}
+.analytics-calendar-grid .analytics-calendar-day,
+.analytics-calendar-grid .analytics-calendar-empty {
+  border-radius: 0 !important;
+}
+html[data-ui-theme="light"] .analytics-calendar-grid {
+  border-color: #dbe2ea !important;
+}
+html[data-ui-theme="light"] .analytics-calendar-grid .analytics-calendar-day,
+html[data-ui-theme="light"] .analytics-calendar-grid .analytics-calendar-empty {
+  border-color: #dbe2ea !important;
+}
+html[data-ui-theme="light"] .analytics-calendar-grid .analytics-calendar-day.analytics-day-positive {
+  background: #dcfce7 !important;
+  border-color: #86efac !important;
+}
+html[data-ui-theme="light"] .analytics-calendar-grid .analytics-calendar-day.analytics-day-negative {
+  background: #fee2e2 !important;
+  border-color: #fca5a5 !important;
+}
+html[data-ui-theme="light"] .analytics-calendar-grid .analytics-calendar-day.analytics-day-neutral {
+  background: #dbeafe !important;
+  border-color: #93c5fd !important;
+}
+html[data-ui-theme="light"] .analytics-calendar-grid .analytics-calendar-day.analytics-day-empty,
+html[data-ui-theme="light"] .analytics-calendar-grid .analytics-calendar-empty {
+  background: #f8fafc !important;
+  border-color: #dbe2ea !important;
+}
