@@ -485,19 +485,20 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
     const candles = aggregateData(rawData.slice(first, currentIndex + 1), htfViewerTimeframe, htfMarketOffsetHours);
     return candles[0] || null;
   }, [rawData, currentIndex, htfViewerTimeframe, htfMarketOffsetHours]);
-  const htfLevelOrigins = useMemo(() => {
-    const current = rawData?.[currentIndex];
-    if (!current) return null;
-    const bucketStart = getTimeframeBucketStart(Number(current.time), htfViewerTimeframe, htfMarketOffsetHours);
-    let firstIndex = currentIndex;
-    while (firstIndex > 0 && Number(rawData[firstIndex - 1].time) >= bucketStart) firstIndex--;
-    let highIndex = firstIndex;
-    let lowIndex = firstIndex;
-    for (let index = firstIndex + 1; index <= currentIndex; index++) {
-      if (Number(rawData[index].high) > Number(rawData[highIndex].high)) highIndex = index;
-      if (Number(rawData[index].low) < Number(rawData[lowIndex].low)) lowIndex = index;
+
+  // Show the most recent earlier HTF bucket beside the developing candle.
+  // Build it from replay-visible data only, so the viewer never looks ahead.
+  const htfPreviousCandle = useMemo(() => {
+    if (!rawData?.[currentIndex]) return null;
+    const currentBucket = getTimeframeBucketStart(
+      Number(rawData[currentIndex].time), htfViewerTimeframe, htfMarketOffsetHours
+    );
+    const replayCandles = rawData.slice(0, currentIndex + 1);
+    const aggregated = aggregateData(replayCandles, htfViewerTimeframe, htfMarketOffsetHours);
+    for (let index = aggregated.length - 1; index >= 0; index--) {
+      if (Number(aggregated[index].time) < currentBucket) return aggregated[index];
     }
-    return { openIndex: firstIndex, highIndex, lowIndex, closeIndex: currentIndex };
+    return null;
   }, [rawData, currentIndex, htfViewerTimeframe, htfMarketOffsetHours]);
   useEffect(() => {
     if (!active.htfCandleViewer || !htfViewerCandle || !rawData?.[currentIndex]) {
@@ -1031,9 +1032,11 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
   useEffect(() => {
     const chart = chartReady ? chartRef.current : null;
     if (!chart || !active.htfCandleViewer || !htfViewerCandle || !visibleData?.length) return undefined;
-    const low = Number(htfViewerCandle.low);
-    const high = Number(htfViewerCandle.high);
-    if (!Number.isFinite(low) || !Number.isFinite(high)) return undefined;
+    const candleLows = [htfViewerCandle.low, htfPreviousCandle?.low].map(Number).filter(Number.isFinite);
+    const candleHighs = [htfViewerCandle.high, htfPreviousCandle?.high].map(Number).filter(Number.isFinite);
+    if (!candleLows.length || !candleHighs.length) return undefined;
+    const low = Math.min(...candleLows);
+    const high = Math.max(...candleHighs);
     let scaleSeries;
     try {
       scaleSeries = chart.addSeries(LineSeries, {
@@ -1047,9 +1050,10 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
       return undefined;
     }
     return () => { try { chart.removeSeries(scaleSeries); } catch {} };
-  }, [active.htfCandleViewer, htfViewerCandle, visibleData, chartRef, chartReady]);
+  }, [active.htfCandleViewer, htfViewerCandle, htfPreviousCandle, visibleData, chartRef, chartReady]);
 
-  // Draw the live-forming higher-timeframe candle in the chart's right-side space.
+  // Draw the previous completed and current developing HTF candles side by side.
+  // No horizontal OHLC connector guides are drawn, keeping the chart uncluttered.
   useEffect(() => {
     const canvas = htfCandleCanvasRef.current;
     const chart = chartReady ? chartRef.current : null;
@@ -1077,114 +1081,93 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
           if (axisWidth > 0) paneWidth -= axisWidth;
           if (timeAxisHeight > 0) paneHeight -= timeAxisHeight;
         } catch {}
+
         const timeScale = chart.timeScale();
         const last = visibleData[visibleData.length - 1];
         const lastX = timeScale.timeToCoordinate(last.time);
         if (lastX == null || !Number.isFinite(lastX)) return;
         const spacing = Math.max(3, Number(timeScale.options().barSpacing) || 6);
-        // Keep a constant gap from the latest lower-timeframe candle. The chart
-        // already reserves rightOffset space, so panning moves both together
-        // without pinning the HTF drawing over historical candles.
+        // Both HTF candles stay grouped in the reserved space to the right of
+        // the latest chart candle and move together when the chart is panned.
         const candleX = lastX + spacing * 10;
-        if (candleX < 12 || candleX > paneWidth - 18) return;
-        const yHigh = priceSeries.priceToCoordinate(htfViewerCandle.high);
-        const yLow = priceSeries.priceToCoordinate(htfViewerCandle.low);
-        const yOpen = priceSeries.priceToCoordinate(htfViewerCandle.open);
-        const yClose = priceSeries.priceToCoordinate(htfViewerCandle.close);
-        if ([yHigh, yLow, yOpen, yClose].some(value => value == null || !Number.isFinite(value))) return;
-
-        const bullish = Number(htfViewerCandle.close) >= Number(htfViewerCandle.open);
-        const color = bullish ? '#26a69a' : '#ef4444';
-        const bodyTop = Math.min(yOpen, yClose);
-        const bodyHeight = Math.max(1.5, Math.abs(yClose - yOpen));
         const bodyWidth = 18;
+        const previousX = candleX - bodyWidth - Math.max(6, spacing * 2);
+        if (candleX < 12 || candleX > paneWidth - 18) return;
+
+        const precision = getPricePrecision(useStore.getState().symbol, useStore.getState().contractSpecs);
+        const fmt = value => Number(value).toFixed(precision);
+        const drawCandle = (candle, x, opacity = 1) => {
+          if (!candle || x < -bodyWidth || x > paneWidth + bodyWidth) return;
+          const yHigh = priceSeries.priceToCoordinate(candle.high);
+          const yLow = priceSeries.priceToCoordinate(candle.low);
+          const yOpen = priceSeries.priceToCoordinate(candle.open);
+          const yClose = priceSeries.priceToCoordinate(candle.close);
+          if ([yHigh, yLow, yOpen, yClose].some(value => value == null || !Number.isFinite(value))) return;
+
+          const bullish = Number(candle.close) >= Number(candle.open);
+          const color = bullish ? '#26a69a' : '#ef4444';
+          const bodyTop = Math.min(yOpen, yClose);
+          const bodyHeight = Math.max(1.5, Math.abs(yClose - yOpen));
+
+          ctx.save();
+          ctx.globalAlpha = opacity;
+          ctx.strokeStyle = color;
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(x, yHigh);
+          ctx.lineTo(x, yLow);
+          ctx.stroke();
+          ctx.fillStyle = color;
+          ctx.fillRect(x - bodyWidth / 2, bodyTop, bodyWidth, bodyHeight);
+          ctx.restore();
+          return { yHigh, yLow, yOpen, yClose, color };
+        };
+
         ctx.save();
         ctx.beginPath();
         ctx.rect(0, 0, paneWidth, paneHeight);
         ctx.clip();
 
-        // Dashed OHLC guides run from the latest lower-timeframe candle to
-        // the corresponding level on the developing HTF candle.
-        const guideEndX = candleX - bodyWidth / 2 - 2;
-        const precision = getPricePrecision(useStore.getState().symbol, useStore.getState().contractSpecs);
-        const fmt = value => Number(value).toFixed(precision);
-        // Resolve each 1-minute source event to the actual displayed candle
-        // that contains it. This keeps the guide attached to the visible wick
-        // when the chart is switched to 5m/15m/1h rather than using an
-        // off-grid 1-minute timestamp on the higher-timeframe chart.
-        const chartInterval = Math.max(1, Number(timeframe) || 1) * 60;
-        const originX = index => {
-          const sourceTime = rawData?.[htfLevelOrigins?.[index]]?.time;
-          if (sourceTime == null) return null;
-          const sourceBucket = Math.floor(Number(sourceTime) / chartInterval) * chartInterval;
-          const sourceBar = visibleData.find(bar => Number(bar.time) === sourceBucket)
-            || visibleData.find(bar => Number(bar.time) <= Number(sourceTime)
-              && Number(sourceTime) < Number(bar.time) + chartInterval);
-          if (!sourceBar) return null;
-          const x = timeScale.timeToCoordinate(sourceBar.time);
-          return x == null || !Number.isFinite(x) ? null : x + spacing / 2;
-        };
-        const levels = [
-          { value: Number(htfViewerCandle.high), y: yHigh, x: originX('highIndex'), color: '#94a3b8', label: 'H' },
-          { value: Number(htfViewerCandle.open), y: yOpen, x: originX('openIndex'), color: '#f59e0b', label: 'O' },
-          { value: Number(htfViewerCandle.close), y: yClose, x: originX('closeIndex'), color, label: 'C' },
-          { value: Number(htfViewerCandle.low), y: yLow, x: originX('lowIndex'), color: '#94a3b8', label: 'L' },
-        ];
-        // Render literal 1x1 CSS-pixel dots instead of Canvas dash patterns.
-        // Dashed strokes can be antialiased into long-looking segments at
-        // fractional Y coordinates or non-1 device-pixel ratios. Integer
-        // pixel dots keep the HTF guides visibly dotted at every zoom level.
-        levels.forEach(level => {
-          // Start exactly at the source candle's right wick/body edge and
-          // finish at the HTF candle's left body edge. Do not draw a detached
-          // stub if the originating candle is outside the visible viewport.
-          if (level.x == null || level.x >= guideEndX) return;
-          ctx.fillStyle = level.color;
-          ctx.globalAlpha = 0.82;
-          const dotY = Math.round(level.y);
-          for (let dotX = Math.ceil(level.x); dotX <= guideEndX; dotX += 4) {
-            ctx.fillRect(dotX, dotY, 1, 1);
-          }
-        });
-        ctx.globalAlpha = 1;
+        // Previous completed candle is intentionally slightly muted; the
+        // current developing candle remains the strongest visual element.
+        drawCandle(htfPreviousCandle, previousX, 0.68);
+        const currentGeometry = drawCandle(htfViewerCandle, candleX, 1);
 
-        ctx.strokeStyle = color;
-        ctx.lineWidth = 1.2;
-        ctx.beginPath();
-        ctx.moveTo(candleX, yHigh);
-        ctx.lineTo(candleX, yLow);
-        ctx.stroke();
-        ctx.fillStyle = color;
-        ctx.fillRect(candleX - bodyWidth / 2, bodyTop, bodyWidth, bodyHeight);
+        // Keep price labels only on the current candle. The previous candle
+        // remains a clean visual comparison without any connector lines.
+        if (currentGeometry) {
+          const levels = [
+            { value: Number(htfViewerCandle.high), y: currentGeometry.yHigh, color: '#94a3b8' },
+            { value: Number(htfViewerCandle.open), y: currentGeometry.yOpen, color: '#f59e0b' },
+            { value: Number(htfViewerCandle.close), y: currentGeometry.yClose, color: currentGeometry.color },
+            { value: Number(htfViewerCandle.low), y: currentGeometry.yLow, color: '#94a3b8' },
+          ];
+          const labelX = candleX + 23;
+          ctx.font = '10px Arial';
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'middle';
+          levels.forEach(level => {
+            ctx.fillStyle = level.color;
+            ctx.fillText(fmt(level.value), labelX, level.y);
+          });
+        }
 
-        const labelX = candleX + 16;
-        ctx.font = '10px Arial';
-        ctx.textAlign = 'left';
-        ctx.textBaseline = 'middle';
-        levels.forEach(level => {
-          ctx.fillStyle = level.color;
-          ctx.fillText(fmt(level.value), labelX + 7, level.y);
-        });
-
-        // Dashboard details are rendered in the unified HTML Live Information card.
         ctx.restore();
       });
     };
+
     draw();
     const timeScale = chart.timeScale();
     const priceScale = chart.priceScale('right');
     timeScale.subscribeVisibleLogicalRangeChange(draw);
     priceScale.subscribeVisiblePriceRangeChange?.(draw);
     chart.subscribeSizeChange?.(draw);
-    // lightweight-charts v5 does not expose a stable axis-drag callback across
-    // all interactions; pointer/wheel redraws keep the overlay in sync while
-    // traders scale the price axis or zoom the chart.
     window.addEventListener('pointermove', draw, { passive: true });
     window.addEventListener('wheel', draw, { passive: true });
     const observer = new ResizeObserver(draw);
     observer.observe(canvas);
     return () => {
-      cancelAnimationFrame(frame);
+      if (frame !== 0) cancelAnimationFrame(frame);
       timeScale.unsubscribeVisibleLogicalRangeChange(draw);
       priceScale.unsubscribeVisiblePriceRangeChange?.(draw);
       chart.unsubscribeSizeChange?.(draw);
@@ -1192,7 +1175,7 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
       window.removeEventListener('wheel', draw);
       observer.disconnect();
     };
-  }, [active.htfCandleViewer, htfViewerCandle, htfViewerTimeframe, htfLevelOrigins, rawData, currentIndex, visibleData, timeframe, chartRef, chartReady, priceSeriesRef]);
+  }, [active.htfCandleViewer, htfViewerCandle, htfPreviousCandle, htfViewerTimeframe, rawData, currentIndex, visibleData, timeframe, chartRef, chartReady, priceSeriesRef]);
 
   // Draw chart-timeframe and configured higher-timeframe FVGs on a dedicated
   // canvas so both remain anchored to market timestamps after timeframe changes.
