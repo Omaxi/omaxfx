@@ -5,7 +5,7 @@ import { getPricePrecision } from '../utils/instrument';
 import { X, Download } from 'lucide-react';
 
 export default function HistoryModal() {
-  const { isHistoryOpen, closeHistory, tradeHistory, symbol: activeSymbol, contractSpecs, analyticsDesign } = useStore();
+  const { isHistoryOpen, closeHistory, tradeHistory, symbol: activeSymbol, contractSpecs, analyticsDesign, uiMode } = useStore();
   const [page, setPage] = useState(0);
   const [monthCursor, setMonthCursor] = useState(() => {
     const latest = (tradeHistory || []).reduce((max, trade) => Math.max(max, Number(trade.closeTime || trade.openTime || 0)), 0);
@@ -147,7 +147,7 @@ export default function HistoryModal() {
 
         
         {analyticsDesign === 'hobo' && (
-          <section className="mx-3 mt-3 rounded-xl border p-3 sm:p-4" style={{ background: '#292a31', borderColor: '#3b3c44' }}>
+          <section className="mx-3 mt-3 rounded-xl border p-3 sm:p-4" style={{ background: uiMode === 'light' ? '#ffffff' : '#292a31', borderColor: uiMode === 'light' ? '#dbe2ea' : '#3b3c44' }}>
             <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
               <div className="flex items-center gap-2">
                 <button type="button" onClick={() => { setMonthCursor(new Date(monthYear, monthNumber - 1, 1)); setSelectedDate(null); setPage(0); }} className="rounded px-2 py-1 text-gray-400 hover:bg-white/10" aria-label="Previous month">‹</button>
@@ -163,14 +163,14 @@ export default function HistoryModal() {
                 <div className="grid grid-cols-7 grid-rows-6 gap-1 h-[250px] sm:h-[290px]">
                   {calendarCells.map((day, index) => day ? <button key={day.key} type="button" onClick={() => { setSelectedDate(selectedDate === day.key ? null : day.key); setPage(0); }}
                     className="min-w-0 rounded border p-1 flex flex-col items-center justify-center overflow-hidden transition-colors"
-                    style={{ background: selectedDate === day.key ? '#233d65' : day.trades ? (day.pnl >= 0 ? '#164b37' : '#572c32') : '#202127', borderColor: selectedDate === day.key ? '#60a5fa' : '#3b3c44' }}>
+                    style={{ background: uiMode === 'light' ? (selectedDate === day.key ? '#dbeafe' : day.trades ? (day.pnl >= 0 ? '#dcfce7' : '#fee2e2') : '#f8fafc') : (selectedDate === day.key ? '#233d65' : day.trades ? (day.pnl >= 0 ? '#164b37' : '#572c32') : '#202127'), borderColor: selectedDate === day.key ? '#60a5fa' : (uiMode === 'light' ? '#dbe2ea' : '#3b3c44') }}>
                     <span className="text-[9px] text-gray-400 self-start">{day.day}</span>
                     {day.trades > 0 && <><b className={day.pnl >= 0 ? 'text-green-300' : 'text-red-300'} style={{ fontSize: 'clamp(8px, 1vw, 12px)' }}>{day.pnl < 0 ? '-' : ''}<span>$</span>{fmtMoney(Math.abs(day.pnl))}</b><span className="text-[8px] text-gray-400">{day.trades} {day.trades === 1 ? 'trade' : 'trades'}</span></>}
-                  </button> : <div key={'empty-' + index} className="rounded bg-black/20"/>)}
+                  </button> : <div key={'empty-' + index} className="rounded" style={{ background: uiMode === 'light' ? '#f1f5f9' : '#202127' }}/>)}
                 </div>
               </div>
               <div className="pt-6 flex flex-col gap-1">
-                {calendarWeeks.map((week, index) => <div key={index} className="min-h-0 flex-1 rounded border border-white/10 bg-[#202127] px-1 py-2 flex flex-col justify-center">
+                {calendarWeeks.map((week, index) => <div key={index} className="min-h-0 flex-1 rounded border px-1 py-2 flex flex-col justify-center" style={{ background: uiMode === 'light' ? '#f8fafc' : '#202127', borderColor: uiMode === 'light' ? '#dbe2ea' : 'rgba(255,255,255,0.1)' }}>
                   <span className="text-[8px] text-gray-500">Week {index + 1}</span><b className={week.pnl >= 0 ? 'text-green-400' : 'text-red-400'} style={{ fontSize: 'clamp(8px, 1vw, 11px)' }}>{week.pnl < 0 ? '-' : ''}<span>$</span>{fmtMoney(Math.abs(week.pnl))}</b><span className="text-[8px] text-gray-500">{week.trades} trades</span>
                 </div>)}
               </div>
