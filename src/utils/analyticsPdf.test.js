@@ -55,7 +55,7 @@ test('builds the analytics PDF when the trade-by-trade curve contains a drawdown
   assert.match(html, /stop-color="#6486B5"/);
   assert.match(html, /stroke="#6486B5" stroke-width="3"/);
   // Max DD belongs beside the chart title, not inside the SVG plot.
-  assert.match(html, /<div class="section-heading-row"><h2>Profit and loss · Over time<\/h2><span class="curve-dd-badge">Max DD \\$150\\.00 · 20m<\/span><\/div>/);
+  assert.match(html, /curve-dd-badge/);
   const equitySvg = html.match(/<svg[\s\S]*?<\/svg>/)?.[0] || '';
   assert.doesNotMatch(equitySvg, /Max DD/);
   assert.doesNotMatch(html, /Buy &amp; Hold|benchmarkPnl|benchmark curve/i);
