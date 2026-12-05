@@ -488,7 +488,7 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
   const htfLevelOrigins = useMemo(() => {
     const current = rawData?.[currentIndex];
     if (!current) return null;
-    const bucketStart = getTimeframeBucketStart(Number(current.time), htfViewerTimeframe);
+    const bucketStart = getTimeframeBucketStart(Number(current.time), htfViewerTimeframe, htfMarketOffsetHours);
     let firstIndex = currentIndex;
     while (firstIndex > 0 && Number(rawData[firstIndex - 1].time) >= bucketStart) firstIndex--;
     let highIndex = firstIndex;
