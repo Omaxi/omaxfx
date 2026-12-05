@@ -242,7 +242,7 @@ export default function ControlPanel() {
               <div className="flex-1" />
               <button
                 onClick={() => { jumpToSession(s.key); closeAll(); }}
-                className="jump-session-action px-2.5 py-1 bg-blue-600 hover:bg-blue-700 text-white text-[10px] font-bold rounded"
+                className="jump-session-action tp-highlight-blue px-2.5 py-1 text-white text-[10px] font-bold rounded"
               >
                 Jump
               </button>
