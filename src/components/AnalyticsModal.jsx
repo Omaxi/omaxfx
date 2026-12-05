@@ -519,7 +519,6 @@ function Empty({ text }) {
             </section>
           </div>
         </div>
-        {selectedDate && <TradeDayModal date={selectedDate} trades={selectedDayTrades} sessionId={sessionId} candles={rawData} timeframe={timeframe} onClose={() => setSelectedDate(null)} />}
       </div>
     );
   }
