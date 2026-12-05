@@ -34,7 +34,7 @@ const DEFAULT_CONFIG = {
   vwap: { showDeviationBands: false, color: '#f59e0b', upper1Color: '#f59e0b', lower1Color: '#f59e0b', upper2Color: '#c084fc', lower2Color: '#c084fc' },
   fractals: { leftBars: 2, rightBars: 2, highColor: '#ef5350', lowColor: '#26a69a' },
   fvg: { showCurrent: true, showHigher: true, higherTimeframe: 15 },
-  htfCandleViewer: { timeframe: 240 },
+  htfCandleViewer: { timeframe: 240, marketOffsetHours: 3 },
   pdhPdl: { timeframe: 1440, showHigh: true, showLow: true, showOpen: false, showClose: true },
   sessionBias: {},
   ichimoku: { tenkan: 9, kijun: 26, senkouB: 52, displacement: 26, showTenkan: true, showKijun: true, showChikou: true, showCloud: true, showCloudOutlines: false },
@@ -473,17 +473,18 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
   }, [rawData, currentIndex]);
   const higherTimeframe = Number(config.fvg?.higherTimeframe) || 15;
   const htfViewerTimeframe = Number(config.htfCandleViewer?.timeframe) || 240;
+  const htfMarketOffsetHours = Number(config.htfCandleViewer?.marketOffsetHours ?? 3);
   // Build the selected HTF candle strictly from replay-visible raw candles.
   // The last aggregate remains incomplete and therefore updates on every replay step.
   const htfViewerCandle = useMemo(() => {
     const current = rawData?.[currentIndex];
     if (!current) return null;
-    const bucket = getTimeframeBucketStart(Number(current.time), htfViewerTimeframe);
+    const bucket = getTimeframeBucketStart(Number(current.time), htfViewerTimeframe, htfMarketOffsetHours);
     let first = currentIndex;
     while (first > 0 && Number(rawData[first - 1].time) >= bucket) first--;
-    const candles = aggregateData(rawData.slice(first, currentIndex + 1), htfViewerTimeframe);
+    const candles = aggregateData(rawData.slice(first, currentIndex + 1), htfViewerTimeframe, htfMarketOffsetHours);
     return candles[0] || null;
-  }, [rawData, currentIndex, htfViewerTimeframe]);
+  }, [rawData, currentIndex, htfViewerTimeframe, htfMarketOffsetHours]);
   const htfLevelOrigins = useMemo(() => {
     const current = rawData?.[currentIndex];
     if (!current) return null;
@@ -497,7 +498,7 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
       if (Number(rawData[index].low) < Number(rawData[lowIndex].low)) lowIndex = index;
     }
     return { openIndex: firstIndex, highIndex, lowIndex, closeIndex: currentIndex };
-  }, [rawData, currentIndex, htfViewerTimeframe]);
+  }, [rawData, currentIndex, htfViewerTimeframe, htfMarketOffsetHours]);
   useEffect(() => {
     if (!active.htfCandleViewer || !htfViewerCandle || !rawData?.[currentIndex]) {
       onHtfDashboard?.(null);
@@ -1478,11 +1479,15 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
               </div>}
               {selected.some(item => item.key === 'htfCandleViewer') && <div className="mb-2 rounded bg-[#1e222d] p-2">
                 <div className="mb-2 text-[10px] font-semibold text-white">HTF Candle Viewer</div>
-                <label className="flex items-center justify-between gap-2 text-[10px] text-gray-300">
+                <label className="mb-2 flex items-center justify-between gap-2 text-[10px] text-gray-300">
                   Higher timeframe candle
                   <IndicatorSelect value={config.htfCandleViewer.timeframe} onChange={value => updateConfig('htfCandleViewer', 'timeframe', Number(value))} options={[{ value: 5, label: '5m' }, { value: 15, label: '15m' }, { value: 60, label: '1h' }, { value: 240, label: '4h' }, { value: 1440, label: 'Daily' }]}/>
                 </label>
-                <p className="mt-2 text-[9px] leading-4 text-gray-500">The candle is built only from candles reached by the replay cursor. Its OHLC, body, and wicks update live with each replay step.</p>
+                <label className="flex items-center justify-between gap-2 text-[10px] text-gray-300">
+                  Broker/server timezone
+                  <IndicatorSelect value={htfMarketOffsetHours} onChange={value => updateConfig('htfCandleViewer', 'marketOffsetHours', Number(value))} options={Array.from({ length: 27 }, (_, index) => { const offset = index - 12; return { value: offset, label: 'UTC' + (offset >= 0 ? '+' : '') + offset }; })}/>
+                </label>
+                <p className="mt-2 text-[9px] leading-4 text-gray-500">Candle boundaries follow the selected broker/server UTC offset. Default UTC+3 gives 4H opens at 00:00, 04:00, 08:00, and so on. Original CSV timestamps are not shifted.</p>
               </div>}
               {selected.some(item => item.key === 'ichimoku') && <div className="mb-2 rounded bg-[#1e222d] p-2">
                 <div className="mb-2 text-[10px] font-semibold text-white">Ichimoku Cloud</div>
