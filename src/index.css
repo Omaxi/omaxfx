@@ -4358,3 +4358,43 @@ html[data-ui-theme="dark"] .analytics-modal-shell .analytics-calendar-day.analyt
 html[data-ui-theme="pure-black"] .analytics-modal-shell .analytics-calendar-day.analytics-day-negative .text-red-400 {
   color: #b45a62 !important;
 }
+
+
+/* Analytics palette: muted semantic colors for dark and pure-black themes.
+   Apply consistently to metric text, balance values, result bars and calendar cells. */
+html[data-ui-theme="dark"] .analytics-modal-shell .text-red-400,
+html[data-ui-theme="pure-black"] .analytics-modal-shell .text-red-400 {
+  color: #b45a62 !important;
+  -webkit-text-fill-color: #b45a62 !important;
+}
+html[data-ui-theme="dark"] .analytics-modal-shell .text-emerald-400,
+html[data-ui-theme="pure-black"] .analytics-modal-shell .text-emerald-400 {
+  color: #48a889 !important;
+  -webkit-text-fill-color: #48a889 !important;
+}
+html[data-ui-theme="dark"] .analytics-modal-shell .bg-red-500,
+html[data-ui-theme="pure-black"] .analytics-modal-shell .bg-red-500 {
+  background-color: #a63d49 !important;
+}
+html[data-ui-theme="dark"] .analytics-modal-shell .bg-emerald-500,
+html[data-ui-theme="pure-black"] .analytics-modal-shell .bg-emerald-500 {
+  background-color: #287b62 !important;
+}
+html[data-ui-theme="dark"] .analytics-modal-shell .analytics-calendar-day.analytics-day-negative,
+html[data-ui-theme="pure-black"] .analytics-modal-shell .analytics-calendar-day.analytics-day-negative {
+  background-color: #301b22 !important;
+  border-color: rgba(180, 90, 98, 0.38) !important;
+}
+html[data-ui-theme="dark"] .analytics-modal-shell .analytics-calendar-day.analytics-day-positive,
+html[data-ui-theme="pure-black"] .analytics-modal-shell .analytics-calendar-day.analytics-day-positive {
+  background-color: #15342d !important;
+  border-color: rgba(72, 168, 137, 0.38) !important;
+}
+html[data-ui-theme="dark"] .analytics-modal-shell .analytics-calendar-day.analytics-day-negative .text-red-400,
+html[data-ui-theme="pure-black"] .analytics-modal-shell .analytics-calendar-day.analytics-day-negative .text-red-400 {
+  color: #b45a62 !important;
+}
+html[data-ui-theme="dark"] .analytics-modal-shell .analytics-calendar-day.analytics-day-positive .text-emerald-400,
+html[data-ui-theme="pure-black"] .analytics-modal-shell .analytics-calendar-day.analytics-day-positive .text-emerald-400 {
+  color: #48a889 !important;
+}
