@@ -234,7 +234,7 @@ export default function DataImportModal() {
           {status.loading && (
             <div className="mt-2 space-y-1" aria-live="polite">
               <div className="data-import-progress-track h-1.5 w-full overflow-hidden rounded-full bg-[#202938]">
-                <div className="h-full rounded-full bg-blue-600 transition-[width] duration-200" style={{ width: `${status.progress || 0}%` }} />
+                <div className="data-import-progress-fill h-full rounded-full bg-blue-600 transition-[width] duration-200" style={{ width: `${status.progress || 0}%` }} />
               </div>
               <p className="text-[10px] text-gray-500">{status.stage === 'detecting' ? 'Detecting file format' : 'Validating OHLC data'} · {status.fileName || 'CSV data'} · {status.progress || 0}%</p>
             </div>
