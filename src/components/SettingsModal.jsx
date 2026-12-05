@@ -128,7 +128,7 @@ export default function SettingsModal({ open, onClose, onThemeChange, enableFire
         </div>
         <footer className="flex items-center justify-between border-t border-[#2a2e39] px-4 py-3">
           <button type="button" onClick={reset} className="flex items-center gap-2 rounded-lg bg-[#1e222d] px-3 py-2 text-xs font-semibold text-gray-300 hover:bg-[#2a2e39]"><RotateCcw size={13}/> Reset defaults</button>
-          <button type="button" onClick={onClose} className="rounded-lg bg-blue-600 px-5 py-2 text-xs font-bold text-white hover:bg-blue-700">Done</button>
+          <button type="button" onClick={onClose} className="tp-highlight-blue rounded-lg bg-blue-600 px-5 py-2 text-xs font-bold text-white hover:bg-blue-700">Done</button>
         </footer>
       </section>
     </div>
