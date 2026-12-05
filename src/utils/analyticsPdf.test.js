@@ -37,11 +37,12 @@ test('builds the analytics PDF when the trade-by-trade curve contains a drawdown
   assert.match(html, /<header class="cover"><h1>PDF regression - Performance Reports<\/h1>/);
   assert.doesNotMatch(html, /Trading statistics|Full performance metrics|metric-value/);
   assert.match(html, /Trading calendar · All active months/);
-  assert.match(html, /Expectancy &amp; Profit Factor/);
+  assert.doesNotMatch(html, /Expectancy &amp; Profit Factor/);
   assert.match(html, /Winners and Losers/);
-  assert.match(html, /Performance by side/);
+  assert.doesNotMatch(html, /Performance by side/);
   assert.match(html, /Performance by day/);
   assert.match(html, /Performance by month/);
+  assert.doesNotMatch(html, /Performance by session/);
   assert.match(html, /month-histogram/);
   assert.match(html, /month-hist-bar/);
   assert.doesNotMatch(html, /month-grid|month-cell/);
