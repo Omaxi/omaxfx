@@ -4539,3 +4539,38 @@ html[data-ui-theme] body button[class*="border-"]:not([role="switch"]) * {
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
 }
+
+
+/* Final user-requested rule: every clickable application button uses the
+   PLACE ORDER blue. Only true switches and menu/list options retain their
+   semantic state styling; this includes header, toolbar, modal and dialog
+   buttons in Dark, Light and Pure Black themes. */
+html[data-ui-theme] body button:not([role="switch"]):not([role="menuitem"]):not([role="option"]):not(.theme-menu-surface button) {
+  background: #2563eb !important;
+  background-color: #2563eb !important;
+  background-image: none !important;
+  border-color: #2563eb !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  box-shadow: none !important;
+}
+html[data-ui-theme] body button:not([role="switch"]):not([role="menuitem"]):not([role="option"]):not(.theme-menu-surface button):not(:disabled):hover,
+html[data-ui-theme] body button:not([role="switch"]):not([role="menuitem"]):not([role="option"]):not(.theme-menu-surface button):focus-visible {
+  background: #1d4ed8 !important;
+  background-color: #1d4ed8 !important;
+  border-color: #1d4ed8 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+html[data-ui-theme] body button:not([role="switch"]):not([role="menuitem"]):not([role="option"]):not(.theme-menu-surface button):disabled {
+  background: #6486b5 !important;
+  background-color: #6486b5 !important;
+  border-color: #6486b5 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  opacity: 0.62 !important;
+}
+html[data-ui-theme] body button:not([role="switch"]):not([role="menuitem"]):not([role="option"]):not(.theme-menu-surface button) * {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
