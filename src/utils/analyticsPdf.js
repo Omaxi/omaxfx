@@ -99,34 +99,56 @@ function buildCalendar(dailyEntries) {
     const year = cursor.getUTCFullYear(), month = cursor.getUTCMonth();
     const firstWeekday = new Date(Date.UTC(year, month, 1)).getUTCDay();
     const days = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
-    const cells = Array.from({ length: Math.ceil((firstWeekday + days) / 7) * 7 }, (_, index) => {
-      const day = index - firstWeekday + 1;
-      if (day < 1 || day > days) return '<td class="blank"></td>';
-      const key = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
-      const item = daily[key];
-      const pnl = item?.pnl || 0;
-      const cls = !item ? 'inactive' : pnl > 0 ? 'positive' : pnl < 0 ? 'negative' : 'flat';
-      return `<td class="${cls}"><b>${day}</b>${item ? `<span>${money(pnl)}</span><small>${item.trades} trades</small>` : ''}</td>`;
-    });
-
-    const rows = [];
+    const monthKey = year + '-' + String(month + 1).padStart(2, '0') + '-';
+    const monthEntries = dailyEntries.filter(([key]) => key.startsWith(monthKey));
+    const monthPnl = monthEntries.reduce((sum, [, value]) => sum + (Number(value.pnl) || 0), 0);
+    const monthTrades = monthEntries.reduce((sum, [, value]) => sum + (Number(value.trades) || 0), 0);
+    const activeDays = monthEntries.filter(([, value]) => Number(value.trades) > 0).length;
+    const cells = [];
     const weekSummaries = [];
-    for (let i = 0; i < cells.length; i += 7) {
-      rows.push('<tr>' + cells.slice(i, i + 7).join('') + '</tr>');
-      const weekItems = Array.from({length:7}, (_,offset) => {
-        const day=i+offset-firstWeekday+1;
-        if(day<1||day>days)return null;
-        return daily[year+'-'+String(month+1).padStart(2,'0')+'-'+String(day).padStart(2,'0')];
-      }).filter(Boolean);
-      const weekPnl=weekItems.reduce((sum,item)=>sum+(Number(item?.pnl)||0),0);
-      const weekTrades=weekItems.reduce((sum,item)=>sum+(Number(item?.trades)||0),0);
-      const weekDays=weekItems.filter(item=>Number(item?.trades)>0).length;
-      weekSummaries.push('<div class="week-item"><small>Week '+(weekSummaries.length+1)+'</small><b class="'+(weekPnl>=0?'gain':'loss')+'">'+money(weekPnl)+'</b><span>'+weekTrades+' trades · '+weekDays+' days</span></div>');
+
+    // Match the Analytics page's fixed six-row calendar grid.
+    for (let week = 0; week < 6; week++) {
+      const weekItems = [];
+      for (let weekday = 0; weekday < 7; weekday++) {
+        const day = week * 7 + weekday - firstWeekday + 1;
+        if (day < 1 || day > days) {
+          cells.push('<div class="calendar-day blank"></div>');
+          continue;
+        }
+        const key = monthKey + String(day).padStart(2, '0');
+        const item = daily[key];
+        const pnl = Number(item?.pnl) || 0;
+        const trades = Number(item?.trades) || 0;
+        const cls = trades > 0 ? (pnl > 0 ? 'positive' : pnl < 0 ? 'negative' : 'flat') : 'inactive';
+        cells.push('<div class="calendar-day ' + cls + '"><span class="day-number">' + day + '</span>' +
+          (trades > 0 ? '<b class="day-pnl ' + (pnl > 0 ? 'gain' : pnl < 0 ? 'loss' : '') + '">' +
+            (pnl > 0 ? '+' : pnl < 0 ? '-' : '') + money(Math.abs(pnl)) +
+            '</b><small>' + trades + ' trades</small>' : '') + '</div>');
+        if (item && trades > 0) weekItems.push(item);
+      }
+      const weekPnl = weekItems.reduce((sum, item) => sum + (Number(item.pnl) || 0), 0);
+      const weekTrades = weekItems.reduce((sum, item) => sum + (Number(item.trades) || 0), 0);
+      const weekDays = weekItems.length;
+      weekSummaries.push('<div class="week-item"><small>Week ' + (week + 1) + '</small><b class="' +
+        (weekPnl > 0 ? 'gain' : weekPnl < 0 ? 'loss' : '') + '">' +
+        (weekPnl > 0 ? '+' : weekPnl < 0 ? '-' : '') + money(Math.abs(weekPnl)) +
+        '</b><span>' + weekTrades + ' trades · ' + weekDays + ' days</span></div>');
     }
-    const monthEntries = dailyEntries.filter(([key]) => key.startsWith(year+'-'+String(month+1).padStart(2,'0')+'-'));
-    const monthPnl = monthEntries.reduce((sum, [, value]) => sum + value.pnl, 0);
-    const monthTrades = monthEntries.reduce((sum, [, value]) => sum + value.trades, 0);
-    months.push('<section class="month-card"><div class="month-heading"><h3>'+cursor.toLocaleDateString(undefined,{month:'long',year:'numeric',timeZone:'UTC'})+'</h3><b class="'+(monthPnl>=0?'gain':'loss')+'">'+money(monthPnl)+'</b><span>'+monthTrades+' trades</span></div><div class="month-content"><table class="calendar"><thead><tr>'+['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(day=>'<th>'+day+'</th>').join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table><aside class="week-summary">'+weekSummaries.join('')+'</aside></div></section>');
+
+    const weekdayHeader = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat']
+      .map(day => '<div class="calendar-weekday">' + day + '</div>').join('');
+    months.push('<section class="month-card">' +
+      '<div class="month-heading"><h3>' + cursor.toLocaleDateString(undefined, { month: 'long', year: 'numeric', timeZone: 'UTC' }) +
+      '</h3><span class="month-stats-label">Monthly stats:</span><b class="' + (monthPnl >= 0 ? 'gain' : 'loss') + '">' +
+      (monthPnl > 0 ? '+' : monthPnl < 0 ? '-' : '') + money(Math.abs(monthPnl)) +
+      '</b><span class="active-days">' + activeDays + ' days</span></div>' +
+      '<div class="month-content"><div class="calendar-main"><div class="calendar-weekdays">' + weekdayHeader +
+      '</div><div class="calendar-grid">' + cells.join('') + '</div></div>' +
+      '<aside class="week-summary">' + weekSummaries.join('') + '</aside></div>' +
+      '<div class="month-footer"><span>' + monthTrades + ' trades in ' +
+      cursor.toLocaleDateString(undefined, { month: 'long', year: 'numeric', timeZone: 'UTC' }) +
+      '</span><span>' + activeDays + ' active trading days</span></div></section>');
     cursor.setUTCMonth(cursor.getUTCMonth() + 1);
   }
   return months.join('');
@@ -259,21 +281,31 @@ export function buildAnalyticsPrintHtml({ traderName, symbol, startBalance, bala
     .dashboard-panel h2{margin-bottom:7px}
     .gain{color:#27c99a}
     .loss{color:#ff6969}
-    .calendar-wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+    .calendar-wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
     .calendar-wrap.single-month{grid-template-columns:minmax(0,1fr)}
-    .month-card{border:1px solid #293142;border-radius:5px;padding:6px;background:#111722;break-inside:avoid}
-    .month-heading{display:flex;align-items:center;gap:8px;margin-bottom:5px}.month-heading h3{flex:1}
-    .month-heading span{color:#8993a5;font-size:8px}
-    .month-content{display:grid;grid-template-columns:minmax(0,1fr) 74px;gap:5px;align-items:stretch}
-    .week-summary{display:flex;flex-direction:column;gap:2px;padding-top:15px}
-    .week-item{flex:1;min-height:26px;border-radius:4px;background:#1a2130;border:1px solid #2b3548;padding:3px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
-    .week-item small{font-size:6px}.week-item b{font-size:8px;line-height:1.2}.week-item span{font-size:6px;color:#8993a5;white-space:nowrap}
-    .calendar{width:100%;border-collapse:separate;border-spacing:2px;table-layout:fixed}
-    .calendar th{font-size:7px;color:#8993a5;padding:3px 0}
-    .calendar td{height:37px;vertical-align:top;padding:3px;border-radius:3px;background:#1a2130;border:1px solid #252f40;color:#d5d9e2;font-size:8px}
-    .calendar td b{display:block;color:#e5eaf3}.calendar td span,.calendar td small{display:block;font-size:6px;margin-top:2px}
-    .calendar td.positive{background:#10372f;border-color:#176b56;color:#55d6ad}.calendar td.negative{background:#401f29;border-color:#793344;color:#ff8585}
-    .calendar td.flat{background:#192e4d;border-color:#2c67c5;color:#9bc2ff}.calendar td.blank{background:transparent;border-color:transparent}
+    .month-card{border:1px solid #2a2e39;border-radius:6px;padding:0;background:#131722;break-inside:avoid;overflow:hidden}
+    .month-heading{height:30px;display:flex;align-items:center;gap:8px;padding:0 8px;border-bottom:1px solid #2a2e39}
+    .month-heading h3{flex:1;font-size:10px;font-weight:700;margin:0}
+    .month-stats-label{color:#9ca3af;font-size:8px}.month-heading>b{font-size:9px}
+    .month-heading .active-days{border-radius:999px;background:#1e222d;color:#c4b5fd;padding:3px 8px;font-size:8px}
+    .month-content{display:grid;grid-template-columns:minmax(0,1fr) 74px;gap:0;padding:6px 6px 5px;align-items:stretch}
+    .calendar-main{min-width:0;display:flex;flex-direction:column}
+    .calendar-weekdays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));height:20px;flex:none;margin-bottom:4px}
+    .calendar-weekday{background:#1e222d;text-align:center;font-size:8px;line-height:20px;font-weight:600;color:#9ca3af}
+    .calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:repeat(6,minmax(34px,1fr));min-height:210px}
+    .calendar-day{box-sizing:border-box;min-width:0;min-height:0;border:1px solid #2a2e39;background:#191d26;color:#d1d5db;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;padding:2px}
+    .calendar-day .day-number{font-size:8px;line-height:1;color:#9ca3af}
+    .calendar-day .day-pnl{font-size:9px;line-height:1.15;margin-top:4px;font-weight:700;white-space:nowrap}
+    .calendar-day small{font-size:7px;line-height:1.1;color:#6b7280;margin-top:2px}
+    .calendar-day.positive{background:#0f372e;border-color:rgba(22,163,106,.5)}
+    .calendar-day.negative{background:#401f2a;border-color:rgba(224,82,96,.5)}
+    .calendar-day.flat{background:#202530;border-color:#2a2e39}
+    .calendar-day.inactive{background:#191d26;border-color:#2a2e39}
+    .calendar-day.blank{background:#131722;border-color:#2a2e39}
+    .week-summary{display:flex;flex-direction:column;padding-top:24px;min-height:0}
+    .week-item{flex:1;min-height:0;border-radius:0;background:#1e222d;border:1px solid #2a2e39;padding:4px 5px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+    .week-item small{font-size:8px;color:#6b7280}.week-item b{font-size:10px;line-height:1.2}.week-item span{font-size:7px;color:#6b7280;white-space:nowrap}
+    .month-footer{height:23px;border-top:1px solid #2a2e39;padding:0 8px;display:flex;align-items:center;justify-content:space-between;font-size:8px;color:#6b7280}
     .curve{border:1px solid #293142;border-radius:7px;padding:8px;background:#111722}
     .section-heading-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
     .section-heading-row h2{margin:0}
