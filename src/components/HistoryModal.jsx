@@ -80,9 +80,8 @@ export default function HistoryModal() {
     const row = calendarCells.slice(week * 7, week * 7 + 7).filter(Boolean);
     return { pnl: row.reduce((sum, day) => sum + day.pnl, 0), trades: row.reduce((sum, day) => sum + day.trades, 0) };
   });
-  const monthDays = calendarCells.filter(Boolean);
-  const monthPnl = monthDays.reduce((sum, day) => sum + day.pnl, 0);
-  const monthTrades = monthDays.reduce((sum, day) => sum + day.trades, 0);
+  const monthPnl = calendarCells.filter(Boolean).reduce((sum, day) => sum + day.pnl, 0);
+  const monthTrades = calendarCells.filter(Boolean).reduce((sum, day) => sum + day.trades, 0);
 
 
   const exportCsv = () => {
@@ -156,85 +155,7 @@ export default function HistoryModal() {
                 <button type="button" onClick={() => { setMonthCursor(new Date(monthYear, monthNumber + 1, 1)); setSelectedDate(null); setPage(0); }} className="rounded px-2 py-1 text-gray-400 hover:bg-white/10" aria-label="Next month">›</button>
                 <button type="button" onClick={() => { const latest = sortedTrades.reduce((max, trade) => Math.max(max, Number(trade.closeTime || trade.openTime || 0)), 0); const date = new Date(((latest || Date.now() / 1000) + 10800) * 1000); setMonthCursor(new Date(date.getUTCFullYear(), date.getUTCMonth(), 1)); setSelectedDate(null); }} className="ml-1 rounded border border-white/10 px-2 py-1 text-[9px] text-gray-400 hover:bg-white/10">Latest month</button>
               </div>
-              <div className="text-right text-[10px]"><span className="text-gray-400">Monthly P&amp;L: </span><b className={monthPnl >= 0 ? 'text-green-400' : 'text-red-400'}>{(monthPnl < 0 ? '-' : '') + '
-          {tradeHistory.length === 0 ? (
-            <div className="p-10 text-center text-gray-500">No trades yet. Start trading to see your history!</div>
-          ) : (
-            <table className="w-full table-fixed text-[10px]">
-              <thead className="bg-[#1e222d] text-gray-400 sticky top-0">
-                <tr>
-                  <th className="p-1 text-left">#</th>
-                  <th className="p-1 text-left hidden sm:table-cell">Symbol</th>
-                  <th className="p-1 text-left">Side</th>
-                  <th className="p-1 text-right">Entry</th>
-                  <th className="p-1 text-right">Exit</th>
-                  <th className="p-1 text-right hidden xl:table-cell">SL</th>
-                  <th className="p-1 text-right hidden xl:table-cell">TP</th>
-                  <th className="p-1 text-right">Lots</th>
-                  <th className="p-1 text-right hidden lg:table-cell">Risk</th>
-                  <th className="p-1 text-right">PnL</th>
-                  <th className="p-1 text-left hidden lg:table-cell">Exit</th>
-                  <th className="p-1 text-left hidden xl:table-cell">Opened</th>
-                  <th className="p-1 text-left hidden xl:table-cell">Closed</th>
-                  <th className="p-1 text-right">Duration</th>
-                </tr>
-              </thead>
-              <tbody>
-                {visibleTrades.map((t, i) => {
-                  // Fallback to the currently active symbol for legacy trades
-                  // that don't have a `symbol` field (saved before this update).
-                  const sym = t.symbol || activeSymbol || 'XAUUSD';
-                  return (
-                    <tr key={t.id ?? `${t.openTime}-${i}`} className="border-b border-[#2a2e39] hover:bg-[#1e222d]">
-                      <td className="p-1">{page * pageSize + i + 1}</td>
-                      <td className="p-1 font-bold text-white hidden sm:table-cell">{sym}</td>
-                      <td className={`p-1 font-bold ${t.type === 'buy' ? 'text-green-400' : 'text-red-400'}`}>
-                        {t.type.toUpperCase()}
-                      </td>
-                      <td className="p-1 text-right font-mono">{fmtPrice(t.entryPrice, sym)}</td>
-                      <td className="p-1 text-right font-mono">{fmtPrice(t.exitPrice, sym)}</td>
-                      <td className="p-1 text-right font-mono text-red-400 hidden xl:table-cell">{fmtPrice(t.sl, sym)}</td>
-                      <td className="p-1 text-right font-mono text-green-400 hidden xl:table-cell">{fmtPrice(t.tp, sym)}</td>
-                      <td className="p-1 text-right">{t.size}</td>
-                      <td className="p-1 text-right font-mono text-yellow-400 hidden lg:table-cell">
-                        {t.riskAmount ? `$${fmtMoney(t.riskAmount, 0)}` : '-'}
-                        {t.riskPercent != null && (
-                          <span className="text-gray-500 text-[10px] ml-1">({Number.isFinite(Number(t.riskPercent)) ? Number(t.riskPercent).toFixed(2) : '—'}%)</span>
-                        )}
-                      </td>
-                      <td className={`p-1 text-right font-bold ${t.pnl >= 0 ? 'text-green-400' : 'text-red-400'}`}>
-                        ${fmtMoney(t.pnl)}
-                      </td>
-                      <td className="p-2">
-                        <span className={`text-[10px] px-1.5 py-0.5 rounded ${
-                          t.reason === 'TP' ? 'history-exit-tp bg-green-900/50 text-green-400' :
-                          t.reason === 'SL' || t.reason === 'DAILY_LOSS' || t.reason === 'DRAWDOWN' ? 'history-exit-sl bg-red-900/50 text-red-400' :
-                          'bg-gray-700 text-gray-300'
-                        }`}>
-                          {t.reason === 'DAILY_LOSS' ? 'Daily Loss' : t.reason === 'DRAWDOWN' ? 'Drawdown' : t.reason}
-                        </span>
-                      </td>
-                      <td className="p-1 text-[9px] text-gray-400 font-mono hidden xl:table-cell">{formatTime(t.openTime)}</td>
-                      <td className="p-1 text-[9px] text-gray-400 font-mono hidden xl:table-cell">{formatTime(t.closeTime)}</td>
-                      <td className="p-1 text-right text-[9px] text-gray-300 font-mono">{formatDuration(t)}</td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          )}
-        </div>
-        <div className="flex items-center justify-between px-3 py-2 border-t border-[#2a2e39] shrink-0">
-          <span className="text-[10px] text-gray-500">Page {Math.min(page + 1, pageCount)} of {pageCount} · {displayedTrades.length} trades</span>
-          <div className="flex gap-2">
-            <button disabled={page === 0} onClick={() => setPage(value => Math.max(0, value - 1))} className="history-page-button px-3 py-1 rounded bg-[#2a2e39] text-xs disabled:opacity-40">Previous</button>
-            <button disabled={page + 1 >= pageCount} onClick={() => setPage(value => Math.min(pageCount - 1, value + 1))} className="history-page-button px-3 py-1 rounded bg-[#2a2e39] text-xs disabled:opacity-40">Next</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-} + fmtMoney(Math.abs(monthPnl))}</b><span className="ml-2 text-gray-500">{monthTrades} trades</span></div>
+              <div className="text-right text-[10px]"><span className="text-gray-400">Monthly P&amp;L: </span><b className={monthPnl >= 0 ? 'text-green-400' : 'text-red-400'}>{monthPnl < 0 ? '-' : ''}<span>$</span>{fmtMoney(Math.abs(monthPnl))}</b><span className="ml-2 text-gray-500">{monthTrades} trades</span></div>
             </div>
             <div className="grid grid-cols-[minmax(0,1fr)_72px] gap-2">
               <div className="min-w-0">
@@ -244,169 +165,13 @@ export default function HistoryModal() {
                     className="min-w-0 rounded border p-1 flex flex-col items-center justify-center overflow-hidden transition-colors"
                     style={{ background: selectedDate === day.key ? '#233d65' : day.trades ? (day.pnl >= 0 ? '#164b37' : '#572c32') : '#202127', borderColor: selectedDate === day.key ? '#60a5fa' : '#3b3c44' }}>
                     <span className="text-[9px] text-gray-400 self-start">{day.day}</span>
-                    {day.trades > 0 && <><b className={day.pnl >= 0 ? 'text-green-300' : 'text-red-300'} style={{ fontSize: 'clamp(8px, 1vw, 12px)' }}>{(day.pnl < 0 ? '-' : '') + '
-          {tradeHistory.length === 0 ? (
-            <div className="p-10 text-center text-gray-500">No trades yet. Start trading to see your history!</div>
-          ) : (
-            <table className="w-full table-fixed text-[10px]">
-              <thead className="bg-[#1e222d] text-gray-400 sticky top-0">
-                <tr>
-                  <th className="p-1 text-left">#</th>
-                  <th className="p-1 text-left hidden sm:table-cell">Symbol</th>
-                  <th className="p-1 text-left">Side</th>
-                  <th className="p-1 text-right">Entry</th>
-                  <th className="p-1 text-right">Exit</th>
-                  <th className="p-1 text-right hidden xl:table-cell">SL</th>
-                  <th className="p-1 text-right hidden xl:table-cell">TP</th>
-                  <th className="p-1 text-right">Lots</th>
-                  <th className="p-1 text-right hidden lg:table-cell">Risk</th>
-                  <th className="p-1 text-right">PnL</th>
-                  <th className="p-1 text-left hidden lg:table-cell">Exit</th>
-                  <th className="p-1 text-left hidden xl:table-cell">Opened</th>
-                  <th className="p-1 text-left hidden xl:table-cell">Closed</th>
-                  <th className="p-1 text-right">Duration</th>
-                </tr>
-              </thead>
-              <tbody>
-                {visibleTrades.map((t, i) => {
-                  // Fallback to the currently active symbol for legacy trades
-                  // that don't have a `symbol` field (saved before this update).
-                  const sym = t.symbol || activeSymbol || 'XAUUSD';
-                  return (
-                    <tr key={t.id ?? `${t.openTime}-${i}`} className="border-b border-[#2a2e39] hover:bg-[#1e222d]">
-                      <td className="p-1">{page * pageSize + i + 1}</td>
-                      <td className="p-1 font-bold text-white hidden sm:table-cell">{sym}</td>
-                      <td className={`p-1 font-bold ${t.type === 'buy' ? 'text-green-400' : 'text-red-400'}`}>
-                        {t.type.toUpperCase()}
-                      </td>
-                      <td className="p-1 text-right font-mono">{fmtPrice(t.entryPrice, sym)}</td>
-                      <td className="p-1 text-right font-mono">{fmtPrice(t.exitPrice, sym)}</td>
-                      <td className="p-1 text-right font-mono text-red-400 hidden xl:table-cell">{fmtPrice(t.sl, sym)}</td>
-                      <td className="p-1 text-right font-mono text-green-400 hidden xl:table-cell">{fmtPrice(t.tp, sym)}</td>
-                      <td className="p-1 text-right">{t.size}</td>
-                      <td className="p-1 text-right font-mono text-yellow-400 hidden lg:table-cell">
-                        {t.riskAmount ? `$${fmtMoney(t.riskAmount, 0)}` : '-'}
-                        {t.riskPercent != null && (
-                          <span className="text-gray-500 text-[10px] ml-1">({Number.isFinite(Number(t.riskPercent)) ? Number(t.riskPercent).toFixed(2) : '—'}%)</span>
-                        )}
-                      </td>
-                      <td className={`p-1 text-right font-bold ${t.pnl >= 0 ? 'text-green-400' : 'text-red-400'}`}>
-                        ${fmtMoney(t.pnl)}
-                      </td>
-                      <td className="p-2">
-                        <span className={`text-[10px] px-1.5 py-0.5 rounded ${
-                          t.reason === 'TP' ? 'history-exit-tp bg-green-900/50 text-green-400' :
-                          t.reason === 'SL' || t.reason === 'DAILY_LOSS' || t.reason === 'DRAWDOWN' ? 'history-exit-sl bg-red-900/50 text-red-400' :
-                          'bg-gray-700 text-gray-300'
-                        }`}>
-                          {t.reason === 'DAILY_LOSS' ? 'Daily Loss' : t.reason === 'DRAWDOWN' ? 'Drawdown' : t.reason}
-                        </span>
-                      </td>
-                      <td className="p-1 text-[9px] text-gray-400 font-mono hidden xl:table-cell">{formatTime(t.openTime)}</td>
-                      <td className="p-1 text-[9px] text-gray-400 font-mono hidden xl:table-cell">{formatTime(t.closeTime)}</td>
-                      <td className="p-1 text-right text-[9px] text-gray-300 font-mono">{formatDuration(t)}</td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          )}
-        </div>
-        <div className="flex items-center justify-between px-3 py-2 border-t border-[#2a2e39] shrink-0">
-          <span className="text-[10px] text-gray-500">Page {Math.min(page + 1, pageCount)} of {pageCount} · {totalTrades} trades</span>
-          <div className="flex gap-2">
-            <button disabled={page === 0} onClick={() => setPage(value => Math.max(0, value - 1))} className="history-page-button px-3 py-1 rounded bg-[#2a2e39] text-xs disabled:opacity-40">Previous</button>
-            <button disabled={page + 1 >= pageCount} onClick={() => setPage(value => Math.min(pageCount - 1, value + 1))} className="history-page-button px-3 py-1 rounded bg-[#2a2e39] text-xs disabled:opacity-40">Next</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-} + fmtMoney(Math.abs(day.pnl))}</b><span className="text-[8px] text-gray-400">{day.trades} {day.trades === 1 ? 'trade' : 'trades'}</span></>}
+                    {day.trades > 0 && <><b className={day.pnl >= 0 ? 'text-green-300' : 'text-red-300'} style={{ fontSize: 'clamp(8px, 1vw, 12px)' }}>{day.pnl < 0 ? '-' : ''}<span>$</span>{fmtMoney(Math.abs(day.pnl))}</b><span className="text-[8px] text-gray-400">{day.trades} {day.trades === 1 ? 'trade' : 'trades'}</span></>}
                   </button> : <div key={'empty-' + index} className="rounded bg-black/20"/>)}
                 </div>
               </div>
               <div className="pt-6 flex flex-col gap-1">
                 {calendarWeeks.map((week, index) => <div key={index} className="min-h-0 flex-1 rounded border border-white/10 bg-[#202127] px-1 py-2 flex flex-col justify-center">
-                  <span className="text-[8px] text-gray-500">Week {index + 1}</span><b className={week.pnl >= 0 ? 'text-green-400' : 'text-red-400'} style={{ fontSize: 'clamp(8px, 1vw, 11px)' }}>{(week.pnl < 0 ? '-' : '') + '
-          {tradeHistory.length === 0 ? (
-            <div className="p-10 text-center text-gray-500">No trades yet. Start trading to see your history!</div>
-          ) : (
-            <table className="w-full table-fixed text-[10px]">
-              <thead className="bg-[#1e222d] text-gray-400 sticky top-0">
-                <tr>
-                  <th className="p-1 text-left">#</th>
-                  <th className="p-1 text-left hidden sm:table-cell">Symbol</th>
-                  <th className="p-1 text-left">Side</th>
-                  <th className="p-1 text-right">Entry</th>
-                  <th className="p-1 text-right">Exit</th>
-                  <th className="p-1 text-right hidden xl:table-cell">SL</th>
-                  <th className="p-1 text-right hidden xl:table-cell">TP</th>
-                  <th className="p-1 text-right">Lots</th>
-                  <th className="p-1 text-right hidden lg:table-cell">Risk</th>
-                  <th className="p-1 text-right">PnL</th>
-                  <th className="p-1 text-left hidden lg:table-cell">Exit</th>
-                  <th className="p-1 text-left hidden xl:table-cell">Opened</th>
-                  <th className="p-1 text-left hidden xl:table-cell">Closed</th>
-                  <th className="p-1 text-right">Duration</th>
-                </tr>
-              </thead>
-              <tbody>
-                {visibleTrades.map((t, i) => {
-                  // Fallback to the currently active symbol for legacy trades
-                  // that don't have a `symbol` field (saved before this update).
-                  const sym = t.symbol || activeSymbol || 'XAUUSD';
-                  return (
-                    <tr key={t.id ?? `${t.openTime}-${i}`} className="border-b border-[#2a2e39] hover:bg-[#1e222d]">
-                      <td className="p-1">{page * pageSize + i + 1}</td>
-                      <td className="p-1 font-bold text-white hidden sm:table-cell">{sym}</td>
-                      <td className={`p-1 font-bold ${t.type === 'buy' ? 'text-green-400' : 'text-red-400'}`}>
-                        {t.type.toUpperCase()}
-                      </td>
-                      <td className="p-1 text-right font-mono">{fmtPrice(t.entryPrice, sym)}</td>
-                      <td className="p-1 text-right font-mono">{fmtPrice(t.exitPrice, sym)}</td>
-                      <td className="p-1 text-right font-mono text-red-400 hidden xl:table-cell">{fmtPrice(t.sl, sym)}</td>
-                      <td className="p-1 text-right font-mono text-green-400 hidden xl:table-cell">{fmtPrice(t.tp, sym)}</td>
-                      <td className="p-1 text-right">{t.size}</td>
-                      <td className="p-1 text-right font-mono text-yellow-400 hidden lg:table-cell">
-                        {t.riskAmount ? `$${fmtMoney(t.riskAmount, 0)}` : '-'}
-                        {t.riskPercent != null && (
-                          <span className="text-gray-500 text-[10px] ml-1">({Number.isFinite(Number(t.riskPercent)) ? Number(t.riskPercent).toFixed(2) : '—'}%)</span>
-                        )}
-                      </td>
-                      <td className={`p-1 text-right font-bold ${t.pnl >= 0 ? 'text-green-400' : 'text-red-400'}`}>
-                        ${fmtMoney(t.pnl)}
-                      </td>
-                      <td className="p-2">
-                        <span className={`text-[10px] px-1.5 py-0.5 rounded ${
-                          t.reason === 'TP' ? 'history-exit-tp bg-green-900/50 text-green-400' :
-                          t.reason === 'SL' || t.reason === 'DAILY_LOSS' || t.reason === 'DRAWDOWN' ? 'history-exit-sl bg-red-900/50 text-red-400' :
-                          'bg-gray-700 text-gray-300'
-                        }`}>
-                          {t.reason === 'DAILY_LOSS' ? 'Daily Loss' : t.reason === 'DRAWDOWN' ? 'Drawdown' : t.reason}
-                        </span>
-                      </td>
-                      <td className="p-1 text-[9px] text-gray-400 font-mono hidden xl:table-cell">{formatTime(t.openTime)}</td>
-                      <td className="p-1 text-[9px] text-gray-400 font-mono hidden xl:table-cell">{formatTime(t.closeTime)}</td>
-                      <td className="p-1 text-right text-[9px] text-gray-300 font-mono">{formatDuration(t)}</td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          )}
-        </div>
-        <div className="flex items-center justify-between px-3 py-2 border-t border-[#2a2e39] shrink-0">
-          <span className="text-[10px] text-gray-500">Page {Math.min(page + 1, pageCount)} of {pageCount} · {totalTrades} trades</span>
-          <div className="flex gap-2">
-            <button disabled={page === 0} onClick={() => setPage(value => Math.max(0, value - 1))} className="history-page-button px-3 py-1 rounded bg-[#2a2e39] text-xs disabled:opacity-40">Previous</button>
-            <button disabled={page + 1 >= pageCount} onClick={() => setPage(value => Math.min(pageCount - 1, value + 1))} className="history-page-button px-3 py-1 rounded bg-[#2a2e39] text-xs disabled:opacity-40">Next</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-} + fmtMoney(Math.abs(week.pnl))}</b><span className="text-[8px] text-gray-500">{week.trades} trades</span>
+                  <span className="text-[8px] text-gray-500">Week {index + 1}</span><b className={week.pnl >= 0 ? 'text-green-400' : 'text-red-400'} style={{ fontSize: 'clamp(8px, 1vw, 11px)' }}>{week.pnl < 0 ? '-' : ''}<span>$</span>{fmtMoney(Math.abs(week.pnl))}</b><span className="text-[8px] text-gray-500">{week.trades} trades</span>
                 </div>)}
               </div>
             </div>
@@ -483,7 +248,7 @@ export default function HistoryModal() {
           )}
         </div>
         <div className="flex items-center justify-between px-3 py-2 border-t border-[#2a2e39] shrink-0">
-          <span className="text-[10px] text-gray-500">Page {Math.min(page + 1, pageCount)} of {pageCount} · {totalTrades} trades</span>
+          <span className="text-[10px] text-gray-500">Page {Math.min(page + 1, pageCount)} of {pageCount} · {displayedTrades.length} trades</span>
           <div className="flex gap-2">
             <button disabled={page === 0} onClick={() => setPage(value => Math.max(0, value - 1))} className="history-page-button px-3 py-1 rounded bg-[#2a2e39] text-xs disabled:opacity-40">Previous</button>
             <button disabled={page + 1 >= pageCount} onClick={() => setPage(value => Math.min(pageCount - 1, value + 1))} className="history-page-button px-3 py-1 rounded bg-[#2a2e39] text-xs disabled:opacity-40">Next</button>
