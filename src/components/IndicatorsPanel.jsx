@@ -7,7 +7,7 @@ import ColorPickerField from './ColorPickerField';
 import { aggregateData, getTimeframeBucketStart } from '../utils/timeframe';
 import { detectFairValueGaps, formatFvgTimeframe, latestFairValueGapPair } from '../utils/fvg';
 import { getPricePrecision, getPriceTickSize } from '../utils/instrument';
-import { getMarketSession, toMarketDate } from '../utils/marketClock';
+import { formatMarketDateTime, getMarketSession, toMarketDate } from '../utils/marketClock';
 
 const INDICATORS = [
   { key: 'ma', label: 'Moving Average', color: '#f59e0b', pane: 'price' },
@@ -517,6 +517,7 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
     onHtfDashboard?.({
       label,
       timeframe: label,
+      openTime: formatMarketDateTime(Number(htfViewerCandle.time)),
       range: (Number(htfViewerCandle.high) - Number(htfViewerCandle.low)).toFixed(precision),
       countdown,
     });
