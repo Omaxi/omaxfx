@@ -361,12 +361,12 @@ export default function AnalyticsModal() {
               <div className="flex-1 min-h-0 p-1">
                 {equityCurve.length ? <ResponsiveContainer width="100%" height="100%">
                   <AreaChart data={equityCurve} margin={{ top: 7, right: 8, left: 0, bottom: 0 }}>
-                    <defs><linearGradient id="analyticsEquityFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#6486B5" stopOpacity={0.18}/><stop offset="100%" stopColor="#6486B5" stopOpacity={0}/></linearGradient></defs>
+                    <defs><linearGradient id="analyticsEquityFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#2563eb" stopOpacity={0.2}/><stop offset="100%" stopColor="#2563eb" stopOpacity={0}/></linearGradient></defs>
                     <CartesianGrid vertical horizontal stroke="#252832" strokeOpacity={0.72}/>
                     <XAxis dataKey="tradeNumber" tick={{ fill: '#777d88', fontSize: 8 }} axisLine={false} tickLine={false} tickMargin={5} minTickGap={18}/>
                     <YAxis tick={{ fill: '#777d88', fontSize: 8 }} axisLine={false} tickLine={false} tickMargin={5} width={30} tickFormatter={v => hasCompleteRData ? Number(v).toFixed(0) : (v === 0 ? '$0' : `$${(v / 1000).toFixed(0)}k`)}/>
                     <Tooltip contentStyle={{ background: uiMode === 'light' ? '#ffffff' : '#131722', border: '1px solid ' + (uiMode === 'light' ? '#dbe2ea' : '#2a2e39'), borderRadius: 5, fontSize: 10, color: uiMode === 'light' ? '#1e293b' : '#f3f4f6' }} labelStyle={{ color: uiMode === 'light' ? '#64748b' : '#aab0b6' }} labelFormatter={v => `Trade ${v}`} formatter={v => [hasCompleteRData ? `${Number(v).toFixed(2)}R` : money(v), 'Equity']}/>
-                    <Area type="natural" dataKey="equity" stroke="#6486B5" strokeWidth={1.8} fill="url(#analyticsEquityFill)" activeDot={{ r: 3, fill: '#6486B5', stroke: '#17171d', strokeWidth: 1 }} isAnimationActive={false}/>
+                    <Area type="natural" dataKey="equity" stroke="#2563eb" strokeWidth={2} fill="url(#analyticsEquityFill)" activeDot={{ r: 3, fill: '#2563eb', stroke: '#17171d', strokeWidth: 1 }} isAnimationActive={false}/>
                   </AreaChart>
                 </ResponsiveContainer> : <Empty text="Close trades to build your equity curve"/>}
               </div>
@@ -456,7 +456,7 @@ function Metric({ title, value, color, detail, gauge, ring, streak }) {
       <div className="text-[9px] leading-tight text-gray-400 truncate">{title}</div>
       <div className="mt-0.5 text-[15px] leading-tight font-bold tabular-nums truncate" style={{ color: color || '#f4f4f5' }}>{value}</div>
       {detail && <div className="mt-0.5 text-[8px] leading-tight text-gray-500 truncate">{detail}</div>}
-      {progress != null && <div className="mt-1 h-1 rounded-full bg-[#303644] overflow-hidden"><div className="h-full rounded-full bg-emerald-500" style={{ width: progress + '%' }}/></div>}
+      {progress != null && <div className="mt-1 h-1 rounded-full bg-[#303644] overflow-hidden"><div className="h-full rounded-full transition-[width] duration-300" style={{ width: progress + '%', backgroundColor: '#2563eb' }}/></div>}
       {ring != null && !Number.isFinite(Number(gauge)) && <div className="mt-1 h-1 rounded-full bg-[#303644] overflow-hidden"><div className="h-full rounded-full bg-emerald-500" style={{ width: Math.max(0, Math.min(100, Number(ring) / (1 + Number(ring)) * 100)) + '%' }}/></div>}
       {streak && <div className="mt-0.5 text-[8px] text-gray-500">Consecutive result streak</div>}
     </div>
