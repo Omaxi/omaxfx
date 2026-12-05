@@ -332,7 +332,7 @@ export default function AnalyticsModal() {
               <div className="flex-1 min-h-0 p-1">
                 {equityCurve.length ? <ResponsiveContainer width="100%" height="100%">
                   <AreaChart data={equityCurve} margin={{ top: 7, right: 8, left: 0, bottom: 0 }}>
-                    <defs><linearGradient id="analyticsEquityFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#55d6b0" stopOpacity={0.18}/><stop offset="100%" stopColor="#55d6b0" stopOpacity={0.015}/></linearGradient></defs>
+                    <defs><linearGradient id="analyticsEquityFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#55d6b0" stopOpacity={0.18}/><stop offset="100%" stopColor="#55d6b0" stopOpacity={0}/></linearGradient></defs>
                     <CartesianGrid vertical horizontal stroke="#252832" strokeOpacity={0.72}/>
                     <XAxis dataKey="tradeNumber" tick={{ fill: '#777d88', fontSize: 8 }} axisLine={false} tickLine={false} tickMargin={5} minTickGap={18}/>
                     <YAxis tick={{ fill: '#777d88', fontSize: 8 }} axisLine={false} tickLine={false} tickMargin={5} width={30} tickFormatter={v => hasCompleteRData ? Number(v).toFixed(0) : (v === 0 ? '$0' : `$${(v / 1000).toFixed(0)}k`)}/>
