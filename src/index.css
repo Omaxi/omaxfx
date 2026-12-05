@@ -4574,3 +4574,13 @@ html[data-ui-theme] body button:not([role="switch"]):not([role="menuitem"]):not(
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
 }
+
+
+/* Enabled switches use the same blue accent as the rest of the app controls. */
+html[data-ui-theme] body button[role="switch"][aria-checked="true"],
+html[data-ui-theme] body button[role="switch"][data-state="checked"] {
+  background: #2563eb !important;
+  background-color: #2563eb !important;
+  border-color: #2563eb !important;
+  color: #ffffff !important;
+}
