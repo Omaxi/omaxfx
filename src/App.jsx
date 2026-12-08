@@ -156,11 +156,14 @@ function App() {
 
   useEffect(() => {
     try {
-      const savedMode = localStorage.getItem('tradepast-ui-mode');
+      const isMobileViewport = window.matchMedia?.('(max-width: 767px)').matches;
+      const mobileSavedMode = isMobileViewport ? localStorage.getItem('tradepast-mobile-ui-mode') : null;
+      const savedMode = mobileSavedMode || localStorage.getItem('tradepast-ui-mode');
       if (savedMode === 'light' || savedMode === 'dark' || savedMode === 'pure-black') setUiMode(savedMode);
-      else if (window.matchMedia?.('(max-width: 767px)').matches) {
+      else if (isMobileViewport) {
         setUiMode('light');
         setTheme({ background: '#f8fafc', upBody: '#16a34a', downBody: '#ef4444', upWick: '#16a34a', downWick: '#ef4444' });
+        localStorage.setItem('tradepast-mobile-ui-mode', 'light');
       }
     } catch {}
   }, [setUiMode]);
@@ -168,7 +171,10 @@ function App() {
   useEffect(() => {
     document.documentElement.dataset.uiTheme = uiMode;
     document.documentElement.style.colorScheme = uiMode === 'light' ? 'light' : 'dark';
-    try { localStorage.setItem('tradepast-ui-mode', uiMode); } catch {}
+    try {
+      localStorage.setItem('tradepast-ui-mode', uiMode);
+      if (window.matchMedia?.('(max-width: 767px)').matches) localStorage.setItem('tradepast-mobile-ui-mode', uiMode);
+    } catch {}
   }, [uiMode]);
 
   useEffect(() => {
