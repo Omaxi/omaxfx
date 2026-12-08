@@ -1,3 +1,4 @@
+import { createPortal } from 'react-dom';
 import { useStore } from '../store';
 import { fmtMoney } from '../utils/format';
 import { Trophy, TrendingDown, TrendingUp, Target, Plus, ChartNoAxesCombined } from 'lucide-react';
@@ -40,8 +41,8 @@ export default function GameOverModal() {
 
   const isProfitable = totalPnl >= 0;
 
-  return (
-    <div className="game-over-overlay fixed inset-0 bg-black/90 backdrop-blur flex items-center justify-center z-50 p-4 overflow-y-auto">
+  return createPortal(
+    <div className="game-over-overlay fixed inset-0 z-[50000] bg-black/90 backdrop-blur flex items-center justify-center p-4 overflow-y-auto" style={{ isolation: 'isolate' }}> 
       <div className="game-over-modal bg-[#131722] text-white rounded-2xl w-full max-w-2xl border border-[#2a2e39] overflow-hidden shadow-2xl my-4">
         
         <div className="p-6 border-b border-[#2a2e39] text-center">
@@ -118,6 +119,7 @@ export default function GameOverModal() {
           </button>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
