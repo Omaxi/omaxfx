@@ -20,6 +20,8 @@ import { fmtMoney } from './utils/format';
 import { fetchDataCatalog, loadBundledCsvFiles } from './utils/dataCatalog';
 import { getPnlMultiplier } from './utils/instrument';
 import { AlertTriangle, Square, Columns2, CheckCircle2, TrendingUp, X, Settings, Plus, ChevronDown, CandlestickChart, ChartLine, Check, Bookmark } from 'lucide-react';
+import MobileNavigation from './components/MobileNavigation.jsx';
+import './mobile.css';
 
 function restoreLegacyDarkCandlePalette(theme) {
   if (!theme || typeof theme !== 'object') return theme;
@@ -106,6 +108,18 @@ function App() {
     setUiMode(nextMode);
   };
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [activeMobileTab, setActiveMobileTab] = useState('play');
+  const handleMobileTab = (tab) => {
+    setActiveMobileTab(tab);
+    const state = useStore.getState();
+    if (tab === 'play') { state.closeHistory?.(); state.closeAnalytics?.(); }
+    if (tab === 'journal') state.openHistory();
+    if (tab === 'stats') state.openAnalytics();
+    if (tab === 'home') {
+      if (!state.gameStarted) state.openPeriodModal();
+      else setSavedSessionsOpen(true);
+    }
+  };
   const [savedSessionsOpen, setSavedSessionsOpen] = useState(false);
   const [timeframeMenuOpen, setTimeframeMenuOpen] = useState(false);
   const [timeframeMenuPosition, setTimeframeMenuPosition] = useState({ left: 0, top: 0 });
@@ -499,6 +513,7 @@ function App() {
         </div>
       )}
             <ControlPanel />
+      <MobileNavigation activeTab={activeMobileTab} onTabChange={handleMobileTab} onMore={() => setSettingsOpen(true)} />
       <DataImportModal />
       <SavedSessionsModal open={savedSessionsOpen} onClose={() => setSavedSessionsOpen(false)} />
 
