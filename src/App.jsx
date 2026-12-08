@@ -21,6 +21,7 @@ import { fetchDataCatalog, loadBundledCsvFiles } from './utils/dataCatalog';
 import { getPnlMultiplier } from './utils/instrument';
 import { AlertTriangle, Square, Columns2, CheckCircle2, TrendingUp, X, Settings, Plus, ChevronDown, CandlestickChart, ChartLine, Check, Bookmark } from 'lucide-react';
 import MobileNavigation from './components/MobileNavigation.jsx';
+import MobileHomePage from './components/MobileHomePage.jsx';
 import './mobile.css';
 
 function restoreLegacyDarkCandlePalette(theme) {
@@ -115,10 +116,6 @@ function App() {
     if (tab === 'play') { state.closeHistory?.(); state.closeAnalytics?.(); }
     if (tab === 'journal') state.openHistory();
     if (tab === 'stats') state.openAnalytics();
-    if (tab === 'home') {
-      if (!state.gameStarted) state.openPeriodModal();
-      else setSavedSessionsOpen(true);
-    }
   };
   const [savedSessionsOpen, setSavedSessionsOpen] = useState(false);
   const [timeframeMenuOpen, setTimeframeMenuOpen] = useState(false);
@@ -452,7 +449,13 @@ function App() {
       </>}
 
       <main className="tradepast-main-workspace flex flex-1 relative min-h-0 overflow-hidden">
-        {gameStarted && <ChartWorkspace />}
+        {gameStarted && activeMobileTab === 'play' && <ChartWorkspace />}
+        <MobileHomePage
+          onPlay={() => setActiveMobileTab('play')}
+          onNewBacktest={() => useStore.getState().openPeriodModal()}
+          onImport={() => window.dispatchEvent(new Event('omaxfx:open-data-import'))}
+          onCalendar={() => { setActiveMobileTab('stats'); useStore.getState().openAnalytics(); }}
+        />
         <OrderModal />
       </main>
       <TradeScreenshotCapture />
@@ -513,7 +516,13 @@ function App() {
         </div>
       )}
             <ControlPanel />
-      <MobileNavigation activeTab={activeMobileTab} onTabChange={handleMobileTab} onMore={() => setSettingsOpen(true)} />
+      <MobileNavigation
+        activeTab={activeMobileTab}
+        onTabChange={handleMobileTab}
+        onCalendar={() => { setActiveMobileTab('stats'); useStore.getState().openAnalytics(); }}
+        onSettings={() => setSettingsOpen(true)}
+        onThemeToggle={() => applyUiMode(uiMode === 'light' ? 'dark' : 'light')}
+      />
       <DataImportModal />
       <SavedSessionsModal open={savedSessionsOpen} onClose={() => setSavedSessionsOpen(false)} />
 
