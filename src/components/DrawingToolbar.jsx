@@ -86,7 +86,7 @@ export default function DrawingToolbar({ positionClassName = 'absolute inset-y-0
         title={isPencilMode ? 'Exit pencil (clears strokes)' : 'Freehand pencil'}
         className={`p-1 md:p-1.5 rounded transition-colors ${
           isPencilMode
-            ? 'bg-blue-600 text-white'
+            ? 'tp-selected-toolbar-item bg-blue-600 text-white'
             : 'text-gray-300 hover:text-white hover:bg-[#2a2e39]'
         }`}
       >
@@ -129,7 +129,7 @@ export default function DrawingToolbar({ positionClassName = 'absolute inset-y-0
             locked
               ? 'text-gray-700 cursor-not-allowed'
               : activeDrawingTool === key
-                ? 'bg-blue-600 text-white'
+                ? 'tp-selected-toolbar-item bg-blue-600 text-white'
                 : 'text-gray-400 hover:text-white hover:bg-[#2a2e39]'
           }`}
         >
