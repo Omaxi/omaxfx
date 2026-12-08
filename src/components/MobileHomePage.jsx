@@ -3,7 +3,7 @@ import { useStore } from '../store';
 import { fmtMoney } from '../utils/format';
 import { Plus, Upload, CalendarDays, CandlestickChart, TrendingUp, TrendingDown, ArrowRight } from 'lucide-react';
 
-export default function MobileHomePage({ onNewBacktest, onImport, onCalendar, onPlay }) {
+export default function MobileHomePage({ visible, onNewBacktest, onImport, onCalendar, onPlay }) {
   const balance = useStore(state => state.balance);
   const startingBalance = useStore(state => state.startingBalance);
   const tradeHistory = useStore(state => state.tradeHistory);
@@ -18,7 +18,7 @@ export default function MobileHomePage({ onNewBacktest, onImport, onCalendar, on
   }, [tradeHistory]);
   const recent = [...tradeHistory].sort((a,b) => Number(b.closeTime || b.openTime || 0) - Number(a.closeTime || a.openTime || 0)).slice(0,4);
   return (
-    <section className="tp-mobile-home-page" aria-label="TradePast home dashboard">
+    <section className={"tp-mobile-home-page " + (visible ? "is-visible" : "")} aria-label="TradePast home dashboard">
       <header className="tp-mobile-home-heading"><div><span>YOUR TRADING WORKSPACE</span><h2>Welcome back</h2><p>{gameStarted ? 'Your backtest is ready to continue.' : 'Start a new replay or review your performance.'}</p></div><span className="tp-mobile-home-symbol">{symbol || 'MARKET'}</span></header>
       <div className="tp-mobile-home-balance"><span>Account balance</span><strong>${fmtMoney(balance)}</strong><small className={stats.pnl >= 0 ? 'positive' : 'negative'}>{stats.pnl >= 0 ? '+' : '-'}${fmtMoney(Math.abs(stats.pnl))} closed P&amp;L</small></div>
       <div className="tp-mobile-home-stats">
