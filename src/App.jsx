@@ -22,6 +22,7 @@ import { getPnlMultiplier } from './utils/instrument';
 import { AlertTriangle, Square, Columns2, CheckCircle2, TrendingUp, X, Settings, Plus, ChevronDown, CandlestickChart, ChartLine, Check, Bookmark } from 'lucide-react';
 import MobileNavigation from './components/MobileNavigation.jsx';
 import MobileHomePage from './components/MobileHomePage.jsx';
+import MobileCalendarPage from './components/MobileCalendarPage.jsx';
 import './mobile.css';
 
 function restoreLegacyDarkCandlePalette(theme) {
@@ -109,7 +110,7 @@ function App() {
     setUiMode(nextMode);
   };
   const [settingsOpen, setSettingsOpen] = useState(false);
-  const [activeMobileTab, setActiveMobileTab] = useState('play');
+  const [activeMobileTab, setActiveMobileTab] = useState('home');
   const handleMobileTab = (tab) => {
     setActiveMobileTab(tab);
     const state = useStore.getState();
@@ -157,6 +158,7 @@ function App() {
     try {
       const savedMode = localStorage.getItem('tradepast-ui-mode');
       if (savedMode === 'light' || savedMode === 'dark' || savedMode === 'pure-black') setUiMode(savedMode);
+      else if (window.matchMedia?.('(max-width: 767px)').matches) setUiMode('light');
     } catch {}
   }, [setUiMode]);
 
@@ -451,12 +453,13 @@ function App() {
 
       <main className="tradepast-main-workspace flex flex-1 relative min-h-0 overflow-hidden">
         {gameStarted && activeMobileTab === 'play' && <ChartWorkspace />}
+        <MobileCalendarPage visible={activeMobileTab === 'calendar'} />
         <MobileHomePage
           visible={!gameStarted || activeMobileTab === 'home'}
           onPlay={() => setActiveMobileTab('play')}
           onNewBacktest={() => useStore.getState().openPeriodModal()}
           onImport={() => window.dispatchEvent(new Event('omaxfx:open-data-import'))}
-          onCalendar={() => { setActiveMobileTab('stats'); useStore.getState().openAnalytics(); }}
+          onCalendar={() => { useStore.getState().closeHistory?.(); useStore.getState().closeAnalytics?.(); setActiveMobileTab('calendar'); }}
         />
         <OrderModal />
       </main>
@@ -521,7 +524,7 @@ function App() {
       <MobileNavigation
         activeTab={activeMobileTab}
         onTabChange={handleMobileTab}
-        onCalendar={() => { setActiveMobileTab('stats'); useStore.getState().openAnalytics(); }}
+        onCalendar={() => { useStore.getState().closeHistory?.(); useStore.getState().closeAnalytics?.(); setActiveMobileTab('calendar'); }}
         onSettings={() => setSettingsOpen(true)}
         onThemeToggle={() => applyUiMode(uiMode === 'light' ? 'dark' : 'light')}
       />
