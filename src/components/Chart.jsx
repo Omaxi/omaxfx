@@ -2552,8 +2552,9 @@ export default function Chart({ chartId = 'main' }) {
   return (
     <div className="chart-root relative w-full h-full" style={{ backgroundColor: theme.background, visibility: startupViewReady ? 'visible' : 'hidden' }}>
       <div ref={chartContainerRef} className="absolute inset-0 chart-no-touch" style={{ zIndex: 1, backgroundColor: 'transparent', touchAction: 'none', cursor: isPencilMode ? 'crosshair' : 'default' }} />
-      <canvas ref={canvasRef} className="absolute inset-0 pointer-events-none" style={{ width: '100%', height: '100%', zIndex: 70 }} />
-      <canvas ref={pencilCanvasRef} className="absolute inset-0 pointer-events-none" style={{ width: '100%', height: '100%', zIndex: 90 }} aria-hidden="true" />
+      {/* Drawings and trade levels must sit above indicator canvases (z-index 80), but below chart controls and panels. */}
+      <canvas ref={canvasRef} className="absolute inset-0 pointer-events-none" style={{ width: '100%', height: '100%', zIndex: 120 }} />
+      <canvas ref={pencilCanvasRef} className="absolute inset-0 pointer-events-none" style={{ width: '100%', height: '100%', zIndex: 130 }} aria-hidden="true" />
       <canvas ref={crosshairCanvasRef} className="absolute inset-0 pointer-events-none" style={{ width: '100%', height: '100%', zIndex: 25 }} aria-hidden="true" />
 
       {selectedSimpleDrawing && !isPencilMode && (() => {
