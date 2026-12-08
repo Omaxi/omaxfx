@@ -782,41 +782,70 @@ export default function Chart({ chartId = 'main' }) {
   const xyToPoint = useCallback((x, y) => {
     const chart = chartRef.current;
     const series = seriesRef.current;
-    if (!chart || !series) return null;
+    if (!chart || !series || !Number.isFinite(x) || !Number.isFinite(y)) return null;
     const price = series.coordinateToPrice(y);
-    if (price == null) return null;
+    if (price == null || !Number.isFinite(price)) return null;
+
     const data = visibleDataRef.current;
     if (data.length < 2) return null;
     const tf = useStore.getState().timeframe;
     const step = tf * 60;
     const timeScale = chart.timeScale();
 
-    // Use the fractional logical index instead of coordinateToTime().
-    // coordinateToTime() resolves to a candle timestamp, which makes drawing
-    // endpoints jump between candles while the pointer is moving. Interpolating
-    // between the actual adjacent candle times is the exact inverse of timeToX()
-    // and keeps handles continuously attached to the cursor, including gaps.
-    let logical = null;
-    try {
-      logical = timeScale.coordinateToLogical(x);
-    } catch (error) {}
-    if (!Number.isFinite(logical)) return null;
+    // Invert the same timeToCoordinate mapping used when rendering drawings.
+    // coordinateToLogical() is a chart-wide index: indicators can add earlier
+    // or intermediate timestamps, so treating it as a candle-array index
+    // shifts newly placed drawings horizontally. Search the candle timestamps
+    // themselves and interpolate between their actual screen coordinates.
+    const candleX = index => {
+      try {
+        return timeScale.timeToCoordinate(Number(data[index].time));
+      } catch (_) {
+        return null;
+      }
+    };
 
-    const firstTime = Number(data[0].time);
-    const lastTime = Number(data[data.length - 1].time);
-    let time;
-    if (logical < 0) {
-      time = firstTime + logical * step;
-    } else if (logical >= data.length - 1) {
-      time = lastTime + (logical - (data.length - 1)) * step;
-    } else {
-      const lo = Math.floor(logical);
-      const hi = Math.min(lo + 1, data.length - 1);
-      const frac = logical - lo;
-      const t1 = Number(data[lo].time);
-      const t2 = Number(data[hi].time);
-      time = t1 + (t2 - t1) * frac;
+    const firstX = candleX(0);
+    const secondX = candleX(1);
+    const lastIndex = data.length - 1;
+    const penultimateX = candleX(lastIndex - 1);
+    const lastX = candleX(lastIndex);
+    if (![firstX, secondX, penultimateX, lastX].every(Number.isFinite)) return null;
+
+    let lo;
+    let hi;
+    if (x <= firstX) {
+      const dx = secondX - firstX;
+      if (Math.abs(dx) < 0.0001) return null;
+      const time = Number(data[0].time) + ((x - firstX) / dx) *
+        (Number(data[1].time) - Number(data[0].time));
+      return Number.isFinite(time) ? { time, price } : null;
     }
+    if (x >= lastX) {
+      const dx = lastX - penultimateX;
+      if (Math.abs(dx) < 0.0001) return null;
+      const time = Number(data[lastIndex].time) + ((x - lastX) / dx) *
+        (Number(data[lastIndex].time) - Number(data[lastIndex - 1].time));
+      return Number.isFinite(time) ? { time, price } : null;
+    }
+
+    lo = 0;
+    hi = lastIndex;
+    while (hi - lo > 1) {
+      const mid = Math.floor((lo + hi) / 2);
+      const midX = candleX(mid);
+      if (!Number.isFinite(midX)) return null;
+      if (midX < x) lo = mid;
+      else hi = mid;
+    }
+
+    const x1 = candleX(lo);
+    const x2 = candleX(hi);
+    const dx = x2 - x1;
+    if (!Number.isFinite(dx) || Math.abs(dx) < 0.0001) return null;
+    const t1 = Number(data[lo].time);
+    const t2 = Number(data[hi].time);
+    const time = t1 + ((x - x1) / dx) * (t2 - t1);
     return Number.isFinite(time) ? { time, price } : null;
   }, []);
 
