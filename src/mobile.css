@@ -1,7 +1,7 @@
 /* TradePast mobile app shell. All rules are scoped to phone-sized viewports. */
 .tp-mobile-shell, .tp-mobile-home-page { display:none; }
 
-@media (max-width: 767px) {
+@media (max-width: 767px), (pointer: coarse) and (max-height: 600px) {
   html, body, #root { width:100%; height:100%; min-height:100%; overflow:hidden; overscroll-behavior:none; }
   body { -webkit-tap-highlight-color:transparent; }
   #root > div { width:100%; height:100dvh; min-height:100dvh; overflow:hidden; }
@@ -117,7 +117,7 @@
    Mobile reference redesign — clean light trading journal UI.
    Dark mode remains available through More > Appearance.
    ============================================================ */
-@media (max-width: 767px) {
+@media (max-width: 767px), (pointer: coarse) and (max-height: 600px) {
   html[data-ui-theme="light"], html[data-ui-theme="light"] body, html[data-ui-theme="light"] #root {
     background:#f4f6fb !important; color:#172033 !important; color-scheme:light !important;
   }
@@ -261,7 +261,7 @@
   .tp-mobile-calendar-grid .day-cell strong { font-size:8px; }
 }
 
-@media (max-width:767px) {
+@media (max-width:767px), (pointer: coarse) and (max-height: 600px) {
   .history-modal-overlay { padding:0 !important; align-items:stretch !important; background:#f4f6fb !important; }
   .history-modal-shell { width:100% !important; max-width:none !important; height:100dvh !important; max-height:100dvh !important; border:0 !important; border-radius:0 !important; background:#f4f6fb !important; color:#172033 !important; }
   .history-modal-shell > div:first-child { min-height:52px !important; background:#fff !important; border-color:#e7eaf1 !important; }
@@ -286,7 +286,7 @@
 }
 @media (min-width:768px) { .tp-mobile-trade-cards { display:none !important; } }
 
-@media (max-width:767px) {
+@media (max-width:767px), (pointer: coarse) and (max-height: 600px) {
   .tp-mobile-home-equity { position:relative; display:flex; flex-direction:column; gap:3px; min-height:154px; padding:16px 18px 12px; border:1px solid #e7eaf1; border-radius:18px; background:#fff; box-shadow:0 2px 8px rgba(15,23,42,.025); }
   .tp-mobile-home-equity > div { display:flex; flex-direction:column; gap:3px; }
   .tp-mobile-home-equity > div span { color:#7b8798; font-size:11px; }
@@ -307,7 +307,7 @@
 /* Replay is a landscape-first workspace on phones. The installed PWA also
    requests landscape through the manifest; this gate is the browser fallback
    on devices that do not allow a webpage to lock screen orientation. */
-@media (max-width: 767px) and (orientation: landscape) {
+@media (max-width: 767px), (pointer: coarse) and (max-height: 600px) and (orientation: landscape) {
   .tp-mobile-landscape-gate { display:none !important; }
   .tradepast-main-workspace { min-height:0 !important; }
   .chart-workspace-section { width:100% !important; min-width:0 !important; }
@@ -320,7 +320,7 @@
   .main-chart-pencil-toolbar { max-height:70dvh !important; }
 }
 .tp-mobile-landscape-gate { display:none; }
-@media (max-width: 767px) and (orientation: portrait) {
+@media (max-width: 767px), (pointer: coarse) and (max-height: 600px) and (orientation: portrait) {
   .tp-mobile-landscape-gate {
     position:fixed !important; inset:0 !important; z-index:30000 !important;
     display:flex !important; align-items:center !important; justify-content:center !important;
@@ -354,7 +354,7 @@
 
 
 /* Request 7: landscape replay places the journal/calendar beside the chart. */
-@media (max-width: 767px) and (orientation: landscape) {
+@media (max-width: 767px), (pointer: coarse) and (max-height: 600px) and (orientation: landscape) {
   .tradepast-main-workspace { display:flex !important; flex-direction:row !important; }
   .tradepast-main-workspace > .chart-workspace-section {
     flex:1 1 auto !important; width:auto !important; min-width:0 !important;
@@ -434,7 +434,7 @@
   html[data-ui-theme="dark"] .tp-mobile-replay-days .date small,
   html[data-ui-theme="pure-black"] .tp-mobile-replay-days .date small { color:#a8b4c7 !important; }
 }
-@media (max-width: 767px) and (orientation: portrait) {
+@media (max-width: 767px), (pointer: coarse) and (max-height: 600px) and (orientation: portrait) {
   .tp-mobile-replay-journal { display:none !important; }
 }
 @media (min-width: 768px) {
@@ -443,7 +443,7 @@
 
 
 /* PDF design pages: dedicated mobile Journal and Performance screens. */
-@media (max-width:767px) {
+@media (max-width:767px), (pointer: coarse) and (max-height: 600px) {
   .tp-mobile-journal-page,.tp-mobile-stats-page {
     display:none; width:100%; height:100%; min-height:0; overflow-y:auto;
     flex-direction:column; gap:12px; padding:18px 14px calc(130px + env(safe-area-inset-bottom,0px));
