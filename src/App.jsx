@@ -395,6 +395,7 @@ function App() {
     else if (!musicEnabled) stopSoundtrack();
   }, [musicEnabled]);
 
+  const isMobilePreview = typeof window !== 'undefined' && window.location.pathname.toLowerCase().includes('/mobile-preview');
   const currentPrice = rawData[currentIndex]?.close || 0;
   const unrealisedPnl = positions.reduce((sum, pos) => {
     const isBuy = pos.type === 'buy';
@@ -403,7 +404,7 @@ function App() {
   }, 0);
 
   return (
-    <div className={`flex flex-col h-dvh overflow-hidden ${isInfoOpen ? 'quick-guide-open' : ''}`} style={{ backgroundColor: theme.background, color: uiMode === 'light' ? '#1e293b' : '#ffffff' }}>
+    <div className={`flex flex-col h-dvh overflow-hidden ${isInfoOpen ? 'quick-guide-open' : ''} ${isMobilePreview ? 'tp-mobile-preview-mode' : ''}`} style={{ backgroundColor: theme.background, color: uiMode === 'light' ? '#1e293b' : '#ffffff' }}>
       {/* Hidden audio element — preloaded by the browser at page load. */}
       <audio
         id="sfx-tphit"
