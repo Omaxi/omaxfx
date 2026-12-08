@@ -30,8 +30,8 @@ export default defineConfig(({ command }) => ({
         background_color: '#0b0e11',
         display: 'standalone',
         display_override: ['fullscreen', 'standalone'],
-        orientation: 'landscape',
-        start_url: './#/play',
+        orientation: 'any',
+        start_url: './#/home',
         scope: './',
         icons: [
           { src: 'tradepast-logo.svg?v=3', sizes: 'any', type: 'image/svg+xml', purpose: 'any' },

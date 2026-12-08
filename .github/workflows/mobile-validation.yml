@@ -1,0 +1,35 @@
+name: Validate TradePast mobile branch
+
+on:
+  push:
+    branches:
+      - mobile/request-7-design
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: 'npm'
+      - name: Install dependencies
+        run: npm ci
+      - name: Run automated tests
+        run: npm test
+      - name: Build production PWA
+        run: npm run build
+      - name: Upload production build for review
+        uses: actions/upload-artifact@v4
+        with:
+          name: tradepast-mobile-preview-build
+          path: dist/
+          if-no-files-found: error
+          retention-days: 14
