@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { X, Camera, Download } from 'lucide-react';
 import { getTradeScreenshot, renderTradeScreenshot, saveTradeScreenshot } from '../utils/tradeScreenshots';
 import { fmtMoney } from '../utils/format';
@@ -19,6 +20,7 @@ const duration = (trade) => {
 
 export default function TradeDayModal({ date, trades, onClose, sessionId, candles, timeframe = 1 }) {
   const [images, setImages] = useState({});
+  const [loadingImages, setLoadingImages] = useState(true);
   const [savingId, setSavingId] = useState(null);
   const [uiTheme, setUiTheme] = useState(() => document.documentElement.getAttribute('data-ui-theme') === 'light' ? 'light' : 'dark');
 
@@ -36,6 +38,8 @@ export default function TradeDayModal({ date, trades, onClose, sessionId, candle
     : (sessionId || 'unsaved-session');
   useEffect(() => {
     let active = true;
+    setImages({});
+    setLoadingImages(true);
     Promise.all(trades.map(async trade => {
       // A trade-time drawing snapshot is authoritative. Rebuild from it when
       // available; otherwise keep the previous image rather than replacing a
@@ -52,7 +56,14 @@ export default function TradeDayModal({ date, trades, onClose, sessionId, candle
       const image = renderTradeScreenshot(trade, candles, timeframe, uiTheme, {});
       if (image) await saveTradeScreenshot(trade.id, image, screenshotSession).catch(() => false);
       return [String(trade.id), image];
-    })).then(entries => { if (active) setImages(Object.fromEntries(entries)); });
+    })).then(entries => {
+      if (active) {
+        setImages(Object.fromEntries(entries.filter(([, image]) => Boolean(image))));
+        setLoadingImages(false);
+      }
+    }).catch(() => {
+      if (active) setLoadingImages(false);
+    });
     return () => { active = false; };
   }, [date, trades, sessionId, candles, timeframe, uiTheme, screenshotSession]);
 
@@ -66,8 +77,8 @@ export default function TradeDayModal({ date, trades, onClose, sessionId, candle
     setSavingId(null);
   };
 
-  return (
-    <div className="fixed inset-0 z-[90] bg-black/75 flex items-center justify-center p-3" onClick={onClose}>
+  return createPortal(
+    <div className="fixed inset-0 z-[100010] bg-black/75 flex items-center justify-center p-3" style={{ isolation: 'isolate' }} onClick={onClose}>
       <div className="trade-journal-modal w-full max-w-5xl max-h-[88vh] flex flex-col overflow-hidden rounded-xl border border-[#343a40] bg-[#131722] text-white shadow-2xl" onClick={e => e.stopPropagation()}>
         <header className="shrink-0 flex items-center justify-between px-4 py-3 border-b border-[#2a2e39]">
           <div>
@@ -118,18 +129,23 @@ export default function TradeDayModal({ date, trades, onClose, sessionId, candle
                   <div className="text-[10px] text-gray-500">Close reason: {trade.reason || '—'} · Trade ID: {trade.id}</div>
                 </div>
                 <div className="trade-journal-chart min-h-[240px] rounded-md border border-[#303744] bg-[#0d1117] overflow-hidden flex flex-col">
-                  <div className="min-h-[220px] flex-1 bg-[#0d1117]">
+                  <div className="relative aspect-video w-full flex-none bg-[#0d1117]">
                     {image ? (
-                      <img src={image} alt={`Trade ${index + 1} market screenshot with saved drawings`} className="block h-full min-h-[220px] w-full object-contain" />
+                      <img src={image} alt={`Trade ${index + 1} market screenshot with saved drawings`} className="absolute inset-0 block h-full w-full object-contain" />
+                    ) : loadingImages ? (
+                      <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-[#111722] text-xs text-gray-400">
+                        <span className="h-5 w-5 animate-spin rounded-full border-2 border-gray-600 border-t-blue-500" />
+                        Preparing trade screenshot…
+                      </div>
                     ) : (
-                      <div className="flex h-full min-h-[220px] items-center justify-center text-xs text-gray-500">Preparing historical chart screenshot…</div>
+                      <div className="absolute inset-0 flex items-center justify-center text-xs text-gray-500">Screenshot unavailable. Use Save screenshot to try again.</div>
                     )}
                   </div>
                   <div className="shrink-0 flex justify-end border-t border-[#303744] p-1.5">
                     {image ? (
                       <a href={image} download={'tradepast-trade-' + trade.id + '.jpg'} className="trade-screenshot-download inline-flex items-center gap-1 rounded bg-[#2a2e39] px-2 py-1 text-[10px] hover:bg-[#394253]"><Download size={12}/> Download screenshot</a>
                     ) : (
-                      <button disabled={savingId === String(trade.id)} onClick={() => captureForTrade(trade)} className="inline-flex items-center gap-1 rounded bg-blue-600 px-3 py-1.5 text-xs font-semibold hover:bg-blue-500 disabled:opacity-50"><Camera size={13}/>{savingId === String(trade.id) ? 'Saving screenshot…' : 'Save screenshot'}</button>
+                      <button disabled={loadingImages || savingId === String(trade.id)} onClick={() => captureForTrade(trade)} className="inline-flex items-center gap-1 rounded bg-blue-600 px-3 py-1.5 text-xs font-semibold hover:bg-blue-500 disabled:opacity-50"><Camera size={13}/>{savingId === String(trade.id) ? 'Saving screenshot…' : 'Save screenshot'}</button>
                     )}
                   </div>
                 </div>
@@ -138,7 +154,8 @@ export default function TradeDayModal({ date, trades, onClose, sessionId, candle
           })}
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
 
