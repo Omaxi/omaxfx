@@ -18,7 +18,7 @@ export default function MobileStatsPage({ visible }) {
     const wins=ordered.filter(t=>Number(t.pnl)>0), losses=ordered.filter(t=>Number(t.pnl)<0);
     const net=ordered.reduce((s,t)=>s+(Number(t.pnl)||0),0);
     const gp=wins.reduce((s,t)=>s+Number(t.pnl),0), gl=Math.abs(losses.reduce((s,t)=>s+Number(t.pnl),0));
-    let eq=Number(startingBalance)||100000, peak=eq, dd=0, streak=0, best=0, worst=0, run=0;
+    let eq=Number(startingBalance)||100000, peak=eq, dd=0, best=0, worst=0, run=0;
     const curve=[eq];
     ordered.forEach(t=>{const pnl=Number(t.pnl)||0;eq+=pnl;peak=Math.max(peak,eq);if(peak>0)dd=Math.max(dd,(peak-eq)/peak*100);curve.push(eq);if(pnl>0){run=run>0?run+1:1;best=Math.max(best,run);}else if(pnl<0){run=run<0?run-1:-1;worst=Math.min(worst,run);}});
     const min=Math.min(...curve),max=Math.max(...curve);
@@ -27,8 +27,6 @@ export default function MobileStatsPage({ visible }) {
     const expectancy=validR.length===ordered.length&&ordered.length?ordered.reduce((s,t)=>s+Number(t.pnl)/Number(t.riskAmount),0)/ordered.length:null;
     const avgWin=wins.length?gp/wins.length:0, avgLoss=losses.length?gl/losses.length:0;
     const side=(type)=>{const arr=ordered.filter(t=>t.type===type);return {count:arr.length,rate:arr.length?arr.filter(t=>Number(t.pnl)>0).length/arr.length*100:0,pnl:arr.reduce((s,t)=>s+(Number(t.pnl)||0),0)};};
-    const buckets={};
-    ordered.forEach(t=>{const stamp=Number(t.closeTime||t.openTime||0), date=keyFor(stamp), h=hourFor(stamp);let label='Other';if(h>=3&&h<8)label='Asia';else if(h>=11&&h<13)label='London';else if(h>=16&&h<18)label='New York';const day=buckets[date]||{pnl:0,trades:0};day.pnl+=Number(t.pnl)||0;day.trades++;buckets[date]=day;});
     const grouped={Session:{},Daily:{},Monthly:{}};
     ordered.forEach(t=>{const stamp=Number(t.closeTime||t.openTime||0),h=hourFor(stamp),d=new Date((stamp+UTC3)*1000);const session=h>=3&&h<8?'Asia':h>=11&&h<13?'London':h>=16&&h<18?'New York':'Other';const month=d.getUTCFullYear()+'-'+String(d.getUTCMonth()+1).padStart(2,'0');const day=keyFor(stamp);for(const [kind,key] of [['Session',session],['Daily',day],['Monthly',month]]){const v=grouped[kind][key]||{pnl:0,trades:0};v.pnl+=Number(t.pnl)||0;v.trades++;grouped[kind][key]=v;}});
     return {count:ordered.length,wins:wins.length,losses:losses.length,net,winRate:ordered.length?wins.length/ordered.length*100:0,pf:gl?gp/gl:gp?Infinity:0,dd,best,worst,avgWin,avgLoss,expectancy,points,long:side('buy'),short:side('sell'),grouped};
