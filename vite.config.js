@@ -31,7 +31,7 @@ export default defineConfig(({ command }) => ({
         display: 'standalone',
         display_override: ['fullscreen', 'standalone'],
         orientation: 'landscape',
-        start_url: './',
+        start_url: './#/play',
         scope: './',
         icons: [
           { src: 'tradepast-logo.svg?v=3', sizes: 'any', type: 'image/svg+xml', purpose: 'any' },
