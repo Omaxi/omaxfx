@@ -2713,7 +2713,7 @@ export default function Chart({ chartId = 'main' }) {
         );
       })()}
 
-      {gameStarted && !chartUiPanelsHidden && <div className="live-information-panel absolute top-2 right-[72px] left-auto z-[50] w-[min(230px,calc(100%-5rem))] rounded-lg border border-[#343b49] p-3 text-[9px] leading-4 text-gray-300 shadow-lg pointer-events-auto font-mono" style={{ backgroundColor: getOpaquePanelBackground(theme.background), backgroundImage: 'none', opacity: 1, isolation: 'isolate', zIndex: 50 }}>
+      {gameStarted && !chartUiPanelsHidden && <div className="live-information-panel absolute top-2 right-[72px] left-auto z-[10000] w-[min(230px,calc(100%-5rem))] rounded-lg border border-[#343b49] p-3 text-[9px] leading-4 text-gray-300 shadow-lg pointer-events-auto font-mono" style={{ position: 'absolute', backgroundColor: getOpaquePanelBackground(theme.background), backgroundImage: 'none', opacity: 1, isolation: 'isolate', zIndex: 10000 }}>
         <button type="button" onClick={() => setDashboardCollapsed(value => !value)}
           aria-expanded={!dashboardCollapsed}
           className="mb-1 flex w-full items-center justify-between gap-2 rounded text-left hover:text-white focus:outline-none focus-visible:ring-1 focus-visible:ring-blue-500">
