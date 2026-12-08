@@ -108,7 +108,7 @@ export default function WebsiteGate() {
     if (hashRoute) return hashRoute;
     const params = new URLSearchParams(window.location.search);
     if (params.get('app') === 'play') return 'play';
-    if (/\\/play\\/?$/.test(window.location.pathname)) return 'play';
+    if (window.location.pathname.replace(/\/+$/, '').endsWith('/play')) return 'play';
     return 'home';
   };
   const [route, setRoute] = useState(readRoute);
