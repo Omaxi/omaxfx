@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { useStore } from '../store';
 import { createPortal } from 'react-dom';
 import { X, Trash2, Check } from 'lucide-react';
@@ -30,11 +30,31 @@ const PRESET_COLORS = [
   '#eab308', '#f43f5e', '#84cc16', '#ec4899',
 ];
 
+const STYLE_PANEL_STORAGE_KEY = 'tradepast:drawing-style-panel-position';
+const DEFAULT_DRAWING_PANEL_POSITION = { x: 36, y: 72 };
+
+const readPanelPosition = (key, fallback) => {
+  try {
+    const saved = JSON.parse(window.localStorage.getItem(key) || 'null');
+    if (saved && Number.isFinite(saved.x) && Number.isFinite(saved.y)) {
+      return {
+        x: Math.max(0, Math.min(Math.max(0, window.innerWidth - 224), saved.x)),
+        y: Math.max(0, Math.min(Math.max(0, window.innerHeight - 48), saved.y)),
+      };
+    }
+  } catch (_) {}
+  return fallback;
+};
+
 export default function StylePanel({ selectedId, onClose, onDelete }) {
   const { drawings, updateDrawing, snapshotDrawings, setDrawingToolStyle } = useStore();
   const [newFibLevel, setNewFibLevel] = useState('0.618');
-  const [panelPosition, setPanelPosition] = useState({ x: 36, y: 72 });
+  const [panelPosition, setPanelPosition] = useState(() => readPanelPosition(STYLE_PANEL_STORAGE_KEY, DEFAULT_DRAWING_PANEL_POSITION));
   const dragState = useRef(null);
+  useEffect(() => {
+    try { window.localStorage.setItem(STYLE_PANEL_STORAGE_KEY, JSON.stringify(panelPosition)); } catch (_) {}
+  }, [panelPosition]);
+
   const drawing = drawings.find(d => d.id === selectedId);
   if (!drawing) return null;
 
