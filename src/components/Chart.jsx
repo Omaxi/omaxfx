@@ -790,41 +790,34 @@ export default function Chart({ chartId = 'main' }) {
     const tf = useStore.getState().timeframe;
     const step = tf * 60;
     const timeScale = chart.timeScale();
-    // Ask the chart's own time scale for the timestamp under the pointer.
-    // This avoids logical-index drift when the chart contains irregular
-    // session gaps or aggregated timeframes.
-    let time = null;
-    try {
-      const chartTime = timeScale.coordinateToTime(x);
-      if (typeof chartTime === 'number' && Number.isFinite(chartTime)) {
-        time = chartTime;
-      } else if (chartTime && typeof chartTime === 'object' &&
-          Number.isFinite(Number(chartTime.year)) &&
-          Number.isFinite(Number(chartTime.month)) &&
-          Number.isFinite(Number(chartTime.day))) {
-        time = Date.UTC(Number(chartTime.year), Number(chartTime.month) - 1, Number(chartTime.day)) / 1000;
-      }
-    } catch (error) {}
 
-    // Keep a safe fallback for points just outside the loaded chart range,
-    // where coordinateToTime can legitimately return null.
-    if (!Number.isFinite(time)) {
-      const logical = timeScale.coordinateToLogical(x);
-      if (logical == null) return null;
-      const firstTime = data[0].time;
-      const lastTime = data[data.length - 1].time;
-      if (logical <= 0) time = firstTime + logical * step;
-      else if (logical >= data.length - 1) time = lastTime + (logical - (data.length - 1)) * step;
-      else {
-        const lo = Math.floor(logical);
-        const hi = Math.min(lo + 1, data.length - 1);
-        const frac = logical - lo;
-        const t1 = data[lo].time;
-        const t2 = data[hi].time;
-        time = t1 + (t2 - t1) * frac;
-      }
+    // Use the fractional logical index instead of coordinateToTime().
+    // coordinateToTime() resolves to a candle timestamp, which makes drawing
+    // endpoints jump between candles while the pointer is moving. Interpolating
+    // between the actual adjacent candle times is the exact inverse of timeToX()
+    // and keeps handles continuously attached to the cursor, including gaps.
+    let logical = null;
+    try {
+      logical = timeScale.coordinateToLogical(x);
+    } catch (error) {}
+    if (!Number.isFinite(logical)) return null;
+
+    const firstTime = Number(data[0].time);
+    const lastTime = Number(data[data.length - 1].time);
+    let time;
+    if (logical < 0) {
+      time = firstTime + logical * step;
+    } else if (logical >= data.length - 1) {
+      time = lastTime + (logical - (data.length - 1)) * step;
+    } else {
+      const lo = Math.floor(logical);
+      const hi = Math.min(lo + 1, data.length - 1);
+      const frac = logical - lo;
+      const t1 = Number(data[lo].time);
+      const t2 = Number(data[hi].time);
+      time = t1 + (t2 - t1) * frac;
     }
-    return { time, price };
+    return Number.isFinite(time) ? { time, price } : null;
   }, []);
 
   // Convert stored market coordinates into canvas pixels for drawing render,
@@ -1464,6 +1457,29 @@ export default function Chart({ chartId = 'main' }) {
     const resetTapTimer = () => { lastTapRef.current = { time: 0, x: 0, y: 0 }; };
     const tradeKey = (t) => `${t.target}:${t.positionId ?? t.orderId}:${t.type}`;
 
+    // Preserve the exact point where the user grabbed a handle. Without this
+    // offset, clicking anywhere inside the generous hit area immediately moves
+    // the handle to the cursor and makes the drawing appear to jump.
+    const getDrawingGrabOffset = (hit, drawing, x, y) => {
+      if (!hit || !drawing || !['drag-point', 'resize-corner', 'resize-edge'].includes(hit.mode)) {
+        return { x: 0, y: 0 };
+      }
+      let handleXY = Number.isFinite(hit.x) && Number.isFinite(hit.y)
+        ? { x: hit.x, y: hit.y }
+        : Number.isInteger(hit.pointIndex)
+          ? pointToXY(drawing.points[hit.pointIndex])
+          : null;
+
+      if (drawing.type === 'horizontal' && handleXY) {
+        handleXY = { x, y: handleXY.y };
+      } else if (drawing.type === 'vertical' && handleXY) {
+        handleXY = { x: handleXY.x, y };
+      }
+      return handleXY
+        ? { x: x - handleXY.x, y: y - handleXY.y }
+        : { x: 0, y: 0 };
+    };
+
     const handlePointerDown = (e) => {
       if (e.button === 2) return;
       activePointersRef.current.add(e.pointerId);
@@ -1728,6 +1744,7 @@ export default function Chart({ chartId = 'main' }) {
                 type: 'drawing',
                 drawingType: drawing.type,
                 ...drawingHit,
+                grabOffset: getDrawingGrabOffset(drawingHit, drawing, x, y),
                 startMouse: point,
                 startScreen: { x, y },
                 originalPoints: drawing.points.map(p => ({ ...p })),
@@ -1865,7 +1882,10 @@ export default function Chart({ chartId = 'main' }) {
             }
           }
         } else if (drag.type === 'drawing') {
-          let point = xyToPoint(x, y);
+          const isHandleDrag = ['drag-point', 'resize-corner', 'resize-edge'].includes(drag.mode);
+          const adjustedX = isHandleDrag ? x - (drag.grabOffset?.x || 0) : x;
+          const adjustedY = isHandleDrag ? y - (drag.grabOffset?.y || 0) : y;
+          let point = xyToPoint(adjustedX, adjustedY);
           if (point) {
             const shiftSnap = e.shiftKey && drag.drawingType === 'trendline';
             if (drag.mode === 'drag-point') {
@@ -1876,10 +1896,10 @@ export default function Chart({ chartId = 'main' }) {
                 const anchor = drag.originalPoints[anchorIndex];
                 const anchorXY = pointToXY(anchor);
                 if (anchorXY) {
-                  const dx = x - anchorXY.x;
-                  const dy = y - anchorXY.y;
-                  point = xyToPoint(Math.abs(dx) >= Math.abs(dy) ? x : anchorXY.x,
-                                    Math.abs(dx) >= Math.abs(dy) ? anchorXY.y : y) || point;
+                  const dx = adjustedX - anchorXY.x;
+                  const dy = adjustedY - anchorXY.y;
+                  point = xyToPoint(Math.abs(dx) >= Math.abs(dy) ? adjustedX : anchorXY.x,
+                                    Math.abs(dx) >= Math.abs(dy) ? anchorXY.y : adjustedY) || point;
                 }
               }
               const newPoints = drag.originalPoints.map((p, i) => i === drag.pointIndex ? point : p);
@@ -2889,7 +2909,8 @@ export default function Chart({ chartId = 'main' }) {
         </div>
       )}
 
-      <div className="absolute inset-0 pointer-events-none" style={{ zIndex: 110 }}>
+      {/* Keep the drawing toolbar above both drawing canvases (z-index 120/130). */}
+      <div className="absolute inset-0 pointer-events-none" style={{ zIndex: 200 }}>
         <div className="relative h-full w-full pointer-events-none">
           <div className="pointer-events-auto">
             <DrawingToolbar />
