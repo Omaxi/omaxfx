@@ -2888,10 +2888,14 @@ export default function Chart({ chartId = 'main' }) {
         </div>
       )}
 
-      <div className="absolute inset-0 pointer-events-none" style={{ zIndex: 100 }}>
+      <div className="absolute inset-0 pointer-events-none" style={{ zIndex: 80 }}>
         <div className="pointer-events-auto">
-          <DrawingToolbar />
-          {!chartUiPanelsHidden && <IndicatorsPanel onHtfDashboard={setHtfDashboard} onIndicatorDashboard={setIndicatorDashboard} chartRef={chartRef} chartReady={chartReady} visibleData={visibleData} displayData={displayData} timeframe={timeframe} priceSeriesRef={seriesRef} liveCandle={rawData[currentIndex] || null} rawData={rawData} currentIndex={currentIndex} />}
+          <div className="relative" style={{ zIndex: 100 }}>
+            <DrawingToolbar />
+          </div>
+          {!chartUiPanelsHidden && <div className="relative" style={{ zIndex: 80 }}>
+            <IndicatorsPanel onHtfDashboard={setHtfDashboard} onIndicatorDashboard={setIndicatorDashboard} chartRef={chartRef} chartReady={chartReady} visibleData={visibleData} displayData={displayData} timeframe={timeframe} priceSeriesRef={seriesRef} liveCandle={rawData[currentIndex] || null} rawData={rawData} currentIndex={currentIndex} />
+          </div>}
         </div>
 
         {pendingBtnPos.map(p => (
