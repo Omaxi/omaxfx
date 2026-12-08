@@ -111,3 +111,152 @@
   .tp-mobile-replay-actions button { width:29px; height:31px; }
   .tp-mobile-confirm-order { min-width:69px; padding-inline:5px; font-size:8px; }
 }
+
+
+/* ============================================================
+   Mobile reference redesign — clean light trading journal UI.
+   Dark mode remains available through More > Appearance.
+   ============================================================ */
+@media (max-width: 767px) {
+  html[data-ui-theme="light"], html[data-ui-theme="light"] body, html[data-ui-theme="light"] #root {
+    background:#f4f6fb !important; color:#172033 !important; color-scheme:light !important;
+  }
+  html[data-ui-theme="light"] .app-header {
+    background:#ffffff !important; color:#172033 !important; border-color:#e5e9f1 !important;
+    box-shadow:0 1px 0 rgba(15,23,42,.035);
+  }
+  html[data-ui-theme="light"] .app-header .brand-wordmark-trade,
+  html[data-ui-theme="light"] .app-header .brand-wordmark-past { color:#172033 !important; }
+  html[data-ui-theme="light"] .tradepast-main-workspace { background:#f4f6fb !important; }
+  html[data-ui-theme="light"] .chart-workspace-section,
+  html[data-ui-theme="light"] .chart-workspace-pane { background:#ffffff !important; }
+  html[data-ui-theme="light"] .drawing-toolbar {
+    background:rgba(255,255,255,.97) !important; border-color:#e1e6ef !important;
+    box-shadow:0 4px 18px rgba(15,23,42,.10) !important;
+  }
+  html[data-ui-theme="light"] .drawing-toolbar button { color:#64748b !important; }
+  html[data-ui-theme="light"] .drawing-toolbar button[aria-pressed="true"],
+  html[data-ui-theme="light"] .drawing-toolbar button.active { color:#5145e5 !important; background:#eeedff !important; }
+  html[data-ui-theme="light"] .live-information-panel {
+    background:rgba(255,255,255,.96) !important; color:#172033 !important;
+    border:1px solid #e3e8f0 !important; box-shadow:0 5px 18px rgba(15,23,42,.09) !important;
+  }
+  html[data-ui-theme="light"] .live-information-panel .text-gray-100,
+  html[data-ui-theme="light"] .live-information-panel .text-gray-200,
+  html[data-ui-theme="light"] .live-information-panel .text-gray-300 { color:#475569 !important; }
+  html[data-ui-theme="light"] .tp-mobile-shell {
+    background:rgba(255,255,255,.98) !important; color:#172033 !important;
+    border-color:#e5e9f1 !important; box-shadow:0 -5px 22px rgba(15,23,42,.07) !important;
+  }
+  html[data-ui-theme="light"] .tp-mobile-replaybar { border-color:#e9edf3 !important; }
+  html[data-ui-theme="light"] .tp-mobile-market strong { color:#172033 !important; }
+  html[data-ui-theme="light"] .tp-mobile-market span { color:#7b8798 !important; }
+  html[data-ui-theme="light"] .tp-mobile-timeframe,
+  html[data-ui-theme="light"] .tp-mobile-speed,
+  html[data-ui-theme="light"] .tp-mobile-replay-actions button:not(.tp-mobile-play-button) {
+    background:#f1f3f8 !important; border-color:#e5e9f1 !important; color:#475569 !important;
+  }
+  html[data-ui-theme="light"] .tp-mobile-confirm-order { background:#5145e5 !important; color:#fff !important; }
+  html[data-ui-theme="light"] .tp-mobile-confirm-order:disabled { background:#e8eaf2 !important; color:#8993a5 !important; }
+  html[data-ui-theme="light"] .tp-mobile-tabbar button { color:#7c8798 !important; }
+  html[data-ui-theme="light"] .tp-mobile-tabbar button.is-active { color:#5145e5 !important; background:#f0efff !important; }
+  html[data-ui-theme="light"] .tp-mobile-more-sheet { background:#fff !important; color:#172033 !important; }
+  html[data-ui-theme="light"] .tp-mobile-more-sheet > button { border-color:#edf0f5 !important; }
+  html[data-ui-theme="light"] .tp-mobile-home-page,
+  html[data-ui-theme="light"] .tp-mobile-calendar-page { background:#f4f6fb !important; color:#172033 !important; }
+  html[data-ui-theme="light"] .tp-mobile-home-heading > div > span,
+  html[data-ui-theme="light"] .tp-mobile-page-heading > div > span { color:#6f68d9 !important; }
+  html[data-ui-theme="light"] .tp-mobile-home-heading p,
+  html[data-ui-theme="light"] .tp-mobile-page-heading p { color:#7b8798 !important; }
+  html[data-ui-theme="light"] .tp-mobile-home-symbol { background:#eeedff !important; color:#5145e5 !important; }
+  html[data-ui-theme="light"] .tp-mobile-home-balance {
+    background:#fff !important; border:1px solid #e7eaf1 !important;
+    box-shadow:0 2px 8px rgba(15,23,42,.025);
+  }
+  html[data-ui-theme="light"] .tp-mobile-home-balance span { color:#7b8798 !important; }
+  html[data-ui-theme="light"] .tp-mobile-home-stats article,
+  html[data-ui-theme="light"] .tp-mobile-home-trades,
+  html[data-ui-theme="light"] .tp-mobile-home-actions button:not(.primary),
+  html[data-ui-theme="light"] .tp-mobile-calendar-card,
+  html[data-ui-theme="light"] .tp-mobile-weekly-card {
+    background:#fff !important; border:1px solid #e7eaf1 !important;
+    box-shadow:0 2px 8px rgba(15,23,42,.025);
+  }
+  html[data-ui-theme="light"] .tp-mobile-home-stats span,
+  html[data-ui-theme="light"] .tp-mobile-home-trades .trade-main small,
+  html[data-ui-theme="light"] .tp-mobile-home-empty { color:#7b8798 !important; }
+  html[data-ui-theme="light"] .tp-mobile-home-trades article { border-color:#edf0f5 !important; }
+  html[data-ui-theme="light"] .tp-mobile-home-actions button:not(.primary) { color:#334155 !important; }
+  html[data-ui-theme="light"] .tp-mobile-home-actions button.primary { background:#5145e5 !important; border-color:#5145e5 !important; color:#fff !important; }
+  html[data-ui-theme="light"] .tp-mobile-home-section-title { color:#172033 !important; }
+  html[data-ui-theme="light"] .tp-mobile-calendar-month { border-color:#edf0f5 !important; }
+  html[data-ui-theme="light"] .tp-mobile-calendar-month button { background:#f3f4fa !important; color:#5145e5 !important; }
+  html[data-ui-theme="light"] .tp-mobile-calendar-grid .weekday { color:#7b8798 !important; }
+  html[data-ui-theme="light"] .tp-mobile-calendar-grid .day-cell { background:#fff !important; border-color:#edf0f5 !important; color:#172033 !important; }
+  html[data-ui-theme="light"] .tp-mobile-calendar-grid .day-cell.profit { background:#d9f6e9 !important; border-color:#b8ebd5 !important; }
+  html[data-ui-theme="light"] .tp-mobile-calendar-grid .day-cell.loss { background:#fde3e4 !important; border-color:#f6c9cc !important; }
+  html[data-ui-theme="light"] .tp-mobile-calendar-grid .day-cell .day-number,
+  html[data-ui-theme="light"] .tp-mobile-calendar-grid .day-cell small { color:#64748b !important; }
+  html[data-ui-theme="light"] .tp-mobile-calendar-legend { color:#64748b !important; }
+  html[data-ui-theme="light"] .tp-mobile-weekly-card .week-row { border-color:#edf0f5 !important; }
+  html[data-ui-theme="light"] .order-modal-shell { background:#fff !important; color:#172033 !important; border-color:#e5e9f1 !important; }
+  html[data-ui-theme="light"] .order-modal-shell .text-gray-300,
+  html[data-ui-theme="light"] .order-modal-shell .text-gray-400 { color:#64748b !important; }
+
+  .tp-mobile-calendar-page { display:none; width:100%; height:100%; overflow-y:auto; flex-direction:column; gap:14px; padding:18px 14px calc(130px + env(safe-area-inset-bottom,0px)); background:#f4f6fb; color:#172033; }
+  .tp-mobile-calendar-page.is-visible { display:flex !important; }
+  .tp-mobile-page-heading { display:flex; align-items:flex-start; justify-content:space-between; gap:8px; }
+  .tp-mobile-page-heading > div:first-child > span { font-size:9px; font-weight:800; letter-spacing:.14em; color:#6f68d9; }
+  .tp-mobile-page-heading h2 { margin:4px 0; font-size:25px; line-height:1.1; font-weight:800; letter-spacing:-.04em; }
+  .tp-mobile-page-heading p { margin:0; color:#7b8798; font-size:11px; }
+  .tp-mobile-calendar-summary { display:flex; flex-direction:column; align-items:flex-end; gap:4px; padding-top:7px; }
+  .tp-mobile-calendar-summary strong { font-size:17px; font-weight:800; }
+  .tp-mobile-calendar-summary small { color:#7b8798; font-size:9px; }
+  .tp-mobile-calendar-card { background:#fff; border:1px solid #e7eaf1; border-radius:16px; padding:12px; }
+  .tp-mobile-calendar-month { display:flex; align-items:center; justify-content:space-between; padding-bottom:10px; border-bottom:1px solid #edf0f5; }
+  .tp-mobile-calendar-month strong { font-size:14px; font-weight:800; }
+  .tp-mobile-calendar-month button { display:grid; place-items:center; width:32px; height:32px; border-radius:9px; background:#f3f4fa; color:#5145e5; }
+  .tp-mobile-calendar-grid { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:3px; margin-top:8px; }
+  .tp-mobile-calendar-grid .weekday { display:grid; place-items:center; height:25px; color:#7b8798; font-size:10px; font-weight:700; }
+  .tp-mobile-calendar-grid .day-cell { display:flex; flex-direction:column; align-items:flex-start; justify-content:flex-start; gap:3px; min-width:0; min-height:54px; padding:5px 3px; border:1px solid #edf0f5; border-radius:6px; background:#fff; overflow:hidden; }
+  .tp-mobile-calendar-grid .day-cell.profit { background:#d9f6e9; border-color:#b8ebd5; }
+  .tp-mobile-calendar-grid .day-cell.loss { background:#fde3e4; border-color:#f6c9cc; }
+  .tp-mobile-calendar-grid .day-cell .day-number { font-size:9px; color:#64748b; }
+  .tp-mobile-calendar-grid .day-cell strong { font-size:9px; line-height:1.1; color:#087b59; white-space:nowrap; }
+  .tp-mobile-calendar-grid .day-cell.loss strong { color:#b4232d; }
+  .tp-mobile-calendar-grid .day-cell small { font-size:8px; color:#64748b; }
+  .tp-mobile-calendar-legend { display:flex; flex-wrap:wrap; align-items:center; gap:12px; padding-top:11px; color:#64748b; font-size:9px; }
+  .tp-mobile-calendar-legend span { display:flex; align-items:center; gap:4px; }
+  .tp-mobile-calendar-legend i { display:inline-block; width:7px; height:7px; border-radius:2px; }
+  .tp-mobile-calendar-legend .profit-dot { background:#15966c; } .tp-mobile-calendar-legend .loss-dot { background:#c8343d; }
+  .tp-mobile-weekly-card { background:#fff; border:1px solid #e7eaf1; border-radius:14px; padding:14px; }
+  .tp-mobile-weekly-card h3 { margin:0 0 8px; font-size:14px; font-weight:800; }
+  .tp-mobile-weekly-card .week-row { display:flex; align-items:center; justify-content:space-between; padding:10px 0; border-top:1px solid #edf0f5; font-size:11px; }
+  .tp-mobile-weekly-card .week-row span { color:#64748b; } .tp-mobile-weekly-card .week-row strong { font-size:12px; }
+  .tp-mobile-calendar-page .positive { color:#087b59 !important; } .tp-mobile-calendar-page .negative { color:#b4232d !important; }
+
+  /* Performance screen stacks the existing real metrics and equity curve. */
+  .analytics-modal-overlay { padding:0 !important; background:#f4f6fb !important; }
+  .analytics-modal-shell { border:0 !important; border-radius:0 !important; background:#f4f6fb !important; color:#172033 !important; overflow-y:auto !important; }
+  .analytics-modal-shell > div:first-child { min-height:48px !important; height:48px !important; padding:0 14px !important; background:#fff !important; border-color:#e5e9f1 !important; color:#172033 !important; }
+  .analytics-modal-shell > .grid.grid-cols-2 { grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:8px !important; padding:12px 14px !important; }
+  .analytics-modal-shell > .flex-1.min-h-0.grid { display:flex !important; flex-direction:column !important; gap:10px !important; padding:0 14px 18px !important; overflow:visible !important; }
+  .analytics-modal-shell > .flex-1.min-h-0.grid > div:first-child { display:flex !important; flex-direction:column !important; gap:10px !important; }
+  .analytics-modal-shell > .flex-1.min-h-0.grid section { min-height:220px !important; border:1px solid #e7eaf1 !important; border-radius:14px !important; background:#fff !important; color:#172033 !important; }
+  .analytics-modal-shell .analytics-statistics-panel { min-height:260px !important; }
+  .analytics-modal-shell .text-gray-100,
+  .analytics-modal-shell .text-gray-200,
+  .analytics-modal-shell .text-gray-300 { color:#334155 !important; }
+  .analytics-modal-shell .text-gray-400,
+  .analytics-modal-shell .text-gray-500 { color:#64748b !important; }
+  .analytics-modal-shell .border-\[\#2a2e39\] { border-color:#e7eaf1 !important; }
+  .analytics-modal-shell .bg-\[\#131722\],
+  .analytics-modal-shell .bg-\[\#1a1e29\],
+  .analytics-modal-shell .bg-\[\#1e222d\] { background:#fff !important; }
+  .analytics-modal-shell .analytics-calendar-day { min-height:42px !important; }
+  .analytics-modal-shell > .flex-1.min-h-0.grid > section:last-child { display:none !important; }
+}
+@media (max-width:380px) {
+  .tp-mobile-calendar-grid .day-cell { min-height:48px; padding:4px 2px; }
+  .tp-mobile-calendar-grid .day-cell strong { font-size:8px; }
+}
