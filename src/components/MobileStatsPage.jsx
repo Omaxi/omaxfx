@@ -3,7 +3,6 @@ import { useStore } from '../store';
 import { fmtMoney } from '../utils/format';
 
 const UTC3 = 10800;
-const keyFor = (stamp) => { const d=new Date((Number(stamp||0)+UTC3)*1000); return [d.getUTCFullYear(),String(d.getUTCMonth()+1).padStart(2,'0'),String(d.getUTCDate()).padStart(2,'0')].join('-'); };
 const hourFor = stamp => new Date((Number(stamp||0)+UTC3)*1000).getUTCHours();
 const cash = n => (n < 0 ? '-$' : '+$') + fmtMoney(Math.abs(n),0);
 
