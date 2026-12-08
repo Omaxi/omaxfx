@@ -158,8 +158,14 @@ function App() {
     try {
       const isMobileViewport = window.matchMedia?.('(max-width: 767px)').matches;
       const mobileSavedMode = isMobileViewport ? localStorage.getItem('tradepast-mobile-ui-mode') : null;
-      const savedMode = mobileSavedMode || localStorage.getItem('tradepast-ui-mode');
-      if (savedMode === 'light' || savedMode === 'dark' || savedMode === 'pure-black') setUiMode(savedMode);
+      const savedMode = isMobileViewport ? (mobileSavedMode || 'light') : localStorage.getItem('tradepast-ui-mode');
+      if (savedMode === 'light' || savedMode === 'dark' || savedMode === 'pure-black') {
+        setUiMode(savedMode);
+        if (isMobileViewport && !mobileSavedMode && savedMode === 'light') {
+          setTheme({ background: '#f8fafc', upBody: '#16a34a', downBody: '#ef4444', upWick: '#16a34a', downWick: '#ef4444' });
+          localStorage.setItem('tradepast-mobile-ui-mode', 'light');
+        }
+      }
       else if (isMobileViewport) {
         setUiMode('light');
         setTheme({ background: '#f8fafc', upBody: '#16a34a', downBody: '#ef4444', upWick: '#16a34a', downWick: '#ef4444' });
