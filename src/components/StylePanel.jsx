@@ -3,6 +3,27 @@ import { useStore } from '../store';
 import { createPortal } from 'react-dom';
 import { X, Trash2, Check } from 'lucide-react';
 
+// Helpers for preserving fill transparency when selecting a preset color.
+const getColorOpacity = (color) => {
+  const value = String(color || '').trim();
+  if (/^#[0-9a-fA-F]{8}$/.test(value)) return parseInt(value.slice(7, 9), 16) / 255;
+  if (/^#[0-9a-fA-F]{4}$/.test(value)) return parseInt(value.slice(4, 5).repeat(2), 16) / 255;
+  return 1;
+};
+
+const applyColorOpacity = (color, opacity) => {
+  const value = String(color || '#3b82f6').trim();
+  let hex = value;
+  if (/^#[0-9a-fA-F]{3}$/.test(value)) {
+    hex = '#' + value.slice(1).split('').map((digit) => digit + digit).join('');
+  } else if (!/^#[0-9a-fA-F]{6}$/.test(value)) {
+    hex = '#3b82f6';
+  }
+  const alpha = Math.round(Math.max(0, Math.min(1, Number(opacity))) * 255)
+    .toString(16).padStart(2, '0');
+  return hex + alpha;
+};
+
 const PRESET_COLORS = [
   '#ffffff', '#ef5350', '#26a69a', '#3b82f6',
   '#f59e0b', '#a855f7', '#22c55e', '#06b6d4',
