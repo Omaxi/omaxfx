@@ -110,7 +110,7 @@ function App() {
     setUiMode(nextMode);
   };
   const [settingsOpen, setSettingsOpen] = useState(false);
-  const [activeMobileTab, setActiveMobileTab] = useState('home');
+  const [activeMobileTab, setActiveMobileTab] = useState(() => window.location.hash.toLowerCase().includes('/play') ? 'play' : 'home');
   const handleMobileTab = (tab) => {
     setActiveMobileTab(tab);
     const state = useStore.getState();
