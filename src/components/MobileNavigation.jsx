@@ -53,7 +53,7 @@ export default function MobileNavigation({ activeTab, onTabChange, onMore }) {
           </button>
           <label className="tp-mobile-speed">
             <select value={String(replaySpeed)} onChange={event => setReplaySpeed(Number(event.target.value))} aria-label="Replay speed">
-              {[0.25, 0.5, 1, 2, 5, 10, 25, 50, 100].map(speed => <option key={speed} value={speed}>{speed}x</option>)}
+              {[1, 5, 10, 50, 100, 500].map(speed => <option key={speed} value={speed}>{speed}x</option>)}
             </select>
             <ChevronDown size={12}/>
           </label>
