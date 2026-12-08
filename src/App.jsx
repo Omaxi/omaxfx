@@ -23,6 +23,7 @@ import { AlertTriangle, Square, Columns2, CheckCircle2, TrendingUp, X, Settings,
 import MobileNavigation from './components/MobileNavigation.jsx';
 import MobileHomePage from './components/MobileHomePage.jsx';
 import MobileCalendarPage from './components/MobileCalendarPage.jsx';
+import MobileReplayJournalPanel from './components/MobileReplayJournalPanel.jsx';
 import './mobile.css';
 
 function restoreLegacyDarkCandlePalette(theme) {
@@ -486,7 +487,7 @@ function App() {
         </div>
       )}
       <main className="tradepast-main-workspace flex flex-1 relative min-h-0 overflow-hidden">
-        {gameStarted && activeMobileTab === 'play' && <ChartWorkspace />}
+        {gameStarted && activeMobileTab === 'play' && <><ChartWorkspace /><MobileReplayJournalPanel /></>}
         <MobileCalendarPage visible={activeMobileTab === 'calendar'} />
         <MobileHomePage
           visible={!gameStarted || activeMobileTab === 'home'}
