@@ -113,7 +113,8 @@ function App() {
   const handleMobileTab = (tab) => {
     setActiveMobileTab(tab);
     const state = useStore.getState();
-    if (tab === 'play') { state.closeHistory?.(); state.closeAnalytics?.(); }
+    state.closeHistory?.();
+    state.closeAnalytics?.();
     if (tab === 'journal') state.openHistory();
     if (tab === 'stats') state.openAnalytics();
   };
