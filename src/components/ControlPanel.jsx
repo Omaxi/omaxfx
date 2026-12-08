@@ -254,7 +254,7 @@ export default function ControlPanel() {
   );
 
   return (
-    <div className="relative flex-shrink-0 bg-[#131722] border-t-0">
+    <div className="tp-desktop-control-panel relative flex-shrink-0 bg-[#131722] border-t-0">
       {marketOrderWarning && (
         <div role="alert" aria-live="assertive" className="absolute bottom-full left-1/2 z-[12000] mb-2 flex max-w-[min(92vw,520px)] -translate-x-1/2 items-center gap-2 rounded-lg border border-amber-500/50 bg-[#1e222d] px-4 py-3 text-xs font-semibold text-amber-200 shadow-2xl">
           <AlertTriangle size={15} className="shrink-0 text-amber-400" />
