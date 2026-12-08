@@ -302,3 +302,52 @@
   .tp-mobile-home-actions button { justify-content:center !important; min-height:48px !important; }
   .tp-mobile-home-actions button.primary { grid-column:1 / -1; justify-content:space-between !important; background:#5145e5 !important; border-color:#5145e5 !important; color:#fff !important; }
 }
+
+
+/* Replay is a landscape-first workspace on phones. The installed PWA also
+   requests landscape through the manifest; this gate is the browser fallback
+   on devices that do not allow a webpage to lock screen orientation. */
+@media (max-width: 767px) and (orientation: landscape) {
+  .tp-mobile-landscape-gate { display:none !important; }
+  .tradepast-main-workspace { min-height:0 !important; }
+  .chart-workspace-section { width:100% !important; min-width:0 !important; }
+  .tp-mobile-shell { inset:auto 0 0 0 !important; }
+  .tp-mobile-replaybar { min-height:48px !important; padding-top:4px !important; padding-bottom:4px !important; }
+  .tp-mobile-tabbar { min-height:46px !important; padding-top:2px !important; padding-bottom:2px !important; }
+  .tp-mobile-tabbar button { gap:2px !important; }
+  .tp-mobile-tabbar button svg { width:17px !important; height:17px !important; }
+  .live-information-panel { max-height:38dvh !important; }
+  .main-chart-pencil-toolbar { max-height:70dvh !important; }
+}
+.tp-mobile-landscape-gate { display:none; }
+@media (max-width: 767px) and (orientation: portrait) {
+  .tp-mobile-landscape-gate {
+    position:fixed !important; inset:0 !important; z-index:30000 !important;
+    display:flex !important; align-items:center !important; justify-content:center !important;
+    padding:24px !important; background:#f4f6fb !important; color:#172033 !important;
+  }
+  html[data-ui-theme="dark"] .tp-mobile-landscape-gate,
+  html[data-ui-theme="pure-black"] .tp-mobile-landscape-gate {
+    background:#0b1220 !important; color:#e5eaf2 !important;
+  }
+  .tp-mobile-landscape-gate-card {
+    width:min(340px,100%) !important; display:flex !important; flex-direction:column !important;
+    align-items:center !important; gap:12px !important; padding:28px 24px !important;
+    text-align:center !important; border:1px solid #dfe5ef !important; border-radius:20px !important;
+    background:#fff !important; box-shadow:0 18px 48px rgba(15,23,42,.12) !important;
+  }
+  html[data-ui-theme="dark"] .tp-mobile-landscape-gate-card,
+  html[data-ui-theme="pure-black"] .tp-mobile-landscape-gate-card {
+    border-color:#283548 !important; background:#151e2d !important;
+    box-shadow:0 18px 48px rgba(0,0,0,.35) !important;
+  }
+  .tp-mobile-rotate-icon {
+    width:64px !important; height:64px !important; display:grid !important; place-items:center !important;
+    border-radius:18px !important; background:#eef2ff !important; color:#5145e5 !important;
+    font-size:44px !important; line-height:1 !important; transform:rotate(-35deg) !important;
+  }
+  .tp-mobile-landscape-gate-card strong { font-size:18px !important; font-weight:800 !important; }
+  .tp-mobile-landscape-gate-card span { max-width:270px !important; color:#64748b !important; font-size:13px !important; line-height:1.55 !important; }
+  html[data-ui-theme="dark"] .tp-mobile-landscape-gate-card span,
+  html[data-ui-theme="pure-black"] .tp-mobile-landscape-gate-card span { color:#a6b3c5 !important; }
+}
