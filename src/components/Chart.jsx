@@ -224,6 +224,22 @@ const drawShape = (ctx, drawing, pointToXY, isDraft, isSelected) => {
 // Reduce small hand/mouse tremors in screen space before drawing. The original
 // market-coordinate samples remain untouched, so saved strokes stay anchored
 // to the same candles and prices when the chart is panned or zoomed.
+const PENCIL_PANEL_STORAGE_KEY = 'tradepast:pencil-settings-panel-position';
+const DEFAULT_DRAWING_PANEL_POSITION = { x: 36, y: 72 };
+
+const readFloatingPanelPosition = (key, fallback, panelWidth = 220) => {
+  try {
+    const saved = JSON.parse(window.localStorage.getItem(key) || 'null');
+    if (saved && Number.isFinite(saved.x) && Number.isFinite(saved.y)) {
+      return {
+        x: Math.max(0, Math.min(Math.max(0, window.innerWidth - panelWidth), saved.x)),
+        y: Math.max(0, Math.min(Math.max(0, window.innerHeight - 100), saved.y)),
+      };
+    }
+  } catch (_) {}
+  return fallback;
+};
+
 const smoothPencilScreenPoints = (inputPoints) => {
   if (inputPoints.length < 3) return inputPoints;
 
@@ -470,8 +486,12 @@ export default function Chart({ chartId = 'main' }) {
   const [htfDashboard, setHtfDashboard] = useState(null);
   const [indicatorDashboard, setIndicatorDashboard] = useState([]);
   const [dashboardCollapsed, setDashboardCollapsed] = useState(false);
-  const [pencilPanelPosition, setPencilPanelPosition] = useState({ x: 64, y: 8 });
+  const [pencilPanelPosition, setPencilPanelPosition] = useState(() => readFloatingPanelPosition(PENCIL_PANEL_STORAGE_KEY, DEFAULT_DRAWING_PANEL_POSITION));
   const pencilPanelDragRef = useRef(null);
+  useEffect(() => {
+    try { window.localStorage.setItem(PENCIL_PANEL_STORAGE_KEY, JSON.stringify(pencilPanelPosition)); } catch (_) {}
+  }, [pencilPanelPosition]);
+
   const [chartUiPanelsHidden, setChartUiPanelsHidden] = useState(false);
   const cancelTextEditRef = useRef(false);
 
