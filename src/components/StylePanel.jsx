@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { useStore } from '../store';
 import { createPortal } from 'react-dom';
 import { X, Trash2, Check } from 'lucide-react';
@@ -33,6 +33,8 @@ const PRESET_COLORS = [
 export default function StylePanel({ selectedId, onClose, onDelete }) {
   const { drawings, updateDrawing, snapshotDrawings, setDrawingToolStyle } = useStore();
   const [newFibLevel, setNewFibLevel] = useState('0.618');
+  const [panelPosition, setPanelPosition] = useState({ x: 36, y: 72 });
+  const dragState = useRef(null);
   const drawing = drawings.find(d => d.id === selectedId);
   if (!drawing) return null;
 
@@ -55,13 +57,40 @@ export default function StylePanel({ selectedId, onClose, onDelete }) {
 
   return createPortal(
     <div 
-      className="drawing-style-panel fixed top-[72px] left-[36px] z-[10000] w-56 max-h-[calc(100vh-84px)] bg-[#131722]/98 border border-[#2a2e39] rounded-lg shadow-none overflow-y-auto"
+      className="drawing-style-panel fixed z-[10000] w-56 max-h-[calc(100vh-24px)] bg-[#131722]/98 border border-[#2a2e39] rounded-lg shadow-none overflow-y-auto"
+      style={{ left: panelPosition.x, top: panelPosition.y, touchAction: 'pan-y' }}
       onPointerDown={(e) => e.stopPropagation()}
     >
       {/* Header */}
-      <div className="flex justify-between items-center px-3 py-2 border-b border-[#2a2e39]">
-        <div className="text-[11px] font-bold text-white uppercase tracking-wide">Style</div>
+      <div
+        className="flex justify-between items-center px-3 py-2 border-b border-[#2a2e39] cursor-move select-none"
+        title="Drag to move this panel"
+        style={{ touchAction: 'none' }}
+        onPointerDown={(event) => {
+          if (event.button !== 0 || event.target.closest('button')) return;
+          event.preventDefault();
+          event.stopPropagation();
+          dragState.current = { pointerId: event.pointerId, startX: event.clientX, startY: event.clientY, originX: panelPosition.x, originY: panelPosition.y };
+          try { event.currentTarget.setPointerCapture(event.pointerId); } catch (_) {}
+        }}
+        onPointerMove={(event) => {
+          const drag = dragState.current;
+          if (!drag || drag.pointerId !== event.pointerId) return;
+          const maxX = Math.max(0, window.innerWidth - 224);
+          const maxY = Math.max(0, window.innerHeight - 48);
+          setPanelPosition({
+            x: Math.min(maxX, Math.max(0, drag.originX + event.clientX - drag.startX)),
+            y: Math.min(maxY, Math.max(0, drag.originY + event.clientY - drag.startY)),
+          });
+        }}
+        onPointerUp={(event) => {
+          if (dragState.current?.pointerId === event.pointerId) dragState.current = null;
+        }}
+        onPointerCancel={() => { dragState.current = null; }}
+      >
+        <div className="text-[11px] font-bold text-white uppercase tracking-wide">Style <span className="ml-1 text-[9px] font-normal text-gray-500 normal-case">· drag to move</span></div>
         <button 
+          onPointerDown={(event) => event.stopPropagation()}
           onClick={onClose}
           className="p-0.5 hover:bg-[#2a2e39] rounded"
         >
