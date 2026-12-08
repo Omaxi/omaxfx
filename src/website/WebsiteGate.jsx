@@ -103,7 +103,15 @@ function Home({ go }) {
 }
 
 export default function WebsiteGate() {
-  const [route, setRoute] = useState(() => window.location.hash.replace(/^#\/?/, '') || 'home');
+  const readRoute = () => {
+    const hashRoute = window.location.hash.replace(/^#\/?/, '').split(/[?&]/)[0];
+    if (hashRoute) return hashRoute;
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('app') === 'play') return 'play';
+    if (/\\/play\\/?$/.test(window.location.pathname)) return 'play';
+    return 'home';
+  };
+  const [route, setRoute] = useState(readRoute);
   const [session, setSession] = useState(null);
   const [user, setUser] = useState(null);
   const [checking, setChecking] = useState(true);
@@ -115,7 +123,7 @@ export default function WebsiteGate() {
     try { if (current?.access_token && configured) await auth('logout', { token: current.access_token }); } catch {}
     clearSession(); setSession(null); setUser(null); go('home');
   }, [session, go]);
-  useEffect(() => { const handler = () => setRoute(window.location.hash.replace(/^#\/?/, '') || 'home'); window.addEventListener('hashchange', handler); return () => window.removeEventListener('hashchange', handler); }, []);
+  useEffect(() => { const handler = () => setRoute(readRoute()); window.addEventListener('hashchange', handler); window.addEventListener('popstate', handler); return () => { window.removeEventListener('hashchange', handler); window.removeEventListener('popstate', handler); }; }, []);
   useEffect(() => {
     let active = true;
     (async () => {
