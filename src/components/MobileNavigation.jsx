@@ -4,7 +4,7 @@ import { useStore } from '../store';
 
 const tabs = [
   { id: 'home', label: 'Home', Icon: Home },
-  { id: 'play', label: 'Play', Icon: CandlestickChart },
+  { id: 'play', label: 'Replay', Icon: CandlestickChart },
   { id: 'journal', label: 'Journal', Icon: BookOpen },
   { id: 'stats', label: 'Stats', Icon: ChartNoAxesCombined },
   { id: 'more', label: 'More', Icon: MoreHorizontal },
