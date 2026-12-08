@@ -18,15 +18,17 @@ export default function MobileNavigation({ activeTab, onTabChange, onMore }) {
   const draftPosition = useStore(state => state.draftPosition);
   const isDrawingMode = useStore(state => state.isDrawingMode);
   const openOrderModal = useStore(state => state.openOrderModal);
+  const timeframe = useStore(state => state.timeframe);
+  const setTimeframe = useStore(state => state.setTimeframe);
+  const hasCompletePosition = Boolean(draftPosition && ['entry', 'sl', 'tp'].every(key => draftPosition[key] != null && Number.isFinite(Number(draftPosition[key])) && Number(draftPosition[key]) > 0) && ['buy', 'sell'].includes(draftPosition.type));
   const symbol = useStore(state => state.symbol);
   const currentPrice = useStore(state => state.rawData[state.currentIndex]?.close || 0);
   const uiMode = useStore(state => state.uiMode);
   const isDark = uiMode !== 'light';
 
   const placeDraft = () => {
-    if (!draftPosition || isDrawingMode) return;
-    const side = draftPosition.side || draftPosition.type || 'buy';
-    openOrderModal(String(side).toLowerCase().includes('sell') ? 'sell' : 'buy');
+    if (!hasCompletePosition || isDrawingMode) return;
+    openOrderModal(draftPosition.type);
   };
 
   return (
@@ -36,6 +38,12 @@ export default function MobileNavigation({ activeTab, onTabChange, onMore }) {
           <strong>{symbol || 'MARKET'}</strong>
           <span>{currentPrice ? Number(currentPrice).toFixed(2) : '—'}</span>
         </div>
+        <label className="tp-mobile-timeframe">
+          <select value={timeframe} onChange={event => setTimeframe(Number(event.target.value))} aria-label="Chart timeframe">
+            {[1,5,15,30,60,240,1440,10080].map(value => <option key={value} value={value}>{({1:'1m',5:'5m',15:'15m',30:'30m',60:'1h',240:'4h',1440:'1D',10080:'1W'})[value]}</option>)}
+          </select>
+          <ChevronDown size={11}/>
+        </label>
         <div className="tp-mobile-replay-actions">
           <button type="button" onClick={togglePlay} aria-label={isPlaying ? 'Pause replay' : 'Play replay'} className="tp-mobile-play-button">
             {isPlaying ? <Pause size={19} fill="currentColor"/> : <Play size={19} fill="currentColor"/>}
@@ -50,8 +58,8 @@ export default function MobileNavigation({ activeTab, onTabChange, onMore }) {
             <ChevronDown size={12}/>
           </label>
         </div>
-        <button type="button" onClick={placeDraft} disabled={!draftPosition || isDrawingMode} className="tp-mobile-confirm-order">
-          {draftPosition ? 'Review Order' : 'Draw Position'}
+        <button type="button" onClick={placeDraft} disabled={!hasCompletePosition || isDrawingMode} className="tp-mobile-confirm-order">
+          {hasCompletePosition ? 'Review Order' : 'Draw Position'}
         </button>
       </div>
       <nav className="tp-mobile-tabbar" aria-label="Mobile app navigation">
