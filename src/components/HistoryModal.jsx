@@ -141,6 +141,21 @@ export default function HistoryModal() {
 
         
 
+        <div className="tp-mobile-trade-cards">
+          {visibleTrades.map((trade, index) => {
+            const pnl = Number(trade.pnl) || 0;
+            const sym = trade.symbol || activeSymbol || 'XAUUSD';
+            const timestamp = Number(trade.closeTime || trade.openTime || 0);
+            const date = timestamp ? new Date((timestamp + 10800) * 1000).toLocaleString(undefined, { timeZone: 'UTC', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : 'Trade record';
+            const risk = Number(trade.riskAmount) > 0 ? Math.abs(pnl) / Number(trade.riskAmount) : null;
+            return <article className="tp-mobile-trade-card" key={trade.id ?? 'mobile-' + index}>
+              <span className={'tp-mobile-trade-icon ' + (pnl >= 0 ? 'win' : 'loss')}>{trade.type === 'buy' ? 'B' : 'S'}</span>
+              <span className="tp-mobile-trade-info"><strong>{String(trade.type || 'trade').toUpperCase()} {sym} {Number(trade.size || 0).toFixed(2)}</strong><small>{date}</small></span>
+              <span className="tp-mobile-trade-result"><strong className={pnl >= 0 ? 'positive' : 'negative'}>{pnl >= 0 ? '+' : '-'}${fmtMoney(Math.abs(pnl))}</strong><small>{risk != null ? (pnl >= 0 ? '+' : '-') + risk.toFixed(1) + 'R' : (trade.reason || 'Closed')}</small></span>
+            </article>;
+          })}
+          {!tradeHistory.length && <div className="tp-mobile-home-empty">No trades yet. Start replaying to build your journal.</div>}
+        </div>
         <div className="overflow-hidden flex-1 min-h-0">
           {tradeHistory.length === 0 ? (
             <div className="p-10 text-center text-gray-500">No trades yet. Start trading to see your history!</div>
