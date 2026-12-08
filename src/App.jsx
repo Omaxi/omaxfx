@@ -158,7 +158,10 @@ function App() {
     try {
       const savedMode = localStorage.getItem('tradepast-ui-mode');
       if (savedMode === 'light' || savedMode === 'dark' || savedMode === 'pure-black') setUiMode(savedMode);
-      else if (window.matchMedia?.('(max-width: 767px)').matches) setUiMode('light');
+      else if (window.matchMedia?.('(max-width: 767px)').matches) {
+        setUiMode('light');
+        setTheme({ background: '#f8fafc', upBody: '#16a34a', downBody: '#ef4444', upWick: '#16a34a', downWick: '#ef4444' });
+      }
     } catch {}
   }, [setUiMode]);
 
