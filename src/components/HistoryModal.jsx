@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { useStore } from '../store';
 import { fmtMoney } from '../utils/format';
 import { getPricePrecision } from '../utils/instrument';
@@ -107,8 +108,8 @@ export default function HistoryModal() {
     URL.revokeObjectURL(url);
   };
 
-  return (
-    <div className="history-modal-overlay fixed inset-0 bg-black/80 flex items-center justify-center z-[130] p-4">
+  return createPortal(
+    <div className="history-modal-overlay fixed inset-0 bg-black/80 flex items-center justify-center p-4" style={{ isolation: 'isolate', zIndex: 2147483000 }}>
       <div className="history-modal-shell bg-[#131722] text-white rounded-2xl w-full max-w-7xl border border-[#2a2e39] overflow-hidden flex flex-col h-[min(92dvh,850px)]">
         <div className="flex justify-between items-center p-3 border-b border-[#2a2e39]">
           <h2 className="text-lg font-bold">Trade History</h2>
@@ -232,6 +233,7 @@ export default function HistoryModal() {
           </div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
