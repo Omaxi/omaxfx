@@ -56,7 +56,33 @@ const distToSegment = (px, py, x1, y1, x2, y2) => {
   return Math.hypot(px - xx, py - yy);
 };
 
+const safeAddDrawing = (store, drawing) => {
+  try {
+    if (!drawing || typeof drawing.type !== 'string' || !Array.isArray(drawing.points)) return false;
+    if (drawing.points.length < 1 || drawing.points.length > 10000) return false;
+    const validPoints = drawing.points.every(point =>
+      point && Number.isFinite(Number(point.time)) && Number.isFinite(Number(point.price))
+    );
+    if (!validPoints) {
+      console.warn('[TradePast] Ignored drawing with invalid chart coordinates.');
+      return false;
+    }
+    store.addDrawing(drawing);
+    return true;
+  } catch (error) {
+    console.error('[TradePast] Could not add drawing safely:', error);
+    try {
+      window.dispatchEvent(new CustomEvent('tradepast:placement-toast', {
+        detail: { message: 'This drawing could not be placed. Please try again.' }
+      }));
+    } catch (_) {}
+    return false;
+  }
+};
+
 const drawShape = (ctx, drawing, pointToXY, isDraft, isSelected) => {
+  try {
+    if (!ctx || !drawing || !Array.isArray(drawing.points) || drawing.points.length > 10000) return;
   const borderColor = drawing.borderColor || drawing.color || '#3b82f6';
   const fillColor = drawing.fillColor || applyColorOpacity(borderColor, 20);
   const lineWidth = drawing.lineWidth ?? 1;
@@ -188,6 +214,10 @@ const drawShape = (ctx, drawing, pointToXY, isDraft, isSelected) => {
     }
 
     ctx.setLineDash([]);
+  }
+  } catch (error) {
+    console.error('[TradePast] Skipped an invalid drawing render:', error);
+    try { ctx?.setLineDash?.([]); } catch (_) {}
   }
 };
 
@@ -1454,7 +1484,7 @@ export default function Chart({ chartId = 'main' }) {
             const finalPoints = [...fixedPoints];
             const last = finalPoints[finalPoints.length - 1];
             if (Math.hypot(x - lastTapRef.current.x, y - lastTapRef.current.y) > 3) finalPoints.push(point);
-            if (finalPoints.length >= 2) state.addDrawing({ type: 'arrow', points: finalPoints });
+            if (finalPoints.length >= 2) safeAddDrawing(state, { type: 'arrow', points: finalPoints });
             draftRef.current = null;
             lastTapRef.current = { time: 0, x: 0, y: 0 };
             state.setActiveDrawingTool(null);
@@ -1474,12 +1504,12 @@ export default function Chart({ chartId = 'main' }) {
         }
 
         if (tool === 'horizontal' || tool === 'vertical') {
-          state.addDrawing({ type: tool, points: [point] });
+          safeAddDrawing(state, { type: tool, points: [point] });
           state.setActiveDrawingTool(null);
           return;
         }
         if (draftRef.current && !dragDrawRef.current) {
-          state.addDrawing({
+          safeAddDrawing(state, {
             type: draftRef.current.type,
             points: [draftRef.current.points[0], point],
           });
@@ -1934,7 +1964,7 @@ export default function Chart({ chartId = 'main' }) {
         const p2 = pointToXY(pts[1]);
         const moved = p1 && p2 && Math.hypot(p1.x - p2.x, p1.y - p2.y) > 10;
         if (moved) {
-          state.addDrawing({
+          safeAddDrawing(state, {
             type: draftRef.current.type,
             points: draftRef.current.points,
           });
@@ -2268,7 +2298,7 @@ export default function Chart({ chartId = 'main' }) {
       if (id) {
         state.updateDrawing(id, { text: value.trim() });
       } else {
-        state.addDrawing({
+        safeAddDrawing(state, {
           type: 'text',
           points: [{ time, price }],
           text: value.trim(),
