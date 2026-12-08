@@ -260,3 +260,28 @@
   .tp-mobile-calendar-grid .day-cell { min-height:48px; padding:4px 2px; }
   .tp-mobile-calendar-grid .day-cell strong { font-size:8px; }
 }
+
+@media (max-width:767px) {
+  .history-modal-overlay { padding:0 !important; align-items:stretch !important; background:#f4f6fb !important; }
+  .history-modal-shell { width:100% !important; max-width:none !important; height:100dvh !important; max-height:100dvh !important; border:0 !important; border-radius:0 !important; background:#f4f6fb !important; color:#172033 !important; }
+  .history-modal-shell > div:first-child { min-height:52px !important; background:#fff !important; border-color:#e7eaf1 !important; }
+  .history-modal-shell > div:first-child h2 { color:#172033 !important; }
+  .history-modal-shell > .grid.grid-cols-4 { grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:8px !important; background:#f4f6fb !important; border-color:#e7eaf1 !important; }
+  .history-modal-shell > .grid.grid-cols-4 > div { background:#fff !important; border:1px solid #e7eaf1 !important; border-radius:12px !important; }
+  .history-modal-shell .text-gray-400, .history-modal-shell .text-gray-500 { color:#64748b !important; }
+  .history-modal-shell .text-white { color:#172033 !important; }
+  .history-modal-shell > .overflow-hidden.flex-1 { display:none !important; }
+  .tp-mobile-trade-cards { display:flex !important; flex-direction:column; gap:9px; padding:12px 14px 20px; overflow-y:auto; }
+  .tp-mobile-trade-card { display:flex; align-items:center; gap:10px; min-height:68px; padding:10px 12px; border:1px solid #e7eaf1; border-radius:14px; background:#fff; }
+  .tp-mobile-trade-icon { display:grid; place-items:center; flex:0 0 40px; width:40px; height:40px; border-radius:10px; font-size:13px; font-weight:900; }
+  .tp-mobile-trade-icon.win { background:#e8f5f0; color:#087b59; } .tp-mobile-trade-icon.loss { background:#fff0f0; color:#b4232d; }
+  .tp-mobile-trade-info { display:flex; flex:1; min-width:0; flex-direction:column; gap:4px; }
+  .tp-mobile-trade-info strong { color:#172033; font-size:12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .tp-mobile-trade-info small { color:#7b8798; font-size:10px; }
+  .tp-mobile-trade-result { display:flex; flex-direction:column; align-items:flex-end; gap:3px; }
+  .tp-mobile-trade-result strong { font-size:13px; font-weight:800; }
+  .tp-mobile-trade-result small { color:#7b8798; font-size:10px; }
+  .tp-mobile-trade-result .positive { color:#087b59 !important; } .tp-mobile-trade-result .negative { color:#b4232d !important; }
+  .history-modal-shell > .flex.items-center.justify-between.px-3 { background:#fff !important; border-color:#e7eaf1 !important; }
+}
+@media (min-width:768px) { .tp-mobile-trade-cards { display:none !important; } }
