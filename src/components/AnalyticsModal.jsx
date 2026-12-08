@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { useStore, INITIAL_BALANCE } from '../store';
 import { fmtMoney } from '../utils/format';
 import { X, TrendingUp, TrendingDown, CalendarDays, ChevronLeft, ChevronRight, BarChart3, Target, Activity, Award, Download } from 'lucide-react';
@@ -340,8 +341,8 @@ export default function AnalyticsModal() {
   };
 
 
-  return (
-    <div className="analytics-modal-overlay fixed inset-0 z-[300] bg-[#0b0e11] p-1.5 sm:p-2" onClick={closeAnalytics}>
+  return createPortal(
+    <div className="analytics-modal-overlay fixed inset-0 z-[100000] bg-[#0b0e11] p-1.5 sm:p-2" style={{ isolation: 'isolate' }} onClick={closeAnalytics}>
       <div className="analytics-modal-shell h-full w-full overflow-hidden rounded-lg border border-[#2a2e39] bg-[#131722] text-white flex flex-col" onClick={e => e.stopPropagation()}>
         <div className="h-8 shrink-0 flex items-center justify-between px-3 border-b border-[#2a2e39]">
           <div className="flex items-center gap-2 text-xs font-bold"><span className="tp-highlight-blue inline-flex h-6 w-6 items-center justify-center rounded"><BarChart3 size={14}/></span> TradePast <span className="text-gray-400 font-medium">Performance analytics</span></div>
@@ -451,7 +452,8 @@ export default function AnalyticsModal() {
         </div>
       </div>
       {selectedDate && <TradeDayModal date={selectedDate} trades={selectedDayTrades} sessionId={sessionId} candles={rawData} timeframe={timeframe} onClose={() => setSelectedDate(null)} />}
-    </div>
+    </div>,
+    document.body
   );
 }
 
