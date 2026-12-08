@@ -451,6 +451,7 @@ function App() {
       <main className="tradepast-main-workspace flex flex-1 relative min-h-0 overflow-hidden">
         {gameStarted && activeMobileTab === 'play' && <ChartWorkspace />}
         <MobileHomePage
+          visible={!gameStarted || activeMobileTab === 'home'}
           onPlay={() => setActiveMobileTab('play')}
           onNewBacktest={() => useStore.getState().openPeriodModal()}
           onImport={() => window.dispatchEvent(new Event('omaxfx:open-data-import'))}
