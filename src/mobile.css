@@ -285,3 +285,20 @@
   .history-modal-shell > .flex.items-center.justify-between.px-3 { background:#fff !important; border-color:#e7eaf1 !important; }
 }
 @media (min-width:768px) { .tp-mobile-trade-cards { display:none !important; } }
+
+@media (max-width:767px) {
+  .tp-mobile-home-equity { position:relative; display:flex; flex-direction:column; gap:3px; min-height:154px; padding:16px 18px 12px; border:1px solid #e7eaf1; border-radius:18px; background:#fff; box-shadow:0 2px 8px rgba(15,23,42,.025); }
+  .tp-mobile-home-equity > div { display:flex; flex-direction:column; gap:3px; }
+  .tp-mobile-home-equity > div span { color:#7b8798; font-size:11px; }
+  .tp-mobile-home-equity > div strong { color:#172033; font-size:29px; line-height:1.12; font-weight:850; letter-spacing:-.04em; }
+  .tp-mobile-home-equity > b { position:absolute; right:18px; top:43px; font-size:15px; font-weight:800; }
+  .tp-mobile-home-equity > b.positive { color:#087b59 !important; } .tp-mobile-home-equity > b.negative { color:#b4232d !important; }
+  .tp-mobile-home-equity svg { width:100%; height:58px; margin-top:3px; overflow:visible; }
+  .tp-mobile-home-heading h2 { font-size:25px !important; }
+  .tp-mobile-home-stats article { min-height:78px; justify-content:center; }
+  .tp-mobile-home-stats strong { color:#172033; }
+  .tp-mobile-home-stats strong.negative { color:#b4232d !important; }
+  .tp-mobile-home-actions { margin-top:2px; }
+  .tp-mobile-home-actions button { justify-content:center !important; min-height:48px !important; }
+  .tp-mobile-home-actions button.primary { grid-column:1 / -1; justify-content:space-between !important; background:#5145e5 !important; border-color:#5145e5 !important; color:#fff !important; }
+}
