@@ -1,4 +1,4 @@
-name: Deploy to GitHub Pages
+name: Deploy TradePast desktop and mobile preview to GitHub Pages
 
 on:
   push:
@@ -11,7 +11,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: "pages"
+  group: pages
   cancel-in-progress: false
 
 jobs:
@@ -25,7 +25,7 @@ jobs:
         uses: actions/setup-node@v6
         with:
           node-version: '24'
-          cache: 'npm'
+          cache: npm
 
       - name: Install dependencies
         run: npm ci
@@ -33,20 +33,38 @@ jobs:
       - name: Run tests
         run: npm test
 
-      - name: Build
+      # Build the normal desktop/web application at the project root.
+      - name: Build production desktop/web app
         env:
           VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
           VITE_ADSENSE_CLIENT: ${{ vars.VITE_ADSENSE_CLIENT }}
         run: npm run build
 
+      - name: Preserve production site and prepare mobile preview folder
+        run: |
+          mkdir -p combined-site/mobile-preview
+          cp -a dist/. combined-site/
+
+      # Build the same approved mobile-capable source with its own asset base.
+      # This keeps /omaxfx/ desktop URLs and /omaxfx/mobile-preview/ URLs independent.
+      - name: Build mobile preview
+        env:
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
+          VITE_ADSENSE_CLIENT: ${{ vars.VITE_ADSENSE_CLIENT }}
+        run: npm run build -- --base=/omaxfx/mobile-preview/
+
+      - name: Add mobile preview without replacing production site
+        run: cp -a dist/. combined-site/mobile-preview/
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
-      - name: Upload artifact
+      - name: Upload combined desktop and mobile site
         uses: actions/upload-pages-artifact@v4
         with:
-          path: './dist'
+          path: combined-site
 
   deploy:
     needs: build
