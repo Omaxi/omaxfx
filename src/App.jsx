@@ -23,6 +23,8 @@ import { AlertTriangle, Square, Columns2, CheckCircle2, TrendingUp, X, Settings,
 import MobileNavigation from './components/MobileNavigation.jsx';
 import MobileHomePage from './components/MobileHomePage.jsx';
 import MobileCalendarPage from './components/MobileCalendarPage.jsx';
+import MobileJournalPage from './components/MobileJournalPage.jsx';
+import MobileStatsPage from './components/MobileStatsPage.jsx';
 import MobileReplayJournalPanel from './components/MobileReplayJournalPanel.jsx';
 import './mobile.css';
 
@@ -127,8 +129,6 @@ function App() {
     const state = useStore.getState();
     state.closeHistory?.();
     state.closeAnalytics?.();
-    if (tab === 'journal') state.openHistory();
-    if (tab === 'stats') state.openAnalytics();
   };
   const [savedSessionsOpen, setSavedSessionsOpen] = useState(false);
   const [timeframeMenuOpen, setTimeframeMenuOpen] = useState(false);
@@ -489,6 +489,8 @@ function App() {
       <main className="tradepast-main-workspace flex flex-1 relative min-h-0 overflow-hidden">
         {gameStarted && activeMobileTab === 'play' && <><ChartWorkspace /><MobileReplayJournalPanel /></>}
         <MobileCalendarPage visible={activeMobileTab === 'calendar'} />
+        <MobileJournalPage visible={activeMobileTab === 'journal'} />
+        <MobileStatsPage visible={activeMobileTab === 'stats'} />
         <MobileHomePage
           visible={!gameStarted || activeMobileTab === 'home'}
           onPlay={() => setActiveMobileTab('play')}
