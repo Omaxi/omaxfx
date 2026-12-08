@@ -2486,7 +2486,7 @@ export default function Chart({ chartId = 'main' }) {
   return (
     <div className="chart-root relative w-full h-full" style={{ backgroundColor: theme.background, visibility: startupViewReady ? 'visible' : 'hidden' }}>
       <div ref={chartContainerRef} className="absolute inset-0 chart-no-touch" style={{ zIndex: 1, backgroundColor: 'transparent', touchAction: 'none', cursor: isPencilMode ? 'crosshair' : 'default' }} />
-      <canvas ref={canvasRef} className="absolute inset-0 pointer-events-none" style={{ width: '100%', height: '100%', zIndex: 2 }} />
+      <canvas ref={canvasRef} className="absolute inset-0 pointer-events-none" style={{ width: '100%', height: '100%', zIndex: 70 }} />
       <canvas ref={crosshairCanvasRef} className="absolute inset-0 pointer-events-none" style={{ width: '100%', height: '100%', zIndex: 25 }} aria-hidden="true" />
 
       {selectedSimpleDrawing && !isPencilMode && (() => {
@@ -2759,7 +2759,7 @@ export default function Chart({ chartId = 'main' }) {
 
       {isPencilMode && (
         <div 
-          className="main-chart-pencil-toolbar absolute top-2 right-2 z-30 flex flex-col gap-1.5 bg-[#1e222d]/95 backdrop-blur border border-[#2a2e39] rounded-lg shadow-2xl p-2"
+          className="main-chart-pencil-toolbar absolute top-2 left-[64px] right-auto z-[10000] flex flex-col gap-1.5 bg-[#1e222d]/95 backdrop-blur border border-[#2a2e39] rounded-lg shadow-2xl p-2"
           onPointerDown={(e) => e.stopPropagation()}
         >
           <div className="text-[9px] text-gray-400 font-bold uppercase tracking-wide text-center px-1">Pencil</div>
