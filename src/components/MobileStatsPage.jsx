@@ -11,6 +11,8 @@ export default function MobileStatsPage({ visible }) {
   const trades = useStore(state => state.tradeHistory);
   const symbol = useStore(state => state.symbol);
   const startingBalance = useStore(state => state.startingBalance);
+  const sessionTimes = useStore(state => state.sessionTimes);
+  const sessionEndTimes = useStore(state => state.sessionEndTimes);
   const [section,setSection] = useState('Overview');
   const [comparison,setComparison] = useState('Monthly');
   const stats = useMemo(() => {
@@ -28,9 +30,9 @@ export default function MobileStatsPage({ visible }) {
     const avgWin=wins.length?gp/wins.length:0, avgLoss=losses.length?gl/losses.length:0;
     const side=(type)=>{const arr=ordered.filter(t=>t.type===type);return {count:arr.length,rate:arr.length?arr.filter(t=>Number(t.pnl)>0).length/arr.length*100:0,pnl:arr.reduce((s,t)=>s+(Number(t.pnl)||0),0)};};
     const grouped={Session:{},Daily:{},Monthly:{}};
-    ordered.forEach(t=>{const stamp=Number(t.closeTime||t.openTime||0),h=hourFor(stamp),d=new Date((stamp+UTC3)*1000);const session=h>=3&&h<8?'Asia':h>=11&&h<13?'London':h>=16&&h<18?'New York':'Other';const month=d.getUTCFullYear()+'-'+String(d.getUTCMonth()+1).padStart(2,'0');const day=keyFor(stamp);for(const [kind,key] of [['Session',session],['Daily',day],['Monthly',month]]){const v=grouped[kind][key]||{pnl:0,trades:0};v.pnl+=Number(t.pnl)||0;v.trades++;grouped[kind][key]=v;}});
+    ordered.forEach(t=>{const stamp=Number(t.closeTime||t.openTime||0),h=hourFor(stamp),d=new Date((stamp+UTC3)*1000);const inside=(start,end)=>start===end?false:(end>start?h>=start&&h<end:h>=start||h<end);const session=inside(Number(sessionTimes?.asian??3),Number(sessionEndTimes?.asian??8))?'Asia':inside(Number(sessionTimes?.london??11),Number(sessionEndTimes?.london??13))?'London':inside(Number(sessionTimes?.newyork??16),Number(sessionEndTimes?.newyork??18))?'New York':'Other';const month=d.getUTCFullYear()+'-'+String(d.getUTCMonth()+1).padStart(2,'0');const day=keyFor(stamp);for(const [kind,key] of [['Session',session],['Daily',day],['Monthly',month]]){const v=grouped[kind][key]||{pnl:0,trades:0};v.pnl+=Number(t.pnl)||0;v.trades++;grouped[kind][key]=v;}});
     return {count:ordered.length,wins:wins.length,losses:losses.length,net,winRate:ordered.length?wins.length/ordered.length*100:0,pf:gl?gp/gl:gp?Infinity:0,dd,best,worst,avgWin,avgLoss,expectancy,points,long:side('buy'),short:side('sell'),grouped};
-  },[trades,startingBalance]);
+  },[trades,startingBalance,sessionTimes,sessionEndTimes]);
   const rows=Object.entries(stats.grouped[comparison]).sort((a,b)=>a[0].localeCompare(b[0])).slice(-12);
   const maxAbs=Math.max(1,...rows.map(([,v])=>Math.abs(v.pnl)));
   const tabs=['Overview','Metrics','Risk'];
