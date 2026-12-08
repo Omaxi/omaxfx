@@ -1090,11 +1090,12 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
         const lastX = timeScale.timeToCoordinate(last.time);
         if (lastX == null || !Number.isFinite(lastX)) return;
         const spacing = Math.max(3, Number(timeScale.options().barSpacing) || 6);
-        // Prefer the reserved space to the right of the latest chart candle.
-        // If the chart has no right margin, keep the HTF viewer visible at the
-        // right edge instead of silently hiding the entire indicator.
-        const preferredCandleX = lastX + spacing * 10;
+        // Keep the HTF viewer a fixed pixel distance from the latest market
+        // candle. A bar-based offset shrinks when users zoom out, causing the
+        // HTF candle and its OHLC labels to overlap the live price candles.
         const bodyWidth = 18;
+        const minPriceToHtfGap = 120;
+        const preferredCandleX = lastX + Math.max(minPriceToHtfGap, spacing * 10);
         const candleX = Math.min(preferredCandleX, paneWidth - bodyWidth / 2 - 4);
         const previousX = candleX - bodyWidth - Math.max(6, spacing * 2);
         if (candleX < 12 || !Number.isFinite(candleX)) return;
