@@ -453,6 +453,7 @@ class TradeFillPanePrimitive {
 export default function Chart({ chartId = 'main' }) {
   const chartContainerRef = useRef();
   const canvasRef = useRef();
+  const pencilCanvasRef = useRef();
   const tradeFillPrimitiveRef = useRef(null);
   const crosshairCanvasRef = useRef();
   const chartRef = useRef();
@@ -843,15 +844,18 @@ export default function Chart({ chartId = 'main' }) {
 
   useEffect(() => {
     const canvas = canvasRef.current;
+    const pencilCanvas = pencilCanvasRef.current;
     const container = chartContainerRef.current;
-    if (!canvas || !container) return;
+    if (!canvas || !pencilCanvas || !container) return;
     const resizeCanvas = () => {
       const rect = container.getBoundingClientRect();
       const dpr = Math.max(1, window.devicePixelRatio || 1);
-      canvas.width = Math.round(rect.width * dpr);
-      canvas.height = Math.round(rect.height * dpr);
-      canvas.style.width = `${rect.width}px`;
-      canvas.style.height = `${rect.height}px`;
+      [canvas, pencilCanvas].forEach(target => {
+        target.width = Math.round(rect.width * dpr);
+        target.height = Math.round(rect.height * dpr);
+        target.style.width = `${rect.width}px`;
+        target.style.height = `${rect.height}px`;
+      });
     };
     resizeCanvas();
     let ro;
@@ -1059,13 +1063,23 @@ export default function Chart({ chartId = 'main' }) {
       });
       if (draftRef.current) drawShape(ctx, draftRef.current, pointToXY, true, false);
 
-      // 3. Draw pencil strokes
-      state.pencilStrokes.forEach(s => drawPencilStroke(ctx, s, pointToXY));
-      if (currentPencilRef.current) drawPencilStroke(ctx, currentPencilRef.current, pointToXY);
-
-      // Position levels are rendered as full-width horizontal draggable guides.
-
+      // Pencil strokes are rendered separately to preserve normal drawing layers.
       ctx.restore();
+
+      // Freehand pencil gets a dedicated layer above the HTF viewer/indicators.
+      // The main toolbar and information dashboard remain above this canvas.
+      const pencilCtx = pencilCanvas.getContext('2d');
+      if (pencilCtx) {
+        pencilCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        pencilCtx.clearRect(0, 0, rect.width, rect.height);
+        pencilCtx.save();
+        pencilCtx.beginPath();
+        pencilCtx.rect(0, 0, paneW, paneH);
+        pencilCtx.clip();
+        state.pencilStrokes.forEach(stroke => drawPencilStroke(pencilCtx, stroke, pointToXY));
+        if (currentPencilRef.current) drawPencilStroke(pencilCtx, currentPencilRef.current, pointToXY);
+        pencilCtx.restore();
+      }
 
       // Trade levels also receive outlined price tags on the right price scale.
       const axisWidth = Math.max(0, rect.width - paneW);
@@ -2539,6 +2553,7 @@ export default function Chart({ chartId = 'main' }) {
     <div className="chart-root relative w-full h-full" style={{ backgroundColor: theme.background, visibility: startupViewReady ? 'visible' : 'hidden' }}>
       <div ref={chartContainerRef} className="absolute inset-0 chart-no-touch" style={{ zIndex: 1, backgroundColor: 'transparent', touchAction: 'none', cursor: isPencilMode ? 'crosshair' : 'default' }} />
       <canvas ref={canvasRef} className="absolute inset-0 pointer-events-none" style={{ width: '100%', height: '100%', zIndex: 70 }} />
+      <canvas ref={pencilCanvasRef} className="absolute inset-0 pointer-events-none" style={{ width: '100%', height: '100%', zIndex: 90 }} aria-hidden="true" />
       <canvas ref={crosshairCanvasRef} className="absolute inset-0 pointer-events-none" style={{ width: '100%', height: '100%', zIndex: 25 }} aria-hidden="true" />
 
       {selectedSimpleDrawing && !isPencilMode && (() => {
@@ -2873,7 +2888,7 @@ export default function Chart({ chartId = 'main' }) {
         </div>
       )}
 
-      <div className="absolute inset-0 pointer-events-none" style={{ zIndex: 80 }}>
+      <div className="absolute inset-0 pointer-events-none" style={{ zIndex: 100 }}>
         <div className="pointer-events-auto">
           <DrawingToolbar />
           {!chartUiPanelsHidden && <IndicatorsPanel onHtfDashboard={setHtfDashboard} onIndicatorDashboard={setIndicatorDashboard} chartRef={chartRef} chartReady={chartReady} visibleData={visibleData} displayData={displayData} timeframe={timeframe} priceSeriesRef={seriesRef} liveCandle={rawData[currentIndex] || null} rawData={rawData} currentIndex={currentIndex} />}
