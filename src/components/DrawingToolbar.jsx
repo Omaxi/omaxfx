@@ -1,7 +1,6 @@
 import { useStore } from '../store';
 import {
-  Minus, MoveVertical, Trash2, Undo2, Redo2, Pencil, Type,
-  Square, ArrowUpRight
+  Trash2, Undo2, Redo2, Pencil, Type
 } from 'lucide-react';
 
 const ICON_SIZE = 18;
