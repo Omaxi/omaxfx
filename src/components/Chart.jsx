@@ -2896,8 +2896,8 @@ export default function Chart({ chartId = 'main' }) {
         </div>
       </div>
       <div className="absolute inset-0 pointer-events-none" style={{ zIndex: 80 }}>
-        <div className="pointer-events-auto">
-          {!chartUiPanelsHidden && <div className="relative" style={{ zIndex: 80 }}>
+        <div className="pointer-events-auto h-full w-full">
+          {!chartUiPanelsHidden && <div className="relative h-full w-full" style={{ zIndex: 80 }}>
             <IndicatorsPanel onHtfDashboard={setHtfDashboard} onIndicatorDashboard={setIndicatorDashboard} chartRef={chartRef} chartReady={chartReady} visibleData={visibleData} displayData={displayData} timeframe={timeframe} priceSeriesRef={seriesRef} liveCandle={rawData[currentIndex] || null} rawData={rawData} currentIndex={currentIndex} />
           </div>}
         </div>
