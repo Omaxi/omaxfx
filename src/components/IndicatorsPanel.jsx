@@ -586,9 +586,12 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
         const ichi = { ...DEFAULT_CONFIG.ichimoku, ...(config.ichimoku || {}) };
         if (ichi.showTenkan) add('ichimokuTenkan', '#2962ff', 0, 1.4);
         if (ichi.showKijun) add('ichimokuKijun', '#f23645', 0, 1.4);
-        if (ichi.showCloudOutlines) {
-          add('ichimokuSenkouA', '#26a69a', 0, 1.2);
-          add('ichimokuSenkouB', '#ef5350', 0, 1.2);
+        // Register both projected Senkou spans even when their outlines are
+        // hidden. Lightweight Charts needs these future timestamps in its time
+        // scale so the filled cloud canvas can map them to visible x positions.
+        if (ichi.showCloud || ichi.showCloudOutlines) {
+          add('ichimokuSenkouA', ichi.showCloudOutlines ? '#26a69a' : 'rgba(0,0,0,0)', 0, 1.2);
+          add('ichimokuSenkouB', ichi.showCloudOutlines ? '#ef5350' : 'rgba(0,0,0,0)', 0, 1.2);
         }
         if (ichi.showChikou) add('ichimokuChikou', '#8e24aa', 0, 1.2);
       }
@@ -1087,12 +1090,14 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
         const lastX = timeScale.timeToCoordinate(last.time);
         if (lastX == null || !Number.isFinite(lastX)) return;
         const spacing = Math.max(3, Number(timeScale.options().barSpacing) || 6);
-        // Both HTF candles stay grouped in the reserved space to the right of
-        // the latest chart candle and move together when the chart is panned.
-        const candleX = lastX + spacing * 10;
+        // Prefer the reserved space to the right of the latest chart candle.
+        // If the chart has no right margin, keep the HTF viewer visible at the
+        // right edge instead of silently hiding the entire indicator.
+        const preferredCandleX = lastX + spacing * 10;
         const bodyWidth = 18;
+        const candleX = Math.min(preferredCandleX, paneWidth - bodyWidth / 2 - 4);
         const previousX = candleX - bodyWidth - Math.max(6, spacing * 2);
-        if (candleX < 12 || candleX > paneWidth - 18) return;
+        if (candleX < 12 || !Number.isFinite(candleX)) return;
 
         const precision = getPricePrecision(useStore.getState().symbol, useStore.getState().contractSpecs);
         const fmt = value => Number(value).toFixed(precision);
