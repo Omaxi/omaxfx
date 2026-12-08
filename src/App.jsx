@@ -20,13 +20,6 @@ import { fmtMoney } from './utils/format';
 import { fetchDataCatalog, loadBundledCsvFiles } from './utils/dataCatalog';
 import { getPnlMultiplier } from './utils/instrument';
 import { AlertTriangle, Square, Columns2, CheckCircle2, TrendingUp, X, Settings, Plus, ChevronDown, CandlestickChart, ChartLine, Check, Bookmark } from 'lucide-react';
-import MobileNavigation from './components/MobileNavigation.jsx';
-import MobileHomePage from './components/MobileHomePage.jsx';
-import MobileCalendarPage from './components/MobileCalendarPage.jsx';
-import MobileJournalPage from './components/MobileJournalPage.jsx';
-import MobileStatsPage from './components/MobileStatsPage.jsx';
-import MobileReplayJournalPanel from './components/MobileReplayJournalPanel.jsx';
-import './mobile.css';
 
 function restoreLegacyDarkCandlePalette(theme) {
   if (!theme || typeof theme !== 'object') return theme;
@@ -113,31 +106,6 @@ function App() {
     setUiMode(nextMode);
   };
   const [settingsOpen, setSettingsOpen] = useState(false);
-  const [activeMobileTab, setActiveMobileTab] = useState(() => window.location.hash.toLowerCase().includes('/play') ? 'play' : 'home');
-  useEffect(() => {
-    if (!window.matchMedia?.('(max-width: 767px)').matches) return;
-    try {
-      const orientation = window.screen?.orientation;
-      if (activeMobileTab === 'play') orientation?.lock?.('landscape')?.catch?.(() => {});
-      else orientation?.unlock?.();
-    } catch {}
-  }, [activeMobileTab]);
-  const handleMobileTab = (tab) => {
-    setActiveMobileTab(tab);
-    // Ask supported mobile browsers to rotate the replay workspace to landscape.
-    // Installed PWAs also receive this preference from the web app manifest.
-    if (tab === 'play') {
-      try {
-        const orientation = window.screen?.orientation;
-        if (orientation?.lock) orientation.lock('landscape').catch(() => {});
-      } catch {}
-    } else {
-      try { window.screen?.orientation?.unlock?.(); } catch {}
-    }
-    const state = useStore.getState();
-    state.closeHistory?.();
-    state.closeAnalytics?.();
-  };
   const [savedSessionsOpen, setSavedSessionsOpen] = useState(false);
   const [timeframeMenuOpen, setTimeframeMenuOpen] = useState(false);
   const [timeframeMenuPosition, setTimeframeMenuPosition] = useState({ left: 0, top: 0 });
@@ -485,27 +453,8 @@ function App() {
         </div>
       </>}
 
-      {activeMobileTab === 'play' && (
-        <div className="tp-mobile-landscape-gate" role="status" aria-live="polite">
-          <div className="tp-mobile-landscape-gate-card">
-            <div className="tp-mobile-rotate-icon" aria-hidden="true">↻</div>
-            <strong>Turn your phone sideways</strong>
-            <span>TradePast Replay is designed for landscape mode so the chart and trading controls stay visible.</span>
-          </div>
-        </div>
-      )}
       <main className="tradepast-main-workspace flex flex-1 relative min-h-0 overflow-hidden">
-        {gameStarted && activeMobileTab === 'play' && <><ChartWorkspace /><MobileReplayJournalPanel /></>}
-        <MobileCalendarPage visible={activeMobileTab === 'calendar'} />
-        <MobileJournalPage visible={activeMobileTab === 'journal'} />
-        <MobileStatsPage visible={activeMobileTab === 'stats'} />
-        <MobileHomePage
-          visible={!gameStarted || activeMobileTab === 'home'}
-          onPlay={() => setActiveMobileTab('play')}
-          onNewBacktest={() => useStore.getState().openPeriodModal()}
-          onImport={() => window.dispatchEvent(new Event('omaxfx:open-data-import'))}
-          onCalendar={() => { useStore.getState().closeHistory?.(); useStore.getState().closeAnalytics?.(); setActiveMobileTab('calendar'); }}
-        />
+        {gameStarted && <ChartWorkspace />}
         <OrderModal />
       </main>
       <TradeScreenshotCapture />
@@ -566,13 +515,6 @@ function App() {
         </div>
       )}
             <ControlPanel />
-      <MobileNavigation
-        activeTab={activeMobileTab}
-        onTabChange={handleMobileTab}
-        onCalendar={() => { useStore.getState().closeHistory?.(); useStore.getState().closeAnalytics?.(); setActiveMobileTab('calendar'); }}
-        onSettings={() => setSettingsOpen(true)}
-        onThemeToggle={() => applyUiMode(uiMode === 'light' ? 'dark' : 'light')}
-      />
       <DataImportModal />
       <SavedSessionsModal open={savedSessionsOpen} onClose={() => setSavedSessionsOpen(false)} />
 
