@@ -114,6 +114,14 @@ function App() {
   };
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [activeMobileTab, setActiveMobileTab] = useState(() => window.location.hash.toLowerCase().includes('/play') ? 'play' : 'home');
+  useEffect(() => {
+    if (!window.matchMedia?.('(max-width: 767px)').matches) return;
+    try {
+      const orientation = window.screen?.orientation;
+      if (activeMobileTab === 'play') orientation?.lock?.('landscape')?.catch?.(() => {});
+      else orientation?.unlock?.();
+    } catch {}
+  }, [activeMobileTab]);
   const handleMobileTab = (tab) => {
     setActiveMobileTab(tab);
     // Ask supported mobile browsers to rotate the replay workspace to landscape.
