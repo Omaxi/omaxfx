@@ -2888,11 +2888,15 @@ export default function Chart({ chartId = 'main' }) {
         </div>
       )}
 
-      <div className="absolute inset-0 pointer-events-none" style={{ zIndex: 80 }}>
-        <div className="pointer-events-auto">
-          <div className="relative" style={{ zIndex: 100 }}>
+      <div className="absolute inset-0 pointer-events-none" style={{ zIndex: 110 }}>
+        <div className="relative h-full w-full pointer-events-none">
+          <div className="pointer-events-auto">
             <DrawingToolbar />
           </div>
+        </div>
+      </div>
+      <div className="absolute inset-0 pointer-events-none" style={{ zIndex: 80 }}>
+        <div className="pointer-events-auto">
           {!chartUiPanelsHidden && <div className="relative" style={{ zIndex: 80 }}>
             <IndicatorsPanel onHtfDashboard={setHtfDashboard} onIndicatorDashboard={setIndicatorDashboard} chartRef={chartRef} chartReady={chartReady} visibleData={visibleData} displayData={displayData} timeframe={timeframe} priceSeriesRef={seriesRef} liveCandle={rawData[currentIndex] || null} rawData={rawData} currentIndex={currentIndex} />
           </div>}
