@@ -4,6 +4,12 @@ import { fmtMoney } from '../utils/format';
 
 const UTC3 = 10800;
 const hourFor = stamp => new Date((Number(stamp||0)+UTC3)*1000).getUTCHours();
+const keyFor = stamp => {
+  const value = Number(stamp);
+  if (!Number.isFinite(value) || value <= 0) return '';
+  const date = new Date((value + UTC3) * 1000);
+  return [date.getUTCFullYear(), String(date.getUTCMonth() + 1).padStart(2, '0'), String(date.getUTCDate()).padStart(2, '0')].join('-');
+};
 const cash = n => (n < 0 ? '-$' : '+$') + fmtMoney(Math.abs(n),0);
 
 export default function MobileStatsPage({ visible }) {
