@@ -440,6 +440,8 @@ export default function Chart({ chartId = 'main' }) {
   const [htfDashboard, setHtfDashboard] = useState(null);
   const [indicatorDashboard, setIndicatorDashboard] = useState([]);
   const [dashboardCollapsed, setDashboardCollapsed] = useState(false);
+  const [pencilPanelPosition, setPencilPanelPosition] = useState({ x: 64, y: 8 });
+  const pencilPanelDragRef = useRef(null);
   const [chartUiPanelsHidden, setChartUiPanelsHidden] = useState(false);
   const cancelTextEditRef = useRef(false);
 
@@ -2759,10 +2761,32 @@ export default function Chart({ chartId = 'main' }) {
 
       {isPencilMode && (
         <div 
-          className="main-chart-pencil-toolbar absolute top-2 left-[64px] right-auto z-[10000] flex flex-col gap-1.5 bg-[#1e222d]/95 backdrop-blur border border-[#2a2e39] rounded-lg shadow-2xl p-2"
+          className="main-chart-pencil-toolbar fixed right-auto z-[10000] flex flex-col gap-1.5 bg-[#1e222d]/95 backdrop-blur border border-[#2a2e39] rounded-lg shadow-2xl p-2"
+          style={{ left: pencilPanelPosition.x, top: pencilPanelPosition.y }}
           onPointerDown={(e) => e.stopPropagation()}
         >
-          <div className="text-[9px] text-gray-400 font-bold uppercase tracking-wide text-center px-1">Pencil</div>
+          <div
+            className="text-[9px] text-gray-300 font-bold uppercase tracking-wide text-center px-1 cursor-move select-none"
+            title="Drag to move this panel"
+            style={{ touchAction: 'none' }}
+            onPointerDown={(event) => {
+              if (event.button !== 0) return;
+              event.preventDefault();
+              event.stopPropagation();
+              pencilPanelDragRef.current = { pointerId: event.pointerId, startX: event.clientX, startY: event.clientY, originX: pencilPanelPosition.x, originY: pencilPanelPosition.y };
+              try { event.currentTarget.setPointerCapture(event.pointerId); } catch (_) {}
+            }}
+            onPointerMove={(event) => {
+              const drag = pencilPanelDragRef.current;
+              if (!drag || drag.pointerId !== event.pointerId) return;
+              setPencilPanelPosition({
+                x: Math.min(Math.max(0, window.innerWidth - 220), Math.max(0, drag.originX + event.clientX - drag.startX)),
+                y: Math.min(Math.max(0, window.innerHeight - 100), Math.max(0, drag.originY + event.clientY - drag.startY)),
+              });
+            }}
+            onPointerUp={(event) => { if (pencilPanelDragRef.current?.pointerId === event.pointerId) pencilPanelDragRef.current = null; }}
+            onPointerCancel={() => { pencilPanelDragRef.current = null; }}
+          >Pencil <span className="font-normal text-gray-500">· drag to move</span></div>
           <div className="grid grid-cols-2 gap-1">
             {PENCIL_COLORS.map(c => (
               <button
