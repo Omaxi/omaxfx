@@ -113,6 +113,16 @@ function App() {
   const [activeMobileTab, setActiveMobileTab] = useState(() => window.location.hash.toLowerCase().includes('/play') ? 'play' : 'home');
   const handleMobileTab = (tab) => {
     setActiveMobileTab(tab);
+    // Ask supported mobile browsers to rotate the replay workspace to landscape.
+    // Installed PWAs also receive this preference from the web app manifest.
+    if (tab === 'play') {
+      try {
+        const orientation = window.screen?.orientation;
+        if (orientation?.lock) orientation.lock('landscape').catch(() => {});
+      } catch {}
+    } else {
+      try { window.screen?.orientation?.unlock?.(); } catch {}
+    }
     const state = useStore.getState();
     state.closeHistory?.();
     state.closeAnalytics?.();
@@ -466,6 +476,15 @@ function App() {
         </div>
       </>}
 
+      {activeMobileTab === 'play' && (
+        <div className="tp-mobile-landscape-gate" role="status" aria-live="polite">
+          <div className="tp-mobile-landscape-gate-card">
+            <div className="tp-mobile-rotate-icon" aria-hidden="true">↻</div>
+            <strong>Turn your phone sideways</strong>
+            <span>TradePast Replay is designed for landscape mode so the chart and trading controls stay visible.</span>
+          </div>
+        </div>
+      )}
       <main className="tradepast-main-workspace flex flex-1 relative min-h-0 overflow-hidden">
         {gameStarted && activeMobileTab === 'play' && <ChartWorkspace />}
         <MobileCalendarPage visible={activeMobileTab === 'calendar'} />
