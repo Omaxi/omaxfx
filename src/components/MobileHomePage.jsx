@@ -36,7 +36,10 @@ export default function MobileHomePage({ visible, onNewBacktest, onSavedSessions
   const startingBalance = useStore(state => state.startingBalance);
   const tradeHistory = useStore(state => state.tradeHistory);
   const symbol = useStore(state => state.symbol);
+  const playerName = useStore(state => state.playerName);
+  const sessionId = useStore(state => state.sessionId);
   const gameStarted = useStore(state => state.gameStarted);
+  const activeSessionName = String(playerName || savedSessions.find(session => session.id === sessionId)?.name || symbol || 'MARKET').trim();
   const stats = useMemo(() => {
     const pnl = tradeHistory.reduce((sum, t) => sum + (Number(t.pnl) || 0), 0);
     const wins = tradeHistory.filter(t => Number(t.pnl) > 0).length;
@@ -51,7 +54,7 @@ export default function MobileHomePage({ visible, onNewBacktest, onSavedSessions
     return { pnl, count:tradeHistory.length, winRate:tradeHistory.length ? wins / tradeHistory.length * 100 : 0, profitFactor:grossLoss ? grossProfit / grossLoss : grossProfit ? Infinity : 0, maxDd, points, returnPct:startingBalance ? pnl / startingBalance * 100 : 0 };
   }, [tradeHistory, startingBalance]);
   return <section className={'tp-mobile-home-page ' + (visible ? 'is-visible' : '')} aria-label="TradePast home dashboard">
-    <header className="tp-mobile-home-heading"><div><h2>Home</h2><p>{gameStarted ? 'Your trading workspace' : 'Start a backtest to get going'}</p></div><span className="tp-mobile-home-symbol">{symbol || 'MARKET'} · {useStore.getState().timeframe === 1 ? 'M1' : 'M' + useStore.getState().timeframe}</span></header>
+    <header className="tp-mobile-home-heading"><div><h2>Home</h2><p>{gameStarted ? 'Your trading workspace' : 'Start a backtest to get going'}</p></div><span className="tp-mobile-home-symbol" title={activeSessionName}>{activeSessionName}</span></header>
     <div className="tp-mobile-home-equity"><div><span>Total equity</span><strong>{'$' + fmtMoney(balance)}</strong></div><b className={stats.returnPct >= 0 ? 'positive' : 'negative'}>{stats.returnPct >= 0 ? '+' : ''}{stats.returnPct.toFixed(1)}%</b><svg viewBox="0 0 300 60" preserveAspectRatio="none" role="img" aria-label="Equity curve"><polyline points={stats.points || '0,52 300,10'} fill="none" stroke="#5145e5" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/></svg></div>
     <div className="tp-mobile-home-stats">
       <article><span>Win rate</span><strong>{stats.winRate.toFixed(0)}%</strong></article>
