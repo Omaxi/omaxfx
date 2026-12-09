@@ -678,3 +678,12 @@
   }
   .tp-mobile-home-page.is-visible { display:flex !important; }
 }
+
+
+/* The global mobile workspace reserves 112px for the fixed shell. Home has
+   its own scroll container and must not inherit that blank reserved region. */
+@media (max-width: 767px), (pointer: coarse) and (max-height: 600px) {
+  .tradepast-main-workspace.tp-mobile-home-workspace {
+    padding-bottom:0 !important;
+  }
+}
