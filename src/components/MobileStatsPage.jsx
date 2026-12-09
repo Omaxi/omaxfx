@@ -73,7 +73,7 @@ export default function MobileStatsPage({ visible }) {
         <div className="tp-mobile-histogram-plot">
           <span className="tp-mobile-histogram-zero"/>
           <i className={'tp-mobile-histogram-bar '+(v.pnl>=0?'gain':'loss')} style={v.pnl>=0?{height:histogramHeight(v.pnl),bottom:'50%'}:{height:histogramHeight(v.pnl),top:'50%'}}/>
-          <strong className={'tp-mobile-histogram-value '+(v.pnl>=0?'positive inside':'negative above')} style={v.pnl>=0?(histogramHeight(v.pnl)>=20?{bottom:'calc(50% + 2px)'}:{bottom:'0'}):{top:'0'}}>{cash(v.pnl)}</strong>
+          <strong className={'tp-mobile-histogram-value '+(v.pnl>=0?'positive below':'negative above')} style={v.pnl>=0?{top:'calc(50% + 3px)'}:{top:'0'}}>{cash(v.pnl)}</strong>
         </div>
         <strong className="tp-mobile-histogram-label">{comparison==='Monthly'?label.slice(5)+'/'+label.slice(0,4):label}</strong>
         <small>{v.trades} {v.trades===1?'trade':'trades'}</small>
