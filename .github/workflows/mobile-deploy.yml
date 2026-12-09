@@ -1,0 +1,72 @@
+name: Deploy isolated TradePast mobile preview
+
+on:
+  push:
+    branches:
+      - mobile-preview
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout current desktop main branch
+        uses: actions/checkout@v5
+        with:
+          ref: main
+          path: desktop-src
+
+      - name: Checkout mobile preview branch
+        uses: actions/checkout@v5
+        with:
+          ref: mobile-preview
+          path: mobile-src
+
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+
+      - name: Build desktop site unchanged from main
+        working-directory: desktop-src
+        run: |
+          npm ci
+          npm test
+          npm run build
+
+      - name: Build mobile preview at its own URL path
+        working-directory: mobile-src
+        env:
+          TRADEPAST_BASE_PATH: /omaxfx/mobile-preview/
+        run: |
+          npm ci
+          npm test
+          npm run build
+
+      - name: Combine desktop site and isolated mobile preview
+        run: |
+          mkdir -p site/mobile-preview
+          cp -a desktop-src/dist/. site/
+          cp -a mobile-src/dist/. site/mobile-preview/
+          touch site/.nojekyll
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload combined Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+
+      - name: Deploy mobile preview without replacing desktop site
+        id: deployment
+        uses: actions/deploy-pages@v4
