@@ -1,9 +1,24 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useStore } from '../store';
 import { fmtMoney } from '../utils/format';
+import { listSavedBacktestSessions } from '../utils/savedBacktestSessions';
 import { Plus, CandlestickChart, TrendingUp, TrendingDown, ArrowRight, FolderOpen } from 'lucide-react';
 
-export default function MobileHomePage({ visible, onNewBacktest, onSavedSessions, onCalendar, onPlay }) {
+export default function MobileHomePage({ visible, onNewBacktest, onSavedSessions, onResumeSession, onDeleteSession, onCalendar, onPlay }) {
+  const [savedSessions, setSavedSessions] = useState([]);
+  const [sessionsLoading, setSessionsLoading] = useState(false);
+  useEffect(() => {
+    let active = true;
+    setSessionsLoading(true);
+    listSavedBacktestSessions().then(items => { if (active) setSavedSessions(items); })
+      .catch(error => console.warn('[TradePast] Could not load recent sessions:', error))
+      .finally(() => { if (active) setSessionsLoading(false); });
+    return () => { active = false; };
+  }, [visible]);
+  const refreshSavedSessions = async () => {
+    try { setSavedSessions(await listSavedBacktestSessions()); }
+    catch (error) { console.warn('[TradePast] Could not refresh sessions:', error); }
+  };
   const balance = useStore(state => state.balance);
   const startingBalance = useStore(state => state.startingBalance);
   const tradeHistory = useStore(state => state.tradeHistory);
@@ -39,9 +54,34 @@ export default function MobileHomePage({ visible, onNewBacktest, onSavedSessions
       return <article key={trade.id || index}><span className={pnl >= 0 ? 'trade-icon win' : 'trade-icon loss'}>{pnl >= 0 ? <TrendingUp size={16}/> : <TrendingDown size={16}/>}</span><span className="trade-main"><strong>{String(trade.type || 'trade').toUpperCase()} {trade.symbol || symbol}</strong><small>{date} · {Number(trade.size || 0).toFixed(2)} lots</small></span><strong className={pnl >= 0 ? 'positive' : 'negative'}>{(pnl >= 0 ? '+' : '-') + '$' + fmtMoney(Math.abs(pnl))}</strong></article>;
     })}</div> : <div className="tp-mobile-home-empty">No closed trades yet. Start your first replay to build your journal.</div>}
     <div className="tp-mobile-home-actions">
-      <button type="button" onClick={onNewBacktest}><Plus size={18}/><span>New session</span></button>
-      <button type="button" onClick={onSavedSessions}><FolderOpen size={18}/><span>Saved sessions</span></button>
-      <button type="button" onClick={onPlay} className="primary"><CandlestickChart size={18}/><span>Open Replay</span><ArrowRight size={16}/></button>
+      <button type="button" onClick={onNewBacktest} className="primary"><Plus size={18}/><span>New session</span></button>
+      <button type="button" onClick={onPlay}><CandlestickChart size={18}/><span>Open Replay</span><ArrowRight size={16}/></button>
     </div>
+    <div className="tp-mobile-home-section-title tp-mobile-home-sessions-heading">
+      <strong>Recent sessions</strong>
+      <button type="button" onClick={onSavedSessions}>See all <ArrowRight size={13}/></button>
+    </div>
+    {sessionsLoading && savedSessions.length === 0 ? (
+      <div className="tp-mobile-home-empty">Your saved sessions will appear here.</div>
+    ) : savedSessions.length ? (
+      <div className="tp-mobile-home-sessions-list">
+        {savedSessions.slice(0, 3).map(session => {
+          const pnl = Number(session.netPnl) || 0;
+          const date = session.currentTime
+            ? new Date((Number(session.currentTime) + 10800) * 1000).toLocaleDateString(undefined, { timeZone:'UTC', month:'short', day:'numeric' })
+            : 'Replay';
+          const tf = Number(session.timeframe) === 1 ? 'M1' : `M${session.timeframe}`;
+          return <div className="tp-mobile-home-session-row" key={session.id}>
+            <button type="button" className="tp-mobile-home-session-open" onClick={() => onResumeSession(session.id)}>
+              <span className="tp-mobile-home-session-main"><strong>{session.symbol} · {tf}</strong><small>{date} · {session.tradeCount} trades</small></span>
+              <strong className={pnl >= 0 ? 'positive' : 'negative'}>{pnl >= 0 ? '+' : '-'}${fmtMoney(Math.abs(pnl))}</strong>
+            </button>
+            <button type="button" className="tp-mobile-home-session-delete" aria-label={`Delete ${session.name}`} onClick={async () => { await onDeleteSession(session.id); await refreshSavedSessions(); }}>×</button>
+          </div>;
+        })}
+      </div>
+    ) : (
+      <div className="tp-mobile-home-empty">No saved sessions yet. Your backtests are saved automatically and will appear here.</div>
+    )}
   </section>;
 }
