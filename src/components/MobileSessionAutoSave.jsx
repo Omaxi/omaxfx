@@ -38,8 +38,10 @@ export default function MobileSessionAutoSave({ enabled = true }) {
     };
 
     const schedule = () => {
-      if (timer) window.clearTimeout(timer);
-      timer = window.setTimeout(persist, 1200);
+      // Throttle writes: market data can contain hundreds of thousands of candles,
+      // so do not structured-clone the complete snapshot on every replay tick.
+      if (timer) return;
+      timer = window.setTimeout(() => { timer = null; void persist(); }, 5000);
     };
 
     const unsubscribe = useStore.subscribe((state, previous) => {
