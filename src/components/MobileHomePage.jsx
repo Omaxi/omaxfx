@@ -2,11 +2,13 @@ import { useEffect, useMemo, useState } from 'react';
 import { useStore } from '../store';
 import { fmtMoney } from '../utils/format';
 import { listSavedBacktestSessions } from '../utils/savedBacktestSessions';
-import { Plus } from 'lucide-react';
+import { Plus, ArrowDownUp, Check } from 'lucide-react';
 
 export default function MobileHomePage({ visible, onNewBacktest, onSavedSessions, onResumeSession, onDeleteSession }) {
   const [savedSessions, setSavedSessions] = useState([]);
   const [sessionsLoading, setSessionsLoading] = useState(false);
+  const [sessionSort, setSessionSort] = useState('newest');
+  const [sortMenuOpen, setSortMenuOpen] = useState(false);
   useEffect(() => {
     let active = true;
     setSessionsLoading(true);
@@ -15,6 +17,17 @@ export default function MobileHomePage({ visible, onNewBacktest, onSavedSessions
       .finally(() => { if (active) setSessionsLoading(false); });
     return () => { active = false; };
   }, [visible]);
+  const sortedSessions = useMemo(() => [...savedSessions].sort((a, b) => {
+    const getCreated = value => {
+      const raw = value?.createdAt;
+      const numeric = Number(raw);
+      if (Number.isFinite(numeric) && numeric > 0) return numeric;
+      const parsed = Date.parse(raw || '');
+      return Number.isFinite(parsed) ? parsed : 0;
+    };
+    const difference = getCreated(a) - getCreated(b);
+    return sessionSort === 'newest' ? -difference : difference;
+  }), [savedSessions, sessionSort]);
   const refreshSavedSessions = async () => {
     try { setSavedSessions(await listSavedBacktestSessions()); }
     catch (error) { console.warn('[TradePast] Could not refresh sessions:', error); }
@@ -51,12 +64,25 @@ export default function MobileHomePage({ visible, onNewBacktest, onSavedSessions
     </div>
     <div className="tp-mobile-home-section-title tp-mobile-home-sessions-heading">
       <strong>All saved sessions</strong>
+      <div className="tp-mobile-home-sort">
+        <button type="button" className="tp-mobile-home-sort-trigger" aria-label="Sort sessions by creation date" aria-expanded={sortMenuOpen} onClick={() => setSortMenuOpen(open => !open)}>
+          <ArrowDownUp size={19} strokeWidth={2.2}/>
+        </button>
+        {sortMenuOpen && <div className="tp-mobile-home-sort-menu" role="menu" aria-label="Session sorting">
+          <button type="button" role="menuitem" onClick={() => { setSessionSort('newest'); setSortMenuOpen(false); }}>
+            <span>Newest first</span>{sessionSort === 'newest' && <Check size={16}/>}
+          </button>
+          <button type="button" role="menuitem" onClick={() => { setSessionSort('oldest'); setSortMenuOpen(false); }}>
+            <span>Oldest first</span>{sessionSort === 'oldest' && <Check size={16}/>}
+          </button>
+        </div>}
+      </div>
     </div>
     {sessionsLoading && savedSessions.length === 0 ? (
       <div className="tp-mobile-home-empty">Your saved sessions will appear here.</div>
     ) : savedSessions.length ? (
       <div className="tp-mobile-home-sessions-list">
-        {savedSessions.map(session => {
+        {sortedSessions.map(session => {
           const pnl = Number(session.netPnl) || 0;
           const created = Number(session.createdAt);
           const date = Number.isFinite(created) && created > 0
