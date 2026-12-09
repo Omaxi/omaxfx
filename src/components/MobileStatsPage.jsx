@@ -58,7 +58,6 @@ export default function MobileStatsPage({ visible }) {
   const rows=comparison==='Session'
     ? ['Asia','London','New York',...(stats.grouped.Session.Other?['Other']:[])].map(label=>[label,stats.grouped.Session[label]||{pnl:0,trades:0}])
     : Object.entries(stats.grouped[comparison]).sort((a,b)=>a[0].localeCompare(b[0])).slice(-12);
-  const maxAbs=Math.max(1,...rows.map(([,v])=>Math.abs(v.pnl)));
   const tabs=['Overview','Metrics','Risk'];
   return <section className={'tp-mobile-stats-page '+(visible?'is-visible':'')} aria-label="Performance statistics">
     <header className="tp-mobile-screen-heading"><div><h2>Performance</h2><p>{symbol} · {stats.count} trades</p></div></header>
