@@ -21,7 +21,10 @@ export function getMaxDrawdown(trades = [], startingBalance = 100000) {
   ordered.forEach((trade, index) => {
     const stampValue = Number(trade.closeTime || trade.openTime || 0);
     const stamp = Number.isFinite(stampValue) && stampValue > 0 ? stampValue * 1000 : null;
-    if (index === 0 && peakTime == null) peakTime = stamp;
+    if (index === 0 && peakTime == null) {
+      const opened = Number(trade.openTime || 0);
+      peakTime = Number.isFinite(opened) && opened > 0 ? opened * 1000 : stamp;
+    }
     equity += Number(trade.pnl) || 0;
 
     if (equity >= peak) {
