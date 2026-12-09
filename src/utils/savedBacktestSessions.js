@@ -63,7 +63,7 @@ export async function saveBacktestSession(name, snapshot, sessionId = null) {
     snapshot,
   };
   await withStore('readwrite', store => store.put(record));
-  return { id: record.id, name: record.name, symbol: record.symbol, currentTime: record.currentTime, createdAt: now, updatedAt: now };
+  return { id: record.id, name: record.name, symbol: record.symbol, currentTime: record.currentTime, createdAt: record.createdAt, updatedAt: record.updatedAt };
 }
 
 export async function listSavedBacktestSessions() {
