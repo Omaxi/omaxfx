@@ -34,7 +34,7 @@ export default function MobileNavigation({ activeTab, onTabChange, onCalendar, o
   };
 
   return (
-    <div className="tp-mobile-shell" data-mobile-theme={isDark ? 'dark' : 'light'}>
+    <div className="tp-mobile-shell" data-mobile-theme={isDark ? 'dark' : 'light'} data-mobile-tab={activeTab}>
       <div className="tp-mobile-replaybar">
         <div className="tp-mobile-market"><strong>{symbol || 'MARKET'}</strong><span>{currentPrice ? Number(currentPrice).toFixed(2) : '—'}</span></div>
         <label className="tp-mobile-timeframe">
