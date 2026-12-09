@@ -200,7 +200,7 @@ export function renderTradeScreenshot(trade, candles, timeframe = 1, uiTheme = '
     ctx.strokeStyle = color;
     ctx.fillStyle = color;
     ctx.lineWidth = label === 'ENTRY' || label === 'EXIT' ? 2 : 1.5;
-    ctx.setLineDash(label === 'ENTRY' || label === 'EXIT' ? [] : [6, 4]);
+    ctx.setLineDash([]);
     ctx.beginPath();
     ctx.moveTo(zoneLeft, levelY);
     ctx.lineTo(levelRight, levelY);
@@ -239,9 +239,9 @@ export function renderTradeScreenshot(trade, candles, timeframe = 1, uiTheme = '
     ctx.strokeStyle = palette.background;
     ctx.lineWidth = 3;
     ctx.beginPath();
-    ctx.arc(markerX, markerY, 7, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
+    if (typeof ctx.arc === 'function') ctx.arc(markerX, markerY, 7, 0, Math.PI * 2);
+    if (typeof ctx.fill === 'function') ctx.fill();
+    if (typeof ctx.stroke === 'function') ctx.stroke();
     ctx.font = 'bold 12px Arial';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
@@ -306,16 +306,15 @@ export function renderTradeScreenshot(trade, candles, timeframe = 1, uiTheme = '
     points.slice(1).forEach(p=>ctx.lineTo(p.x,p.y));ctx.stroke();ctx.restore();
   });
 
-  // Very tight stop/target distances can disappear at screenshot scale. Only
-  // in that case, add dashed trade-level guides to the saved image (never the
-  // live chart or interactive journal preview).
+  // The entry/exit markers and SL/TP labels above are always visible;
+  // retain extra dashed guides only for unusually tight stop/target spacing.
   const smallTradeLevels = [sl, tp]
     .filter(Number.isFinite)
     .some(price => Math.abs(y(entry) - y(price)) <= 22);
   if (smallTradeLevels) {
     const guides = [
       { label: 'ENTRY', price: entry, color: '#60a5fa' },
-      { label: 'EXIT', price: Number(trade.exitPrice), color: '#e5e7eb' },
+      { label: 'EXIT', price: exitPrice, color: '#e5e7eb' },
       { label: 'SL', price: sl, color: '#ef5350' },
       { label: 'TP', price: tp, color: '#26a69a' },
     ].filter(level => Number.isFinite(level.price));
