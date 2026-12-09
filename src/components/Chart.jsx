@@ -714,12 +714,15 @@ export default function Chart({ chartId = 'main' }) {
 
   useEffect(() => {
     if (!chartRef.current) return;
-    const background = theme.background || '#171a27';
+    // The mobile light appearance must control the actual chart surface too.
+    // Older saved chart palettes can contain a dark background even when the
+    // app UI is light, so do not let that stale value override light mode.
+    const background = uiMode === 'light' ? '#f8fafc' : (theme.background || '#171a27');
     try {
       chartRef.current.applyOptions({ layout: { background: { type: 'solid', color: 'rgba(0, 0, 0, 0)' } } });
       if (chartContainerRef.current) chartContainerRef.current.style.backgroundColor = background;
     } catch (e) {}
-  }, [theme.background]);
+  }, [theme.background, uiMode]);
 
   useEffect(() => {
     if (!seriesRef.current || !lineSeriesRef.current) return;
