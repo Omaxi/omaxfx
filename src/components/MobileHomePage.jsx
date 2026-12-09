@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useStore } from '../store';
 import { fmtMoney } from '../utils/format';
 import { listSavedBacktestSessions } from '../utils/savedBacktestSessions';
-import { Plus, CandlestickChart, TrendingUp, TrendingDown, ArrowRight, FolderOpen } from 'lucide-react';
+import { Plus, TrendingUp, TrendingDown, ArrowRight } from 'lucide-react';
 
 export default function MobileHomePage({ visible, onNewBacktest, onSavedSessions, onResumeSession, onDeleteSession, onCalendar, onPlay }) {
   const [savedSessions, setSavedSessions] = useState([]);
@@ -55,7 +55,6 @@ export default function MobileHomePage({ visible, onNewBacktest, onSavedSessions
     })}</div> : <div className="tp-mobile-home-empty">No closed trades yet. Start your first replay to build your journal.</div>}
     <div className="tp-mobile-home-actions">
       <button type="button" onClick={onNewBacktest} className="primary"><Plus size={18}/><span>New session</span></button>
-      <button type="button" onClick={onPlay}><CandlestickChart size={18}/><span>Open Replay</span><ArrowRight size={16}/></button>
     </div>
     <div className="tp-mobile-home-section-title tp-mobile-home-sessions-heading">
       <strong>Recent sessions</strong>
