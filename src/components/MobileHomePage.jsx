@@ -3,6 +3,7 @@ import { useStore } from '../store';
 import { fmtMoney } from '../utils/format';
 import { listSavedBacktestSessions } from '../utils/savedBacktestSessions';
 import { Plus, Check } from 'lucide-react';
+import { getMaxDrawdown, formatDrawdownDuration } from '../utils/drawdown';
 
 export default function MobileHomePage({ visible, onNewBacktest, onSavedSessions, onResumeSession, onDeleteSession }) {
   const [savedSessions, setSavedSessions] = useState([]);
@@ -45,13 +46,13 @@ export default function MobileHomePage({ visible, onNewBacktest, onSavedSessions
     const wins = tradeHistory.filter(t => Number(t.pnl) > 0).length;
     const grossProfit = tradeHistory.filter(t => Number(t.pnl) > 0).reduce((s,t) => s + Number(t.pnl), 0);
     const grossLoss = Math.abs(tradeHistory.filter(t => Number(t.pnl) < 0).reduce((s,t) => s + Number(t.pnl), 0));
-    let equity = Number(startingBalance) || 100000, peak = equity, maxDd = 0;
+    const drawdown = getMaxDrawdown(ordered, startingBalance);
     const ordered = [...tradeHistory].sort((a,b) => Number(a.closeTime || a.openTime || 0) - Number(b.closeTime || b.openTime || 0));
     const curve = [equity];
-    ordered.forEach(t => { equity += Number(t.pnl) || 0; peak = Math.max(peak, equity); if (peak > 0) maxDd = Math.max(maxDd, (peak - equity) / peak * 100); curve.push(equity); });
+    ordered.forEach(t => { equity += Number(t.pnl) || 0; curve.push(equity); });
     const min = Math.min(...curve), max = Math.max(...curve);
     const points = curve.map((v,i) => (curve.length < 2 ? 0 : i / (curve.length - 1) * 300) + ',' + (52 - ((v - min) / (max - min || 1)) * 42)).join(' ');
-    return { pnl, count:tradeHistory.length, winRate:tradeHistory.length ? wins / tradeHistory.length * 100 : 0, profitFactor:grossLoss ? grossProfit / grossLoss : grossProfit ? Infinity : 0, maxDd, points, returnPct:startingBalance ? pnl / startingBalance * 100 : 0 };
+    return { pnl, count:tradeHistory.length, winRate:tradeHistory.length ? wins / tradeHistory.length * 100 : 0, profitFactor:grossLoss ? grossProfit / grossLoss : grossProfit ? Infinity : 0, maxDd:drawdown.percentage, drawdownDuration:drawdown.durationMs, drawdownOngoing:drawdown.ongoing, points, returnPct:startingBalance ? pnl / startingBalance * 100 : 0 };
   }, [tradeHistory, startingBalance]);
   return <section className={'tp-mobile-home-page ' + (visible ? 'is-visible' : '')} aria-label="TradePast home dashboard">
     <header className="tp-mobile-home-heading"><div><h2>Home</h2><p>{gameStarted ? 'Your trading workspace' : 'Start a backtest to get going'}</p></div><span className="tp-mobile-home-symbol" title={activeSessionName}>{activeSessionName}</span></header>
@@ -60,7 +61,7 @@ export default function MobileHomePage({ visible, onNewBacktest, onSavedSessions
       <article><span>Win rate</span><strong>{stats.winRate.toFixed(0)}%</strong></article>
       <article><span>Profit factor</span><strong>{Number.isFinite(stats.profitFactor) ? stats.profitFactor.toFixed(2) : '∞'}</strong></article>
       <article><span>Trades</span><strong>{stats.count}</strong></article>
-      <article><span>Max drawdown</span><strong className="negative">{stats.maxDd.toFixed(1)}%</strong></article>
+      <article className="tp-mobile-drawdown-card"><span>Max drawdown</span><strong className="negative">{stats.maxDd.toFixed(1)}%</strong><small>{stats.drawdownDuration == null ? 'Duration unavailable' : (stats.drawdownOngoing ? 'Ongoing · ' : 'Duration · ') + formatDrawdownDuration(stats.drawdownDuration)}</small></article>
     </div>
     <div className="tp-mobile-home-actions">
       <button type="button" onClick={onNewBacktest} className="primary"><Plus size={18}/><span>New session</span></button>
