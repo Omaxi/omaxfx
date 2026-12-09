@@ -769,3 +769,20 @@ html[data-ui-theme="light"] .tp-mobile-calendar-grid .day-cell.empty {
   background:#e8ecf3 !important;
   border-color:#dfe4ec !important;
 }
+
+/* Calendar grid: flush square day cells with thin internal dividers. */
+@media (max-width:767px), (pointer:coarse) and (max-height:600px) {
+  .tp-mobile-calendar-grid {
+    gap:0 !important;
+  }
+  .tp-mobile-calendar-grid .day-cell {
+    margin:0 !important;
+    border:0 !important;
+    border-radius:0 !important;
+    box-shadow:inset 0 0 0 0.5px #dfe4ec !important;
+  }
+  html[data-ui-theme="dark"] .tp-mobile-calendar-grid .day-cell,
+  html[data-ui-theme="pure-black"] .tp-mobile-calendar-grid .day-cell {
+    box-shadow:inset 0 0 0 0.5px #334155 !important;
+  }
+}
