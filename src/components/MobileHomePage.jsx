@@ -5,6 +5,22 @@ import { listSavedBacktestSessions } from '../utils/savedBacktestSessions';
 import { Plus, Check } from 'lucide-react';
 import { getMaxDrawdown, formatDrawdownDuration } from '../utils/drawdown';
 
+function buildSmoothEquityPath(points) {
+  if (!points.length) return '';
+  if (points.length === 1) return `M ${points[0].x} ${points[0].y} L 290 ${points[0].y}`;
+  return points.reduce((path, point, index) => {
+    if (index === 0) return `M ${point.x} ${point.y}`;
+    const previous = points[index - 1];
+    const before = points[index - 2] || previous;
+    const after = points[index + 1] || point;
+    const cp1x = previous.x + (point.x - before.x) / 6;
+    const cp1y = previous.y + (point.y - before.y) / 6;
+    const cp2x = point.x - (after.x - previous.x) / 6;
+    const cp2y = point.y - (after.y - previous.y) / 6;
+    return path + ` C ${cp1x} ${cp1y}, ${cp2x} ${cp2y}, ${point.x} ${point.y}`;
+  }, '');
+}
+
 export default function MobileHomePage({ visible, onNewBacktest, onSavedSessions, onResumeSession, onDeleteSession }) {
   const [savedSessions, setSavedSessions] = useState([]);
   const [sessionsLoading, setSessionsLoading] = useState(false);
@@ -51,13 +67,30 @@ export default function MobileHomePage({ visible, onNewBacktest, onSavedSessions
     let equity = Number(startingBalance) || 100000;
     const curve = [equity];
     ordered.forEach(t => { equity += Number(t.pnl) || 0; curve.push(equity); });
+    // Anchor the curve to the live account equity so its final value matches the headline.
+    if (curve.length > 1) curve[curve.length - 1] = Number(balance) || curve[curve.length - 1];
     const min = Math.min(...curve), max = Math.max(...curve);
-    const points = curve.map((v,i) => (curve.length < 2 ? 0 : i / (curve.length - 1) * 300) + ',' + (52 - ((v - min) / (max - min || 1)) * 42)).join(' ');
-    return { pnl, count:tradeHistory.length, winRate:tradeHistory.length ? wins / tradeHistory.length * 100 : 0, profitFactor:grossLoss ? grossProfit / grossLoss : grossProfit ? Infinity : 0, maxDd:drawdown.percentage, drawdownDuration:drawdown.durationMs, drawdownOngoing:drawdown.ongoing, points, returnPct:startingBalance ? pnl / startingBalance * 100 : 0 };
-  }, [tradeHistory, startingBalance]);
+    const range = max - min || Math.max(1, Math.abs(max) * 0.001);
+    const chartPoints = curve.map((value, index) => ({
+      x: 10 + (curve.length < 2 ? 280 : index / (curve.length - 1) * 280),
+      y: 82 - ((value - min) / range) * 66
+    }));
+    const linePath = buildSmoothEquityPath(chartPoints);
+    const areaPath = linePath ? linePath + ` L ${chartPoints[chartPoints.length - 1].x} 94 L ${chartPoints[0].x} 94 Z` : '';
+    const equityReturnPct = Number(startingBalance) > 0
+      ? ((Number(balance) - Number(startingBalance)) / Number(startingBalance)) * 100
+      : 0;
+    return { pnl, count:tradeHistory.length, winRate:tradeHistory.length ? wins / tradeHistory.length * 100 : 0, profitFactor:grossLoss ? grossProfit / grossLoss : grossProfit ? Infinity : 0, maxDd:drawdown.percentage, drawdownDuration:drawdown.durationMs, drawdownOngoing:drawdown.ongoing, linePath, areaPath, returnPct:equityReturnPct };
+  }, [tradeHistory, startingBalance, balance]);
   return <section className={'tp-mobile-home-page ' + (visible ? 'is-visible' : '')} aria-label="TradePast home dashboard">
     <header className="tp-mobile-home-heading"><div><h2>Home</h2><p>{gameStarted ? 'Your trading workspace' : 'Start a backtest to get going'}</p></div><span className="tp-mobile-home-symbol" title={activeSessionName}>{activeSessionName}</span></header>
-    <div className="tp-mobile-home-equity"><div><span>Total equity</span><strong>{'$' + fmtMoney(balance)}</strong></div><b className={stats.returnPct >= 0 ? 'positive' : 'negative'}>{stats.returnPct >= 0 ? '+' : ''}{stats.returnPct.toFixed(1)}%</b><svg viewBox="0 0 300 60" preserveAspectRatio="none" role="img" aria-label="Equity curve"><polyline points={stats.points || '0,52 300,10'} fill="none" stroke="#5145e5" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/></svg></div>
+    <div className="tp-mobile-home-equity"><div><span>Total equity</span><strong>{'$' + fmtMoney(balance)}</strong></div><b className={stats.returnPct >= 0 ? 'positive' : 'negative'}>{stats.returnPct >= 0 ? '+' : ''}{stats.returnPct.toFixed(1)}%</b><svg viewBox="0 0 300 100" preserveAspectRatio="none" role="img" aria-label="Equity curve">
+      <defs><linearGradient id="tp-home-equity-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#10a879" stopOpacity=".20"/><stop offset="100%" stopColor="#10a879" stopOpacity=".015"/></linearGradient></defs>
+      {[16,36,56,76,94].map(y=><line key={y} x1="10" y1={y} x2="290" y2={y} stroke="#e9edf2" strokeWidth=".7"/>)}
+      {[10,66,122,178,234,290].map(x=><line key={x} x1={x} y1="8" x2={x} y2="94" stroke="#eef1f5" strokeWidth=".7"/>)}
+      {stats.areaPath && <path d={stats.areaPath} fill="url(#tp-home-equity-fill)"/>}
+      <path d={stats.linePath || 'M 10 82 C 90 82 210 82 290 82'} fill="none" stroke="#10a879" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"/>
+    </svg></div>
     <div className="tp-mobile-home-stats">
       <article><span>Win rate</span><strong>{stats.winRate.toFixed(0)}%</strong></article>
       <article><span>Profit factor</span><strong>{Number.isFinite(stats.profitFactor) ? stats.profitFactor.toFixed(2) : '∞'}</strong></article>
