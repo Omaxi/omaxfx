@@ -944,3 +944,68 @@ html[data-ui-theme="light"] .tp-mobile-calendar-grid .day-cell.empty {
   html[data-ui-theme="dark"] .tp-mobile-calendar-grid > .day-cell.empty,
   html[data-ui-theme="pure-black"] .tp-mobile-calendar-grid > .day-cell.empty { background:#263246 !important; }
 }
+
+
+/* Final calendar separators: draw real cell borders (not inset shadows) so
+   every day remains visibly separated on mobile in both themes. */
+@media (max-width:767px), (pointer:coarse) and (max-height:600px) {
+  .tp-mobile-calendar-grid {
+    display:grid !important;
+    grid-template-columns:repeat(7,minmax(0,1fr)) !important;
+    grid-auto-rows:60px !important;
+    gap:0 !important;
+    padding:0 !important;
+    border:1px solid #cbd5e1 !important;
+    border-radius:0 !important;
+    background:#fff !important;
+    overflow:hidden !important;
+  }
+  .tp-mobile-calendar-grid > .weekday,
+  .tp-mobile-calendar-grid > .day-cell {
+    box-sizing:border-box !important;
+    min-width:0 !important;
+    min-height:0 !important;
+    margin:0 !important;
+    border:0 !important;
+    border-right:1px solid #cbd5e1 !important;
+    border-bottom:1px solid #cbd5e1 !important;
+    border-radius:0 !important;
+    box-shadow:none !important;
+  }
+  .tp-mobile-calendar-grid > .weekday {
+    height:25px !important;
+    min-height:25px !important;
+    background:#e2e8f0 !important;
+  }
+  .tp-mobile-calendar-grid > .day-cell {
+    height:60px !important;
+    padding:5px 4px !important;
+    background:#fff !important;
+  }
+  .tp-mobile-calendar-grid > :nth-child(7n) { border-right:0 !important; }
+  .tp-mobile-calendar-grid > :nth-last-child(-n+7) { border-bottom:0 !important; }
+  .tp-mobile-calendar-grid > .day-cell.profit { background:#d9f6e9 !important; }
+  .tp-mobile-calendar-grid > .day-cell.loss { background:#fde3e4 !important; }
+  .tp-mobile-calendar-grid > .day-cell.empty { background:#e8ecf3 !important; }
+  html[data-ui-theme="dark"] .tp-mobile-calendar-grid,
+  html[data-ui-theme="pure-black"] .tp-mobile-calendar-grid {
+    border-color:#475569 !important;
+    background:#151e2d !important;
+  }
+  html[data-ui-theme="dark"] .tp-mobile-calendar-grid > .weekday,
+  html[data-ui-theme="pure-black"] .tp-mobile-calendar-grid > .weekday {
+    background:#263246 !important;
+    border-color:#475569 !important;
+  }
+  html[data-ui-theme="dark"] .tp-mobile-calendar-grid > .day-cell,
+  html[data-ui-theme="pure-black"] .tp-mobile-calendar-grid > .day-cell {
+    background:#151e2d !important;
+    border-color:#475569 !important;
+  }
+  html[data-ui-theme="dark"] .tp-mobile-calendar-grid > .day-cell.profit,
+  html[data-ui-theme="pure-black"] .tp-mobile-calendar-grid > .day-cell.profit { background:#123c35 !important; }
+  html[data-ui-theme="dark"] .tp-mobile-calendar-grid > .day-cell.loss,
+  html[data-ui-theme="pure-black"] .tp-mobile-calendar-grid > .day-cell.loss { background:#48252d !important; }
+  html[data-ui-theme="dark"] .tp-mobile-calendar-grid > .day-cell.empty,
+  html[data-ui-theme="pure-black"] .tp-mobile-calendar-grid > .day-cell.empty { background:#263246 !important; }
+}
