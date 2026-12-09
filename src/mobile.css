@@ -808,3 +808,36 @@ html[data-ui-theme="light"] .tp-mobile-calendar-grid .day-cell.empty {
     background: #dbe2ea !important;
   }
 }
+
+
+/* Mobile calendar: visible 1px separators between square day cells. */
+@media (max-width:767px), (pointer:coarse) and (max-height:600px) {
+  .tp-mobile-calendar-grid {
+    display:grid !important;
+    grid-template-columns:repeat(7,minmax(0,1fr)) !important;
+    gap:1px !important;
+    padding:1px !important;
+    background:#dfe5ed !important;
+  }
+  .tp-mobile-calendar-grid .day-cell {
+    min-width:0 !important;
+    margin:0 !important;
+    border:0 !important;
+    border-radius:0 !important;
+    box-shadow:none !important;
+    background:#fff !important;
+  }
+  .tp-mobile-calendar-grid .day-cell.profit { background:#d8f5eb !important; }
+  .tp-mobile-calendar-grid .day-cell.loss { background:#fbe1e4 !important; }
+  .tp-mobile-calendar-grid .day-cell.empty { background:#e8ecf3 !important; }
+  html[data-ui-theme="dark"] .tp-mobile-calendar-grid,
+  html[data-ui-theme="pure-black"] .tp-mobile-calendar-grid { background:#334155 !important; }
+  html[data-ui-theme="dark"] .tp-mobile-calendar-grid .day-cell,
+  html[data-ui-theme="pure-black"] .tp-mobile-calendar-grid .day-cell { background:#151e2d !important; }
+  html[data-ui-theme="dark"] .tp-mobile-calendar-grid .day-cell.profit,
+  html[data-ui-theme="pure-black"] .tp-mobile-calendar-grid .day-cell.profit { background:#123c35 !important; }
+  html[data-ui-theme="dark"] .tp-mobile-calendar-grid .day-cell.loss,
+  html[data-ui-theme="pure-black"] .tp-mobile-calendar-grid .day-cell.loss { background:#48252d !important; }
+  html[data-ui-theme="dark"] .tp-mobile-calendar-grid .day-cell.empty,
+  html[data-ui-theme="pure-black"] .tp-mobile-calendar-grid .day-cell.empty { background:#263246 !important; }
+}
