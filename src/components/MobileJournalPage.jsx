@@ -55,14 +55,15 @@ export default function MobileJournalPage({ visible }) {
     setLoadingScreenshotId(id);
     try {
       const stored = await getTradeScreenshot(trade.id, screenshotSession);
-      // Rebuild from the saved trade-time drawing snapshot when available.
-      const captured = trade.drawingSnapshot
-        ? renderTradeScreenshot(trade, candles, timeframe, uiMode, trade.drawingSnapshot)
-        : null;
-      const image = captured || stored || renderTradeScreenshot(trade, candles, timeframe, uiMode, {});
+      // Always rebuild when the user opens a trade so older cached images
+      // are upgraded with the current entry/exit markers and position zones.
+      const captured = renderTradeScreenshot(
+        trade, candles, timeframe, uiMode, trade.drawingSnapshot || {}
+      );
+      const image = captured || stored;
       if (image) {
         setScreenshots(current => ({ ...current, [id]: image }));
-        if (!stored || captured) await saveTradeScreenshot(trade.id, image, screenshotSession).catch(() => false);
+        if (captured) await saveTradeScreenshot(trade.id, captured, screenshotSession).catch(() => false);
       }
     } catch (error) {
       console.warn('[MobileJournal] Could not load trade screenshot', error);
