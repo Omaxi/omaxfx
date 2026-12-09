@@ -541,6 +541,20 @@
   .tp-mobile-comparison-row-main small { color:#8a96a8; font-size:10px; }
   .tp-mobile-comparison-amount { flex:0 0 auto; white-space:nowrap; font-size:13px; font-weight:850; font-variant-numeric:tabular-nums; }
   .tp-mobile-comparison-list p { padding:10px 0 2px; color:#7b8798; font-size:11px; }
+  .tp-mobile-histogram { display:flex; align-items:stretch; gap:8px; min-height:132px; margin-top:14px; padding:4px 0 0; }
+  .tp-mobile-histogram-column { display:flex; flex:1 1 0; min-width:0; flex-direction:column; align-items:center; }
+  .tp-mobile-histogram-value { width:100%; min-height:14px; overflow:hidden; color:#475569; text-align:center; text-overflow:ellipsis; white-space:nowrap; font-size:9px; font-weight:800; font-variant-numeric:tabular-nums; }
+  .tp-mobile-histogram-plot { position:relative; width:100%; height:82px; margin:5px 0 7px; }
+  .tp-mobile-histogram-zero { position:absolute; top:50%; left:0; right:0; height:1px; background:#dfe4ec; }
+  .tp-mobile-histogram-bar { position:absolute; left:22%; width:56%; min-height:2px; border-radius:4px 4px 2px 2px; }
+  .tp-mobile-histogram-bar.gain { background:#159b78; }
+  .tp-mobile-histogram-bar.loss { background:#d34a55; border-radius:2px 2px 4px 4px; }
+  .tp-mobile-histogram-label { max-width:100%; overflow:hidden; color:#263247; text-overflow:ellipsis; white-space:nowrap; font-size:10px; font-weight:750; }
+  .tp-mobile-histogram-column small { margin-top:3px; color:#8a96a8; font-size:9px; white-space:nowrap; }
+  .tp-mobile-histogram > p { padding:10px 0 2px; color:#7b8798; font-size:11px; }
+  html[data-ui-theme="dark"] .tp-mobile-histogram-zero,html[data-ui-theme="pure-black"] .tp-mobile-histogram-zero { background:#344155; }
+  html[data-ui-theme="dark"] .tp-mobile-histogram-label,html[data-ui-theme="pure-black"] .tp-mobile-histogram-label { color:#dbe3ef; }
+
   html[data-ui-theme="dark"] .tp-mobile-journal-page,html[data-ui-theme="pure-black"] .tp-mobile-journal-page,
   html[data-ui-theme="dark"] .tp-mobile-stats-page,html[data-ui-theme="pure-black"] .tp-mobile-stats-page { background:#0b1220 !important; color:#e5eaf2 !important; }
   html[data-ui-theme="dark"] .tp-mobile-screen-heading > button,html[data-ui-theme="pure-black"] .tp-mobile-screen-heading > button,
