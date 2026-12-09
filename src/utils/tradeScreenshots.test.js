@@ -66,7 +66,7 @@ test('adds dashed entry, exit, SL and TP guides only when trade levels are visua
   };
   try {
     const base = {
-      symbol: 'XAUUSD', openTime: 2400, closeTime: 2460,
+      symbol: 'XAUUSD', type: 'buy', pnl: 1, openTime: 2400, closeTime: 2460,
       entryPrice: 1.01, exitPrice: 1.0101, sl: 1.0099, tp: 1.0102,
     };
     renderTradeScreenshot(base, candles, 1);
