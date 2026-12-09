@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useStore } from '../store';
 import { fmtMoney } from '../utils/format';
 import { listSavedBacktestSessions } from '../utils/savedBacktestSessions';
-import { Plus, ArrowRight } from 'lucide-react';
+import { Plus } from 'lucide-react';
 
 export default function MobileHomePage({ visible, onNewBacktest, onSavedSessions, onResumeSession, onDeleteSession }) {
   const [savedSessions, setSavedSessions] = useState([]);
@@ -50,14 +50,13 @@ export default function MobileHomePage({ visible, onNewBacktest, onSavedSessions
       <button type="button" onClick={onNewBacktest} className="primary"><Plus size={18}/><span>New session</span></button>
     </div>
     <div className="tp-mobile-home-section-title tp-mobile-home-sessions-heading">
-      <strong>Recent sessions</strong>
-      <button type="button" onClick={onSavedSessions}>See all <ArrowRight size={13}/></button>
+      <strong>All saved sessions</strong>
     </div>
     {sessionsLoading && savedSessions.length === 0 ? (
       <div className="tp-mobile-home-empty">Your saved sessions will appear here.</div>
     ) : savedSessions.length ? (
       <div className="tp-mobile-home-sessions-list">
-        {savedSessions.slice(0, 3).map(session => {
+        {savedSessions.map(session => {
           const pnl = Number(session.netPnl) || 0;
           const created = Number(session.createdAt);
           const date = Number.isFinite(created) && created > 0
