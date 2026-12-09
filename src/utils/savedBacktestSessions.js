@@ -70,7 +70,14 @@ export async function listSavedBacktestSessions() {
   const records = await withStore('readonly', store => store.getAll());
   return (records || [])
     .sort((a, b) => Number(b.updatedAt) - Number(a.updatedAt))
-    .map(({ id, name, symbol, currentTime, createdAt, updatedAt }) => ({ id, name, symbol, currentTime, createdAt, updatedAt }));
+    .map(({ id, name, symbol, currentTime, createdAt, updatedAt, snapshot }) => ({
+      id, name, symbol, currentTime, createdAt, updatedAt,
+      timeframe: snapshot?.timeframe || 1,
+      tradeCount: Array.isArray(snapshot?.tradeHistory) ? snapshot.tradeHistory.length : 0,
+      netPnl: Array.isArray(snapshot?.tradeHistory)
+        ? snapshot.tradeHistory.reduce((sum, trade) => sum + (Number(trade.pnl) || 0), 0)
+        : 0,
+    }));
 }
 
 export async function getSavedBacktestSession(id) {
