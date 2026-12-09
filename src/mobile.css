@@ -763,3 +763,9 @@
     overflow:hidden !important;
   }
 }
+
+/* Calendar placeholders: dates outside the displayed month */
+html[data-ui-theme="light"] .tp-mobile-calendar-grid .day-cell.empty {
+  background:#e8ecf3 !important;
+  border-color:#dfe4ec !important;
+}
