@@ -23,6 +23,7 @@ import { useStore } from './store';
 import { useEffect, useRef, useState } from 'react';
 import { startSoundtrack, stopSoundtrack } from './utils/audio';
 import { fmtMoney } from './utils/format';
+import { getSavedBacktestSession, deleteSavedBacktestSession } from './utils/savedBacktestSessions';
 import { fetchDataCatalog, loadBundledCsvFiles } from './utils/dataCatalog';
 import { getPnlMultiplier } from './utils/instrument';
 import { AlertTriangle, Square, Columns2, CheckCircle2, TrendingUp, X, Settings, Plus, ChevronDown, CandlestickChart, ChartLine, Check, Bookmark } from 'lucide-react';
@@ -480,6 +481,13 @@ function App() {
             visible
             onNewBacktest={() => useStore.getState().openPeriodModal()}
             onSavedSessions={() => setSavedSessionsOpen(true)}
+            onResumeSession={async (id) => {
+              const record = await getSavedBacktestSession(id);
+              if (!record?.snapshot) return;
+              const restored = useStore.getState().restoreBacktestSession(record.snapshot);
+              if (restored) setActiveMobileTab('play');
+            }}
+            onDeleteSession={deleteSavedBacktestSession}
             onCalendar={() => setActiveMobileTab('calendar')}
             onPlay={openMobileReplay}
           />
