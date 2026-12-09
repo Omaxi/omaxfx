@@ -1116,7 +1116,7 @@ export default function Chart({ chartId = 'main' }) {
         const tagX = paneW + 1;
         const tagWidth = Math.max(0, axisWidth - 2);
         ctx.save();
-        ctx.fillStyle = '#000000';
+        ctx.fillStyle = state.uiMode === 'light' ? '#ffffff' : '#000000';
         ctx.strokeStyle = color;
         ctx.lineWidth = 1;
         ctx.fillRect(tagX, y - tagHeight / 2, tagWidth, tagHeight);
@@ -2959,7 +2959,7 @@ export default function Chart({ chartId = 'main' }) {
         {pendingBtnPos.map(p => (
           <button key={`p-${p.id}-${p.level}`} type="button" onPointerDown={event => { event.preventDefault(); event.stopPropagation(); }}
             onClick={() => p.level === 'entry' ? cancelPendingOrder(p.id) : useStore.getState().clearPendingOrderLevel(p.id, p.level)}
-            style={{ top: p.y, left: p.x, width: TRADE_ACTION_SIZE, height: TRADE_ACTION_SIZE, borderRadius: '50%', backgroundColor: '#000000', borderColor: p.level === 'entry' ? '#ef4444' : p.level === 'sl' ? '#f5a623' : '#14b8a6', color: p.level === 'entry' ? '#ef4444' : p.level === 'sl' ? '#f5a623' : '#14b8a6' }}
+            style={{ top: p.y, left: p.x, width: TRADE_ACTION_SIZE, height: TRADE_ACTION_SIZE, borderRadius: '50%', backgroundColor: uiMode === 'light' ? '#ffffff' : '#000000', borderColor: p.level === 'entry' ? '#ef4444' : p.level === 'sl' ? '#f5a623' : '#14b8a6', color: p.level === 'entry' ? '#ef4444' : p.level === 'sl' ? '#f5a623' : '#14b8a6' }}
             className="absolute pointer-events-auto -translate-y-1/2 flex items-center justify-center border transition-colors hover:brightness-150 active:scale-95"
             title={p.level === 'entry' ? 'Cancel this pending order' : `Remove pending order ${p.level === 'sl' ? 'stop loss' : 'take profit'}`}
             aria-label={p.level === 'entry' ? 'Cancel pending order' : `Remove pending order ${p.level}`}>
@@ -2970,7 +2970,7 @@ export default function Chart({ chartId = 'main' }) {
         {positionBtnPos.map(p => (
           <button key={`pos-${p.id}-${p.level}`} type="button" onPointerDown={event => { event.preventDefault(); event.stopPropagation(); }}
             onClick={() => p.level === 'entry' ? closePosition(p.id) : useStore.getState().clearPositionLevel(p.id, p.level)}
-            style={{ top: p.y, left: p.x, width: TRADE_ACTION_SIZE, height: TRADE_ACTION_SIZE, borderRadius: '50%', backgroundColor: '#000000', borderColor: p.level === 'entry' ? '#2962ff' : p.level === 'sl' ? '#f5a623' : '#14b8a6', color: p.level === 'entry' ? '#2962ff' : p.level === 'sl' ? '#f5a623' : '#14b8a6' }}
+            style={{ top: p.y, left: p.x, width: TRADE_ACTION_SIZE, height: TRADE_ACTION_SIZE, borderRadius: '50%', backgroundColor: uiMode === 'light' ? '#ffffff' : '#000000', borderColor: p.level === 'entry' ? '#2962ff' : p.level === 'sl' ? '#f5a623' : '#14b8a6', color: p.level === 'entry' ? '#2962ff' : p.level === 'sl' ? '#f5a623' : '#14b8a6' }}
             className="absolute pointer-events-auto -translate-y-1/2 flex items-center justify-center border transition-colors hover:brightness-150 active:scale-95"
             title={p.level === 'entry' ? 'Stop this position' : `Remove position ${p.level === 'sl' ? 'stop loss' : 'take profit'}`}
             aria-label={p.level === 'entry' ? 'Stop position' : `Remove position ${p.level}`}>
@@ -2983,7 +2983,7 @@ export default function Chart({ chartId = 'main' }) {
             onPointerDown={event => { event.preventDefault(); event.stopPropagation(); }}
             onClick={event => { event.preventDefault(); event.stopPropagation(); p.id === 'entry' ? useStore.getState().clearDraft() : useStore.getState().clearDraftLevel(p.id); }}
             className="absolute pointer-events-auto -translate-y-1/2 flex items-center justify-center border transition-colors hover:brightness-150 active:scale-95"
-            style={{ top: p.y, left: p.x, width: TRADE_ACTION_SIZE, height: TRADE_ACTION_SIZE, borderRadius: '50%', backgroundColor: '#000000', borderColor: p.id === 'entry' ? '#2962ff' : p.id === 'sl' ? '#f5a623' : '#14b8a6', color: p.id === 'entry' ? '#2962ff' : p.id === 'sl' ? '#f5a623' : '#14b8a6' }}
+            style={{ top: p.y, left: p.x, width: TRADE_ACTION_SIZE, height: TRADE_ACTION_SIZE, borderRadius: '50%', backgroundColor: uiMode === 'light' ? '#ffffff' : '#000000', borderColor: p.id === 'entry' ? '#2962ff' : p.id === 'sl' ? '#f5a623' : '#14b8a6', color: p.id === 'entry' ? '#2962ff' : p.id === 'sl' ? '#f5a623' : '#14b8a6' }}
             title={p.id === 'entry' ? 'Cancel position setup' : `Remove draft ${p.id === 'sl' ? 'stop loss' : 'take profit'}`}
             aria-label={p.id === 'entry' ? 'Cancel position setup' : `Remove draft ${p.id}`}>
             <Minus size={13} strokeWidth={2.5} />
