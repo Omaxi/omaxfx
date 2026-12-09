@@ -1,8 +1,9 @@
 import { useMemo } from 'react';
 import { useStore } from '../store';
 import { fmtMoney } from '../utils/format';
-import { Plus, Upload, CandlestickChart, TrendingUp, TrendingDown, ArrowRight } from 'lucide-react';
-export default function MobileHomePage({ visible, onNewBacktest, onImport, onCalendar, onPlay }) {
+import { Plus, CandlestickChart, TrendingUp, TrendingDown, ArrowRight, FolderOpen } from 'lucide-react';
+
+export default function MobileHomePage({ visible, onNewBacktest, onSavedSessions, onCalendar, onPlay }) {
   const balance = useStore(state => state.balance);
   const startingBalance = useStore(state => state.startingBalance);
   const tradeHistory = useStore(state => state.tradeHistory);
@@ -37,6 +38,10 @@ export default function MobileHomePage({ visible, onNewBacktest, onImport, onCal
       const date = stamp ? new Date((stamp + 10800) * 1000).toLocaleDateString(undefined, { timeZone:'UTC', month:'short', day:'numeric' }) : 'Trade';
       return <article key={trade.id || index}><span className={pnl >= 0 ? 'trade-icon win' : 'trade-icon loss'}>{pnl >= 0 ? <TrendingUp size={16}/> : <TrendingDown size={16}/>}</span><span className="trade-main"><strong>{String(trade.type || 'trade').toUpperCase()} {trade.symbol || symbol}</strong><small>{date} · {Number(trade.size || 0).toFixed(2)} lots</small></span><strong className={pnl >= 0 ? 'positive' : 'negative'}>{(pnl >= 0 ? '+' : '-') + '$' + fmtMoney(Math.abs(pnl))}</strong></article>;
     })}</div> : <div className="tp-mobile-home-empty">No closed trades yet. Start your first replay to build your journal.</div>}
-    <div className="tp-mobile-home-actions"><button type="button" onClick={onImport}><Upload size={18}/><span>Import CSV</span></button><button type="button" onClick={onNewBacktest}><Plus size={18}/><span>New session</span></button><button type="button" onClick={onPlay} className="primary"><CandlestickChart size={18}/><span>Open Replay</span><ArrowRight size={16}/></button></div>
+    <div className="tp-mobile-home-actions">
+      <button type="button" onClick={onNewBacktest}><Plus size={18}/><span>New session</span></button>
+      <button type="button" onClick={onSavedSessions}><FolderOpen size={18}/><span>Saved sessions</span></button>
+      <button type="button" onClick={onPlay} className="primary"><CandlestickChart size={18}/><span>Open Replay</span><ArrowRight size={16}/></button>
+    </div>
   </section>;
 }
