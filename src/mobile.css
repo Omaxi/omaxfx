@@ -627,3 +627,33 @@
   html[data-ui-theme="dark"] .tp-mobile-trade-screenshot-empty,
   html[data-ui-theme="pure-black"] .tp-mobile-trade-screenshot-empty { border-color:#334155 !important; color:#94a3b8 !important; }
 }
+
+
+/* Mobile home cleanup requested: no empty trade placeholder or oversized footer gap. */
+@media (max-width: 767px), (pointer: coarse) and (max-height: 600px) {
+  .tp-mobile-home-page {
+    height:auto !important;
+    min-height:0 !important;
+    flex:0 0 auto !important;
+    padding:16px 14px 18px !important;
+    gap:12px !important;
+  }
+  .tp-mobile-home-actions {
+    display:flex !important;
+    justify-content:center !important;
+    width:100% !important;
+    margin:4px 0 0 !important;
+  }
+  .tp-mobile-home-actions button.primary {
+    display:flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    width:100% !important;
+    min-height:50px !important;
+    gap:9px !important;
+    background:#2563eb !important;
+    border-color:#2563eb !important;
+    color:#fff !important;
+  }
+  .tp-mobile-home-actions button.primary span { flex:0 0 auto !important; }
+}
