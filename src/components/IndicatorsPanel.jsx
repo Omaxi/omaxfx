@@ -563,7 +563,7 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
     const add = (key, color, paneIndex = 0, lineWidth = 1.5, lineStyle = 0) => {
       series[key] = chart.addSeries(LineSeries, {
         color, lineWidth, lineStyle, priceLineVisible: false, lastValueVisible: false,
-        crosshairMarkerVisible: false, title: key.toUpperCase(),
+        crosshairMarkerVisible: false, title: '',
       }, paneIndex);
       if (paneIndex > 0) {
         // Give every oscillator its own independently resizable pane.
