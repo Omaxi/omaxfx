@@ -200,7 +200,7 @@ export const useStore = create((set, get) => ({
       isPlaying: false, gameStarted: false, isPeriodModalOpen: true,
       gamePeriod: null, positions: [], pendingOrders: [], tradeHistory: [],
       drawings: [], chartDrawings: {}, drawingsPast: [], drawingsFuture: [], pencilStrokes: [],
-      balance: INITIAL_BALANCE, peakBalance: INITIAL_BALANCE,
+      balance: INITIAL_BALANCE, startingBalance: INITIAL_BALANCE, peakBalance: INITIAL_BALANCE,
       gameState: { isOver: false, reason: null, message: '', startTime: null },
       symbolWarning: null, sessionId: null, recenterToken: state.recenterToken + 1,
     };
@@ -319,6 +319,7 @@ export const useStore = create((set, get) => ({
   dailyLoss: { day: null, dayStartBalance: INITIAL_BALANCE },
   
   balance: INITIAL_BALANCE,
+  startingBalance: INITIAL_BALANCE,
   positions: [],
   tradeHistory: [],
   pendingOrders: [],
@@ -548,6 +549,7 @@ export const useStore = create((set, get) => ({
       currentIndex: options.startAtEnd ? replayData.length - 1 : contextCandles.length,
       isPlaying: false,
       balance: startBal,
+      startingBalance: Number(startBal) || INITIAL_BALANCE,
       positions: [],
       tradeHistory: [],
       pendingOrders: [],
@@ -671,6 +673,9 @@ export const useStore = create((set, get) => ({
       isPeriodModalOpen: false,
       rules: snapshot.rules || current.rules,
       balance: Number.isFinite(Number(snapshot.balance)) ? Number(snapshot.balance) : INITIAL_BALANCE,
+      startingBalance: Number(snapshot.startingBalance ?? snapshot.rules?.startingBalance ?? current.startingBalance ?? INITIAL_BALANCE) > 0
+        ? Number(snapshot.startingBalance ?? snapshot.rules?.startingBalance ?? current.startingBalance ?? INITIAL_BALANCE)
+        : INITIAL_BALANCE,
       positions: Array.isArray(snapshot.positions) ? snapshot.positions : [],
       pendingOrders: Array.isArray(snapshot.pendingOrders) ? snapshot.pendingOrders : [],
       tradeHistory: Array.isArray(snapshot.tradeHistory) ? snapshot.tradeHistory : [],
