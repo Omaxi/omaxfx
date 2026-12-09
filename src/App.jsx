@@ -474,7 +474,7 @@ function App() {
         </div>
       </>}
 
-      <main className={"tradepast-main-workspace flex flex-1 relative min-h-0 overflow-hidden" + (isMobileViewport && activeMobileTab === 'home' ? " tp-mobile-home-workspace" : "")}>
+      <main className={"tradepast-main-workspace flex flex-1 relative min-h-0 overflow-hidden" + (isMobileViewport ? ` tp-mobile-${activeMobileTab}-workspace` : "")}>
         {(!isMobileViewport || activeMobileTab === 'play') && gameStarted && <ChartWorkspace />}
         {isMobileViewport && activeMobileTab === 'home' && (
           <MobileHomePage
