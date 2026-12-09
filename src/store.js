@@ -654,6 +654,7 @@ export const useStore = create((set, get) => ({
       : current.contractSpecs;
     set({
       symbol,
+      playerName: snapshot.playerName || current.playerName || '',
       timezone: snapshot.timezone || current.timezone || 'UTC+3',
       timeframe,
       chartType: snapshot.chartType || current.chartType,
