@@ -970,46 +970,24 @@ export default function Chart({ chartId = 'main' }) {
           ctx.lineTo(paneW, y);
           ctx.stroke();
 
-          const levelPnl = level.type === 'sl' || level.type === 'tp' ? pnlAt(level.price) : null;
-          const badgeText = level.type === 'entry'
-            ? `${formatSize}  |  ${level.label}`
-            : `${formatSize}  |  ${levelPnl >= 0 ? '+' : '-'}${Math.abs(levelPnl).toFixed(2)} USD`;
-          ctx.font = '500 10px Arial';
-          const badgeWidth = Math.ceil(ctx.measureText(badgeText).width) + 22;
+          // Keep the horizontal price level and the compact BUY/SELL action pill,
+          // but do not render the large black price/PnL/stop badges on the chart.
           const badgeHeight = 22;
-          const sideLabelWidth = level.type === 'entry' ? 48 : 0;
-          const badgeX = Math.max(4, paneW - badgeWidth - 4); // Anchor trade labels to the right edge, immediately beside the price scale.
+          const badgeText = level.type === 'entry' ? `${formatSize}  |  ${level.label}` : '';
+          ctx.font = '500 10px Arial';
+          const badgeWidth = level.type === 'entry' ? Math.ceil(ctx.measureText(badgeText).width) + 22 : 0;
+          const badgeX = Math.max(4, paneW - badgeWidth - 4);
           const badgeY = Math.max(2, Math.min(paneH - badgeHeight - 2, y - badgeHeight / 2));
-          const radius = 5;
-          ctx.setLineDash([]);
-          ctx.beginPath();
-          ctx.moveTo(badgeX + radius, badgeY);
-          ctx.lineTo(badgeX + badgeWidth - radius - 7, badgeY);
-          ctx.lineTo(badgeX + badgeWidth, badgeY + badgeHeight / 2);
-          ctx.lineTo(badgeX + badgeWidth - radius - 7, badgeY + badgeHeight);
-          ctx.lineTo(badgeX + radius, badgeY + badgeHeight);
-          ctx.quadraticCurveTo(badgeX, badgeY + badgeHeight, badgeX, badgeY + badgeHeight - radius);
-          ctx.lineTo(badgeX, badgeY + radius);
-          ctx.quadraticCurveTo(badgeX, badgeY, badgeX + radius, badgeY);
-          ctx.closePath();
-          ctx.fillStyle = 'rgba(0, 0, 0, 0.92)';
-          ctx.fill();
-          ctx.strokeStyle = level.color;
-          ctx.lineWidth = 1;
-          ctx.stroke();
-          ctx.fillStyle = level.color;
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          ctx.fillText(badgeText, badgeX + badgeWidth / 2 - 3, badgeY + badgeHeight / 2);
           if (level.type === 'entry') {
-            const sideLabel = long ? 'Buy' : 'Sell';
+            const sideLabel = long ? 'BUY' : 'SELL';
             const sideX = badgeX - 46;
+            ctx.setLineDash([]);
             ctx.fillStyle = level.color;
             ctx.beginPath();
             ctx.roundRect(sideX, badgeY, 42, badgeHeight, 10);
             ctx.fill();
             ctx.fillStyle = '#ffffff';
-            ctx.font = '600 10px Arial';
+            ctx.font = '700 10px Arial';
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
             ctx.fillText(sideLabel, sideX + 21, badgeY + badgeHeight / 2);
