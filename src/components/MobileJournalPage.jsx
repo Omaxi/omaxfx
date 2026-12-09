@@ -81,8 +81,8 @@ export default function MobileJournalPage({ visible }) {
     {showFilters && <label className="tp-mobile-journal-search"><Search size={16}/><input value={query} onChange={e => setQuery(e.target.value)} placeholder="Search symbol, side or result"/></label>}
     <div className="tp-mobile-journal-filters">{filters.map(item => <button key={item} type="button" className={filter === item ? 'active' : ''} onClick={() => setFilter(item)}>{item}{item === 'Pending' ? ` · ${pendingCount}` : ''}</button>)}</div>
     {filter === 'Pending' ? <div className="tp-mobile-journal-list">
-      {positions.map((p,i) => <article className="tp-mobile-journal-card" key={p.id || 'position-'+i}><span className={'tp-mobile-journal-side '+(p.type === 'buy' ? 'long':'short')}>{p.type === 'buy' ? 'B' : 'S'}</span><span className="tp-mobile-journal-main"><strong>{p.type === 'buy' ? 'Long' : 'Short'} {p.symbol || symbol} · {Number(p.size || 0).toFixed(2)}</strong><small>Open position · Entry {Number(p.entryPrice || 0)}</small></span><b className="pending-label">OPEN</b></article>)}
-      {pendingOrders.map((p,i) => <article className="tp-mobile-journal-card" key={p.id || 'pending-'+i}><span className={'tp-mobile-journal-side '+(p.type === 'buy' ? 'long':'short')}>{p.type === 'buy' ? 'B' : 'S'}</span><span className="tp-mobile-journal-main"><strong>{p.type === 'buy' ? 'Buy' : 'Sell'} {p.orderType || 'Limit'} {p.symbol || symbol}</strong><small>Pending order · {Number(p.entryPrice || p.price || 0)}</small></span><b className="pending-label">PENDING</b></article>)}
+      {positions.map((p,i) => <article className="tp-mobile-journal-card" key={p.id || 'position-'+i}><span className={'tp-mobile-journal-side '+(p.type === 'buy' ? 'long':'short')}>{p.type === 'buy' ? 'BUY' : 'SELL'}</span><span className="tp-mobile-journal-main"><strong>{p.type === 'buy' ? 'Long' : 'Short'} {p.symbol || symbol} · {Number(p.size || 0).toFixed(2)}</strong><small>Open position · Entry {Number(p.entryPrice || 0)}</small></span><b className="pending-label">OPEN</b></article>)}
+      {pendingOrders.map((p,i) => <article className="tp-mobile-journal-card" key={p.id || 'pending-'+i}><span className={'tp-mobile-journal-side '+(p.type === 'buy' ? 'long':'short')}>{p.type === 'buy' ? 'BUY' : 'SELL'}</span><span className="tp-mobile-journal-main"><strong>{p.type === 'buy' ? 'Buy' : 'Sell'} {p.orderType || 'Limit'} {p.symbol || symbol}</strong><small>Pending order · {Number(p.entryPrice || p.price || 0)}</small></span><b className="pending-label">PENDING</b></article>)}
       {!pendingCount && <div className="tp-mobile-empty-state">No open positions or pending orders.</div>}
     </div> : <div className="tp-mobile-journal-list">
       {filtered.map((t,i) => {
@@ -94,7 +94,7 @@ export default function MobileJournalPage({ visible }) {
         const loading=loadingScreenshotId===id;
         return <article className={'tp-mobile-journal-entry '+(expanded?'is-expanded':'')} key={t.id || i}>
           <button type="button" className="tp-mobile-journal-card" onClick={() => openTradeScreenshot(t)} aria-expanded={expanded}>
-            <span className={'tp-mobile-journal-side '+(t.type === 'buy' ? 'long':'short')}>{t.type === 'buy' ? 'B' : 'S'}</span>
+            <span className={'tp-mobile-journal-side '+(t.type === 'buy' ? 'long':'short')}>{t.type === 'buy' ? 'BUY' : 'SELL'}</span>
             <span className="tp-mobile-journal-main"><strong>{t.type === 'buy' ? 'Buy' : 'Sell'} {t.symbol || symbol} {Number(t.size || 0).toFixed(2)}</strong><small>{stampLabel(t.closeTime || t.openTime)}</small></span>
             <span className="tp-mobile-journal-result"><strong className={pnl >= 0 ? 'positive':'negative'}>{money(pnl)}</strong><small>{risk == null ? (t.reason || 'Closed') : (pnl >= 0 ? '+' : '-') + risk.toFixed(1) + 'R'}</small></span>
             <ChevronDown size={15} className={'tp-mobile-journal-chevron '+(expanded?'is-open':'')}/>
