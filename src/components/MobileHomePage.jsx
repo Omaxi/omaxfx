@@ -50,9 +50,12 @@ export default function MobileHomePage({ visible, onNewBacktest, onSavedSessions
     catch (error) { console.warn('[TradePast] Could not refresh sessions:', error); }
   };
   const balance = useStore(state => state.balance);
-  // The starting balance lives inside the rules object in the Zustand store.
-  // Reading a non-existent top-level state.startingBalance made returnPct fall back to 0%.
-  const startingBalance = useStore(state => Number(state.rules?.startingBalance) || 100000);
+  // Keep the account's initial balance as a first-class session value. Older saved
+  // sessions fall back to the rules snapshot, then the standard account balance.
+  const startingBalance = useStore(state => {
+    const value = Number(state.startingBalance ?? state.rules?.startingBalance);
+    return Number.isFinite(value) && value > 0 ? value : 100000;
+  });
   const tradeHistory = useStore(state => state.tradeHistory);
   const symbol = useStore(state => state.symbol);
   const playerName = useStore(state => state.playerName);
@@ -79,8 +82,10 @@ export default function MobileHomePage({ visible, onNewBacktest, onSavedSessions
     }));
     const linePath = buildSmoothEquityPath(chartPoints);
     const areaPath = linePath ? linePath + ` L ${chartPoints[chartPoints.length - 1].x} 94 L ${chartPoints[0].x} 94 Z` : '';
-    const equityReturnPct = Number(startingBalance) > 0
-      ? ((Number(balance) - Number(startingBalance)) / Number(startingBalance)) * 100
+    const liveEquity = Number(balance);
+    const initialEquity = Number(startingBalance);
+    const equityReturnPct = Number.isFinite(liveEquity) && Number.isFinite(initialEquity) && initialEquity > 0
+      ? ((liveEquity / initialEquity) - 1) * 100
       : 0;
     return { pnl, count:tradeHistory.length, winRate:tradeHistory.length ? wins / tradeHistory.length * 100 : 0, profitFactor:grossLoss ? grossProfit / grossLoss : grossProfit ? Infinity : 0, maxDd:drawdown.percentage, drawdownDuration:drawdown.durationMs, drawdownOngoing:drawdown.ongoing, linePath, areaPath, returnPct:equityReturnPct };
   }, [tradeHistory, startingBalance, balance]);
