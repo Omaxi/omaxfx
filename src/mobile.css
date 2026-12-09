@@ -503,7 +503,7 @@
   .tp-mobile-journal-search input { width:100%; min-width:0; outline:0; border:0; background:transparent; color:#172033; font-size:12px; }
   .tp-mobile-journal-list { display:flex; flex-direction:column; gap:9px; }
   .tp-mobile-journal-card { display:flex; align-items:center; gap:10px; min-height:70px; padding:10px 12px; border:1px solid #e7eaf1; border-radius:15px; background:#fff; }
-  .tp-mobile-journal-side { display:grid; place-items:center; flex:0 0 40px; width:40px; height:40px; border-radius:11px; font-size:13px; font-weight:900; }
+  .tp-mobile-journal-side { display:grid; place-items:center; flex:0 0 48px; width:48px; height:40px; border-radius:11px; font-size:10px; font-weight:900; letter-spacing:.25px; }
   .tp-mobile-journal-side.long { background:#e8f5f0; color:#087b59; } .tp-mobile-journal-side.short { background:#fff0f0; color:#b4232d; }
   .tp-mobile-journal-main { display:flex; min-width:0; flex:1; flex-direction:column; gap:4px; }
   .tp-mobile-journal-main strong { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:#172033; font-size:12px; }
