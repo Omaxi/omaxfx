@@ -726,3 +726,22 @@
     padding-bottom:16px !important;
   }
 }
+
+
+
+/* Home equity chart: clean light-theme performance-chart styling. */
+@media (max-width:767px), (pointer:coarse) and (max-height:600px) {
+  .tp-mobile-home-equity {
+    min-height:196px !important;
+    padding:17px 18px 12px !important;
+    gap:2px !important;
+    box-shadow:0 2px 10px rgba(15,23,42,.025) !important;
+  }
+  .tp-mobile-home-equity svg {
+    display:block !important;
+    width:100% !important;
+    height:96px !important;
+    margin-top:7px !important;
+    overflow:hidden !important;
+  }
+}
