@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Bookmark, FolderOpen, Trash2, Play, Save, RefreshCw, AlertCircle, CheckCircle2, Download, Upload } from 'lucide-react';
+import { Bookmark, FolderOpen, Trash2, Play, RefreshCw, AlertCircle, CheckCircle2, Download, Upload, ArrowRight } from 'lucide-react';
 import { useStore } from '../store';
 import {
   deleteSavedBacktestSession,
@@ -228,7 +228,7 @@ export default function SavedSessionsModal({ open, onClose }) {
             <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-50 text-blue-600"><Bookmark size={19}/></span>
             <div>
               <h2 id="saved-sessions-title" className="text-base font-bold">Saved Sessions</h2>
-              <p className="text-xs text-slate-500">Save locally or export a portable file to Documents.</p>
+              <p className="text-xs text-slate-500">Your backtests save automatically on this device.</p>
             </div>
           </div>
         </header>
@@ -239,45 +239,34 @@ export default function SavedSessionsModal({ open, onClose }) {
             <Upload size={14}/> Import session file
             <input type="file" accept=".tradepast,.json,application/json,application/vnd.tradepast.session+json" className="hidden" disabled={fileBusy} onChange={handleImportFile}/>
           </label>
-          <span className="text-[11px] text-slate-500">Portable backup · works offline</span>
+          <span className="text-[11px] text-slate-500">Offline backup file</span>
         </div>
 
-        <div className="border-b border-slate-200 bg-slate-50 p-5">
-          <label htmlFor="saved-session-name" className="mb-2 block text-xs font-semibold text-slate-600">Session name</label>
-          <div className="flex flex-col gap-2 sm:flex-row">
-            <input id="saved-session-name" value={name} onChange={(event) => setName(event.target.value)} maxLength={80} placeholder="e.g. XAUUSD London strategy test" className="min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"/>
-            <button type="button" onClick={handleSave} disabled={saving || !useStore.getState().gameStarted} className="tp-highlight-blue inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold !text-white hover:bg-blue-700 disabled:cursor-not-allowed">
-              {saving ? <RefreshCw size={15} className="animate-spin"/> : <Save size={15}/>} Save current
-            </button>
-          </div>
-          <p className="mt-2 text-[11px] text-slate-500">Includes CSV data, replay position, balance, trades, open orders and drawings. Use Save file to keep a backup in Documents.</p>
-        </div>
-
-        <div className="max-h-[52vh] overflow-y-auto p-5">
+        <div className="saved-sessions-list-area max-h-[65vh] overflow-y-auto p-4">
           <div className="mb-3 flex items-center justify-between">
-            <h3 className="text-xs font-bold uppercase tracking-wide text-slate-500">Your saved backtests ({sessions.length})</h3>
+            <h3 className="text-xs font-bold uppercase tracking-wide text-slate-500">Recent sessions ({sessions.length})</h3>
             <button type="button" onClick={refresh} className="inline-flex items-center gap-1 text-xs font-semibold text-blue-600 hover:text-blue-800"><RefreshCw size={12}/> Refresh</button>
           </div>
-          {loading && <p className="py-5 text-center text-sm text-slate-500">Loading saved sessions…</p>}
+          {loading && <p className="py-5 text-center text-sm text-slate-500">Checking saved sessions…</p>}
           {!loading && sessions.length === 0 && (
             <div className="rounded-lg border border-dashed border-slate-300 py-8 text-center">
               <FolderOpen size={25} className="mx-auto mb-2 text-slate-400"/>
               <p className="text-sm font-semibold text-slate-600">No saved sessions yet</p>
-              <p className="mt-1 text-xs text-slate-500">Save your current backtest to resume it later.</p>
+              <p className="mt-1 text-xs text-slate-500">Your sessions will appear here automatically.</p>
             </div>
           )}
           <div className="space-y-2">
             {sessions.map((session) => (
-              <div key={session.id} className="flex flex-col gap-3 rounded-lg border border-slate-200 p-3 sm:flex-row sm:items-center">
-                <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-bold text-slate-800">{session.name}</p>
-                  <p className="mt-1 text-xs text-slate-500">{session.symbol} · {formatSavedTime(session.currentTime)}</p>
-                  <p className="mt-0.5 text-[10px] text-slate-400">Saved {new Date(session.updatedAt).toLocaleString()}</p>
-                </div>
-                <div className="flex items-center gap-2">
-                  <button type="button" onClick={() => handleResume(session.id)} disabled={loading} className="inline-flex items-center gap-1.5 rounded-md bg-emerald-600 px-3 py-2 text-xs font-bold !text-white hover:bg-emerald-700 disabled:opacity-50"><Play size={13}/> Resume</button>
-                  <button type="button" onClick={() => handleDelete(session.id)} disabled={loading} className="saved-session-delete-button inline-flex items-center justify-center rounded-md border px-3 py-2 disabled:opacity-50" aria-label={`Delete ${session.name}`}><Trash2 size={14}/></button>
-                </div>
+              <div key={session.id} className="saved-session-list-row">
+                <button type="button" onClick={() => handleResume(session.id)} disabled={loading} className="saved-session-list-open">
+                  <span className="saved-session-list-copy">
+                    <strong>{session.symbol} · {Number(session.timeframe) === 1 ? "M1" : "M" + (session.timeframe || 1)}</strong>
+                    <small>{formatSavedTime(session.currentTime)} · {session.tradeCount || 0} trades</small>
+                  </span>
+                  <strong className={Number(session.netPnl) >= 0 ? "positive" : "negative"}>{Number(session.netPnl) >= 0 ? "+" : "-"}${Math.abs(Number(session.netPnl) || 0).toLocaleString(undefined, {minimumFractionDigits:0, maximumFractionDigits:2})}</strong>
+                  <ArrowRight size={15}/>
+                </button>
+                <button type="button" onClick={() => handleDelete(session.id)} disabled={loading} className="saved-session-delete-button" aria-label={"Delete " + session.name}><Trash2 size={15}/></button>
               </div>
             ))}
           </div>
