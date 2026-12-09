@@ -674,6 +674,7 @@
     padding:16px 14px calc(72px + env(safe-area-inset-bottom,0px)) !important;
     gap:12px !important;
     overscroll-behavior-y:contain;
+    touch-action:pan-y;
     -webkit-overflow-scrolling:touch;
     scrollbar-width:none;
   }
