@@ -671,7 +671,7 @@
     box-sizing:border-box !important;
     overflow-x:hidden !important;
     overflow-y:auto !important;
-    padding:16px 14px calc(68px + env(safe-area-inset-bottom,0px)) !important;
+    padding:16px 14px 10px !important;
     gap:12px !important;
     overscroll-behavior-y:contain;
     -webkit-overflow-scrolling:touch;
