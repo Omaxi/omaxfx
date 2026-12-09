@@ -1,6 +1,7 @@
 import { StrictMode, useEffect } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
+import './mobile.css'
 import WebsiteGate from './website/WebsiteGate.jsx'
 import { registerSW } from 'virtual:pwa-register'
 
