@@ -59,13 +59,13 @@ export default function MobileHomePage({ visible, onNewBacktest, onSavedSessions
       <div className="tp-mobile-home-sessions-list">
         {savedSessions.slice(0, 3).map(session => {
           const pnl = Number(session.netPnl) || 0;
-          const date = session.currentTime
-            ? new Date((Number(session.currentTime) + 10800) * 1000).toLocaleDateString(undefined, { timeZone:'UTC', month:'short', day:'numeric' })
-            : 'Replay';
-          const tf = Number(session.timeframe) === 1 ? 'M1' : `M${session.timeframe}`;
+          const created = Number(session.createdAt);
+          const date = Number.isFinite(created) && created > 0
+            ? new Date(created).toLocaleDateString('en-GB').replace(/\\//g, '.') + ' - ' + new Date(created).toLocaleTimeString('en-GB', { hour:'2-digit', minute:'2-digit', hour12:false })
+            : 'Creation time unavailable';
           return <div className="tp-mobile-home-session-row" key={session.id}>
             <button type="button" className="tp-mobile-home-session-open" onClick={() => onResumeSession(session.id)}>
-              <span className="tp-mobile-home-session-main"><strong>{session.symbol} · {tf}</strong><small>{date} · {session.tradeCount} trades</small></span>
+              <span className="tp-mobile-home-session-main"><strong>{session.name || session.symbol || 'Untitled session'}</strong><small>{date} · {session.tradeCount} trades</small></span>
               <strong className={pnl >= 0 ? 'positive' : 'negative'}>{pnl >= 0 ? '+' : '-'}${fmtMoney(Math.abs(pnl))}</strong>
             </button>
             <button type="button" className="tp-mobile-home-session-delete" aria-label={`Delete ${session.name}`} onClick={async () => { await onDeleteSession(session.id); await refreshSavedSessions(); }}>×</button>
