@@ -79,9 +79,12 @@ test('adds dashed entry, exit, SL and TP guides only when trade levels are visua
     guideLabels.length = 0;
     strokes.length = 0;
     renderTradeScreenshot({ ...base, sl: 0.95, tp: 1.08 }, candles, 1);
-    assert.equal(dashPatterns.length, 0, 'normal-sized trades should keep the clean screenshot without guide lines');
-    assert.ok(!['ENTRY', 'EXIT', 'SL', 'TP'].some(label => guideLabels.includes(label)),
-      'normal-sized trades must not add trade-level labels (axis labels remain visible)');
+    assert.equal(dashPatterns.some(pattern => pattern.length === 2 && pattern[0] > 0 && pattern[1] > 0), false,
+      'normal-sized trades should not need the extra dashed guide lines');
+    assert.ok(guideLabels.some(label => label.startsWith('LONG ENTRY')) && guideLabels.some(label => label.startsWith('EXIT')),
+      'entry and exit markers should remain visible even when SL/TP spacing is wide');
+    assert.ok(guideLabels.some(label => label.startsWith('SL')) && guideLabels.some(label => label.startsWith('TP')),
+      'stop-loss and take-profit prices should always be labeled');
   } finally {
     if (originalDocument === undefined) delete globalThis.document;
     else globalThis.document = originalDocument;
