@@ -29,6 +29,7 @@ export function createSnapshot(state) {
     currentTime: candle?.time ?? null,
     gamePeriod: state.gamePeriod,
     rules: state.rules,
+    startingBalance: Number(state.startingBalance ?? state.rules?.startingBalance) || 100000,
     balance: state.balance,
     positions: state.positions,
     pendingOrders: state.pendingOrders,
