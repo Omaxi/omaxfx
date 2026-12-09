@@ -262,7 +262,7 @@ export default function SavedSessionsModal({ open, onClose }) {
                 <button type="button" onClick={() => handleResume(session.id)} disabled={loading} className="saved-session-list-open">
                   <span className="saved-session-list-copy">
                     <strong>{session.name || session.symbol || "Untitled session"}</strong>
-                    <small>{session.createdAt ? new Date(session.createdAt).toLocaleDateString("en-GB").replace(/\\//g, ".") + " - " + new Date(session.createdAt).toLocaleTimeString("en-GB", { hour:"2-digit", minute:"2-digit", hour12:false }) : formatSavedTime(session.currentTime)} · {session.tradeCount || 0} trades</small>
+                    <small>{session.createdAt ? new Date(session.createdAt).toLocaleDateString("en-GB").replaceAll('/', '.') + " - " + new Date(session.createdAt).toLocaleTimeString("en-GB", { hour:"2-digit", minute:"2-digit", hour12:false }) : formatSavedTime(session.currentTime)} · {session.tradeCount || 0} trades</small>
                   </span>
                   <strong className={Number(session.netPnl) >= 0 ? "positive" : "negative"}>{Number(session.netPnl) >= 0 ? "+" : "-"}${Math.abs(Number(session.netPnl) || 0).toLocaleString(undefined, {minimumFractionDigits:0, maximumFractionDigits:2})}</strong>
                   <ArrowRight size={15}/>
