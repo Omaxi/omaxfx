@@ -533,15 +533,14 @@
   .tp-mobile-side-net b { font-size:11px; }
   .tp-mobile-risk-note { grid-column:1/-1; margin:0; padding:12px; border-radius:12px; background:#fff; color:#64748b; font-size:11px; line-height:1.5; }
   .tp-mobile-comparison-tabs { margin:12px 0; }
-  .tp-mobile-comparison-list { display:flex; flex-direction:column; gap:11px; }
-  .tp-mobile-comparison-list > div { display:grid; grid-template-columns:72px minmax(40px,1fr) auto; align-items:center; gap:8px; font-size:10px; }
-  .tp-mobile-comparison-list > div > span { color:#64748b; }
-  .tp-mobile-comparison-list i { display:block; height:8px; overflow:hidden; border-radius:99px; background:#edf0f5; }
-  .tp-mobile-comparison-list i b { display:block; height:100%; border-radius:99px; }
-  .tp-mobile-comparison-list i b.profit { background:#07835e; }
-  .tp-mobile-comparison-list i b.loss { background:#c43d4a; }
-  .tp-mobile-comparison-list strong { white-space:nowrap; font-size:10px; }
-  .tp-mobile-comparison-list p { color:#7b8798; font-size:11px; }
+  .tp-mobile-comparison-list { display:flex; flex-direction:column; gap:0; margin-top:4px; }
+  .tp-mobile-comparison-row { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:13px 2px; border-bottom:1px solid #edf0f5; }
+  .tp-mobile-comparison-row:last-child { border-bottom:0; }
+  .tp-mobile-comparison-row-main { display:flex; min-width:0; flex-direction:column; gap:4px; }
+  .tp-mobile-comparison-row-main strong { color:#263247; font-size:12px; font-weight:750; }
+  .tp-mobile-comparison-row-main small { color:#8a96a8; font-size:10px; }
+  .tp-mobile-comparison-amount { flex:0 0 auto; white-space:nowrap; font-size:13px; font-weight:850; font-variant-numeric:tabular-nums; }
+  .tp-mobile-comparison-list p { padding:10px 0 2px; color:#7b8798; font-size:11px; }
   html[data-ui-theme="dark"] .tp-mobile-journal-page,html[data-ui-theme="pure-black"] .tp-mobile-journal-page,
   html[data-ui-theme="dark"] .tp-mobile-stats-page,html[data-ui-theme="pure-black"] .tp-mobile-stats-page { background:#0b1220 !important; color:#e5eaf2 !important; }
   html[data-ui-theme="dark"] .tp-mobile-screen-heading > button,html[data-ui-theme="pure-black"] .tp-mobile-screen-heading > button,
@@ -554,7 +553,10 @@
   html[data-ui-theme="dark"] .tp-mobile-comparison,html[data-ui-theme="pure-black"] .tp-mobile-comparison,
   html[data-ui-theme="dark"] .tp-mobile-stat-grid article,html[data-ui-theme="pure-black"] .tp-mobile-stat-grid article,
   html[data-ui-theme="dark"] .tp-mobile-risk-note,html[data-ui-theme="pure-black"] .tp-mobile-risk-note { background:#151e2d !important; border-color:#293548 !important; color:#e5eaf2 !important; }
-  html[data-ui-theme="dark"] .tp-mobile-screen-heading h2,html[data-ui-theme="pure-black"] .tp-mobile-screen-heading h2,
+  html[data-ui-theme="dark"] .tp-mobile-comparison-row,html[data-ui-theme="pure-black"] .tp-mobile-comparison-row { border-bottom-color:#293548 !important; }
+   html[data-ui-theme="dark"] .tp-mobile-comparison-row-main strong,html[data-ui-theme="pure-black"] .tp-mobile-comparison-row-main strong { color:#e5eaf2 !important; }
+   html[data-ui-theme="dark"] .tp-mobile-comparison-row-main small,html[data-ui-theme="pure-black"] .tp-mobile-comparison-row-main small { color:#94a3b8 !important; }
+   html[data-ui-theme="dark"] .tp-mobile-screen-heading h2,html[data-ui-theme="pure-black"] .tp-mobile-screen-heading h2,
   html[data-ui-theme="dark"] .tp-mobile-journal-main strong,html[data-ui-theme="pure-black"] .tp-mobile-journal-main strong,
   html[data-ui-theme="dark"] .tp-mobile-stat-grid article strong,html[data-ui-theme="pure-black"] .tp-mobile-stat-grid article strong,
   html[data-ui-theme="dark"] .tp-mobile-card-title,html[data-ui-theme="pure-black"] .tp-mobile-card-title { color:#e5eaf2 !important; }
