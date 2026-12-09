@@ -1,9 +1,9 @@
-name: Validate TradePast mobile branch
+name: Validate TradePast mobile preview
 
 on:
   push:
     branches:
-      - mobile/request-7-design
+      - mobile-preview
   workflow_dispatch:
 
 permissions:
