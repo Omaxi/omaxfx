@@ -84,7 +84,7 @@ export default function MobileHomePage({ visible, onNewBacktest, onSavedSessions
   }, [tradeHistory, startingBalance, balance]);
   return <section className={'tp-mobile-home-page ' + (visible ? 'is-visible' : '')} aria-label="TradePast home dashboard">
     <header className="tp-mobile-home-heading"><div><h2>Home</h2><p>{gameStarted ? 'Your trading workspace' : 'Start a backtest to get going'}</p></div><span className="tp-mobile-home-symbol" title={activeSessionName}>{activeSessionName}</span></header>
-    <div className="tp-mobile-home-equity"><div><span>Total equity</span><strong>{'$' + fmtMoney(balance)}</strong></div><b className={stats.returnPct >= 0 ? 'positive' : 'negative'}>{stats.returnPct >= 0 ? '+' : ''}{stats.returnPct.toFixed(1)}%</b><svg viewBox="0 0 300 100" preserveAspectRatio="none" role="img" aria-label="Equity curve">
+    <div className="tp-mobile-home-equity"><div><span>Total equity</span><strong>{'$' + fmtMoney(balance)}</strong></div><b className={stats.returnPct >= 0 ? 'positive' : 'negative'}>{stats.returnPct >= 0 ? '+' : ''}{stats.returnPct.toFixed(2)}%</b><svg viewBox="0 0 300 100" preserveAspectRatio="none" role="img" aria-label="Equity curve">
       <defs><linearGradient id="tp-home-equity-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#10a879" stopOpacity=".20"/><stop offset="100%" stopColor="#10a879" stopOpacity=".015"/></linearGradient></defs>
       {[16,36,56,76,94].map(y=><line key={y} x1="10" y1={y} x2="290" y2={y} stroke="#e9edf2" strokeWidth=".7"/>)}
       {[10,66,122,178,234,290].map(x=><line key={x} x1={x} y1="8" x2={x} y2="94" stroke="#eef1f5" strokeWidth=".7"/>)}
