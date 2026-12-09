@@ -96,6 +96,26 @@
   .tp-mobile-home-trades .trade-main strong { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:10px; }
   .tp-mobile-home-trades .trade-main small { font-size:9px; color:#8b9bb0; }
   .tp-mobile-home-empty { padding:20px; border:1px dashed rgba(148,163,184,.25); border-radius:12px; color:#8b9bb0; font-size:11px; text-align:center; line-height:1.6; }
+  .tp-mobile-home-sessions-heading { margin-top:2px; }
+  .tp-mobile-home-sessions-list { display:flex; flex-direction:column; gap:9px; }
+  .tp-mobile-home-session-row { display:flex; align-items:center; gap:6px; min-height:62px; padding:0 11px; border:1px solid rgba(148,163,184,.15); border-radius:14px; background:#fff; color:#172033; }
+  html[data-ui-theme="dark"] .tp-mobile-home-session-row { background:#151e2d; color:#e5eaf2; }
+  .tp-mobile-home-session-open { display:flex; align-items:center; justify-content:space-between; flex:1; min-width:0; gap:10px; min-height:60px; text-align:left; }
+  .tp-mobile-home-session-main { display:flex; flex-direction:column; gap:3px; min-width:0; }
+  .tp-mobile-home-session-main strong { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:12px; font-weight:750; }
+  .tp-mobile-home-session-main small { color:#8793a5; font-size:10px; }
+  .tp-mobile-home-session-open > strong { flex-shrink:0; font-size:12px; font-weight:800; }
+  .tp-mobile-home-session-delete { display:grid; place-items:center; width:28px; height:30px; border-radius:7px; color:#a1aab8; font-size:18px; }
+  .saved-session-list-row { display:flex; align-items:center; gap:8px; padding:0 10px; min-height:66px; border:1px solid #e5eaf0; border-radius:13px; background:#fff; color:#172033; }
+  .saved-session-list-open { display:flex; align-items:center; justify-content:space-between; flex:1; min-width:0; gap:10px; min-height:64px; text-align:left; }
+  .saved-session-list-copy { display:flex; flex-direction:column; gap:4px; min-width:0; }
+  .saved-session-list-copy strong { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:13px; font-weight:750; color:#172033; }
+  .saved-session-list-copy small { color:#8793a5; font-size:10px; }
+  .saved-session-list-open > strong { flex-shrink:0; font-size:12px; font-weight:800; color:#07845f; }
+  .saved-session-list-open > strong.negative { color:#c13e48; }
+  .saved-session-list-open > svg { color:#9aa5b4; flex-shrink:0; }
+  .saved-session-delete-button { display:grid; place-items:center; width:34px; height:34px; flex-shrink:0; border:1px solid #f0d8da; border-radius:9px; color:#c14b55; background:#fff; }
+
   .order-modal-dock { position:fixed !important; inset:auto 0 calc(116px + env(safe-area-inset-bottom,0px)) 0 !important; width:100% !important; max-width:none !important; z-index:14000 !important; display:flex !important; justify-content:center !important; align-items:flex-end !important; pointer-events:none !important; }
   .order-modal-shell { pointer-events:auto !important; width:100% !important; max-width:560px !important; max-height:min(68dvh,620px) !important; border-radius:18px 18px 0 0 !important; border-bottom:0 !important; box-shadow:0 -16px 44px rgba(0,0,0,.42) !important; }
   .order-modal-shell button, .order-modal-shell input, .order-modal-shell select { min-height:38px; }
