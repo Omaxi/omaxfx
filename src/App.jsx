@@ -13,6 +13,11 @@ import LoadingScreen from './components/LoadingScreen';
 import TradeScreenshotCapture from './components/TradeScreenshotCapture';
 import SavedSessionsModal from './components/SavedSessionsModal';
 import DataImportModal from './components/DataImportModal';
+import MobileNavigation from './components/MobileNavigation';
+import MobileHomePage from './components/MobileHomePage';
+import MobileJournalPage from './components/MobileJournalPage';
+import MobileStatsPage from './components/MobileStatsPage';
+import MobileCalendarPage from './components/MobileCalendarPage';
 import { useStore } from './store';
 import { useEffect, useRef, useState } from 'react';
 import { startSoundtrack, stopSoundtrack } from './utils/audio';
@@ -106,6 +111,21 @@ function App() {
     setUiMode(nextMode);
   };
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [activeMobileTab, setActiveMobileTab] = useState('home');
+  const [isMobileViewport, setIsMobileViewport] = useState(() => typeof window !== 'undefined' && window.matchMedia('(max-width: 767px), (pointer: coarse) and (max-height: 600px)').matches);
+  useEffect(() => {
+    const media = window.matchMedia('(max-width: 767px), (pointer: coarse) and (max-height: 600px)');
+    const update = () => setIsMobileViewport(media.matches);
+    update();
+    media.addEventListener?.('change', update);
+    return () => media.removeEventListener?.('change', update);
+  }, []);
+  const openMobileReplay = () => {
+    setActiveMobileTab('play');
+    if (!useStore.getState().gameStarted) startWithHistoricalContext(useStore.getState());
+  };
+  const openMobileImport = () => window.dispatchEvent(new Event('omaxfx:open-data-import'));
+  const toggleMobileTheme = () => applyUiMode(uiMode === 'light' ? 'dark' : 'light');
   const [savedSessionsOpen, setSavedSessionsOpen] = useState(false);
   const [timeframeMenuOpen, setTimeframeMenuOpen] = useState(false);
   const [timeframeMenuPosition, setTimeframeMenuPosition] = useState({ left: 0, top: 0 });
@@ -454,9 +474,41 @@ function App() {
       </>}
 
       <main className="tradepast-main-workspace flex flex-1 relative min-h-0 overflow-hidden">
-        {gameStarted && <ChartWorkspace />}
+        {(!isMobileViewport || activeMobileTab === 'play') && gameStarted && <ChartWorkspace />}
+        {isMobileViewport && activeMobileTab === 'home' && (
+          <MobileHomePage
+            visible
+            onNewBacktest={() => useStore.getState().openPeriodModal()}
+            onImport={openMobileImport}
+            onCalendar={() => setActiveMobileTab('calendar')}
+            onPlay={openMobileReplay}
+          />
+        )}
+        {isMobileViewport && activeMobileTab === 'journal' && <MobileJournalPage visible />}
+        {isMobileViewport && activeMobileTab === 'stats' && <MobileStatsPage visible />}
+        {isMobileViewport && activeMobileTab === 'calendar' && <MobileCalendarPage visible />}
+        {isMobileViewport && activeMobileTab === 'play' && !gameStarted && (
+          <section className="tp-mobile-replay-empty-screen">
+            <div>
+              <CandlestickChart size={34}/>
+              <h2>Replay workspace</h2>
+              <p>Start a backtest or import your own market CSV to begin replaying candles.</p>
+              <button type="button" onClick={() => useStore.getState().openPeriodModal()}>New backtest</button>
+              <button type="button" onClick={openMobileImport}>Import CSV</button>
+            </div>
+          </section>
+        )}
         <OrderModal />
       </main>
+      {isMobileViewport && (
+        <MobileNavigation
+          activeTab={activeMobileTab}
+          onTabChange={setActiveMobileTab}
+          onCalendar={() => setActiveMobileTab('calendar')}
+          onSettings={() => setSettingsOpen(true)}
+          onThemeToggle={toggleMobileTheme}
+        />
+      )}
       <TradeScreenshotCapture />
 
       {tradeNotifications.length > 0 && (
