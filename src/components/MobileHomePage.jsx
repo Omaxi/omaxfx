@@ -50,7 +50,9 @@ export default function MobileHomePage({ visible, onNewBacktest, onSavedSessions
     catch (error) { console.warn('[TradePast] Could not refresh sessions:', error); }
   };
   const balance = useStore(state => state.balance);
-  const startingBalance = useStore(state => state.startingBalance);
+  // The starting balance lives inside the rules object in the Zustand store.
+  // Reading a non-existent top-level state.startingBalance made returnPct fall back to 0%.
+  const startingBalance = useStore(state => Number(state.rules?.startingBalance) || 100000);
   const tradeHistory = useStore(state => state.tradeHistory);
   const symbol = useStore(state => state.symbol);
   const playerName = useStore(state => state.playerName);
