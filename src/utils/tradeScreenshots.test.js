@@ -45,18 +45,17 @@ test('scopes screenshot storage keys by session and trade ID', () => {
   assert.equal(getTradeScreenshotKey(null, 'session-a'), null);
 });
 
-test('adds dashed entry, exit, SL and TP guides only when trade levels are visually tight', () => {
+test('renders only clean red risk and green reward boxes without trade text markers', () => {
   const originalDocument = globalThis.document;
-  const dashPatterns = [];
-  const guideLabels = [];
-  const strokes = [];
+  const labels = [];
+  const fillColors = [];
   globalThis.document = {
     createElement: () => {
       const context = {
-        setLineDash: pattern => dashPatterns.push(pattern.slice()),
-        fillText: value => guideLabels.push(String(value)),
-        beginPath() {}, moveTo() {}, lineTo() {}, stroke() { strokes.push(this.strokeStyle); },
-        fillRect() {}, save() {}, restore() {},
+        fillText: value => labels.push(String(value)),
+        fillRect() { fillColors.push(this.fillStyle); },
+        beginPath() {}, moveTo() {}, lineTo() {}, stroke() {},
+        save() {}, restore() {}, setLineDash() {},
       };
       return {
         getContext: () => context,
@@ -65,26 +64,16 @@ test('adds dashed entry, exit, SL and TP guides only when trade levels are visua
     },
   };
   try {
-    const base = {
+    const trade = {
       symbol: 'XAUUSD', type: 'buy', pnl: 1, openTime: 2400, closeTime: 2460,
       entryPrice: 1.01, exitPrice: 1.0101, sl: 1.0099, tp: 1.0102,
     };
-    renderTradeScreenshot(base, candles, 1);
-    assert.ok(dashPatterns.some(pattern => pattern.length === 2 && pattern[0] > 0 && pattern[1] > 0),
-      'tight SL/TP distances should trigger dashed guides');
-    assert.ok(['ENTRY', 'EXIT', 'SL', 'TP'].every(label => guideLabels.includes(label)),
-      'the screenshot should identify each dashed trade level');
-
-    dashPatterns.length = 0;
-    guideLabels.length = 0;
-    strokes.length = 0;
-    renderTradeScreenshot({ ...base, sl: 0.95, tp: 1.08 }, candles, 1);
-    assert.equal(dashPatterns.some(pattern => pattern.length === 2 && pattern[0] > 0 && pattern[1] > 0), false,
-      'normal-sized trades should not need the extra dashed guide lines');
-    assert.ok(guideLabels.some(label => label.startsWith('LONG ENTRY')) && guideLabels.some(label => label.startsWith('EXIT')),
-      'entry and exit markers should remain visible even when SL/TP spacing is wide');
-    assert.ok(guideLabels.some(label => label.startsWith('SL')) && guideLabels.some(label => label.startsWith('TP')),
-      'stop-loss and take-profit prices should always be labeled');
+    const screenshot = renderTradeScreenshot(trade, candles, 1);
+    assert.ok(screenshot);
+    assert.ok(fillColors.includes('rgba(239,83,80,0.24)'), 'the red stop-loss box should remain');
+    assert.ok(fillColors.includes('rgba(38,166,154,0.24)'), 'the green take-profit box should remain');
+    assert.equal(labels.some(label => /ENTRY|EXIT|LONG|SHORT|\bSL\b|\bTP\b|WIN|LOSS/.test(label)), false,
+      'trade-specific text labels should not appear on the chart');
   } finally {
     if (originalDocument === undefined) delete globalThis.document;
     else globalThis.document = originalDocument;
