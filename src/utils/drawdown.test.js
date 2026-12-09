@@ -40,3 +40,11 @@ test('formats duration in minutes, hours, and days', () => {
   assert.equal(formatDrawdownDuration(26 * 60 * 60000), '1d 2h');
   assert.equal(formatDrawdownDuration(null), 'Duration unavailable');
 });
+
+test('uses the first trade entry as the initial equity peak time', () => {
+  const result = getMaxDrawdown([
+    { pnl: -1000, openTime: 900, closeTime: 1200 },
+  ], 100000);
+  assert.equal(result.durationMs, 300000);
+  assert.equal(result.ongoing, true);
+});
