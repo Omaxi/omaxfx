@@ -2,12 +2,13 @@ import { useEffect, useMemo, useState } from 'react';
 import { useStore } from '../store';
 import { fmtMoney } from '../utils/format';
 import { listSavedBacktestSessions } from '../utils/savedBacktestSessions';
-import { Plus, ArrowDown, ArrowUp } from 'lucide-react';
+import { Plus, Check } from 'lucide-react';
 
 export default function MobileHomePage({ visible, onNewBacktest, onSavedSessions, onResumeSession, onDeleteSession }) {
   const [savedSessions, setSavedSessions] = useState([]);
   const [sessionsLoading, setSessionsLoading] = useState(false);
   const [sessionSort, setSessionSort] = useState('newest');
+  const [sortMenuOpen, setSortMenuOpen] = useState(false);
   useEffect(() => {
     let active = true;
     setSessionsLoading(true);
@@ -63,15 +64,25 @@ export default function MobileHomePage({ visible, onNewBacktest, onSavedSessions
     </div>
     <div className="tp-mobile-home-section-title tp-mobile-home-sessions-heading">
       <strong>All saved sessions</strong>
-      <button
-        type="button"
-        className="tp-mobile-home-sort-trigger"
-        aria-label={sessionSort === 'newest' ? 'Currently newest first. Switch to oldest first' : 'Currently oldest first. Switch to newest first'}
-        title={sessionSort === 'newest' ? 'Newest first — tap to show oldest first' : 'Oldest first — tap to show newest first'}
-        onClick={() => setSessionSort(current => current === 'newest' ? 'oldest' : 'newest')}
-      >
-        {sessionSort === 'newest' ? <ArrowDown size={21} strokeWidth={2.4}/> : <ArrowUp size={21} strokeWidth={2.4}/>}
-      </button>
+      <div className="tp-mobile-home-sort">
+        <button
+          type="button"
+          className="tp-mobile-home-sort-trigger"
+          aria-label="Sort saved sessions"
+          aria-expanded={sortMenuOpen}
+          onClick={() => setSortMenuOpen(open => !open)}
+        >Sort by</button>
+        {sortMenuOpen && (
+          <div className="tp-mobile-home-sort-menu" role="menu" aria-label="Sort sessions">
+            <button type="button" role="menuitem" onClick={() => { setSessionSort('newest'); setSortMenuOpen(false); }}>
+              <span>Newest first</span>{sessionSort === 'newest' && <Check size={16}/>}
+            </button>
+            <button type="button" role="menuitem" onClick={() => { setSessionSort('oldest'); setSortMenuOpen(false); }}>
+              <span>Oldest first</span>{sessionSort === 'oldest' && <Check size={16}/>}
+            </button>
+          </div>
+        )}
+      </div>
     </div>
     {sessionsLoading && savedSessions.length === 0 ? (
       <div className="tp-mobile-home-empty">Your saved sessions will appear here.</div>
