@@ -2,9 +2,9 @@ import { useEffect, useMemo, useState } from 'react';
 import { useStore } from '../store';
 import { fmtMoney } from '../utils/format';
 import { listSavedBacktestSessions } from '../utils/savedBacktestSessions';
-import { Plus, TrendingUp, TrendingDown, ArrowRight } from 'lucide-react';
+import { Plus, ArrowRight } from 'lucide-react';
 
-export default function MobileHomePage({ visible, onNewBacktest, onSavedSessions, onResumeSession, onDeleteSession, onCalendar, onPlay }) {
+export default function MobileHomePage({ visible, onNewBacktest, onSavedSessions, onResumeSession, onDeleteSession }) {
   const [savedSessions, setSavedSessions] = useState([]);
   const [sessionsLoading, setSessionsLoading] = useState(false);
   useEffect(() => {
@@ -37,7 +37,6 @@ export default function MobileHomePage({ visible, onNewBacktest, onSavedSessions
     const points = curve.map((v,i) => (curve.length < 2 ? 0 : i / (curve.length - 1) * 300) + ',' + (52 - ((v - min) / (max - min || 1)) * 42)).join(' ');
     return { pnl, count:tradeHistory.length, winRate:tradeHistory.length ? wins / tradeHistory.length * 100 : 0, profitFactor:grossLoss ? grossProfit / grossLoss : grossProfit ? Infinity : 0, maxDd, points, returnPct:startingBalance ? pnl / startingBalance * 100 : 0 };
   }, [tradeHistory, startingBalance]);
-  const recent = [...tradeHistory].sort((a,b) => Number(b.closeTime || b.openTime || 0) - Number(a.closeTime || a.openTime || 0)).slice(0,3);
   return <section className={'tp-mobile-home-page ' + (visible ? 'is-visible' : '')} aria-label="TradePast home dashboard">
     <header className="tp-mobile-home-heading"><div><h2>Home</h2><p>{gameStarted ? 'Your trading workspace' : 'Start a backtest to get going'}</p></div><span className="tp-mobile-home-symbol">{symbol || 'MARKET'} · {useStore.getState().timeframe === 1 ? 'M1' : 'M' + useStore.getState().timeframe}</span></header>
     <div className="tp-mobile-home-equity"><div><span>Total equity</span><strong>{'$' + fmtMoney(balance)}</strong></div><b className={stats.returnPct >= 0 ? 'positive' : 'negative'}>{stats.returnPct >= 0 ? '+' : ''}{stats.returnPct.toFixed(1)}%</b><svg viewBox="0 0 300 60" preserveAspectRatio="none" role="img" aria-label="Equity curve"><polyline points={stats.points || '0,52 300,10'} fill="none" stroke="#5145e5" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/></svg></div>
@@ -47,12 +46,6 @@ export default function MobileHomePage({ visible, onNewBacktest, onSavedSessions
       <article><span>Trades</span><strong>{stats.count}</strong></article>
       <article><span>Max drawdown</span><strong className="negative">{stats.maxDd.toFixed(1)}%</strong></article>
     </div>
-    <div className="tp-mobile-home-section-title"><strong>Recent trades</strong><button type="button" onClick={onCalendar}>Calendar <ArrowRight size={13}/></button></div>
-    {recent.length ? <div className="tp-mobile-home-trades">{recent.map((trade,index) => {
-      const pnl = Number(trade.pnl) || 0, stamp = Number(trade.closeTime || trade.openTime || 0);
-      const date = stamp ? new Date((stamp + 10800) * 1000).toLocaleDateString(undefined, { timeZone:'UTC', month:'short', day:'numeric' }) : 'Trade';
-      return <article key={trade.id || index}><span className={pnl >= 0 ? 'trade-icon win' : 'trade-icon loss'}>{pnl >= 0 ? <TrendingUp size={16}/> : <TrendingDown size={16}/>}</span><span className="trade-main"><strong>{String(trade.type || 'trade').toUpperCase()} {trade.symbol || symbol}</strong><small>{date} · {Number(trade.size || 0).toFixed(2)} lots</small></span><strong className={pnl >= 0 ? 'positive' : 'negative'}>{(pnl >= 0 ? '+' : '-') + '$' + fmtMoney(Math.abs(pnl))}</strong></article>;
-    })}</div> : <div className="tp-mobile-home-empty">No closed trades yet. Start your first replay to build your journal.</div>}
     <div className="tp-mobile-home-actions">
       <button type="button" onClick={onNewBacktest} className="primary"><Plus size={18}/><span>New session</span></button>
     </div>
