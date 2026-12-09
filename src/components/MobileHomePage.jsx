@@ -61,7 +61,7 @@ export default function MobileHomePage({ visible, onNewBacktest, onSavedSessions
           const pnl = Number(session.netPnl) || 0;
           const created = Number(session.createdAt);
           const date = Number.isFinite(created) && created > 0
-            ? new Date(created).toLocaleDateString('en-GB').replace(/\\//g, '.') + ' - ' + new Date(created).toLocaleTimeString('en-GB', { hour:'2-digit', minute:'2-digit', hour12:false })
+            ? new Date(created).toLocaleDateString('en-GB').replaceAll('/', '.') + ' - ' + new Date(created).toLocaleTimeString('en-GB', { hour:'2-digit', minute:'2-digit', hour12:false })
             : 'Creation time unavailable';
           return <div className="tp-mobile-home-session-row" key={session.id}>
             <button type="button" className="tp-mobile-home-session-open" onClick={() => onResumeSession(session.id)}>
