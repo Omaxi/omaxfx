@@ -703,3 +703,26 @@
     padding-bottom:0 !important;
   }
 }
+
+/* Final mobile spacing correction: reserve only the space occupied by the
+   visible fixed controls. Content pages have a tab bar only (46px); Replay
+   has the replay controls plus tab bar (48px + 46px). */
+@media (max-width: 767px), (pointer: coarse) and (max-height: 600px) {
+  .tradepast-main-workspace.tp-mobile-journal-workspace,
+  .tradepast-main-workspace.tp-mobile-stats-workspace,
+  .tradepast-main-workspace.tp-mobile-calendar-workspace {
+    padding-bottom:calc(46px + env(safe-area-inset-bottom,0px)) !important;
+  }
+  .tradepast-main-workspace.tp-mobile-play-workspace {
+    padding-bottom:calc(94px + env(safe-area-inset-bottom,0px)) !important;
+  }
+  .tradepast-main-workspace.tp-mobile-home-workspace {
+    padding-bottom:0 !important;
+  }
+  .tp-mobile-journal-page,
+  .tp-mobile-stats-page,
+  .tp-mobile-calendar-page,
+  .tp-mobile-replay-empty-screen {
+    padding-bottom:16px !important;
+  }
+}
