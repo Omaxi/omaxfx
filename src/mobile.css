@@ -841,3 +841,45 @@ html[data-ui-theme="light"] .tp-mobile-calendar-grid .day-cell.empty {
   html[data-ui-theme="dark"] .tp-mobile-calendar-grid .day-cell.empty,
   html[data-ui-theme="pure-black"] .tp-mobile-calendar-grid .day-cell.empty { background:#263246 !important; }
 }
+
+
+/* Calendar: precise, straight 7-column grid with a continuous 1px cell grid. */
+@media (max-width:767px), (pointer:coarse) and (max-height:600px) {
+  .tp-mobile-calendar-grid {
+    display:grid !important;
+    grid-template-columns:repeat(7,minmax(0,1fr)) !important;
+    grid-template-rows:25px repeat(6,minmax(60px,auto)) !important;
+    gap:0 !important;
+    padding:0 !important;
+    margin-top:8px !important;
+    border:1px solid #d9e0e9 !important;
+    background:#fff !important;
+    box-sizing:border-box !important;
+    align-items:stretch !important;
+  }
+  .tp-mobile-calendar-grid > .weekday,
+  .tp-mobile-calendar-grid > .day-cell {
+    box-sizing:border-box !important;
+    min-width:0 !important;
+    min-height:0 !important;
+    margin:0 !important;
+    border:0 !important;
+    border-right:1px solid #d9e0e9 !important;
+    border-bottom:1px solid #d9e0e9 !important;
+    border-radius:0 !important;
+    box-shadow:none !important;
+  }
+  .tp-mobile-calendar-grid > :nth-child(7n) { border-right:0 !important; }
+  .tp-mobile-calendar-grid > :nth-last-child(-n+7) { border-bottom:0 !important; }
+  .tp-mobile-calendar-grid > .weekday { height:25px !important; }
+  .tp-mobile-calendar-grid > .day-cell { height:60px !important; padding:5px 4px !important; }
+  .tp-mobile-calendar-grid > .day-cell.profit { background:#d9f6e9 !important; }
+  .tp-mobile-calendar-grid > .day-cell.loss { background:#fde3e4 !important; }
+  .tp-mobile-calendar-grid > .day-cell.empty { background:#e8ecf3 !important; }
+  html[data-ui-theme="dark"] .tp-mobile-calendar-grid,
+  html[data-ui-theme="pure-black"] .tp-mobile-calendar-grid { border-color:#334155 !important; background:#151e2d !important; }
+  html[data-ui-theme="dark"] .tp-mobile-calendar-grid > .weekday,
+  html[data-ui-theme="dark"] .tp-mobile-calendar-grid > .day-cell,
+  html[data-ui-theme="pure-black"] .tp-mobile-calendar-grid > .weekday,
+  html[data-ui-theme="pure-black"] .tp-mobile-calendar-grid > .day-cell { border-color:#334155 !important; }
+}
