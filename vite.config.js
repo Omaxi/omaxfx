@@ -8,9 +8,9 @@ export default defineConfig(({ command }) => ({
   build: { sourcemap: true },
   // GitHub project pages need the repository prefix; a verified custom domain
   // serves from the root. Desktop builds keep relative asset paths for offline use.
-  base: command === 'serve' || process.env.TRADEPAST_CUSTOM_DOMAIN === '1'
+  base: process.env.TRADEPAST_BASE_PATH || (command === 'serve' || process.env.TRADEPAST_CUSTOM_DOMAIN === '1'
     ? '/'
-    : (process.env.TRADEPAST_DESKTOP === '1' ? './' : '/omaxfx/'),
+    : (process.env.TRADEPAST_DESKTOP === '1' ? './' : '/omaxfx/')),
   plugins: [
     react(),
     tailwindcss(),
