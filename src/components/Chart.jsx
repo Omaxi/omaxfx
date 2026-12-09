@@ -1084,38 +1084,8 @@ export default function Chart({ chartId = 'main' }) {
         pencilCtx.restore();
       }
 
-      // Trade levels also receive outlined price tags on the right price scale.
-      const axisWidth = Math.max(0, rect.width - paneW);
-      const drawTradeAxisTag = (price, color) => {
-        if (!Number.isFinite(Number(price)) || axisWidth < 28) return;
-        const y = seriesRef.current?.priceToCoordinate(Number(price));
-        if (!Number.isFinite(y) || y < -12 || y > paneH + 12) return;
-        const tagHeight = 21;
-        const tagX = paneW + 1;
-        const tagWidth = Math.max(0, axisWidth - 2);
-        ctx.save();
-        ctx.fillStyle = state.uiMode === 'light' ? '#ffffff' : '#000000';
-        ctx.strokeStyle = color;
-        ctx.lineWidth = 1;
-        ctx.fillRect(tagX, y - tagHeight / 2, tagWidth, tagHeight);
-        ctx.strokeRect(tagX + 0.5, y - tagHeight / 2 + 0.5, Math.max(0, tagWidth - 1), tagHeight - 1);
-        ctx.fillStyle = color;
-        ctx.font = '600 11px Arial';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(Number(price).toFixed(getPricePrecision(state.symbol, state.contractSpecs)), tagX + tagWidth / 2, y);
-        ctx.restore();
-      };
-      (state.pendingOrders || []).forEach(tool => {
-        drawTradeAxisTag(tool.entryPrice ?? tool.entry, '#f59e0b');
-        drawTradeAxisTag(tool.sl, '#ef4444');
-        drawTradeAxisTag(tool.tp, '#22c55e');
-      });
-      (state.positions || []).forEach(tool => {
-        drawTradeAxisTag(tool.entryPrice ?? tool.entry, '#2962ff');
-        drawTradeAxisTag(tool.sl, '#ef4444');
-        drawTradeAxisTag(tool.tp, '#22c55e');
-      });
+      // Trade price-axis badges are intentionally omitted. Keep only the
+      // circular level controls and the BUY/SELL action pill inside the pane.
 
       // Axis labels for user-placed price/time lines (TradingView-style tags).
       const precision = getPricePrecision(state.symbol, state.contractSpecs);
@@ -2303,12 +2273,12 @@ export default function Chart({ chartId = 'main' }) {
           return levels.map(level => {
             const y = seriesRef.current.priceToCoordinate(level.price);
             if (!Number.isFinite(y) || y < -2 || y > paneHeight + 2) return null;
-            const badgeWidth = Math.ceil(measureCtx ? measureCtx.measureText(level.text).width : level.text.length * 5.6) + 22;
-            const badgeX = Math.max(4, paneWidth - badgeWidth - 4);
             const badgeY = Math.max(2, Math.min(paneHeight - 24, y - 11));
-            const sideLabelWidth = level.side ? 46 : 0;
-            const gap = 4;
-            const x = Math.max(2, badgeX - sideLabelWidth - gap - TRADE_ACTION_SIZE - (level.side ? 0 : 2));
+            // No price/PnL badge is rendered. Position the circular control
+            // beside the BUY/SELL pill for entry, or at the pane edge for SL/TP.
+            const x = level.side
+              ? Math.max(2, paneWidth - 46 - TRADE_ACTION_SIZE - 8)
+              : Math.max(2, paneWidth - TRADE_ACTION_SIZE - 4);
             return { id: target === 'draft' ? level.level : id, level: level.level, y: badgeY + 11, x };
           }).filter(Boolean);
         };
