@@ -63,7 +63,7 @@ export default function MobileHomePage({ visible, onNewBacktest, onSavedSessions
       <button type="button" onClick={onNewBacktest} className="primary"><Plus size={18}/><span>New session</span></button>
     </div>
     <div className="tp-mobile-home-section-title tp-mobile-home-sessions-heading">
-      <strong>All saved sessions</strong>
+      <strong>All sessions - {savedSessions.length}</strong>
       <div className="tp-mobile-home-sort">
         <button
           type="button"
