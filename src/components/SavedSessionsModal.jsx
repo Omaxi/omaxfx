@@ -9,11 +9,12 @@ import {
 } from '../utils/savedBacktestSessions';
 import { formatMarketDateTime } from '../utils/marketClock';
 
-function createSnapshot(state) {
+export function createSnapshot(state) {
   const candle = state.rawData?.[state.currentIndex];
   const symbolData = state.allRawDataBySymbol?.[state.symbol] || state.allRawData || state.rawData;
   return {
     version: 1,
+    sessionId: state.sessionId || null,
     symbol: state.symbol,
     timezone: state.timezone,
     timeframe: state.timeframe,
@@ -98,7 +99,7 @@ export default function SavedSessionsModal({ open, onClose }) {
     setNotice('');
     try {
       const snapshot = createSnapshot(state);
-      await saveBacktestSession(name, snapshot);
+      await saveBacktestSession(name, snapshot, snapshot.sessionId);
       await refresh();
       setNotice('Backtest saved on this device.');
     } catch (err) {
@@ -177,7 +178,7 @@ export default function SavedSessionsModal({ open, onClose }) {
       const restored = useStore.getState().restoreBacktestSession(snapshot);
       if (!restored) throw new Error('TradePast could not restore this session file.');
       try {
-        await saveBacktestSession(payload.name || file.name.replace(/\\.tradepast$/i, ''), snapshot);
+        await saveBacktestSession(payload.name || file.name.replace(/\\.tradepast$/i, ''), snapshot, useStore.getState().sessionId);
       } catch {
         // The imported file is already restored. Local browser storage is optional.
       }
