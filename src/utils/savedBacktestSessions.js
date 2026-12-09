@@ -49,14 +49,16 @@ function withStore(mode, operation) {
   }));
 }
 
-export async function saveBacktestSession(name, snapshot) {
+export async function saveBacktestSession(name, snapshot, sessionId = null) {
   const now = Date.now();
+  const id = sessionId || snapshot?.sessionId || globalThis.crypto?.randomUUID?.() || `session-${now}-${Math.random().toString(36).slice(2, 8)}`;
+  const existing = await getSavedBacktestSession(id);
   const record = {
-    id: globalThis.crypto?.randomUUID?.() || `session-${now}-${Math.random().toString(36).slice(2, 8)}`,
+    id,
     name: String(name || 'Untitled backtest').trim().slice(0, 80) || 'Untitled backtest',
     symbol: snapshot.symbol || 'Unknown',
     currentTime: Number(snapshot.currentTime) || null,
-    createdAt: now,
+    createdAt: existing?.createdAt || now,
     updatedAt: now,
     snapshot,
   };
