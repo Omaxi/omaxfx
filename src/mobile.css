@@ -91,9 +91,9 @@
   .tp-mobile-home-stats { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
   .tp-mobile-home-stats article { display:flex; flex-direction:column; gap:7px; padding:13px; border:1px solid rgba(148,163,184,.14); border-radius:12px; background:rgba(148,163,184,.055); }
   .tp-mobile-home-stats span { font-size:10px; color:#8b9bb0; } .tp-mobile-home-stats strong { font-size:20px; font-weight:800; }
-  .tp-mobile-home-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+  .tp-mobile-home-actions { display:grid; grid-template-columns:minmax(0,1fr); gap:8px; }
   .tp-mobile-home-actions button { display:flex; align-items:center; justify-content:flex-start; gap:8px; min-height:46px; padding:0 12px; border:1px solid rgba(148,163,184,.18); border-radius:11px; background:rgba(148,163,184,.07); font-size:11px; font-weight:750; }
-  .tp-mobile-home-actions button.primary { grid-column:1 / -1; background:#2563eb; border-color:#2563eb; color:#fff; }
+  .tp-mobile-home-actions button.primary { grid-column:1 / -1; justify-content:center; background:#5145e5; border-color:#5145e5; color:#fff; }
   .tp-mobile-home-section-title { display:flex; align-items:center; justify-content:space-between; margin-top:3px; }
   .tp-mobile-home-section-title strong { font-size:14px; } .tp-mobile-home-section-title button { display:flex; align-items:center; gap:4px; color:#60a5fa; font-size:10px; font-weight:700; }
   .tp-mobile-home-trades { display:flex; flex-direction:column; border:1px solid rgba(148,163,184,.14); border-radius:13px; overflow:hidden; }
