@@ -24,7 +24,7 @@ export default function MobileSessionAutoSave({ enabled = true }) {
         const date = snapshot.currentTime
           ? new Date((Number(snapshot.currentTime) + 10800) * 1000).toISOString().slice(0, 10)
           : 'Replay';
-        const name = `${state.symbol || 'Backtest'} · ${date}`;
+        const name = String(state.playerName || '').trim() || `${state.symbol || 'Backtest'} · ${date}`;
         await saveBacktestSession(name, snapshot, state.sessionId);
       } catch (error) {
         console.warn('[TradePast] Automatic session save failed:', error);
