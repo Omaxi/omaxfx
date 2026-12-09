@@ -175,7 +175,6 @@ export function renderTradeScreenshot(trade, candles, timeframe = 1, uiTheme = '
     zoneLeft = Math.max(left, zoneRight - 52);
   }
   const zoneWidth = Math.max(3, zoneRight - zoneLeft);
-  const isLong = String(trade.type || '').toLowerCase() === 'buy' || String(trade.type || '').toLowerCase() === 'long';
   const riskColor = 'rgba(239,83,80,0.24)';
   const rewardColor = 'rgba(38,166,154,0.24)';
   if (Number.isFinite(entry) && Number.isFinite(sl)) {
@@ -186,75 +185,6 @@ export function renderTradeScreenshot(trade, candles, timeframe = 1, uiTheme = '
     ctx.fillStyle = rewardColor;
     ctx.fillRect(zoneLeft, Math.min(y(entry), y(tp)), zoneWidth, Math.max(1, Math.abs(y(entry) - y(tp))));
   }
-
-  const exitPrice = Number(trade.exitPrice);
-  const exitReason = String(trade.reason || '').toUpperCase();
-  const exitColor = exitReason === 'SL' || exitReason.includes('LOSS') || Number(trade.pnl) < 0
-    ? '#ef5350'
-    : '#26a69a';
-  const levelRight = Math.min(width - right, zoneRight + 12);
-  const drawTradeLevel = (label, price, color, markerX, markerText = label) => {
-    if (!Number.isFinite(price)) return;
-    const levelY = y(price);
-    ctx.save();
-    ctx.strokeStyle = color;
-    ctx.fillStyle = color;
-    ctx.lineWidth = label === 'ENTRY' || label === 'EXIT' ? 2 : 1.5;
-    ctx.setLineDash([]);
-    ctx.beginPath();
-    ctx.moveTo(zoneLeft, levelY);
-    ctx.lineTo(levelRight, levelY);
-    ctx.stroke();
-    ctx.setLineDash([]);
-    ctx.font = 'bold 12px Arial';
-    ctx.textAlign = 'right';
-    ctx.textBaseline = 'middle';
-    const priceText = price.toFixed(Math.min(8, Math.max(2, Number(trade.precision) || 5)));
-    const tag = markerText + '  ' + priceText;
-    const tagWidth = ctx.measureText ? ctx.measureText(tag).width : tag.length * 7;
-    const tagX = Math.max(left + tagWidth + 12, Math.min(width - right - 8, levelRight));
-    ctx.fillStyle = palette.background;
-    ctx.fillRect(tagX - tagWidth - 7, levelY - 10, tagWidth + 10, 20);
-    ctx.fillStyle = color;
-    ctx.fillText(tag, tagX, levelY);
-    ctx.restore();
-  };
-  drawTradeLevel('ENTRY', entry, '#3b82f6', boxLeft);
-  drawTradeLevel('SL', sl, '#ef5350', boxLeft);
-  drawTradeLevel('TP', tp, '#16a085', boxLeft);
-  drawTradeLevel('EXIT', exitPrice, exitColor, boxRight);
-
-  // Distinct circular markers identify the exact entry and exit candles.
-  let entryMarkerX = boxLeft;
-  let exitMarkerX = boxRight;
-  if (Math.abs(exitMarkerX - entryMarkerX) < 22) {
-    entryMarkerX -= 10;
-    exitMarkerX += 10;
-  }
-  const drawMarker = (markerX, price, color, label, above) => {
-    if (!Number.isFinite(price)) return;
-    const markerY = y(price);
-    ctx.save();
-    ctx.fillStyle = color;
-    ctx.strokeStyle = palette.background;
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    if (typeof ctx.arc === 'function') ctx.arc(markerX, markerY, 7, 0, Math.PI * 2);
-    if (typeof ctx.fill === 'function') ctx.fill();
-    if (typeof ctx.stroke === 'function') ctx.stroke();
-    ctx.font = 'bold 12px Arial';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    const labelY = Math.max(top + 12, Math.min(height - bottom - 12, markerY + (above ? -22 : 22)));
-    const labelWidth = ctx.measureText ? ctx.measureText(label).width + 14 : label.length * 8 + 14;
-    ctx.fillStyle = color;
-    ctx.fillRect(markerX - labelWidth / 2, labelY - 10, labelWidth, 20);
-    ctx.fillStyle = '#ffffff';
-    ctx.fillText(label, markerX, labelY);
-    ctx.restore();
-  };
-  drawMarker(entryMarkerX, entry, '#2563eb', isLong ? 'LONG ENTRY' : 'SHORT ENTRY', true);
-  drawMarker(exitMarkerX, exitPrice, exitColor, 'EXIT · ' + (exitReason || (Number(trade.pnl) >= 0 ? 'WIN' : 'LOSS')), false);
 
   const seen = new Set();
   drawings.forEach(d => {
