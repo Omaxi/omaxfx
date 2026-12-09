@@ -46,8 +46,9 @@ export default function MobileHomePage({ visible, onNewBacktest, onSavedSessions
     const wins = tradeHistory.filter(t => Number(t.pnl) > 0).length;
     const grossProfit = tradeHistory.filter(t => Number(t.pnl) > 0).reduce((s,t) => s + Number(t.pnl), 0);
     const grossLoss = Math.abs(tradeHistory.filter(t => Number(t.pnl) < 0).reduce((s,t) => s + Number(t.pnl), 0));
-    const drawdown = getMaxDrawdown(ordered, startingBalance);
     const ordered = [...tradeHistory].sort((a,b) => Number(a.closeTime || a.openTime || 0) - Number(b.closeTime || b.openTime || 0));
+    const drawdown = getMaxDrawdown(ordered, startingBalance);
+    let equity = Number(startingBalance) || 100000;
     const curve = [equity];
     ordered.forEach(t => { equity += Number(t.pnl) || 0; curve.push(equity); });
     const min = Math.min(...curve), max = Math.max(...curve);
