@@ -156,15 +156,6 @@ export function renderTradeScreenshot(trade, candles, timeframe = 1, uiTheme = '
   ctx.beginPath(); ctx.moveTo(left, top); ctx.lineTo(left, height - bottom); ctx.lineTo(width - right, height - bottom); ctx.stroke();
   ctx.restore();
 
-  const boxLeft = x(entryIndex), boxRight = x(exitIndex);
-  if (Number.isFinite(entry) && Number.isFinite(sl)) {
-    ctx.fillStyle = 'rgba(239,83,80,0.14)';
-    ctx.fillRect(Math.min(boxLeft, boxRight), Math.min(y(entry), y(sl)), Math.max(3, Math.abs(boxRight - boxLeft)), Math.abs(y(entry) - y(sl)));
-  }
-  if (Number.isFinite(entry) && Number.isFinite(tp)) {
-    ctx.fillStyle = 'rgba(38,166,154,0.14)';
-    ctx.fillRect(Math.min(boxLeft, boxRight), Math.min(y(entry), y(tp)), Math.max(3, Math.abs(boxRight - boxLeft)), Math.abs(y(entry) - y(tp)));
-  }
   data.forEach((c, i) => {
     const cx = x(i), yo = y(Number(c.open)), yc = y(Number(c.close)), yh = y(Number(c.high)), yl = y(Number(c.low));
     const color = Number(c.close) >= Number(c.open) ? '#26a69a' : '#ef5350';
@@ -172,6 +163,98 @@ export function renderTradeScreenshot(trade, candles, timeframe = 1, uiTheme = '
     ctx.beginPath(); ctx.moveTo(cx, yh); ctx.lineTo(cx, yl); ctx.stroke();
     ctx.fillRect(cx - candleW / 2, Math.min(yo, yc), candleW, Math.max(1, Math.abs(yc - yo)));
   });
+
+  // Trade position overlay: draw it above the candles so the reward/risk
+  // rectangles and the actual entry/exit markers remain visible in the journal.
+  const boxLeft = x(entryIndex), boxRight = x(exitIndex);
+  let zoneLeft = Math.min(boxLeft, boxRight);
+  let zoneRight = Math.max(boxLeft, boxRight);
+  if (zoneRight - zoneLeft < 52) {
+    zoneLeft = Math.max(left, boxLeft - 20);
+    zoneRight = Math.min(width - right, zoneLeft + 52);
+    zoneLeft = Math.max(left, zoneRight - 52);
+  }
+  const zoneWidth = Math.max(3, zoneRight - zoneLeft);
+  const isLong = String(trade.type || '').toLowerCase() === 'buy' || String(trade.type || '').toLowerCase() === 'long';
+  const riskColor = 'rgba(239,83,80,0.24)';
+  const rewardColor = 'rgba(38,166,154,0.24)';
+  if (Number.isFinite(entry) && Number.isFinite(sl)) {
+    ctx.fillStyle = riskColor;
+    ctx.fillRect(zoneLeft, Math.min(y(entry), y(sl)), zoneWidth, Math.max(1, Math.abs(y(entry) - y(sl))));
+  }
+  if (Number.isFinite(entry) && Number.isFinite(tp)) {
+    ctx.fillStyle = rewardColor;
+    ctx.fillRect(zoneLeft, Math.min(y(entry), y(tp)), zoneWidth, Math.max(1, Math.abs(y(entry) - y(tp))));
+  }
+
+  const exitPrice = Number(trade.exitPrice);
+  const exitReason = String(trade.reason || '').toUpperCase();
+  const exitColor = exitReason === 'SL' || exitReason.includes('LOSS') || Number(trade.pnl) < 0
+    ? '#ef5350'
+    : '#26a69a';
+  const levelRight = Math.min(width - right, zoneRight + 12);
+  const drawTradeLevel = (label, price, color, markerX, markerText = label) => {
+    if (!Number.isFinite(price)) return;
+    const levelY = y(price);
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.lineWidth = label === 'ENTRY' || label === 'EXIT' ? 2 : 1.5;
+    ctx.setLineDash(label === 'ENTRY' || label === 'EXIT' ? [] : [6, 4]);
+    ctx.beginPath();
+    ctx.moveTo(zoneLeft, levelY);
+    ctx.lineTo(levelRight, levelY);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.font = 'bold 12px Arial';
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'middle';
+    const priceText = price.toFixed(Math.min(8, Math.max(2, Number(trade.precision) || 5)));
+    const tag = markerText + '  ' + priceText;
+    const tagWidth = ctx.measureText ? ctx.measureText(tag).width : tag.length * 7;
+    const tagX = Math.max(left + tagWidth + 12, Math.min(width - right - 8, levelRight));
+    ctx.fillStyle = palette.background;
+    ctx.fillRect(tagX - tagWidth - 7, levelY - 10, tagWidth + 10, 20);
+    ctx.fillStyle = color;
+    ctx.fillText(tag, tagX, levelY);
+    ctx.restore();
+  };
+  drawTradeLevel('ENTRY', entry, '#3b82f6', boxLeft);
+  drawTradeLevel('SL', sl, '#ef5350', boxLeft);
+  drawTradeLevel('TP', tp, '#16a085', boxLeft);
+  drawTradeLevel('EXIT', exitPrice, exitColor, boxRight);
+
+  // Distinct circular markers identify the exact entry and exit candles.
+  let entryMarkerX = boxLeft;
+  let exitMarkerX = boxRight;
+  if (Math.abs(exitMarkerX - entryMarkerX) < 22) {
+    entryMarkerX -= 10;
+    exitMarkerX += 10;
+  }
+  const drawMarker = (markerX, price, color, label, above) => {
+    if (!Number.isFinite(price)) return;
+    const markerY = y(price);
+    ctx.save();
+    ctx.fillStyle = color;
+    ctx.strokeStyle = palette.background;
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.arc(markerX, markerY, 7, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.font = 'bold 12px Arial';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    const labelY = Math.max(top + 12, Math.min(height - bottom - 12, markerY + (above ? -22 : 22)));
+    const labelWidth = ctx.measureText ? ctx.measureText(label).width + 14 : label.length * 8 + 14;
+    ctx.fillStyle = color;
+    ctx.fillRect(markerX - labelWidth / 2, labelY - 10, labelWidth, 20);
+    ctx.fillStyle = '#ffffff';
+    ctx.fillText(label, markerX, labelY);
+    ctx.restore();
+  };
+  drawMarker(entryMarkerX, entry, '#2563eb', isLong ? 'LONG ENTRY' : 'SHORT ENTRY', true);
+  drawMarker(exitMarkerX, exitPrice, exitColor, 'EXIT · ' + (exitReason || (Number(trade.pnl) >= 0 ? 'WIN' : 'LOSS')), false);
 
   const seen = new Set();
   drawings.forEach(d => {
