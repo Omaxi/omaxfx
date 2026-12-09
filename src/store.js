@@ -544,7 +544,7 @@ export const useStore = create((set, get) => ({
       gameStarted: true,
       isPeriodModalOpen: false,
       rules: { ...rules, propFirmEnabled: rules.propFirmEnabled !== false },
-      sessionId: null,
+      sessionId: options.sessionId || globalThis.crypto?.randomUUID?.() || `session-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
       currentIndex: options.startAtEnd ? replayData.length - 1 : contextCandles.length,
       isPlaying: false,
       balance: startBal,
@@ -694,7 +694,7 @@ export const useStore = create((set, get) => ({
       uiMode: snapshot.uiMode || current.uiMode,
       contractSpecs,
       isPlaying: false,
-      sessionId: null,
+      sessionId: snapshot.sessionId || globalThis.crypto?.randomUUID?.() || `session-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
       sessionJumpNotice: null,
       recenterToken: current.recenterToken + 1,
     });
