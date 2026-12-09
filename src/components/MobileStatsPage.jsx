@@ -16,7 +16,10 @@ const cash = n => (n < 0 ? '-$' : '+$') + fmtMoney(Math.abs(n),0);
 export default function MobileStatsPage({ visible }) {
   const trades = useStore(state => Array.isArray(state.tradeHistory) ? state.tradeHistory : []);
   const symbol = useStore(state => state.symbol);
-  const startingBalance = useStore(state => state.startingBalance);
+  const startingBalance = useStore(state => {
+    const value = Number(state.startingBalance ?? state.rules?.startingBalance);
+    return Number.isFinite(value) && value > 0 ? value : 100000;
+  });
   const sessionTimes = useStore(state => state.sessionTimes);
   const sessionEndTimes = useStore(state => state.sessionEndTimes);
   const [section,setSection] = useState('Overview');
