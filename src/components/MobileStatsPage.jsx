@@ -58,6 +58,8 @@ export default function MobileStatsPage({ visible }) {
   const rows=comparison==='Session'
     ? ['Asia','London','New York',...(stats.grouped.Session.Other?['Other']:[])].map(label=>[label,stats.grouped.Session[label]||{pnl:0,trades:0}])
     : Object.entries(stats.grouped[comparison]).sort((a,b)=>a[0].localeCompare(b[0])).slice(-12);
+  const histogramMax=Math.max(1,...rows.map(([,v])=>Math.abs(v.pnl)));
+  const histogramHeight=value=>Math.max(value===0?2:5,Math.round(Math.abs(value)/histogramMax*58));
   const tabs=['Overview','Metrics','Risk'];
   return <section className={'tp-mobile-stats-page '+(visible?'is-visible':'')} aria-label="Performance statistics">
     <header className="tp-mobile-screen-heading"><div><h2>Performance</h2><p>{symbol} · {stats.count} trades</p></div></header>
@@ -67,6 +69,14 @@ export default function MobileStatsPage({ visible }) {
     </>}
     {section==='Metrics' && <div className="tp-mobile-stat-grid"><article><span>Trades</span><strong>{stats.count}</strong></article><article><span>Winning trades</span><strong>{stats.wins}</strong></article><article><span>Losing trades</span><strong>{stats.losses}</strong></article><article><span>Average win</span><strong className="positive">{cash(stats.avgWin)}</strong></article><article><span>Average loss</span><strong className="negative">{cash(-stats.avgLoss)}</strong></article><article><span>Expectancy</span><strong>{stats.expectancy==null?'—':stats.expectancy.toFixed(2)+'R'}</strong></article><article><span>Best streak</span><strong>{stats.best} wins</strong></article><article><span>Worst streak</span><strong className="negative">{Math.abs(stats.worst)} losses</strong></article></div>}
     {section==='Risk' && <div className="tp-mobile-stat-grid"><article><span>Max drawdown</span><strong className="negative">-{stats.dd.toFixed(2)}%</strong><small>{stats.drawdownDuration == null ? 'Duration unavailable' : (stats.drawdownOngoing ? 'Ongoing · ' : 'Duration · ') + formatDrawdownDuration(stats.drawdownDuration)}</small></article><article><span>Average win / loss</span><strong>{stats.avgLoss? (stats.avgWin/stats.avgLoss).toFixed(2)+' : 1':'—'}</strong></article><article><span>Risk data coverage</span><strong>{stats.expectancy==null?'Incomplete':'Complete'}</strong></article><article><span>Risk expectancy</span><strong>{stats.expectancy==null?'—':stats.expectancy.toFixed(2)+'R'}</strong></article><p className="tp-mobile-risk-note">Metrics are calculated from closed trades only. R-based expectancy is shown only when every trade has a recorded initial risk amount.</p></div>}
-    <div className="tp-mobile-comparison"><div className="tp-mobile-card-title"><strong>P&amp;L comparison</strong><span>{symbol}</span></div><div className="tp-mobile-comparison-tabs">{['Session','Daily','Monthly'].map(t=><button key={t} className={comparison===t?'active':''} onClick={()=>setComparison(t)}>{t}</button>)}</div><div className="tp-mobile-comparison-list">{rows.length?rows.map(([label,v])=><div className="tp-mobile-comparison-row" key={label}><div className="tp-mobile-comparison-row-main"><strong>{comparison==='Monthly'?label.slice(5)+'/'+label.slice(0,4):label}</strong><small>{v.trades} {v.trades===1?'trade':'trades'}</small></div><strong className={'tp-mobile-comparison-amount '+(v.pnl>=0?'positive':'negative')}>{cash(v.pnl)}</strong></div>):<p>No closed trades in this period yet.</p>}</div></div>
+    <div className="tp-mobile-comparison"><div className="tp-mobile-card-title"><strong>P&amp;L comparison</strong><span>{symbol}</span></div><div className="tp-mobile-comparison-tabs">{['Session','Daily','Monthly'].map(t=><button key={t} className={comparison===t?'active':''} onClick={()=>setComparison(t)}>{t}</button>)}</div><div className="tp-mobile-histogram">{rows.length?rows.map(([label,v])=><div className="tp-mobile-histogram-column" key={label}>
+        <strong className={'tp-mobile-histogram-value '+(v.pnl>=0?'positive':'negative')}>{cash(v.pnl)}</strong>
+        <div className="tp-mobile-histogram-plot">
+          <span className="tp-mobile-histogram-zero"/>
+          <i className={'tp-mobile-histogram-bar '+(v.pnl>=0?'gain':'loss')} style={v.pnl>=0?{height:histogramHeight(v.pnl),bottom:'50%'}:{height:histogramHeight(v.pnl),top:'50%'}}/>
+        </div>
+        <strong className="tp-mobile-histogram-label">{comparison==='Monthly'?label.slice(5)+'/'+label.slice(0,4):label}</strong>
+        <small>{v.trades} {v.trades===1?'trade':'trades'}</small>
+      </div>):<p>No closed trades in this period yet.</p>}</div></div>
   </section>;
 }
