@@ -965,22 +965,24 @@ export default function Chart({ chartId = 'main' }) {
           ctx.strokeStyle = level.color;
           ctx.lineWidth = 1;
           ctx.setLineDash(level.dash);
+          // Stop each dotted level before its circular cancel/stop control so
+          // the line never shows through the button. Entry controls sit just
+          // left of the BUY/SELL pill; SL/TP controls sit at the right edge.
+          const actionX = level.type === 'entry'
+            ? Math.max(2, paneW - 46 - TRADE_ACTION_SIZE - 8)
+            : Math.max(2, paneW - TRADE_ACTION_SIZE - 4);
           ctx.beginPath();
           ctx.moveTo(0, y);
-          ctx.lineTo(paneW, y);
+          ctx.lineTo(Math.max(0, actionX - 4), y);
           ctx.stroke();
 
-          // Keep the horizontal price level and the compact BUY/SELL action pill,
-          // but do not render the large black price/PnL/stop badges on the chart.
+          // Anchor the BUY/SELL pill to the far right of the plotting area.
+          // No black price/PnL/stop badges are rendered.
           const badgeHeight = 22;
-          const badgeText = level.type === 'entry' ? `${formatSize}  |  ${level.label}` : '';
-          ctx.font = '500 10px Arial';
-          const badgeWidth = level.type === 'entry' ? Math.ceil(ctx.measureText(badgeText).width) + 22 : 0;
-          const badgeX = Math.max(4, paneW - badgeWidth - 4);
           const badgeY = Math.max(2, Math.min(paneH - badgeHeight - 2, y - badgeHeight / 2));
           if (level.type === 'entry') {
             const sideLabel = long ? 'BUY' : 'SELL';
-            const sideX = badgeX - 46;
+            const sideX = Math.max(0, paneW - 46);
             ctx.setLineDash([]);
             ctx.fillStyle = level.color;
             ctx.beginPath();
