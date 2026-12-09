@@ -12,6 +12,7 @@ import CelebrationOverlay from './components/CelebrationOverlay';
 import LoadingScreen from './components/LoadingScreen';
 import TradeScreenshotCapture from './components/TradeScreenshotCapture';
 import SavedSessionsModal from './components/SavedSessionsModal';
+import MobileSessionAutoSave from './components/MobileSessionAutoSave';
 import DataImportModal from './components/DataImportModal';
 import MobileNavigation from './components/MobileNavigation';
 import MobileHomePage from './components/MobileHomePage';
@@ -124,7 +125,6 @@ function App() {
     setActiveMobileTab('play');
     if (!useStore.getState().gameStarted) startWithHistoricalContext(useStore.getState());
   };
-  const openMobileImport = () => window.dispatchEvent(new Event('omaxfx:open-data-import'));
   const toggleMobileTheme = () => applyUiMode(uiMode === 'light' ? 'dark' : 'light');
   const [savedSessionsOpen, setSavedSessionsOpen] = useState(false);
   const [timeframeMenuOpen, setTimeframeMenuOpen] = useState(false);
@@ -479,7 +479,7 @@ function App() {
           <MobileHomePage
             visible
             onNewBacktest={() => useStore.getState().openPeriodModal()}
-            onImport={openMobileImport}
+            onSavedSessions={() => setSavedSessionsOpen(true)}
             onCalendar={() => setActiveMobileTab('calendar')}
             onPlay={openMobileReplay}
           />
@@ -510,6 +510,7 @@ function App() {
         />
       )}
       <TradeScreenshotCapture />
+      <MobileSessionAutoSave enabled={isMobileViewport} />
 
       {tradeNotifications.length > 0 && (
         <div className="fixed top-[68px] right-4 z-[300] flex w-[min(380px,calc(100vw-32px))] flex-col gap-2 pointer-events-none" aria-live="polite" aria-atomic="false">
