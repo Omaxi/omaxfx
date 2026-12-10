@@ -4615,3 +4615,23 @@ html[data-ui-theme] body .drawing-toolbar button.tp-selected-toolbar-item:focus-
   background-color: #1d4ed8 !important;
   border-color: #1d4ed8 !important;
 }
+
+/* Desktop replay Place Order button: remove every outer border/ring state.
+   Keep the existing enabled/disabled fill colors and interaction behavior. */
+.tradepast-bottom-toolbar .bottom-trade-actions .place-order-primary,
+.tradepast-bottom-toolbar .bottom-trade-actions .place-order-primary:hover,
+.tradepast-bottom-toolbar .bottom-trade-actions .place-order-primary:active,
+.tradepast-bottom-toolbar .bottom-trade-actions .place-order-primary:focus,
+.tradepast-bottom-toolbar .bottom-trade-actions .place-order-primary:focus-visible,
+.tradepast-bottom-toolbar .bottom-trade-actions .place-order-primary:disabled {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.tradepast-bottom-toolbar .bottom-trade-actions .place-order-primary:focus,
+.tradepast-bottom-toolbar .bottom-trade-actions .place-order-primary:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
