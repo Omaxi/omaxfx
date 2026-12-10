@@ -2900,7 +2900,7 @@ export default function Chart({ chartId = 'main' }) {
       <div className="absolute inset-0 pointer-events-none" style={{ zIndex: 200 }}>
         <div className="relative h-full w-full pointer-events-none">
           <div className="pointer-events-auto">
-            <DrawingToolbar />
+            <DrawingToolbar positionClassName="absolute top-0 left-0 h-[calc(100%-32px)]" />
           </div>
         </div>
       </div>
