@@ -992,7 +992,7 @@ export default function Chart({ chartId = 'main' }) {
           ctx.lineTo(badgeX, badgeY + radius);
           ctx.quadraticCurveTo(badgeX, badgeY, badgeX + radius, badgeY);
           ctx.closePath();
-          ctx.fillStyle = 'rgba(0, 0, 0, 0.92)';
+          ctx.fillStyle = uiMode === 'light' ? 'rgba(255, 255, 255, 0.96)' : 'rgba(0, 0, 0, 0.92)';
           ctx.fill();
           ctx.strokeStyle = level.color;
           ctx.lineWidth = 1;
@@ -1116,7 +1116,7 @@ export default function Chart({ chartId = 'main' }) {
         const tagX = paneW + 1;
         const tagWidth = Math.max(0, axisWidth - 2);
         ctx.save();
-        ctx.fillStyle = '#000000';
+        ctx.fillStyle = uiMode === 'light' ? '#ffffff' : '#000000';
         ctx.strokeStyle = color;
         ctx.lineWidth = 1;
         ctx.fillRect(tagX, y - tagHeight / 2, tagWidth, tagHeight);
