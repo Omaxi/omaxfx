@@ -679,15 +679,21 @@ export default function Chart({ chartId = 'main' }) {
 
   useEffect(() => {
     if (!chartRef.current) return;
-    const light = uiMode === 'light';
+    const light = uiMode === 'light' || uiMode === 'light-ai-02' || uiMode === 'light-ai-03';
+    const theme03 = uiMode === 'dark-ai-03' || uiMode === 'light-ai-03';
+    const palette = uiMode === 'dark-ai-03'
+      ? { text: '#8792A9', border: '#26314A', grid: '#161D2B' }
+      : uiMode === 'light-ai-03'
+        ? { text: '#5C6680', border: '#D3D8E3', grid: '#E8EBF2' }
+        : { text: light ? '#64748b' : '#6b7280', border: light ? '#dbe2ea' : '#2a2e39', grid: light ? '#e8edf3' : '#202433' };
     try {
       chartRef.current.applyOptions({
-        layout: { textColor: light ? '#64748b' : '#6b7280', panes: { separatorColor: light ? '#dbe2ea' : '#2a2e39' } },
-        rightPriceScale: { borderVisible: true, borderColor: light ? '#dbe2ea' : '#2a2e39' },
-        timeScale: { borderVisible: true, borderColor: light ? '#dbe2ea' : '#2a2e39' },
+        layout: { textColor: palette.text, panes: { separatorColor: palette.border } },
+        rightPriceScale: { borderVisible: true, borderColor: palette.border },
+        timeScale: { borderVisible: true, borderColor: palette.border },
         grid: {
-          vertLines: { visible: chartOptions?.gridVisible ?? false, color: light ? '#e8edf3' : '#202433' },
-          horzLines: { visible: chartOptions?.gridVisible ?? false, color: light ? '#e8edf3' : '#202433' },
+          vertLines: { visible: chartOptions?.gridVisible ?? false, color: palette.grid },
+          horzLines: { visible: chartOptions?.gridVisible ?? false, color: palette.grid },
         },
       });
     } catch (e) {}
@@ -695,7 +701,7 @@ export default function Chart({ chartId = 'main' }) {
 
   useEffect(() => {
     if (!chartRef.current) return;
-    const gridColor = uiMode === 'light' ? '#e2e8f0' : '#202433';
+    const gridColor = uiMode === 'dark-ai-03' ? '#161D2B' : uiMode === 'light-ai-03' ? '#E8EBF2' : (uiMode === 'light' || uiMode === 'light-ai-02') ? '#e2e8f0' : '#202433';
     try {
       chartRef.current.applyOptions({
         grid: {
@@ -704,7 +710,7 @@ export default function Chart({ chartId = 'main' }) {
         },
         layout: {
           panes: {
-            separatorColor: uiMode === 'light' ? '#dbe2ea' : '#2a2e39',
+            separatorColor: uiMode === 'dark-ai-03' ? '#26314A' : uiMode === 'light-ai-03' ? '#D3D8E3' : (uiMode === 'light' || uiMode === 'light-ai-02') ? '#dbe2ea' : '#2a2e39',
             separatorHoverColor: '#3b82f6',
           },
         },
