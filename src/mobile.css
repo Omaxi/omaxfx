@@ -1373,3 +1373,35 @@ html[data-ui-theme="light"] .tp-mobile-calendar-grid .day-cell.empty {
 @media (min-width:768px) {
   .mobile-header-place-order { display:none !important; }
 }
+
+
+/* Mobile replay controls: no grey button fills, including the speed wrapper. */
+@media (max-width:767px), (pointer:coarse) and (max-height:600px) {
+  .tp-mobile-speed,
+  .tp-mobile-speed-select-wrap,
+  .tp-mobile-speed-trigger,
+  .tp-mobile-replay-actions .tp-mobile-step-button {
+    background:transparent !important;
+    background-color:transparent !important;
+    border:0 !important;
+    box-shadow:none !important;
+    outline:0 !important;
+  }
+  .tp-mobile-replay-actions .tp-mobile-step-button {
+    border-radius:0 !important;
+    color:#526078 !important;
+  }
+  .app-header .mobile-header-place-order:disabled {
+    opacity:.42 !important;
+    cursor:not-allowed !important;
+    pointer-events:none !important;
+    background:#eef0f5 !important;
+    color:#8b95a5 !important;
+  }
+  .app-header .mobile-header-place-order:not(:disabled) {
+    opacity:1 !important;
+    cursor:pointer !important;
+    background:#2563eb !important;
+    color:#fff !important;
+  }
+}
