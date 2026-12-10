@@ -561,9 +561,15 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
     const series = {};
     let lowerPane = 1;
     const add = (key, color, paneIndex = 0, lineWidth = 1.5, lineStyle = 0) => {
+      const showLatestValueOnAxis = key === 'atr' || key === 'adx';
       series[key] = chart.addSeries(LineSeries, {
-        color, lineWidth, lineStyle, priceLineVisible: false, lastValueVisible: false,
-        crosshairMarkerVisible: false, title: key.toUpperCase(),
+        color, lineWidth, lineStyle, priceLineVisible: false,
+        // ATR and ADX panes show the latest numeric reading on the price scale,
+        // rather than the indicator name. Other indicators keep their prior behavior.
+        lastValueVisible: showLatestValueOnAxis,
+        crosshairMarkerVisible: false,
+        title: showLatestValueOnAxis ? '' : key.toUpperCase(),
+        ...(showLatestValueOnAxis ? { priceFormat: { type: 'price', precision: 2, minMove: 0.01 } } : {}),
       }, paneIndex);
       if (paneIndex > 0) {
         // Give every oscillator its own independently resizable pane.
