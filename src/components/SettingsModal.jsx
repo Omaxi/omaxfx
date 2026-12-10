@@ -14,8 +14,7 @@ const Toggle = ({ label, description, checked, onChange }) => (
   </label>
 );
 
-export default function SettingsModal({ open, onClose, onThemeChange, enableFireworks = false, toggleFireworks, onOpenGuide }) {
-  const uiMode = useStore(state => state.uiMode);
+export default function SettingsModal({ open, onClose, enableFireworks = false, toggleFireworks, onOpenGuide }) {
   const theme = useStore(state => state.theme);
   const setTheme = useStore(state => state.setTheme);
   const chartOptions = useStore(state => state.chartOptions);
@@ -23,11 +22,7 @@ export default function SettingsModal({ open, onClose, onThemeChange, enableFire
   if (!open) return null;
 
   const reset = () => {
-    if (uiMode === 'light') {
-      setTheme({ background: '#f8fafc', upBody: '#16a34a', downBody: '#ef4444', upWick: '#16a34a', downWick: '#ef4444' });
-    } else {
-      setTheme({ background: '#000000', upBody: '#089981', downBody: '#f23645', upWick: '#089981', downWick: '#f23645' });
-    }
+    setTheme({ background: '#000000', upBody: '#089981', downBody: '#f23645', upWick: '#089981', downWick: '#f23645' });
     setChartOptions({ gridVisible: false, lastPriceLineVisible: true, crosshairVerticalVisible: false, crosshairHorizontalVisible: false, positionProfitColor: '#22c55e3D', positionLossColor: '#ef53503D', autoTakeProfitR: '2' });
   };
 
@@ -40,22 +35,11 @@ export default function SettingsModal({ open, onClose, onThemeChange, enableFire
             <h2 id="chart-settings-title" className="text-base font-bold">Chart settings</h2>
             <p className="mt-0.5 text-[10px] text-gray-500">Customize chart colors, grid, price line and crosshair</p>
           </div>
-          <button type="button" onClick={onClose} aria-label="Close settings" className={`!bg-transparent rounded p-1.5 transition-colors ${uiMode === 'light' ? 'text-slate-500 hover:!bg-slate-100 hover:text-slate-900' : 'text-gray-400 hover:!bg-[#2a2e39] hover:text-white'}`}><X size={18}/></button>
+          <button type="button" onClick={onClose} aria-label="Close settings" className="!bg-transparent rounded p-1.5 text-gray-400 transition-colors hover:!bg-[#2a2e39] hover:text-white"><X size={18}/></button>
         </header>
         <div className="min-h-0 space-y-4 overflow-y-auto p-4">
           <section className="space-y-2">
             <h3 className="text-[11px] font-bold uppercase tracking-wider text-blue-400">Interface</h3>
-            <div className="rounded-lg bg-[#1e222d] p-3">
-              <div className="mb-2 text-xs font-semibold text-gray-200">Color theme</div>
-              <div className="grid grid-cols-2 gap-2">
-                {[{ label: 'Dark', value: 'dark' }, { label: 'Light', value: 'light' }].map(option => (
-                  <button key={option.value} type="button" aria-pressed={uiMode === option.value} onClick={() => onThemeChange?.(option.value)}
-                    className={`rounded-md border px-2 py-2 text-xs font-semibold transition-colors ${uiMode === option.value ? 'border-blue-500 bg-blue-600/20 text-blue-300' : 'border-[#343b49] bg-[#0b0e11] text-gray-300 hover:bg-[#2a2e39] hover:text-white'}`}>
-                    {option.label}
-                  </button>
-                ))}
-              </div>
-            </div>
             <div className="flex items-center justify-between rounded-lg bg-[#1e222d] px-3 py-2.5">
               <div>
                 <div className="text-xs font-semibold text-gray-200">Sound effects and music</div>
