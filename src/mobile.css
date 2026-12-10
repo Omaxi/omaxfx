@@ -1405,3 +1405,30 @@ html[data-ui-theme="light"] .tp-mobile-calendar-grid .day-cell.empty {
     color:#fff !important;
   }
 }
+
+
+/* Final override: mobile replay speed and next-bar controls stay unfilled.
+   Scope it after the desktop toolbar styles so their button surface cannot leak in. */
+@media (max-width: 767px), (pointer: coarse) and (max-height: 600px) {
+  .tradepast-bottom-toolbar .bottom-replay-controls .toolbar-plain-button,
+  .tradepast-bottom-toolbar .bottom-replay-controls button[aria-label="Next bar"] {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    outline: 0 !important;
+    -webkit-appearance: none !important;
+    appearance: none !important;
+  }
+  .tradepast-bottom-toolbar .bottom-replay-controls .toolbar-plain-button:hover,
+  .tradepast-bottom-toolbar .bottom-replay-controls button[aria-label="Next bar"]:hover,
+  .tradepast-bottom-toolbar .bottom-replay-controls .toolbar-plain-button:focus,
+  .tradepast-bottom-toolbar .bottom-replay-controls button[aria-label="Next bar"]:focus,
+  .tradepast-bottom-toolbar .bottom-replay-controls .toolbar-plain-button:active,
+  .tradepast-bottom-toolbar .bottom-replay-controls button[aria-label="Next bar"]:active {
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+  }
+}
