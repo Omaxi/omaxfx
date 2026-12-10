@@ -566,6 +566,7 @@ export default function Chart({ chartId = 'main' }) {
     const t = useStore.getState().theme;
     const ct = useStore.getState().chartType;
     
+    const isCompactMobileChart = window.matchMedia?.("(max-width: 767px), (pointer: coarse) and (max-height: 600px)")?.matches ?? false;
     chartRef.current = createChart(chartContainerRef.current, {
       layout: {
         // Transparent chart surface lets the dedicated trade-fill canvas sit behind candles.
@@ -588,6 +589,7 @@ export default function Chart({ chartId = 'main' }) {
       },
       grid: { vertLines: { visible: useStore.getState().chartOptions?.gridVisible ?? false, color: uiMode === 'light' ? '#e8edf3' : '#202433' }, horzLines: { visible: useStore.getState().chartOptions?.gridVisible ?? false, color: uiMode === 'light' ? '#e8edf3' : '#202433' } },
       timeScale: { 
+        visible: !isCompactMobileChart,
         timeVisible: true, secondsVisible: false,
         borderVisible: true,
         borderColor: uiMode === 'light' ? '#dbe2ea' : '#2a2e39',
