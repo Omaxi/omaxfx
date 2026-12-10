@@ -1432,3 +1432,34 @@ html[data-ui-theme="light"] .tp-mobile-calendar-grid .day-cell.empty {
     box-shadow: none !important;
   }
 }
+
+
+/* Final light-theme override: remove the legacy grey surfaces from Speed
+   and Next Bar. Match the specificity of the older html[data-ui-theme="light"]
+   rules so these controls remain transparent in every interaction state. */
+@media (max-width: 767px), (pointer: coarse) and (max-height: 600px) {
+  html[data-ui-theme="light"] .tp-mobile-speed,
+  html[data-ui-theme="light"] .tp-mobile-speed-select-wrap,
+  html[data-ui-theme="light"] .tp-mobile-speed .tp-mobile-speed-trigger,
+  html[data-ui-theme="light"] .tp-mobile-speed .tp-mobile-speed-trigger:hover,
+  html[data-ui-theme="light"] .tp-mobile-speed .tp-mobile-speed-trigger:focus,
+  html[data-ui-theme="light"] .tp-mobile-speed .tp-mobile-speed-trigger:active {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+  }
+
+  html[data-ui-theme="light"] .tp-mobile-replay-actions button:not(.tp-mobile-play-button).tp-mobile-step-button,
+  html[data-ui-theme="light"] .tp-mobile-replay-actions button:not(.tp-mobile-play-button).tp-mobile-step-button:hover,
+  html[data-ui-theme="light"] .tp-mobile-replay-actions button:not(.tp-mobile-play-button).tp-mobile-step-button:focus,
+  html[data-ui-theme="light"] .tp-mobile-replay-actions button:not(.tp-mobile-play-button).tp-mobile-step-button:active {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    outline: 0 !important;
+  }
+}
