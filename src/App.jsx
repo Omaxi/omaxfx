@@ -129,8 +129,6 @@ function App() {
     try {
       localStorage.setItem('tradepast-ui-mode', 'dark');
       localStorage.removeItem('tradepast-mobile-ui-mode');
-      localStorage.removeItem('tradepast-chart-palette-light');
-      localStorage.removeItem('tradepast-chart-palette-dark');
     } catch {}
   }, [setUiMode]);
 
