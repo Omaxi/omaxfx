@@ -1316,3 +1316,60 @@ html[data-ui-theme="light"] .tp-mobile-calendar-grid .day-cell.empty {
     border-radius:0 !important;
   }
 }
+
+
+/* Final mobile replay header and chart-axis alignment from the approved reference. */
+@media (max-width:767px), (pointer:coarse) and (max-height:600px) {
+  .app-header .header-chart-tools {
+    gap:5px !important;
+    flex:0 1 auto !important;
+    min-width:0 !important;
+    margin-left:auto !important;
+  }
+  .app-header .mobile-header-place-order {
+    display:inline-flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    flex:0 0 auto !important;
+    min-height:30px !important;
+    padding:0 9px !important;
+    border:0 !important;
+    border-radius:8px !important;
+    background:#eef0f5 !important;
+    color:#647084 !important;
+    font-size:10px !important;
+    font-weight:750 !important;
+    white-space:nowrap !important;
+  }
+  .tp-mobile-speed {
+    height:32px !important;
+    display:flex !important;
+    align-items:center !important;
+    gap:4px !important;
+    padding:0 2px !important;
+    background:transparent !important;
+    border:0 !important;
+    border-radius:0 !important;
+  }
+  .tp-mobile-speed-trigger {
+    min-height:30px !important;
+    padding:2px 4px !important;
+    border:0 !important;
+    border-radius:0 !important;
+    background:transparent !important;
+    box-shadow:none !important;
+    color:#526078 !important;
+    font-size:11px !important;
+    font-weight:650 !important;
+  }
+  .tp-mobile-replay-actions .tp-mobile-step-button {
+    background:transparent !important;
+    border:0 !important;
+    border-radius:0 !important;
+    box-shadow:none !important;
+    color:#526078 !important;
+  }
+}
+@media (min-width:768px) {
+  .mobile-header-place-order { display:none !important; }
+}
