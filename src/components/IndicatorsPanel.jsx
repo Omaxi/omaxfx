@@ -561,7 +561,7 @@ export default function IndicatorsPanel({ onHtfDashboard, onIndicatorDashboard, 
     const series = {};
     let lowerPane = 1;
     const add = (key, color, paneIndex = 0, lineWidth = 1.5, lineStyle = 0) => {
-      const showLatestValueOnAxis = key === 'atr' || key === 'adx';
+      const showLatestValueOnAxis = key === 'rsi' || key === 'atr' || key === 'adx';
       series[key] = chart.addSeries(LineSeries, {
         color, lineWidth, lineStyle, priceLineVisible: false,
         // ATR and ADX panes show the latest numeric reading on the price scale,
