@@ -72,7 +72,7 @@ function App() {
     gameState,
     loadingState, isInfoOpen, openInfo, openHistory, openAnalytics, theme,
     timeframe, setTimeframe, chartType, setChartType,
-    enableFireworks, toggleFireworks, uiMode, setUiMode, setTheme,
+    enableFireworks, toggleFireworks, setUiMode, setTheme,
     symbolWarning, clearSymbolWarning, tradeNotifications, dismissTradeNotification,
   } = useStore();
   const soundtrackStarted = useRef(false);
@@ -86,23 +86,6 @@ function App() {
     window.addEventListener('tradepast:placement-toast', showToast);
     return () => { window.removeEventListener('tradepast:placement-toast', showToast); window.clearTimeout(showToast.timer); };
   }, []);
-  const applyUiMode = (nextMode) => {
-    if (!['dark', 'light'].includes(nextMode) || nextMode === uiMode) return;
-    const currentTheme = useStore.getState().theme || {};
-    try { localStorage.setItem(`tradepast-chart-palette-${uiMode}`, JSON.stringify(currentTheme)); } catch {}
-
-    let nextTheme = null;
-    try { nextTheme = JSON.parse(localStorage.getItem(`tradepast-chart-palette-${nextMode}`) || 'null'); } catch {}
-    if (!nextTheme || typeof nextTheme !== 'object') {
-      if (nextMode === 'dark') {
-        nextTheme = { background: '#000000', upBody: '#089981', downBody: '#f23645', upWick: '#089981', downWick: '#f23645' };
-      } else {
-        nextTheme = { background: '#f8fafc', upBody: '#16a34a', downBody: '#ef4444', upWick: '#16a34a', downWick: '#ef4444' };
-      }
-    }
-    setTheme(nextMode === 'dark' ? restoreLegacyDarkCandlePalette(nextTheme) : nextTheme);
-    setUiMode(nextMode);
-  };
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [savedSessionsOpen, setSavedSessionsOpen] = useState(false);
   const [timeframeMenuOpen, setTimeframeMenuOpen] = useState(false);
@@ -140,40 +123,23 @@ function App() {
   }, []);
 
   useEffect(() => {
+    setUiMode('dark');
+    document.documentElement.dataset.uiTheme = 'dark';
+    document.documentElement.style.colorScheme = 'dark';
     try {
-      const isMobileViewport = window.matchMedia?.('(max-width: 767px)').matches;
-      const mobileSavedMode = isMobileViewport ? localStorage.getItem('tradepast-mobile-ui-mode') : null;
-      const savedMode = isMobileViewport ? (mobileSavedMode || 'light') : localStorage.getItem('tradepast-ui-mode');
-      if (['light', 'dark'].includes(savedMode)) {
-        setUiMode(savedMode);
-        if (isMobileViewport && !mobileSavedMode && savedMode === 'light') {
-          setTheme({ background: '#f8fafc', upBody: '#16a34a', downBody: '#ef4444', upWick: '#16a34a', downWick: '#ef4444' });
-          localStorage.setItem('tradepast-mobile-ui-mode', 'light');
-        }
-      }
-      else if (isMobileViewport) {
-        setUiMode('light');
-        setTheme({ background: '#f8fafc', upBody: '#16a34a', downBody: '#ef4444', upWick: '#16a34a', downWick: '#ef4444' });
-        localStorage.setItem('tradepast-mobile-ui-mode', 'light');
-      }
+      localStorage.setItem('tradepast-ui-mode', 'dark');
+      localStorage.removeItem('tradepast-mobile-ui-mode');
+      localStorage.removeItem('tradepast-chart-palette-light');
+      localStorage.removeItem('tradepast-chart-palette-dark');
     } catch {}
   }, [setUiMode]);
-
-  useEffect(() => {
-    document.documentElement.dataset.uiTheme = uiMode;
-    document.documentElement.style.colorScheme = uiMode === 'light' ? 'light' : 'dark';
-    try {
-      localStorage.setItem('tradepast-ui-mode', uiMode);
-      if (window.matchMedia?.('(max-width: 767px)').matches) localStorage.setItem('tradepast-mobile-ui-mode', uiMode);
-    } catch {}
-  }, [uiMode]);
 
   useEffect(() => {
     const key = 'tradepast-appearance-v2';
     try {
       const saved = JSON.parse(localStorage.getItem(key) || '{}');
       useStore.setState(state => ({
-        ...(saved.theme && typeof saved.theme === 'object' ? { theme: { ...state.theme, ...(localStorage.getItem('tradepast-ui-mode') === 'dark' ? restoreLegacyDarkCandlePalette(saved.theme) : saved.theme) } } : {}),
+        ...(saved.theme && typeof saved.theme === 'object' ? { theme: { ...state.theme, ...restoreLegacyDarkCandlePalette(saved.theme) } } : {}),
         ...(saved.chartOptions && typeof saved.chartOptions === 'object' ? { chartOptions: { ...state.chartOptions, ...saved.chartOptions } } : {}),
         ...(saved.drawingStyles && typeof saved.drawingStyles === 'object' ? {
           drawingStyles: Object.fromEntries(Object.entries({ ...state.drawingStyles, ...saved.drawingStyles }).map(([name, style]) => [name, { ...(state.drawingStyles[name] || {}), ...style }]))
@@ -369,7 +335,7 @@ function App() {
   }, 0);
 
   return (
-    <div className={`flex flex-col h-dvh overflow-hidden ${isInfoOpen ? 'quick-guide-open' : ''}`} style={{ backgroundColor: theme.background, color: uiMode === 'light' ? '#1B2233' : '#E6EAF2' }}>
+    <div className={`flex flex-col h-dvh overflow-hidden ${isInfoOpen ? 'quick-guide-open' : ''}`} style={{ backgroundColor: theme.background, color: '#E6EAF2' }}>
       {/* Hidden audio element — preloaded by the browser at page load. */}
       <audio
         id="sfx-tphit"
@@ -504,9 +470,7 @@ function App() {
           role="status"
           aria-live="polite"
           className={`fixed bottom-20 left-1/2 z-[500] -translate-x-1/2 max-w-[min(92vw,560px)] rounded-xl border px-4 py-3 text-sm font-medium shadow-lg backdrop-blur-sm transition-colors duration-200 ${
-            uiMode === 'light'
-              ? 'border-slate-200 bg-white/95 text-slate-800 shadow-slate-900/10'
-              : 'border-slate-700 bg-slate-900/95 text-slate-100 shadow-black/30'
+            'border-slate-700 bg-slate-900/95 text-slate-100 shadow-black/30'
           }`}
         >
           {placementToast}
@@ -519,7 +483,7 @@ function App() {
       <HistoryModal />
       <AnalyticsModal />
       <InfoModal />
-      <SettingsModal open={settingsOpen} onClose={() => setSettingsOpen(false)} uiMode={uiMode} onThemeChange={applyUiMode} enableFireworks={enableFireworks} toggleFireworks={toggleFireworks} onOpenGuide={openInfo} />
+      <SettingsModal open={settingsOpen} onClose={() => setSettingsOpen(false)} enableFireworks={enableFireworks} toggleFireworks={toggleFireworks} onOpenGuide={openInfo} />
       <PeriodModal />
       <GameOverModal />
 
