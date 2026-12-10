@@ -97,7 +97,7 @@ export default function DrawingToolbar({ positionClassName = 'absolute inset-y-0
   const locked = isPencilMode;
 
   return (
-    <div className={`${positionClassName} z-30 flex max-h-[calc(100%-12px)] flex-col gap-0.5 overflow-y-auto overflow-x-hidden md:gap-1 drawing-toolbar bg-[#131722]/95 rounded-md md:rounded-lg p-0.5 md:p-1 shadow-none`}>
+    <div className={`${positionClassName} z-30 flex max-h-[calc(100%-12px)] flex-col gap-0.5 overflow-y-auto overflow-x-hidden md:gap-1 drawing-toolbar bg-transparent rounded-none p-0.5 md:p-1 shadow-none`}>
       <div className="drawing-trade-tools flex flex-col gap-1 pb-1 mb-1 border-b border-[#2a2e39]">
         <button type="button" onClick={() => startDrawing('buy')} aria-label="Draw long position" title="Long position tool" className="drawing-trade-tool drawing-trade-long">
           <LongPositionIcon size={28} />
