@@ -1,32 +1,14 @@
 @import "tailwindcss";
 
-body {
+body{
   background-color: #0b0e11;
   color: white;
   margin: 0;
   padding: 0;
   font-family: sans-serif;
   overflow: hidden;
-}
-
-/* Scrollbars */
-::-webkit-scrollbar { width: 6px; height: 6px; }
-::-webkit-scrollbar-track { background: #0b0e11; border-radius: 3px; }
-::-webkit-scrollbar-thumb { background: #2a2e39; border-radius: 3px; transition: background 0.2s ease; }
-::-webkit-scrollbar-thumb:hover { background: #3a3e49; }
-::-webkit-scrollbar-thumb:active { background: #4a4e59; }
-::-webkit-scrollbar-corner { background: #0b0e11; }
-* { scrollbar-width: thin; scrollbar-color: #2a2e39 #0b0e11; }
-::-webkit-scrollbar-button { display: none; height: 0; width: 0; }
-
-input[type="number"]::-webkit-inner-spin-button,
-input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
-input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
-input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(0.7); cursor: pointer; opacity: 0.7; }
-input[type="date"]::-webkit-calendar-picker-indicator:hover { opacity: 1; }
-
-/* Prevent browser gestures on chart */
-.chart-no-touch,
+}::-webkit-scrollbar{ width: 6px; height: 6px; }::-webkit-scrollbar-track{ background: #0b0e11; border-radius: 3px; }::-webkit-scrollbar-thumb{ background: #2a2e39; border-radius: 3px; transition: background 0.2s ease; }::-webkit-scrollbar-thumb:hover{ background: #3a3e49; }::-webkit-scrollbar-thumb:active{ background: #4a4e59; }::-webkit-scrollbar-corner{ background: #0b0e11; }*{ scrollbar-width: thin; scrollbar-color: #2a2e39 #0b0e11; }::-webkit-scrollbar-button{ display: none; height: 0; width: 0; }input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button{ -webkit-appearance: none; margin: 0; }input[type="number"]{ -moz-appearance: textfield; appearance: textfield; }input[type="date"]::-webkit-calendar-picker-indicator{ filter: invert(0.7); cursor: pointer; opacity: 0.7; }input[type="date"]::-webkit-calendar-picker-indicator:hover{ opacity: 1; }.chart-no-touch,
 .chart-no-touch *,
 .chart-no-touch canvas,
 .chart-no-touch > div,
@@ -34,48 +16,31 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover { opacity: 1; }
 .chart-no-touch > div > div > div,
 .chart-no-touch > div > div > canvas,
 .chart-no-touch > div > div > table,
-.chart-no-touch > div > div > table td {
+.chart-no-touch > div > div > table td{
   touch-action: none !important;
   -webkit-user-select: none !important;
   user-select: none !important;
   -webkit-touch-callout: none !important;
   -webkit-tap-highlight-color: transparent !important;
-}
-
-html, body, #root {
+}html, body, #root{
   height: 100%;
   overscroll-behavior: none;
-}
-
-/* ============================================================
-   SHRINK chart time axis (X-axis timeline) so it doesn't cover chart
-   ============================================================ */
-.chart-no-touch .tv-lightweight-charts {
+}.chart-no-touch .tv-lightweight-charts{
   font-size: 9px !important;
-}
-.chart-no-touch .tv-lightweight-charts table tr:last-child td {
+}.chart-no-touch .tv-lightweight-charts table tr:last-child td{
   height: 18px !important;
   padding: 0 !important;
   font-size: 9px !important;
   line-height: 18px !important;
-}
-.chart-no-touch .tv-lightweight-charts table tr:last-child td div {
+}.chart-no-touch .tv-lightweight-charts table tr:last-child td div{
   font-size: 9px !important;
   line-height: 18px !important;
   padding: 0 3px !important;
-}
-.chart-no-touch .tv-lightweight-charts table tr td {
+}.chart-no-touch .tv-lightweight-charts table tr td{
   padding: 0 !important;
-}
-/* Also shrink the price axis font */
-.chart-no-touch .tv-lightweight-charts table tr td:last-child {
+}.chart-no-touch .tv-lightweight-charts table tr td:last-child{
   font-size: 9px !important;
-}
-
-/* Consistent dark dropdown treatment across the application, including the
-   initial market-data loader and modal forms. Native selects keep their
-   accessible keyboard behavior while matching the chart menu palette. */
-html[data-ui-theme="dark"] select {
+}html[data-ui-theme="dark"] select{
   color-scheme: dark;
   appearance: none !important;
   -webkit-appearance: none !important;
@@ -89,28 +54,19 @@ html[data-ui-theme="dark"] select {
   background-position: right 11px center !important;
   background-size: 14px 14px !important;
   cursor: pointer;
-}
-select:hover { border-color: #46536a !important; }
-select:focus {
+}select:hover{ border-color: #46536a !important; }select:focus{
   outline: none !important;
   border-color: #3b82f6 !important;
   box-shadow: 0 0 0 2px rgb(59 130 246 / 16%);
-}
-html[data-ui-theme="dark"] select option {
+}html[data-ui-theme="dark"] select option{
   background: #1e222d;
   color: #f3f4f6;
-}
-
-
-/* Pane resize separator: shrink the library's full-width 9px drag target
-   to a compact centered grip. The actual 1px divider remains dark and quiet. */
-.chart-no-touch .tv-lightweight-charts table tr td > div[style*="position: absolute"][style*="row-resize"] {
+}.chart-no-touch .tv-lightweight-charts table tr td > div[style*="position: absolute"][style*="row-resize"]{
   width: 38px !important;
   left: calc(50% - 19px) !important;
   background: transparent !important;
   border-radius: 999px;
-}
-.chart-no-touch .tv-lightweight-charts table tr td > div[style*="position: absolute"][style*="row-resize"]::after {
+}.chart-no-touch .tv-lightweight-charts table tr td > div[style*="position: absolute"][style*="row-resize"]::after{
   content: "";
   position: absolute;
   width: 34px;
@@ -121,270 +77,101 @@ html[data-ui-theme="dark"] select option {
   background: #596273;
   pointer-events: none;
   transition: background-color 120ms ease, width 120ms ease;
-}
-.chart-no-touch .tv-lightweight-charts table tr td > div[style*="position: absolute"][style*="row-resize"]:hover::after {
+}.chart-no-touch .tv-lightweight-charts table tr td > div[style*="position: absolute"][style*="row-resize"]:hover::after{
   width: 38px;
   left: 0;
   background: #3b82f6;
-}
-
-
-/* Quick Guide is a focused overlay: hide the live dashboard while it is open. */
-.quick-guide-open .live-information-panel {
+}.quick-guide-open .live-information-panel{
   display: none !important;
-}
-
-.app-header .app-header-action.header-action-new-session,
-.app-header .app-header-action.header-action-new-session svg { color: #06b6d4 !important; }
-
-.app-header .app-header-action[title="Quick guide"],
-.app-header .app-header-action[title="Quick guide"] svg { color: #3b82f6 !important; }
-
-.app-header .app-header-action[title*="Fireworks"],
-.app-header .app-header-action[title*="Fireworks"] svg { color: #f59e0b !important; }
-
-.app-header .app-header-action[title="Exit application"],
-.app-header .app-header-action[title="Exit application"] svg { color: #ef4444 !important; }
-
-.app-header button[title="Mute sound effects"],
+}.app-header .app-header-action.header-action-new-session,
+.app-header .app-header-action.header-action-new-session svg{ color: #06b6d4 !important; }.app-header .app-header-action[title="Quick guide"],
+.app-header .app-header-action[title="Quick guide"] svg{ color: #3b82f6 !important; }.app-header .app-header-action[title*="Fireworks"],
+.app-header .app-header-action[title*="Fireworks"] svg{ color: #f59e0b !important; }.app-header .app-header-action[title="Exit application"],
+.app-header .app-header-action[title="Exit application"] svg{ color: #ef4444 !important; }.app-header button[title="Mute sound effects"],
 .app-header button[title="Enable sound effects"],
 .app-header button[title="Mute sound effects"] svg,
-.app-header button[title="Enable sound effects"] svg { color: #16a34a !important; }
-
-.app-header button[title="Stop music"],
+.app-header button[title="Enable sound effects"] svg{ color: #16a34a !important; }.app-header button[title="Stop music"],
 .app-header button[title="Play music"],
 .app-header button[title="Stop music"] svg,
-.app-header button[title="Play music"] svg { color: #3b82f6 !important; }
-
-
-
-/* Tone down pure-white interface copy in the dark theme to reduce glare.
-   Semantic accent colors (blue/green/red/orange) remain untouched. */
-html[data-ui-theme="dark"] .text-white,
+.app-header button[title="Play music"] svg{ color: #3b82f6 !important; }html[data-ui-theme="dark"] .text-white,
 html[data-ui-theme="dark"] .text-gray-50,
 html[data-ui-theme="dark"] .text-gray-100,
 html[data-ui-theme="dark"] .text-slate-50,
-html[data-ui-theme="dark"] .text-slate-100 {
+html[data-ui-theme="dark"] .text-slate-100{
   color: #c0c4cc !important;
-}
-
-/* Keep action labels readable against saturated BUY/SELL and utility buttons
-   even while neutral dashboard copy uses the softer 80% text tone. */
-html[data-ui-theme="dark"] .theme-action-contrast {
+}html[data-ui-theme="dark"] .theme-action-contrast{
   color: #ffffff !important;
-}
-
-
-/* Dim neutral dashboard controls and indicator labels to reduce glare.
-   Explicit accent colors (blue, green, red, orange, etc.) are preserved. */
-html[data-ui-theme="dark"] .header-utility-action,
-html[data-ui-theme="dark"] .indicators-panel-trigger {
+}html[data-ui-theme="dark"] .header-utility-action,
+html[data-ui-theme="dark"] .indicators-panel-trigger{
   color: #6b7280 !important;
-}
-html[data-ui-theme="dark"] .indicators-panel {
+}html[data-ui-theme="dark"] .indicators-panel{
   color: #6b7280;
-}
-html[data-ui-theme="dark"] .indicators-panel .text-white,
+}html[data-ui-theme="dark"] .indicators-panel .text-white,
 html[data-ui-theme="dark"] .indicators-panel .text-gray-200,
-html[data-ui-theme="dark"] .indicators-panel .text-gray-300 {
+html[data-ui-theme="dark"] .indicators-panel .text-gray-300{
   color: #6b7280 !important;
-}
-
-
-
-/* TradePast reference layout: minimal chrome, centered replay controls. */
-.app-header { min-height: 54px; padding: 2px 14px !important; gap: 18px !important; }
-.header-primary-controls { gap: 18px !important; }
-.header-primary-controls > div:first-child { gap: 12px !important; }
-.header-utility-action { border: 0 !important; background: transparent !important; border-radius: 0 !important; padding: 7px 3px !important; color: #8b93a4 !important; box-shadow: none !important; }
-.header-utility-action:hover { background: transparent !important; color: #e5e7eb !important; }
-.header-chart-tools { margin-left: 2px; }
-.header-select-wrap { position: relative; }
-.header-select { appearance: none; -webkit-appearance: none; background: transparent !important; border: 0 !important; outline: 0 !important; color: #9ca3af !important; padding: 4px 18px 4px 2px !important; font-size: 11px; cursor: pointer; }
-.header-select option { background: #1e222d; color: #fff; }
-.header-select-wrap > svg { position: absolute; right: 2px; pointer-events: none; color: #9ca3af; }
-.header-chart-type { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 32px; border: 0; background: transparent; color: #9ca3af; cursor: pointer; }
-.header-chart-type:hover { color: #fff; }
-.header-status-controls { gap: 12px !important; }
-.header-status-controls .app-header-action { border: 0 !important; background: transparent !important; box-shadow: none !important; }
-.header-status-controls .app-header-action:hover { background: transparent !important; filter: brightness(1.2); }
-.tradepast-bottom-toolbar { min-height: 54px; background: #131722; }
-.toolbar-plain-button { border: 0 !important; outline: 0 !important; background: transparent !important; box-shadow: none !important; border-radius: 0 !important; cursor: pointer; }
-.toolbar-plain-button:hover { background: transparent !important; color: #fff !important; }
-.bottom-replay-controls { max-width: 460px; }
-@media (max-width: 900px) { .app-header { gap: 8px !important; padding-inline: 6px !important; } .header-primary-controls { gap: 8px !important; } .header-status-controls { gap: 4px !important; } .tradepast-bottom-toolbar { gap: 5px; padding-inline: 6px; } .bottom-market-meta { gap: 6px; } .bottom-replay-controls { gap: 4px; } .bottom-trade-actions { gap: 4px; } }
-@media (max-width: 680px) { .header-primary-controls > div:first-child { display: none !important; } .header-chart-tools { gap: 5px; } .header-status-controls > div { display: none; } .tradepast-bottom-toolbar { flex-wrap: wrap; justify-content: space-between; } .bottom-replay-controls { order: 3; flex-basis: 100%; max-width: none; } .bottom-trade-actions { margin-left: auto; } }
-
-/* Ensure the global dark-select theme does not reintroduce a box around the top timeframe control. */
-html[data-ui-theme="dark"] .header-select { appearance: none !important; -webkit-appearance: none !important; background: transparent !important; background-color: transparent !important; border: 0 !important; box-shadow: none !important; color: #9ca3af !important; }
-.header-primary-controls [aria-pressed="true"] { background: transparent !important; color: #3b82f6 !important; }
-.header-primary-controls [aria-pressed="false"] { background: transparent !important; }
-.header-status-controls .header-action-new-session { border: 1px solid #164e63 !important; background: #1e222d !important; }
-
-
-/* Header timeframe menu trigger follows the compact replay-control styling. */
-.header-timeframe-trigger { display: inline-flex; align-items: center; gap: 7px; min-height: 30px; padding: 3px 4px; border: 0 !important; border-radius: 0 !important; outline: 0; background: transparent !important; box-shadow: none !important; color: #9ca3af; font-size: 11px; font-weight: 600; cursor: pointer; }
-.header-timeframe-trigger:hover, .header-timeframe-trigger:focus-visible { color: #f3f4f6; background: transparent !important; }
-.header-timeframe-trigger svg { transition: transform 120ms ease; }
-.header-status-controls { gap: 8px !important; }
-.header-status-controls > div { gap: 4px !important; }
-
-
-/* ============================================================
-   Light appearance — the header switch changes the full workspace{ background: #f1f5f9; color: #172033; }
-html[data-ui-theme="dark"] .theme-menu-surface button[aria-checked="true"],
+}.app-header{ min-height: 54px; padding: 2px 14px !important; gap: 18px !important; }.header-primary-controls{ gap: 18px !important; }.header-primary-controls > div:first-child{ gap: 12px !important; }.header-utility-action{ border: 0 !important; background: transparent !important; border-radius: 0 !important; padding: 7px 3px !important; color: #8b93a4 !important; box-shadow: none !important; }.header-utility-action:hover{ background: transparent !important; color: #e5e7eb !important; }.header-chart-tools{ margin-left: 2px; }.header-select-wrap{ position: relative; }.header-select{ appearance: none; -webkit-appearance: none; background: transparent !important; border: 0 !important; outline: 0 !important; color: #9ca3af !important; padding: 4px 18px 4px 2px !important; font-size: 11px; cursor: pointer; }.header-select option{ background: #1e222d; color: #fff; }.header-select-wrap > svg{ position: absolute; right: 2px; pointer-events: none; color: #9ca3af; }.header-chart-type{ display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 32px; border: 0; background: transparent; color: #9ca3af; cursor: pointer; }.header-chart-type:hover{ color: #fff; }.header-status-controls{ gap: 12px !important; }.header-status-controls .app-header-action{ border: 0 !important; background: transparent !important; box-shadow: none !important; }.header-status-controls .app-header-action:hover{ background: transparent !important; filter: brightness(1.2); }.tradepast-bottom-toolbar{ min-height: 54px; background: #131722; }.toolbar-plain-button{ border: 0 !important; outline: 0 !important; background: transparent !important; box-shadow: none !important; border-radius: 0 !important; cursor: pointer; }.toolbar-plain-button:hover{ background: transparent !important; color: #fff !important; }.bottom-replay-controls{ max-width: 460px; }@media (max-width: 900px){.app-header{ gap: 8px !important; padding-inline: 6px !important; }.header-primary-controls{ gap: 8px !important; }.header-status-controls{ gap: 4px !important; }.tradepast-bottom-toolbar{ gap: 5px; padding-inline: 6px; }.bottom-market-meta{ gap: 6px; }.bottom-replay-controls{ gap: 4px; }.bottom-trade-actions{ gap: 4px; } }@media (max-width: 680px){.header-primary-controls > div:first-child{ display: none !important; }.header-chart-tools{ gap: 5px; }.header-status-controls > div{ display: none; }.tradepast-bottom-toolbar{ flex-wrap: wrap; justify-content: space-between; }.bottom-replay-controls{ order: 3; flex-basis: 100%; max-width: none; }.bottom-trade-actions{ margin-left: auto; } }html[data-ui-theme="dark"] .header-select{ appearance: none !important; -webkit-appearance: none !important; background: transparent !important; background-color: transparent !important; border: 0 !important; box-shadow: none !important; color: #9ca3af !important; }.header-primary-controls [aria-pressed="true"]{ background: transparent !important; color: #3b82f6 !important; }.header-primary-controls [aria-pressed="false"]{ background: transparent !important; }.header-status-controls .header-action-new-session{ border: 1px solid #164e63 !important; background: #1e222d !important; }.header-timeframe-trigger{ display: inline-flex; align-items: center; gap: 7px; min-height: 30px; padding: 3px 4px; border: 0 !important; border-radius: 0 !important; outline: 0; background: transparent !important; box-shadow: none !important; color: #9ca3af; font-size: 11px; font-weight: 600; cursor: pointer; }.header-timeframe-trigger:hover, .header-timeframe-trigger:focus-visible{ color: #f3f4f6; background: transparent !important; }.header-timeframe-trigger svg{ transition: transform 120ms ease; }.header-status-controls{ gap: 8px !important; }.header-status-controls > div{ gap: 4px !important; }html[data-ui-theme="dark"] .theme-menu-surface button[aria-checked="true"],
 html[data-ui-theme="dark"] .theme-menu-surface button[aria-selected="true"],
-html[data-ui-theme="dark"] .theme-menu-surface button[aria-pressed="true"] {
+html[data-ui-theme="dark"] .theme-menu-surface button[aria-pressed="true"]{
   background: rgb(37 99 235 / 24%) !important;
   color: #bfdbfe !important;
-}
-html[data-ui-theme="dark"] .theme-menu-surface button[aria-checked="true"] *,
+}html[data-ui-theme="dark"] .theme-menu-surface button[aria-checked="true"] *,
 html[data-ui-theme="dark"] .theme-menu-surface button[aria-selected="true"] *,
-html[data-ui-theme="dark"] .theme-menu-surface button[aria-pressed="true"] * {
+html[data-ui-theme="dark"] .theme-menu-surface button[aria-pressed="true"] *{
   color: #bfdbfe !important;
-}
-
-/* In dark theme, the selected challenge preset label must remain white
-   for clear contrast against its blue selected background. */
-html[data-ui-theme="dark"] .period-preset-selected,
-html[data-ui-theme="dark"] .period-preset-selected * {
+}html[data-ui-theme="dark"] .period-preset-selected,
+html[data-ui-theme="dark"] .period-preset-selected *{
   color: #ffffff !important;
-}
-
-/* The New Backtest/New Session action gets a clear blue outline on hover. */
-.app-header .header-action-new-session:hover,
-.app-header .header-action-new-session:focus-visible {
+}.app-header .header-action-new-session:hover,
+.app-header .header-action-new-session:focus-visible{
   border-color: #2563eb !important;
   box-shadow: 0 0 0 1px rgb(37 99 235 / 28%) !important;
-}
-
-
-/* ============================================================
-   Light theme completion: menus, overlays, history, analytics{
-  color-scheme: light;
-  scrollbar-color: #cbd5e1 #f8fafc;
-}
-
-/* Keep every toolbar action visible at the right edge at normal desktop widths. */
-.app-header { overflow: visible !important; }
-.header-main-controls { overflow: visible !important; }
-.header-status-controls {
+}.app-header{ overflow: visible !important; }.header-main-controls{ overflow: visible !important; }.header-status-controls{
   display: flex !important;
   flex: 0 0 auto !important;
   min-width: max-content !important;
   overflow: visible !important;
   position: relative;
   z-index: 5;
-}
-.header-status-controls > button,
+}.header-status-controls > button,
 .header-status-controls > .app-header-action,
-.header-status-controls .sound-toggle { flex: 0 0 auto !important; visibility: visible !important; opacity: 1 !important; }
-
-/* Light menu surfaces{
-  background: #ffffff !important;
-  color: #334155 !important;
-  border: 1px solid #dbe2ea !important;
-  box-shadow: 0 12px 30px rgb(15 23 42 / 14%) !important;
-}
-
-/* History modal: readable table{ background: rgb(15 23 42 / 35%) !important; }
-
-/* Analytics is a full-screen workspace{
-  background: #f1f5f9 !important;
-}
-
-
-/* Stable class hooks: app tooltips are stripped at runtime, so do not
-   depend on title attributes to keep the right-side actions visible. */
-.header-status-controls .header-action-fireworks,
+.header-status-controls .sound-toggle{ flex: 0 0 auto !important; visibility: visible !important; opacity: 1 !important; }.header-status-controls .header-action-fireworks,
 .header-status-controls .header-action-guide,
-.header-status-controls .header-action-exit {
+.header-status-controls .header-action-exit{
   display: inline-flex !important;
   flex: 0 0 28px !important;
   align-items: center !important;
   justify-content: center !important;
   visibility: visible !important;
   opacity: 1 !important;
-}
-
-
-/* Keep labels white on blue action controls in light mode{
-  color: #ffffff !important;
-}
-
-/* The indicator count is a blue badge{
-  color: #ffffff !important;
-}
-
-
-/* Disabled Place Order confirmation must use a light{
-  background-color: #e2e8f0 !important;
-  color: #64748b !important;
-  border: 1px solid #cbd5e1 !important;
-  opacity: 1 !important;
-  box-shadow: none !important;
-  cursor: not-allowed !important;
-}
-
-
-/* Clear{
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 54px;
-  border: 1px solid transparent;
-  box-shadow: none;
-  letter-spacing: 0.035em;
-}
-
-
-/* Keep the calendar mark crisp white in the blue TradePast brand tile. */
-.period-brand-icon svg {
+}.period-brand-icon svg{
   color: #fff !important;
   stroke: #fff !important;
-}
-
-/* The shareable Performance Report follows the selected application theme.
-   Keep these rules scoped to the captured report so chart/workspace theme rules
-   cannot bleed into the export surface or override its report palette. */
-.equity-report-capture {
+}.equity-report-capture{
   color-scheme: light !important;
   background: #ffffff !important;
   color: #172033 !important;
-}
-.equity-report-capture .recharts-cartesian-grid line {
+}.equity-report-capture .recharts-cartesian-grid line{
   stroke: #e2e8f0 !important;
-}
-.equity-report-capture .recharts-text {
+}.equity-report-capture .recharts-text{
   fill: #64748b !important;
-}
-.equity-report-capture .recharts-tooltip-wrapper {
+}.equity-report-capture .recharts-tooltip-wrapper{
   color-scheme: light !important;
-}
-html[data-ui-theme="dark"] .equity-report-capture {
+}html[data-ui-theme="dark"] .equity-report-capture{
   color-scheme: dark !important;
   background: #131722 !important;
   color: #e5e7eb !important;
-}
-html[data-ui-theme="dark"] .equity-report-capture .recharts-cartesian-grid line {
+}html[data-ui-theme="dark"] .equity-report-capture .recharts-cartesian-grid line{
   stroke: #374151 !important;
-}
-html[data-ui-theme="dark"] .equity-report-capture .recharts-text {
+}html[data-ui-theme="dark"] .equity-report-capture .recharts-text{
   fill: #9ca3af !important;
-}
-html[data-ui-theme="dark"] .equity-report-capture .recharts-tooltip-wrapper {
+}html[data-ui-theme="dark"] .equity-report-capture .recharts-tooltip-wrapper{
   color-scheme: dark !important;
-}
-/* Keep the drawing rail's top and bottom separators hairline-thin. */
-.drawing-toolbar {
+}.drawing-toolbar{
   border-top-width: 1px !important;
   border-bottom-width: 1px !important;
   box-shadow: none !important;
-}
-
-
-/* One consistent typographic separator shared by the top and bottom toolbars. */
-.toolbar-separator {
+}.toolbar-separator{
   display: inline-flex;
   flex: 0 0 auto;
   align-items: center;
@@ -397,15 +184,7 @@ html[data-ui-theme="dark"] .equity-report-capture .recharts-tooltip-wrapper {
   font-weight: 400;
   line-height: 1;
   user-select: none;
-}
-
-
-/* ================================================================
-   TRADEPAST PRO — refreshed trading-terminal visual system
-   Presentation-only styling; chart, execution and replay logic remain
-   owned by the existing components and store.
-   ================================================================ */
-:root {
+}:root{
   --tp-bg: #080d16;
   --tp-panel: #0d1522;
   --tp-panel-raised: #111d2c;
@@ -415,40 +194,25 @@ html[data-ui-theme="dark"] .equity-report-capture .recharts-tooltip-wrapper {
   --tp-blue: #477df2;
   --tp-green: #0eaa7b;
   --tp-red: #e15b6a;
-}
-html[data-ui-theme="dark"] body { background: var(--tp-bg); }
-.app-header {
+}html[data-ui-theme="dark"] body{ background: var(--tp-bg); }.app-header{
   min-height: 48px;
   padding-inline: 14px !important;
   background: linear-gradient(180deg, #111b2a 0%, #0d1522 100%) !important;
   border-bottom: 1px solid var(--tp-border) !important;
   box-shadow: 0 5px 18px rgb(0 0 0 / 18%);
   gap: 16px !important;
-}
-.app-header h1 { gap: 9px !important; }
-.app-header h1 img { width: 34px !important; height: 34px !important; }
-.app-header h1 span { letter-spacing: .045em !important; }
-.header-utility-action, .header-timeframe-trigger, .header-chart-type {
+}.app-header h1{ gap: 9px !important; }.app-header h1 img{ width: 34px !important; height: 34px !important; }.app-header h1 span{ letter-spacing: .045em !important; }.header-utility-action, .header-timeframe-trigger, .header-chart-type{
   min-height: 30px;
   border-radius: 7px !important;
   border-color: #26364a !important;
   background: #142033 !important;
   color: #cbd7e7 !important;
   transition: background .16s ease, border-color .16s ease, color .16s ease;
-}
-.header-utility-action:hover, .header-timeframe-trigger:hover, .header-chart-type:hover {
+}.header-utility-action:hover, .header-timeframe-trigger:hover, .header-chart-type:hover{
   background: #1b2b42 !important;
   border-color: #3b5d8a !important;
   color: #fff !important;
-}
-.header-main-controls { gap: 12px !important; }
-.header-primary-controls { gap: 12px !important; }
-.header-status-controls { gap: 12px !important; }
-.app-header-action { border-color: #29384c !important; background: #142033 !important; }
-main { background: #080d16; }
-.chart-workspace-pane { background: #0a111d !important; }
-.chart-root { background: #0a111d !important; }
-.drawing-toolbar {
+}.header-main-controls{ gap: 12px !important; }.header-primary-controls{ gap: 12px !important; }.header-status-controls{ gap: 12px !important; }.app-header-action{ border-color: #29384c !important; background: #142033 !important; }main{ background: #080d16; }.chart-workspace-pane{ background: #0a111d !important; }.chart-root{ background: #0a111d !important; }.drawing-toolbar{
   top: 0 !important;
   bottom: 0 !important;
   left: 0 !important;
@@ -464,24 +228,19 @@ main { background: #080d16; }
   border-radius: 0 !important;
   box-shadow: none !important;
   scrollbar-width: none;
-}
-.drawing-toolbar::-webkit-scrollbar { display: none; }
-.drawing-toolbar button {
+}.drawing-toolbar::-webkit-scrollbar{ display: none; }.drawing-toolbar button{
   width: 28px;
   min-height: 28px;
   display: flex;
   align-items: center;
   justify-content: center;
   border-radius: 7px !important;
-}
-.drawing-toolbar button svg { width: 15px; height: 15px; }
-.drawing-toolbar .drawing-trade-tools {
+}.drawing-toolbar button svg{ width: 15px; height: 15px; }.drawing-toolbar .drawing-trade-tools{
   gap: 5px !important;
   padding-bottom: 8px !important;
   margin-bottom: 4px !important;
   border-color: #29394e !important;
-}
-.drawing-toolbar .drawing-trade-tool {
+}.drawing-toolbar .drawing-trade-tool{
   width: 29px;
   height: 34px;
   min-height: 34px;
@@ -492,17 +251,11 @@ main { background: #080d16; }
   letter-spacing: .02em;
   border: 1px solid transparent;
   background: #17263a;
-}
-.drawing-toolbar .drawing-trade-long { color: #2bd3a0 !important; }
-.drawing-toolbar .drawing-trade-short { color: #ff7886 !important; }
-.drawing-toolbar .drawing-trade-long:hover, .drawing-toolbar .drawing-trade-long.is-active {
+}.drawing-toolbar .drawing-trade-long{ color: #2bd3a0 !important; }.drawing-toolbar .drawing-trade-short{ color: #ff7886 !important; }.drawing-toolbar .drawing-trade-long:hover, .drawing-toolbar .drawing-trade-long.is-active{
   color: #fff !important; background: #087b60 !important; border-color: #21c99a !important;
-}
-.drawing-toolbar .drawing-trade-short:hover, .drawing-toolbar .drawing-trade-short.is-active {
+}.drawing-toolbar .drawing-trade-short:hover, .drawing-toolbar .drawing-trade-short.is-active{
   color: #fff !important; background: #a9364b !important; border-color: #f06b7d !important;
-}
-.drawing-toolbar .drawing-trade-tool span { font-size: 8px; line-height: 1; }
-.drawing-toolbar .drawing-trade-cancel {
+}.drawing-toolbar .drawing-trade-tool span{ font-size: 8px; line-height: 1; }.drawing-toolbar .drawing-trade-cancel{
   width: 29px;
   min-height: 20px;
   height: 20px;
@@ -510,36 +263,28 @@ main { background: #080d16; }
   color: #fca5a5 !important;
   background: #3a1c2a !important;
   font-size: 7px;
-}
-.tradepast-bottom-toolbar {
+}.tradepast-bottom-toolbar{
   min-height: 48px;
   padding: 5px 14px !important;
   background: linear-gradient(180deg, #101a29, #0c1420) !important;
   border-top: 0 !important;
-}
-.tradepast-bottom-toolbar .toolbar-plain-button {
+}.tradepast-bottom-toolbar .toolbar-plain-button{
   min-height: 34px;
   border-radius: 7px;
-}
-.tradepast-bottom-toolbar .toolbar-plain-button:hover { background: #1a2a40; }
-.tradepast-bottom-toolbar .place-order-primary {
+}.tradepast-bottom-toolbar .toolbar-plain-button:hover{ background: #1a2a40; }.tradepast-bottom-toolbar .place-order-primary{
   min-width: 132px;
   border: 1px solid #22bd91;
   box-shadow: 0 5px 16px rgb(16 185 129 / 15%);
-}
-.tradepast-bottom-toolbar .place-order-primary:disabled {
+}.tradepast-bottom-toolbar .place-order-primary:disabled{
   border-color: #344256;
   box-shadow: none;
-}
-.position-workflow-hint { white-space: nowrap; }
-.order-modal-overlay {
+}.position-workflow-hint{ white-space: nowrap; }.order-modal-overlay{
   justify-content: flex-end !important;
   align-items: stretch !important;
   padding: 0 !important;
   background: rgb(3 8 15 / 38%) !important;
   backdrop-filter: blur(2px);
-}
-.order-modal-shell {
+}.order-modal-shell{
   width: min(410px, 38vw) !important;
   height: 100% !important;
   max-height: 100vh !important;
@@ -547,206 +292,109 @@ main { background: #080d16; }
   border-color: #26364a !important;
   background: #0d1725 !important;
   box-shadow: -20px 0 60px rgb(0 0 0 / 30%);
-}
-.order-modal-shell > div:first-child {
+}.order-modal-shell > div:first-child{
   min-height: 54px;
   padding: 14px 18px !important;
   background: #111e2e;
   border-color: #26364a !important;
-}
-.order-modal-shell h2 { font-size: 15px !important; letter-spacing: .02em; }
-.order-modal-shell .bg-\[\#1e222d\] { background: #142235 !important; }
-.order-modal-shell input:not([type="checkbox"]), .order-modal-shell select {
+}.order-modal-shell h2{ font-size: 15px !important; letter-spacing: .02em; }.order-modal-shell .bg-\[\#1e222d\]{ background: #142235 !important; }.order-modal-shell input:not([type="checkbox"]), .order-modal-shell select{
   border-radius: 7px;
-}
-@media (max-width: 760px) {
-  .order-modal-overlay { justify-content: center !important; align-items: center !important; padding: 10px !important; }
-  .order-modal-shell { width: min(560px, calc(100vw - 20px)) !important; height: auto !important; max-height: calc(100dvh - 20px) !important; border-radius: 14px !important; }
-  .drawing-toolbar { left: 0 !important; top: 0 !important; bottom: 0 !important; width: 48px !important; height: 100% !important; transform: none !important; padding: 9px 5px !important; }
-  .tradepast-bottom-toolbar { padding-inline: 7px !important; }
-  .position-workflow-hint { display: none !important; }
-}
-
-
-/* Place Order docks beside the chart; it no longer covers or dims the workspace. */
-.tradepast-main-workspace { display:flex; flex-direction:row; min-width:0; }
-.chart-workspace-section { width:auto !important; min-width:0; }
-.order-modal-dock {
+}@media (max-width: 760px){.order-modal-overlay{ justify-content: center !important; align-items: center !important; padding: 10px !important; }.order-modal-shell{ width: min(560px, calc(100vw - 20px)) !important; height: auto !important; max-height: calc(100dvh - 20px) !important; border-radius: 14px !important; }.drawing-toolbar{ left: 0 !important; top: 0 !important; bottom: 0 !important; width: 48px !important; height: 100% !important; transform: none !important; padding: 9px 5px !important; }.tradepast-bottom-toolbar{ padding-inline: 7px !important; }.position-workflow-hint{ display: none !important; }
+}.tradepast-main-workspace{ display:flex; flex-direction:row; min-width:0; }.chart-workspace-section{ width:auto !important; min-width:0; }.order-modal-dock{
   position:relative; z-index:30; display:flex;
   flex:0 0 min(410px,36vw); width:min(410px,36vw); min-width:340px;
   height:100%; overflow:hidden; border-left:1px solid #26364a;
   background:#0d1725;
   animation:order-dock-enter .24s cubic-bezier(.2,.75,.25,1) both;
-}
-.order-modal-shell {
+}.order-modal-shell{
   width:100% !important; height:100% !important; max-height:100% !important;
   min-height:0; border:0 !important; border-radius:0 !important;
   background:#0d1725 !important; box-shadow:-10px 0 30px rgb(0 0 0 / 12%);
-}
-.order-modal-shell > div:first-child { flex:0 0 auto; }
-.order-modal-shell > div:nth-child(2) { min-height:0; overflow-y:auto; }
-@keyframes order-dock-enter {
+}.order-modal-shell > div:first-child{ flex:0 0 auto; }.order-modal-shell > div:nth-child(2){ min-height:0; overflow-y:auto; }@keyframes order-dock-enter{
   from { opacity:.65; transform:translateX(24px); }
   to { opacity:1; transform:translateX(0); }
-}
-@media (max-width:760px) {
-  .tradepast-main-workspace { flex-direction:column; }
-  .order-modal-dock {
+}@media (max-width:760px){.tradepast-main-workspace{ flex-direction:column; }.order-modal-dock{
     flex:0 0 min(58vh,560px); width:100%; min-width:0; max-height:58vh;
     border-left:0; border-top:1px solid #26364a;
     animation-name:order-dock-enter-mobile;
-  }
-  @keyframes order-dock-enter-mobile {
+  }@keyframes order-dock-enter-mobile{
     from { opacity:.65; transform:translateY(18px); }
     to { opacity:1; transform:translateY(0); }
   }
-}
-
-/* The primary drawing toolbar is a fixed chart-edge rail, not a floating palette. */
-.drawing-toolbar { align-items: center; }
-.drawing-toolbar .drawing-trade-tool { width: 40px !important; min-width: 40px; height: 42px !important; min-height: 42px !important; }
-.drawing-toolbar .drawing-trade-cancel { width: 40px !important; min-width: 40px; }
-.drawing-toolbar button { width: 38px; min-height: 34px; }
-.drawing-toolbar .drawing-trade-tools { width: 100%; align-items: center; }
-@media (max-width: 760px) {
-  .drawing-toolbar { width: 44px !important; padding-inline: 4px !important; }
-  .drawing-toolbar button { width: 34px; min-height: 30px; }
-  .drawing-toolbar .drawing-trade-tool { width: 34px !important; min-width: 34px; height: 38px !important; min-height: 38px !important; }
-  .drawing-toolbar .drawing-trade-cancel { width: 34px !important; min-width: 34px; }
-}
-
-
-/* Compact chart-edge toolbar: preserve the attached rail while reclaiming chart width. */
-.drawing-toolbar {
+}.drawing-toolbar{ align-items: center; }.drawing-toolbar .drawing-trade-tool{ width: 40px !important; min-width: 40px; height: 42px !important; min-height: 42px !important; }.drawing-toolbar .drawing-trade-cancel{ width: 40px !important; min-width: 40px; }.drawing-toolbar button{ width: 38px; min-height: 34px; }.drawing-toolbar .drawing-trade-tools{ width: 100%; align-items: center; }@media (max-width: 760px){.drawing-toolbar{ width: 44px !important; padding-inline: 4px !important; }.drawing-toolbar button{ width: 34px; min-height: 30px; }.drawing-toolbar .drawing-trade-tool{ width: 34px !important; min-width: 34px; height: 38px !important; min-height: 38px !important; }.drawing-toolbar .drawing-trade-cancel{ width: 34px !important; min-width: 34px; }
+}.drawing-toolbar{
   width: 44px !important;
   padding: 8px 4px !important;
   gap: 3px !important;
-}
-.drawing-toolbar button {
+}.drawing-toolbar button{
   width: 32px !important;
   min-height: 29px !important;
   padding: 5px !important;
-}
-.drawing-toolbar button svg { width: 14px !important; height: 14px !important; }
-.drawing-toolbar .drawing-trade-tools { gap: 4px !important; padding-bottom: 6px !important; margin-bottom: 3px !important; }
-.drawing-toolbar .drawing-trade-tool {
+}.drawing-toolbar button svg{ width: 14px !important; height: 14px !important; }.drawing-toolbar .drawing-trade-tools{ gap: 4px !important; padding-bottom: 6px !important; margin-bottom: 3px !important; }.drawing-toolbar .drawing-trade-tool{
   width: 34px !important; min-width: 34px !important;
   height: 36px !important; min-height: 36px !important;
-}
-.drawing-toolbar .drawing-trade-tool svg { width: 14px !important; height: 14px !important; }
-.drawing-toolbar .drawing-trade-tool span { font-size: 7px !important; }
-.drawing-toolbar .drawing-trade-cancel {
+}.drawing-toolbar .drawing-trade-tool svg{ width: 14px !important; height: 14px !important; }.drawing-toolbar .drawing-trade-tool span{ font-size: 7px !important; }.drawing-toolbar .drawing-trade-cancel{
   width: 34px !important; min-width: 34px !important;
   min-height: 18px !important; height: 18px !important; font-size: 7px !important;
-}
-
-/* Denser order-entry layout so the default Place Order form fits without scrolling. */
-.order-modal-shell > div:first-child {
+}.order-modal-shell > div:first-child{
   min-height: 44px !important;
   height: 44px;
   padding: 8px 14px !important;
-}
-.order-modal-shell > div:first-child h2 { font-size: 14px !important; }
-.order-modal-shell > div:first-child button { padding: 3px !important; }
-.order-modal-shell > div:nth-child(2) {
+}.order-modal-shell > div:first-child h2{ font-size: 14px !important; }.order-modal-shell > div:first-child button{ padding: 3px !important; }.order-modal-shell > div:nth-child(2){
   overflow-y: auto;
   scrollbar-width: none;
-}
-.order-modal-shell > div:nth-child(2)::-webkit-scrollbar { display: none; }
-.order-modal-shell > div:nth-child(2) > div:first-child {
+}.order-modal-shell > div:nth-child(2)::-webkit-scrollbar{ display: none; }.order-modal-shell > div:nth-child(2) > div:first-child{
   margin: 6px 10px 0 !important;
   padding: 7px 9px !important;
-}
-.order-modal-shell > div:nth-child(2) > div:nth-child(2) {
+}.order-modal-shell > div:nth-child(2) > div:nth-child(2){
   padding: 7px 10px !important;
   gap: 6px !important;
-}
-.order-modal-shell > div:nth-child(2) > div:nth-child(2) > div:first-child button {
+}.order-modal-shell > div:nth-child(2) > div:nth-child(2) > div:first-child button{
   min-height: 28px !important;
   padding-top: 4px !important;
   padding-bottom: 4px !important;
-}
-.order-modal-shell > div:nth-child(2) > div:nth-child(2) > div:nth-child(2) {
+}.order-modal-shell > div:nth-child(2) > div:nth-child(2) > div:nth-child(2){
   padding: 6px 8px !important;
   gap: 5px !important;
-}
-.order-modal-shell > div:nth-child(2) > div:nth-child(2) > div:nth-child(2) label {
+}.order-modal-shell > div:nth-child(2) > div:nth-child(2) > div:nth-child(2) label{
   line-height: 1.2 !important;
-}
-.order-modal-shell input[type="checkbox"] { width: 14px; height: 14px; }
-.order-modal-shell .order-side-label { padding-top: 6px !important; padding-bottom: 6px !important; }
-.order-modal-shell input[type="number"] {
+}.order-modal-shell input[type="checkbox"]{ width: 14px; height: 14px; }.order-modal-shell .order-side-label{ padding-top: 6px !important; padding-bottom: 6px !important; }.order-modal-shell input[type="number"]{
   min-height: 34px;
   padding-top: 6px !important;
   padding-bottom: 6px !important;
-}
-.order-modal-shell .order-tp-value { font-size: 10px !important; }
-.order-modal-shell > div:last-child {
+}.order-modal-shell .order-tp-value{ font-size: 10px !important; }.order-modal-shell > div:last-child{
   padding: 7px 10px !important;
   gap: 7px !important;
-}
-.order-modal-shell > div:last-child button {
+}.order-modal-shell > div:last-child button{
   min-height: 32px;
   padding-top: 5px !important;
   padding-bottom: 5px !important;
-}
-@media (max-width: 760px) {
-  .drawing-toolbar { width: 40px !important; padding-inline: 3px !important; }
-  .drawing-toolbar .drawing-trade-tool { width: 32px !important; min-width: 32px !important; }
-  .drawing-toolbar .drawing-trade-cancel { width: 32px !important; min-width: 32px !important; }
-}
-
-
-/* Bottom-anchor the clear-all drawings control without changing drawing actions. */
-.drawing-toolbar {
+}@media (max-width: 760px){.drawing-toolbar{ width: 40px !important; padding-inline: 3px !important; }.drawing-toolbar .drawing-trade-tool{ width: 32px !important; min-width: 32px !important; }.drawing-toolbar .drawing-trade-cancel{ width: 32px !important; min-width: 32px !important; }
+}.drawing-toolbar{
   height: 100% !important;
   max-height: none !important;
-}
-.drawing-toolbar .drawing-toolbar-clear { margin-top: auto !important; }
-
-/* Premium, restrained primary action for starting a new backtest. */
-.header-action-new-session {
+}.drawing-toolbar .drawing-toolbar-clear{ margin-top: auto !important; }.header-action-new-session{
   min-width: 132px;
   letter-spacing: .015em;
   white-space: nowrap;
-}
-.order-confirm-button:disabled {
+}.order-confirm-button:disabled{
   opacity: .5 !important;
   filter: brightness(.5) saturate(.7) !important;
   cursor: not-allowed !important;
   box-shadow: none !important;
-}
-.order-confirm-button:disabled:hover {
+}.order-confirm-button:disabled:hover{
   filter: brightness(.5) saturate(.7) !important;
-}
-
-
-/* Restore the earlier OmaxFX white double-ring/play mark in both UI themes. */
-.brand-wordmark-trade { color:#94a3b8; }
-.brand-wordmark-past { color:#f8fafc; }
-
-/* New Backtest uses a neutral premium treatment with readable contrast in both themes. */
-.header-action-new-session {
+}.brand-wordmark-trade{ color:#94a3b8; }.brand-wordmark-past{ color:#f8fafc; }.header-action-new-session{
   min-width:132px;
   color:#e2e8f0 !important;
   border:1px solid #33465f !important;
   background:linear-gradient(180deg,#24364c,#18283b) !important;
   box-shadow:inset 0 1px 0 rgb(255 255 255 / 7%),0 2px 8px rgb(0 0 0 / 16%);
-}
-.header-action-new-session:hover {
+}.header-action-new-session:hover{
   color:#fff !important;
   border-color:#52708f !important;
   background:linear-gradient(180deg,#2b435d,#1d3148) !important;
-}
-
-/* Place Order: full light-theme palette{
-  color:#1e293b !important;
-  background:#fff !important;
-  border-color:#d9e2ec !important;
-}
-
-/* Compact validation banner: keep errors prominent without wasting order-panel height. */
-.order-validation-alert {
+}.order-validation-alert{
   flex:0 0 auto;
   margin:4px 10px 0;
   padding:4px 8px;
@@ -763,88 +411,41 @@ main { background: #080d16; }
   gap:2px;
   max-height:76px;
   overflow-y:auto;
-}
-/* Override the generic first-content-row spacing specifically for this banner. */
-.order-modal-shell > div:nth-child(2) > .order-validation-alert {
+}.order-modal-shell > div:nth-child(2) > .order-validation-alert{
   margin:4px 10px 0 !important;
   padding:4px 8px !important;
   min-height:34px !important;
-}
-.order-validation-alert > div {
+}.order-validation-alert > div{
   width:100%;
   display:flex;
   align-items:center;
   justify-content:center;
   text-align:center;
   line-height:1.1;
-}
-.order-validation-alert > div svg { flex:0 0 auto; width:12px; height:12px; }
-.order-validation-alert span { line-height:1.1; text-align:center; }
-
-
-/* Light theme: keep selected position tools soft{
-  background:#ffe4e8 !important;
-  color:#b4233c !important;
-  border:2px solid #e8798e !important;
-  box-shadow:0 0 0 2px rgb(225 29 72 / 8%) !important;
-}
-
-
-/* Header refinement: clean, unboxed navigation and professional neutral labels. */
-.app-header .header-primary-controls .header-utility-action,
+}.order-validation-alert > div svg{ flex:0 0 auto; width:12px; height:12px; }.order-validation-alert span{ line-height:1.1; text-align:center; }.app-header .header-primary-controls .header-utility-action,
 .app-header .header-primary-controls .header-utility-action:hover,
 .app-header .header-primary-controls .header-utility-action:focus-visible,
 .app-header .header-chart-tools .header-timeframe-trigger,
 .app-header .header-chart-tools .header-timeframe-trigger:hover,
 .app-header .header-chart-tools .header-chart-type,
-.app-header .header-chart-tools .header-chart-type:hover {
+.app-header .header-chart-tools .header-chart-type:hover{
   background: transparent !important;
   background-color: transparent !important;
   border: 0 !important;
   box-shadow: none !important;
   outline: 0 !important;
-}
-.app-header .header-primary-controls .header-utility-action { color:#64748b !important; }
-html[data-ui-theme="dark"] .app-header .header-primary-controls .header-utility-action { color:#a1aab9 !important; }
-.app-header .header-primary-controls .header-utility-action:hover,
+}.app-header .header-primary-controls .header-utility-action{ color:#64748b !important; }html[data-ui-theme="dark"] .app-header .header-primary-controls .header-utility-action{ color:#a1aab9 !important; }.app-header .header-primary-controls .header-utility-action:hover,
 .app-header .header-chart-tools .header-timeframe-trigger:hover,
-.app-header .header-chart-tools .header-chart-type:hover { color:#0f172a !important; }
-html[data-ui-theme="dark"] .app-header .header-primary-controls .header-utility-action:hover,
+.app-header .header-chart-tools .header-chart-type:hover{ color:#0f172a !important; }html[data-ui-theme="dark"] .app-header .header-primary-controls .header-utility-action:hover,
 html[data-ui-theme="dark"] .app-header .header-chart-tools .header-timeframe-trigger:hover,
-html[data-ui-theme="dark"] .app-header .header-chart-tools .header-chart-type:hover { color:#e2e8f0 !important; }
-.app-header .header-action-new-session,
-.app-header .header-action-new-session svg { color:#475569 !important; }
-html[data-ui-theme="dark"] .app-header .header-action-new-session,
-html[data-ui-theme="dark"] .app-header .header-action-new-session svg { color:#cbd5e1 !important; }
-
-/* Refined position tools: quiet, consistent controls with a clear cancel affordance. */
-.drawing-toolbar .drawing-trade-tools { gap:5px !important; padding:2px 0 8px !important; margin:0 0 4px !important; }
-.drawing-toolbar .drawing-trade-tool { width:34px !important; min-width:34px !important; height:38px !important; min-height:38px !important; display:flex !important; flex-direction:column !important; align-items:center !important; justify-content:center !important; gap:2px !important; border:1px solid transparent !important; border-radius:8px !important; background:transparent !important; box-shadow:none !important; transition:background .14s ease,border-color .14s ease,color .14s ease !important; }
-.drawing-toolbar .drawing-trade-tool svg { width:16px !important; height:16px !important; }
-.drawing-toolbar .drawing-trade-tool span { font-size:8px !important; line-height:1 !important; font-weight:700 !important; letter-spacing:.01em !important; }
-.drawing-toolbar .drawing-trade-long { color:#16a477 !important; }
-.drawing-toolbar .drawing-trade-short { color:#e05262 !important; }
-.drawing-toolbar .drawing-trade-long:hover,.drawing-toolbar .drawing-trade-long.is-active { color:#087a59 !important; background:#e8f7f1 !important; border-color:#b8e7d5 !important; }
-.drawing-toolbar .drawing-trade-short:hover,.drawing-toolbar .drawing-trade-short.is-active { color:#c42f48 !important; background:#fff0f2 !important; border-color:#f5c2cb !important; }
-.drawing-toolbar .drawing-trade-cancel { width:26px !important; min-width:26px !important; height:24px !important; min-height:24px !important; align-self:center !important; display:flex !important; align-items:center !important; justify-content:center !important; padding:0 !important; margin:0 auto !important; border:1px solid transparent !important; border-radius:7px !important; color:#8b98aa !important; background:transparent !important; font-size:0 !important; box-shadow:none !important; transition:all .14s ease !important; }
-.drawing-toolbar .drawing-trade-cancel:hover { color:#d34b5b !important; background:#fff0f2 !important; border-color:#f5c2cb !important; }
-html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-tool { background:transparent !important; }
-html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-long:hover,html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-long.is-active { color:#54ddb0 !important; background:#12382f !important; border-color:#205b4b !important; }
-html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-short:hover,html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-short.is-active { color:#ff8794 !important; background:#401f2a !important; border-color:#713342 !important; }
-html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-cancel { color:#91a0b4 !important; }
-html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-cancel:hover { color:#ff8794 !important; background:#401f2a !important; border-color:#713342 !important; }
-@media (max-width:760px) { .drawing-toolbar .drawing-trade-tool { width:32px !important; min-width:32px !important; } .drawing-toolbar .drawing-trade-cancel { width:24px !important; min-width:24px !important; } }
-/* Use the same saturated green as the chart's live-price marker for profit figures. */
-.order-modal-shell .text-\\[\\#16a34a\\] {
+html[data-ui-theme="dark"] .app-header .header-chart-tools .header-chart-type:hover{ color:#e2e8f0 !important; }.app-header .header-action-new-session,
+.app-header .header-action-new-session svg{ color:#475569 !important; }html[data-ui-theme="dark"] .app-header .header-action-new-session,
+html[data-ui-theme="dark"] .app-header .header-action-new-session svg{ color:#cbd5e1 !important; }.drawing-toolbar .drawing-trade-tools{ gap:5px !important; padding:2px 0 8px !important; margin:0 0 4px !important; }.drawing-toolbar .drawing-trade-tool{ width:34px !important; min-width:34px !important; height:38px !important; min-height:38px !important; display:flex !important; flex-direction:column !important; align-items:center !important; justify-content:center !important; gap:2px !important; border:1px solid transparent !important; border-radius:8px !important; background:transparent !important; box-shadow:none !important; transition:background .14s ease,border-color .14s ease,color .14s ease !important; }.drawing-toolbar .drawing-trade-tool svg{ width:16px !important; height:16px !important; }.drawing-toolbar .drawing-trade-tool span{ font-size:8px !important; line-height:1 !important; font-weight:700 !important; letter-spacing:.01em !important; }.drawing-toolbar .drawing-trade-long{ color:#16a477 !important; }.drawing-toolbar .drawing-trade-short{ color:#e05262 !important; }.drawing-toolbar .drawing-trade-long:hover,.drawing-toolbar .drawing-trade-long.is-active{ color:#087a59 !important; background:#e8f7f1 !important; border-color:#b8e7d5 !important; }.drawing-toolbar .drawing-trade-short:hover,.drawing-toolbar .drawing-trade-short.is-active{ color:#c42f48 !important; background:#fff0f2 !important; border-color:#f5c2cb !important; }.drawing-toolbar .drawing-trade-cancel{ width:26px !important; min-width:26px !important; height:24px !important; min-height:24px !important; align-self:center !important; display:flex !important; align-items:center !important; justify-content:center !important; padding:0 !important; margin:0 auto !important; border:1px solid transparent !important; border-radius:7px !important; color:#8b98aa !important; background:transparent !important; font-size:0 !important; box-shadow:none !important; transition:all .14s ease !important; }.drawing-toolbar .drawing-trade-cancel:hover{ color:#d34b5b !important; background:#fff0f2 !important; border-color:#f5c2cb !important; }html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-tool{ background:transparent !important; }html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-long:hover,html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-long.is-active{ color:#54ddb0 !important; background:#12382f !important; border-color:#205b4b !important; }html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-short:hover,html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-short.is-active{ color:#ff8794 !important; background:#401f2a !important; border-color:#713342 !important; }html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-cancel{ color:#91a0b4 !important; }html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-cancel:hover{ color:#ff8794 !important; background:#401f2a !important; border-color:#713342 !important; }@media (max-width:760px){.drawing-toolbar .drawing-trade-tool{ width:32px !important; min-width:32px !important; }.drawing-toolbar .drawing-trade-cancel{ width:24px !important; min-width:24px !important; } }.order-modal-shell .text-\\[\\#16a34a\\]{
   color:#16a34a !important;
-}
-
-
-/* New Backtest matches the unboxed header navigation controls. */
-.app-header .header-status-controls > button[aria-label="Start a new backtest"],
+}.app-header .header-status-controls > button[aria-label="Start a new backtest"],
 .app-header .header-status-controls > button[aria-label="Start a new backtest"]:visited,
 .app-header .header-status-controls > button[aria-label="Start a new backtest"]:hover,
-.app-header .header-status-controls > button[aria-label="Start a new backtest"]:focus-visible {
+.app-header .header-status-controls > button[aria-label="Start a new backtest"]:focus-visible{
   min-height: 30px !important;
   padding: 7px 3px !important;
   border: 0 !important;
@@ -856,31 +457,22 @@ html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-cancel:hover { color:
   font-size: 11px !important;
   font-weight: 600 !important;
   transition: color .16s ease !important;
-}
-.app-header .header-status-controls > button[aria-label="Start a new backtest"] svg {
+}.app-header .header-status-controls > button[aria-label="Start a new backtest"] svg{
   color: inherit !important;
-}
-.app-header .header-status-controls > button[aria-label="Start a new backtest"]:hover,
-.app-header .header-status-controls > button[aria-label="Start a new backtest"]:focus-visible {
+}.app-header .header-status-controls > button[aria-label="Start a new backtest"]:hover,
+.app-header .header-status-controls > button[aria-label="Start a new backtest"]:focus-visible{
   color: #0f172a !important;
-}
-html[data-ui-theme="dark"] .app-header .header-status-controls > button[aria-label="Start a new backtest"],
-html[data-ui-theme="dark"] .app-header .header-status-controls > button[aria-label="Start a new backtest"]:visited {
+}html[data-ui-theme="dark"] .app-header .header-status-controls > button[aria-label="Start a new backtest"],
+html[data-ui-theme="dark"] .app-header .header-status-controls > button[aria-label="Start a new backtest"]:visited{
   color: #a1aab9 !important;
-}
-html[data-ui-theme="dark"] .app-header .header-status-controls > button[aria-label="Start a new backtest"]:hover,
-html[data-ui-theme="dark"] .app-header .header-status-controls > button[aria-label="Start a new backtest"]:focus-visible {
+}html[data-ui-theme="dark"] .app-header .header-status-controls > button[aria-label="Start a new backtest"]:hover,
+html[data-ui-theme="dark"] .app-header .header-status-controls > button[aria-label="Start a new backtest"]:focus-visible{
   color: #e2e8f0 !important;
-}
-
- 
-/* Selected Long/Short design: compact green/red gradient action tiles. */
-.drawing-toolbar .drawing-trade-tools {
+}.drawing-toolbar .drawing-trade-tools{
   gap:7px !important;
   padding:3px 0 8px !important;
   margin:0 0 5px !important;
-}
-.drawing-toolbar .drawing-trade-tool {
+}.drawing-toolbar .drawing-trade-tool{
   width:40px !important;
   min-width:40px !important;
   height:44px !important;
@@ -896,83 +488,73 @@ html[data-ui-theme="dark"] .app-header .header-status-controls > button[aria-lab
   color:#fff !important;
   box-shadow:0 3px 7px rgba(15,23,42,.16), inset 0 1px 0 rgba(255,255,255,.24) !important;
   transition:transform .14s ease,filter .14s ease,box-shadow .14s ease !important;
-}
-.drawing-toolbar .drawing-trade-long,
-html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-long {
+}.drawing-toolbar .drawing-trade-long,
+html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-long{
   color:#fff !important;
   background:linear-gradient(145deg,#28d99a 0%,#08b978 55%,#059669 100%) !important;
-}
-.drawing-toolbar .drawing-trade-short,
-html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-short {
+}.drawing-toolbar .drawing-trade-short,
+html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-short{
   color:#fff !important;
   background:linear-gradient(145deg,#ff777c 0%,#f43f46 55%,#dc2626 100%) !important;
-}
-.drawing-toolbar .drawing-trade-tool svg {
+}.drawing-toolbar .drawing-trade-tool svg{
   width:17px !important;
   height:17px !important;
   color:#fff !important;
   stroke-width:2.4 !important;
-}
-.drawing-toolbar .drawing-trade-tool span {
+}.drawing-toolbar .drawing-trade-tool span{
   color:#fff !important;
   font-size:9px !important;
   line-height:1 !important;
   font-weight:750 !important;
   letter-spacing:.01em !important;
-}
-.drawing-toolbar .drawing-trade-long:hover,
-.drawing-toolbar .drawing-trade-long.is-active {
+}.drawing-toolbar .drawing-trade-long:hover,
+.drawing-toolbar .drawing-trade-long.is-active{
   color:#fff !important;
   background:linear-gradient(145deg,#35e6a7 0%,#08b978 55%,#047857 100%) !important;
   filter:saturate(1.08) brightness(1.02) !important;
   box-shadow:0 0 0 2px rgba(16,185,129,.2),0 5px 11px rgba(5,150,105,.25),inset 0 1px 0 rgba(255,255,255,.3) !important;
-}
-.drawing-toolbar .drawing-trade-short:hover,
-.drawing-toolbar .drawing-trade-short.is-active {
+}.drawing-toolbar .drawing-trade-short:hover,
+.drawing-toolbar .drawing-trade-short.is-active{
   color:#fff !important;
   background:linear-gradient(145deg,#ff8589 0%,#f43f46 55%,#b91c1c 100%) !important;
   filter:saturate(1.08) brightness(1.02) !important;
   box-shadow:0 0 0 2px rgba(239,68,68,.18),0 5px 11px rgba(220,38,38,.24),inset 0 1px 0 rgba(255,255,255,.3) !important;
-}
-.drawing-toolbar .drawing-trade-tool:active { transform:translateY(1px) scale(.98) !important; }
-@media (max-width:760px) {
-  .drawing-toolbar .drawing-trade-tool {
+}.drawing-toolbar .drawing-trade-tool:active{ transform:translateY(1px) scale(.98) !important; }@media (max-width:760px){.drawing-toolbar .drawing-trade-tool{
     width:36px !important;
     min-width:36px !important;
     height:42px !important;
     min-height:42px !important;
   }
-}
-.drawing-toolbar .drawing-trade-short,
+}.drawing-toolbar .drawing-trade-long,
+.drawing-toolbar .drawing-trade-long:hover,
+.drawing-toolbar .drawing-trade-long.is-active,
+html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-long{
+  color:#047857 !important;
+  background:#d1fae5 !important;
+  border:1px solid #a7f3d0 !important;
+  box-shadow:none !important;
+  filter:none !important;
+}.drawing-toolbar .drawing-trade-short,
 .drawing-toolbar .drawing-trade-short:hover,
 .drawing-toolbar .drawing-trade-short.is-active,
-html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-short {
+html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-short{
   color:#dc2626 !important;
   background:#ffe4e6 !important;
   border:1px solid #fecdd3 !important;
   box-shadow:none !important;
   filter:none !important;
-}
-.drawing-toolbar .drawing-trade-long svg,
-.drawing-toolbar .drawing-trade-long span { color:#047857 !important; }
-.drawing-toolbar .drawing-trade-short svg,
-.drawing-toolbar .drawing-trade-short span { color:#dc2626 !important; }
-.drawing-toolbar .drawing-trade-long:hover,
-.drawing-toolbar .drawing-trade-long.is-active {
+}.drawing-toolbar .drawing-trade-long svg,
+.drawing-toolbar .drawing-trade-long span{ color:#047857 !important; }.drawing-toolbar .drawing-trade-short svg,
+.drawing-toolbar .drawing-trade-short span{ color:#dc2626 !important; }.drawing-toolbar .drawing-trade-long:hover,
+.drawing-toolbar .drawing-trade-long.is-active{
   background:#bbf7d0 !important;
   border-color:#6ee7b7 !important;
-}
-.drawing-toolbar .drawing-trade-short:hover,
-.drawing-toolbar .drawing-trade-short.is-active {
+}.drawing-toolbar .drawing-trade-short:hover,
+.drawing-toolbar .drawing-trade-short.is-active{
   background:#fecdd3 !important;
   border-color:#fda4af !important;
-}
-
-
-/* TradingView-inspired position tool controls: restrained surfaces, crisp outlines,
-   directional colors, and a clear selected state. */
-.drawing-toolbar .drawing-trade-tool,
-html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-tool {
+}.drawing-toolbar .drawing-trade-tool,
+html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-tool{
   width:38px !important;
   min-width:38px !important;
   height:40px !important;
@@ -985,55 +567,39 @@ html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-tool {
   filter:none !important;
   background:transparent !important;
   transition:background .12s ease,border-color .12s ease,color .12s ease !important;
-}
-.drawing-toolbar .drawing-trade-tool svg { width:17px !important;height:17px !important;stroke-width:2 !important; }
-.drawing-toolbar .drawing-trade-tool span { font-size:9px !important;font-weight:600 !important;line-height:1 !important; }
-.drawing-toolbar .drawing-trade-long,
+}.drawing-toolbar .drawing-trade-tool svg{ width:17px !important;height:17px !important;stroke-width:2 !important; }.drawing-toolbar .drawing-trade-tool span{ font-size:9px !important;font-weight:600 !important;line-height:1 !important; }.drawing-toolbar .drawing-trade-long,
 .drawing-toolbar .drawing-trade-long svg,
-.drawing-toolbar .drawing-trade-long span {
+.drawing-toolbar .drawing-trade-long span{
   color:#08976a !important;
-}
-.drawing-toolbar .drawing-trade-short,
+}.drawing-toolbar .drawing-trade-short,
 .drawing-toolbar .drawing-trade-short svg,
-.drawing-toolbar .drawing-trade-short span {
+.drawing-toolbar .drawing-trade-short span{
   color:#e04452 !important;
-}
-.drawing-toolbar .drawing-trade-long:hover,
-.drawing-toolbar .drawing-trade-long.is-active {
+}.drawing-toolbar .drawing-trade-long:hover,
+.drawing-toolbar .drawing-trade-long.is-active{
   color:#087a59 !important;
   background:#e8f7f1 !important;
   border-color:#b7e5d3 !important;
-}
-.drawing-toolbar .drawing-trade-short:hover,
-.drawing-toolbar .drawing-trade-short.is-active {
+}.drawing-toolbar .drawing-trade-short:hover,
+.drawing-toolbar .drawing-trade-short.is-active{
   color:#c73545 !important;
   background:#fff0f1 !important;
   border-color:#f2c1c7 !important;
-}
-.drawing-toolbar .drawing-trade-long:hover svg,
+}.drawing-toolbar .drawing-trade-long:hover svg,
 .drawing-toolbar .drawing-trade-long:hover span,
 .drawing-toolbar .drawing-trade-long.is-active svg,
-.drawing-toolbar .drawing-trade-long.is-active span { color:#087a59 !important; }
-.drawing-toolbar .drawing-trade-short:hover svg,
+.drawing-toolbar .drawing-trade-long.is-active span{ color:#087a59 !important; }.drawing-toolbar .drawing-trade-short:hover svg,
 .drawing-toolbar .drawing-trade-short:hover span,
 .drawing-toolbar .drawing-trade-short.is-active svg,
-.drawing-toolbar .drawing-trade-short.is-active span { color:#c73545 !important; }
-html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-long:hover,
-html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-long.is-active {
+.drawing-toolbar .drawing-trade-short.is-active span{ color:#c73545 !important; }html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-long:hover,
+html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-long.is-active{
   background:#15372f !important;border-color:#285b4b !important;
-}
-html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-short:hover,
-html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-short.is-active {
+}html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-short:hover,
+html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-short.is-active{
   background:#3b2028 !important;border-color:#713541 !important;
-}
-@media (max-width:760px) {
-  .drawing-toolbar .drawing-trade-tool { width:36px !important;min-width:36px !important; }
-}
-
-
-/* TradingView-style position tools use the same muted/hover contrast as the rest of the toolbar. */
-.drawing-toolbar .drawing-trade-tool,
-html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-tool {
+}@media (max-width:760px){.drawing-toolbar .drawing-trade-tool{ width:36px !important;min-width:36px !important; }
+}.drawing-toolbar .drawing-trade-tool,
+html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-tool{
   width:40px !important;
   min-width:40px !important;
   height:40px !important;
@@ -1048,107 +614,80 @@ html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-tool {
   box-shadow:none !important;
   color:#aeb7c5 !important;
   transition:color .15s ease, background-color .15s ease, border-color .15s ease !important;
-}
-.drawing-toolbar .drawing-trade-tool svg {
+}.drawing-toolbar .drawing-trade-tool svg{
   width:27px !important;
   height:30px !important;
   flex:none !important;
   color:inherit !important;
-}
-.drawing-toolbar .drawing-trade-long,
+}.drawing-toolbar .drawing-trade-long,
 .drawing-toolbar .drawing-trade-short,
 .drawing-toolbar .drawing-trade-long svg,
-.drawing-toolbar .drawing-trade-short svg {
+.drawing-toolbar .drawing-trade-short svg{
   color:#aeb7c5 !important;
-}
-.drawing-toolbar .drawing-trade-tool:hover,
-.drawing-toolbar .drawing-trade-tool:focus-visible {
+}.drawing-toolbar .drawing-trade-tool:hover,
+.drawing-toolbar .drawing-trade-tool:focus-visible{
   color:#ffffff !important;
   background:rgba(255,255,255,.07) !important;
   border-color:rgba(255,255,255,.12) !important;
-}
-.drawing-toolbar .drawing-trade-tool:hover svg,
-.drawing-toolbar .drawing-trade-tool:focus-visible svg {
+}.drawing-toolbar .drawing-trade-tool:hover svg,
+.drawing-toolbar .drawing-trade-tool:focus-visible svg{
   color:#ffffff !important;
-}
-.drawing-toolbar .drawing-trade-tool.is-active {
+}.drawing-toolbar .drawing-trade-tool.is-active{
   color:#e8edf5 !important;
   background:rgba(255,255,255,.06) !important;
   border-color:rgba(255,255,255,.14) !important;
-}
-.drawing-toolbar .drawing-trade-tool.is-active svg {
+}.drawing-toolbar .drawing-trade-tool.is-active svg{
   color:#e8edf5 !important;
-}
-
-
-/* Keep position-tool hover crisp like the other toolbar icons: brighten only,
-   without adding a focus/hover outline or a filled hover tile. */
-.drawing-toolbar .drawing-trade-tool:hover,
-.drawing-toolbar .drawing-trade-tool:focus-visible {
+}.drawing-toolbar .drawing-trade-tool:hover,
+.drawing-toolbar .drawing-trade-tool:focus-visible{
   color:#ffffff !important;
   background:transparent !important;
   border-color:transparent !important;
   outline:0 !important;
   box-shadow:none !important;
-}
-.drawing-toolbar .drawing-trade-tool:hover svg,
-.drawing-toolbar .drawing-trade-tool:focus-visible svg {
+}.drawing-toolbar .drawing-trade-tool:hover svg,
+.drawing-toolbar .drawing-trade-tool:focus-visible svg{
   color:#ffffff !important;
-}
-.drawing-toolbar .drawing-trade-tool:focus {
+}.drawing-toolbar .drawing-trade-tool:focus{
   outline:0 !important;
-}
-
-
-/* Position tools: clean TradingView-like line glyphs, no colored button tiles. */
-.drawing-toolbar .drawing-trade-tool,
+}.drawing-toolbar .drawing-trade-tool,
 .drawing-toolbar .drawing-trade-tool.is-active,
 .drawing-toolbar .drawing-trade-tool:hover,
 .drawing-toolbar .drawing-trade-tool:focus,
-.drawing-toolbar .drawing-trade-tool:focus-visible {
+.drawing-toolbar .drawing-trade-tool:focus-visible{
   background:transparent !important;
   border:1px solid transparent !important;
   outline:none !important;
   box-shadow:none !important;
-}
-.drawing-toolbar .drawing-trade-tool,
+}.drawing-toolbar .drawing-trade-tool,
 .drawing-toolbar .drawing-trade-tool svg,
 html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-tool,
-html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-tool svg {
+html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-tool svg{
   color:#aeb7c5 !important;
-}
-.drawing-toolbar .drawing-trade-tool:hover,
+}.drawing-toolbar .drawing-trade-tool:hover,
 .drawing-toolbar .drawing-trade-tool:focus-visible,
 .drawing-toolbar .drawing-trade-tool.is-active,
 .drawing-toolbar .drawing-trade-tool:hover svg,
 .drawing-toolbar .drawing-trade-tool:focus-visible svg,
-.drawing-toolbar .drawing-trade-tool.is-active svg {
+.drawing-toolbar .drawing-trade-tool.is-active svg{
   color:#ffffff !important;
-}
-
-
-/* Long/Short position controls: icon-only, transparent in every state. */
-.drawing-toolbar .drawing-trade-tools > .drawing-trade-tool,
+}.drawing-toolbar .drawing-trade-tools > .drawing-trade-tool,
 .drawing-toolbar .drawing-trade-tools > .drawing-trade-tool:hover,
 .drawing-toolbar .drawing-trade-tools > .drawing-trade-tool:active,
 .drawing-toolbar .drawing-trade-tools > .drawing-trade-tool:focus,
 .drawing-toolbar .drawing-trade-tools > .drawing-trade-tool:focus-visible,
-.drawing-toolbar .drawing-trade-tools > .drawing-trade-tool.is-active {
+.drawing-toolbar .drawing-trade-tools > .drawing-trade-tool.is-active{
   background:transparent !important;
   background-color:transparent !important;
   border-color:transparent !important;
   outline:0 !important;
   box-shadow:none !important;
-}
-
-
-/* Final override: Long/Short position tools never show a focus or active outline. */
-.drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool,
+}.drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool,
 .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool:hover,
 .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool:active,
 .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool:focus,
 .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool:focus-visible,
-.drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.is-active {
+.drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.is-active{
   appearance:none !important;
   -webkit-tap-highlight-color:transparent !important;
   background:transparent !important;
@@ -1157,17 +696,11 @@ html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-tool svg {
   outline:0 !important;
   outline-offset:0 !important;
   box-shadow:none !important;
-}
-.drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool:focus,
-.drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool:focus-visible {
+}.drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool:focus,
+.drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool:focus-visible{
   outline:none !important;
   box-shadow:none !important;
-}
-
-
-/* Final Long/Short toolbar appearance: transparent buttons in every state.
-   Keep only the TradingView-style line icon and its L/S marker visible. */
-.drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool,
+}.drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool,
 .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool:hover,
 .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool:active,
 .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool:focus,
@@ -1176,24 +709,18 @@ html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-tool svg {
 html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool,
 html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool:hover,
 html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool:focus-visible,
-html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.is-active {
+html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.is-active{
   background: transparent !important;
   background-color: transparent !important;
   border: 0 !important;
   outline: 0 !important;
   box-shadow: none !important;
   filter: none !important;
-}
-.drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool::before,
-.drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool::after {
+}.drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool::before,
+.drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool::after{
   content: none !important;
   display: none !important;
-}
-
-
-/* User-requested final treatment: Long/Short position tool buttons have no filled
-   surface in any state. Keep only the TradingView-style line icon and L/S marker. */
-.drawing-toolbar .drawing-trade-tools > .drawing-trade-tool,
+}.drawing-toolbar .drawing-trade-tools > .drawing-trade-tool,
 .drawing-toolbar .drawing-trade-tools > .drawing-trade-tool:hover,
 .drawing-toolbar .drawing-trade-tools > .drawing-trade-tool:active,
 .drawing-toolbar .drawing-trade-tools > .drawing-trade-tool:focus,
@@ -1201,7 +728,7 @@ html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-tools > button.drawin
 .drawing-toolbar .drawing-trade-tools > .drawing-trade-tool.is-active,
 html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-tools > .drawing-trade-tool,
 html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-tools > .drawing-trade-tool:hover,
-html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-tools > .drawing-trade-tool.is-active {
+html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-tools > .drawing-trade-tool.is-active{
   background: none !important;
   background-color: transparent !important;
   background-image: none !important;
@@ -1209,79 +736,51 @@ html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-tools > .drawing-trad
   outline: 0 !important;
   box-shadow: none !important;
   filter: none !important;
-}
-.drawing-toolbar .drawing-trade-tools > .drawing-trade-tool:hover,
+}.drawing-toolbar .drawing-trade-tools > .drawing-trade-tool:hover,
 .drawing-toolbar .drawing-trade-tools > .drawing-trade-tool:active,
 .drawing-toolbar .drawing-trade-tools > .drawing-trade-tool:focus,
 .drawing-toolbar .drawing-trade-tools > .drawing-trade-tool:focus-visible,
-.drawing-toolbar .drawing-trade-tools > .drawing-trade-tool.is-active {
+.drawing-toolbar .drawing-trade-tools > .drawing-trade-tool.is-active{
   transform: none !important;
-}
-.drawing-toolbar .drawing-trade-tools > .drawing-trade-long,
+}.drawing-toolbar .drawing-trade-tools > .drawing-trade-long,
 .drawing-toolbar .drawing-trade-tools > .drawing-trade-long svg,
 .drawing-toolbar .drawing-trade-tools > .drawing-trade-long:hover,
-.drawing-toolbar .drawing-trade-tools > .drawing-trade-long.is-active {
+.drawing-toolbar .drawing-trade-tools > .drawing-trade-long.is-active{
   color: #10b981 !important;
-}
-.drawing-toolbar .drawing-trade-tools > .drawing-trade-short,
+}.drawing-toolbar .drawing-trade-tools > .drawing-trade-short,
 .drawing-toolbar .drawing-trade-tools > .drawing-trade-short svg,
 .drawing-toolbar .drawing-trade-tools > .drawing-trade-short:hover,
-.drawing-toolbar .drawing-trade-tools > .drawing-trade-short.is-active {
+.drawing-toolbar .drawing-trade-tools > .drawing-trade-short.is-active{
   color: #ef4444 !important;
-}
-
-
-/* Chart and replay workspace separators: a clear axis edge and a single replay divider. */
-.tradepast-bottom-toolbar {
+}.tradepast-bottom-toolbar{
   border-top: 1px solid var(--workspace-divider, #dbe2ea) !important;
-}
-html[data-ui-theme="dark"] {
+}html[data-ui-theme="dark"]{
   --chart-axis-divider: #2a2e39;
   --workspace-divider: #2a2e39;
-}
-
-
-/* Prevent a black flash beside the Place Order drawer while it enters.
-   Keep the flex dock stationary (so it always paints its background), and
-   animate only the panel surface inside the clipped dock. */
-.order-modal-dock {
+}.order-modal-dock{
   animation: none !important;
   transform: none !important;
   background: #0d1725 !important;
-}
-.order-modal-dock .order-modal-shell {
+}.order-modal-dock .order-modal-shell{
   animation: order-panel-surface-enter 240ms cubic-bezier(.2,.75,.25,1) both;
   will-change: transform;
-}
-@keyframes order-panel-surface-enter {
+}@keyframes order-panel-surface-enter{
   from { opacity: .96; transform: translateX(100%); }
   to { opacity: 1; transform: translateX(0); }
-}
-
-
-/* No reveal gap: mount the Place Order drawer fully in its dock instead of
-   translating the surface through an empty dock during the opening animation. */
-.order-modal-dock,
-.order-modal-dock .order-modal-shell {
+}.order-modal-dock,
+.order-modal-dock .order-modal-shell{
   animation: none !important;
   transform: none !important;
   opacity: 1 !important;
   transition: none !important;
   will-change: auto !important;
-}
-
-
-/* Long/Short controls now behave exactly like the drawing-tool buttons:
-   one shared toolbar group, no divider between the pair, transparent at rest,
-   and the same subtle hover surface as the other tools. */
-.drawing-toolbar .drawing-trade-tools {
+}.drawing-toolbar .drawing-trade-tools{
   gap: 0 !important;
   padding: 0 0 6px !important;
   margin: 0 0 3px !important;
   border-bottom: 1px solid #2a2e39 !important;
-}
-.drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool,
-.drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.is-active {
+}.drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool,
+.drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.is-active{
   width: 32px !important;
   min-width: 32px !important;
   height: 32px !important;
@@ -1295,66 +794,46 @@ html[data-ui-theme="dark"] {
   outline: 0 !important;
   color: #94a3b8 !important;
   cursor: pointer !important;
-}
-.drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool svg {
+}.drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool svg{
   width: 27px !important;
   height: 30px !important;
   color: inherit !important;
-}
-.drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool:hover,
-.drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool:focus-visible {
+}.drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool:hover,
+.drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool:focus-visible{
   background: #2a2e39 !important;
   background-color: #2a2e39 !important;
   color: #f8fafc !important;
   border: 0 !important;
   outline: 0 !important;
   box-shadow: none !important;
-}
-.drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool:hover svg,
-.drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool:focus-visible svg {
+}.drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool:hover svg,
+.drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool:focus-visible svg{
   color: #f8fafc !important;
-}
-
-
-/* Match Long/Short hover feedback to the neutral drawing-tool hover surface.
-   The two controls stay transparent when idle; hovering either gets the same
-   soft grey rounded background as the vertical/arrow drawing tools. */
-.drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-long:hover,
+}.drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-long:hover,
 .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-short:hover,
 .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-long:focus-visible,
-.drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-short:focus-visible {
+.drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-short:focus-visible{
   background: #252a35 !important;
   background-color: #252a35 !important;
   color: #ffffff !important;
   border: 0 !important;
   outline: 0 !important;
   box-shadow: none !important;
-}
-.drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-long:hover svg,
+}.drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-long:hover svg,
 .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-short:hover svg,
 .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-long:focus-visible svg,
-.drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-short:focus-visible svg {
+.drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-short:focus-visible svg{
   color: #ffffff !important;
-}
-
-
-/* Definitive hover surface for the two position tools. Keep this rule last so
-   the older transparent-state overrides cannot cancel the hover background. */
-.drawing-toolbar .drawing-trade-tools button.drawing-trade-tool:hover,
-.drawing-toolbar .drawing-trade-tools button.drawing-trade-tool:focus-visible {
+}.drawing-toolbar .drawing-trade-tools button.drawing-trade-tool:hover,
+.drawing-toolbar .drawing-trade-tools button.drawing-trade-tool:focus-visible{
   background-color: #2a2e39 !important;
   background-image: none !important;
   border-radius: 7px !important;
   color: #f8fafc !important;
-}
-.drawing-toolbar .drawing-trade-tools button.drawing-trade-tool:hover svg,
-.drawing-toolbar .drawing-trade-tools button.drawing-trade-tool:focus-visible svg {
+}.drawing-toolbar .drawing-trade-tools button.drawing-trade-tool:hover svg,
+.drawing-toolbar .drawing-trade-tools button.drawing-trade-tool:focus-visible svg{
   color: #f8fafc !important;
-}
-
-
-/* Long/Short buttons: exactly mirror the drawing tools' hover treatment. */
-html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool {
+}html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool{
   background: transparent !important;
   background-color: transparent !important;
   background-image: none !important;
@@ -1363,91 +842,51 @@ html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool {
   box-shadow: none !important;
   border-radius: 7px !important;
   transition: background-color 120ms ease, color 120ms ease !important;
-}
-html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool:hover,
-html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool:focus-visible {
+}html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool:hover,
+html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool:focus-visible{
   background: #2a2e39 !important;
   background-color: #2a2e39 !important;
   color: #f8fafc !important;
-}
-html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool:hover svg,
-html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool:focus-visible svg {
+}html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool:hover svg,
+html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool:focus-visible svg{
   color: #f8fafc !important;
-}
-
-
-/* Dark theme: semantic Long/Short icon colors{
-  color: #22c55e !important;
-}
-
-
-/* New Backtest dialog: follow the active application theme{
-  /* Light mode uses a fully opaque white canvas: no chart bleed-through or blur. */
-  background: #ffffff !important;
-  background-color: #ffffff !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-}
-
-
-/* Make the Import CSV control unmistakably respond to pointer hover.
-   Idle remains neutral; hover gets a visible blue surface in both themes. */
-.period-modal-header .period-import-csv-button {
+}.period-modal-header .period-import-csv-button{
   background: transparent !important;
   background-color: transparent !important;
   border: 1px solid #475569 !important;
   color: #cbd5e1 !important;
   cursor: pointer !important;
   transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, box-shadow 140ms ease !important;
-}
-.period-modal-header .period-import-csv-button svg {
+}.period-modal-header .period-import-csv-button svg{
   color: currentColor !important;
   transition: color 140ms ease !important;
-}
-.period-modal-header .period-import-csv-button:hover,
-.period-modal-header .period-import-csv-button:focus-visible {
+}.period-modal-header .period-import-csv-button:hover,
+.period-modal-header .period-import-csv-button:focus-visible{
   background: #2563eb !important;
   background-color: #2563eb !important;
   border-color: #2563eb !important;
   color: #ffffff !important;
   box-shadow: 0 0 0 3px rgb(37 99 235 / 20%) !important;
   outline: none !important;
-}
-.period-modal-header .period-import-csv-button:hover svg,
-.period-modal-header .period-import-csv-button:focus-visible svg {
+}.period-modal-header .period-import-csv-button:hover svg,
+.period-modal-header .period-import-csv-button:focus-visible svg{
   color: #ffffff !important;
-}
-
-
-/* Consistent pointer feedback for every enabled button across the app.
-   Existing button-specific hover colors remain intact; brightness adds a
-   visible response even on controls that previously had no hover state. */
-html body button:not(:disabled) {
+}html body button:not(:disabled){
   cursor: pointer;
   transition-property: filter, background-color, border-color, color, box-shadow;
   transition-duration: 140ms;
   transition-timing-function: ease;
-}
-html body button:not(:disabled):hover {
+}html body button:not(:disabled):hover{
   filter: brightness(1.08);
-}
-html body button:not(:disabled):active {
+}html body button:not(:disabled):active{
   filter: brightness(0.96);
-}
-html body button:focus-visible {
+}html body button:focus-visible{
   outline: 2px solid rgb(59 130 246 / 75%);
   outline-offset: 2px;
-}
-html body button:disabled {
+}html body button:disabled{
   cursor: not-allowed;
-}
-
-
-
-/* Long/Short tools — match the reference: clean idle state, directional hover only.
-   Do not change the SVG artwork, letter weight, size, or layout. */
-.drawing-toolbar .drawing-trade-tools > button.drawing-trade-long,
-.drawing-toolbar .drawing-trade-tools > button.drawing-trade-short {
+}.drawing-toolbar .drawing-trade-tools > button.drawing-trade-long,
+.drawing-toolbar .drawing-trade-tools > button.drawing-trade-short{
   background: transparent !important;
   background-color: transparent !important;
   background-image: none !important;
@@ -1455,28 +894,24 @@ html body button:disabled {
   box-shadow: none !important;
   outline: none !important;
   transition: background-color 140ms ease, color 140ms ease !important;
-}
-html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-long {
+}html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-long{
   color: #22c55e !important;
-}
-html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-short {
+}html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-short{
   color: #f05260 !important;
-}
-html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-long:hover {
+}html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-long:hover{
   background: rgba(34, 197, 94, 0.18) !important;
   background-color: rgba(34, 197, 94, 0.18) !important;
-}
-html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-short:hover {
+}html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-short:hover{
   background: rgba(240, 82, 96, 0.18) !important;
   background-color: rgba(240, 82, 96, 0.18) !important;
 }
 html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-long:focus-visible:not(:hover),
-html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-short:focus-visible:not(:hover) {
+html[data-ui-theme="dark"] .drawing-toolbar .drawing-trade-tools > button.drawing-trade-short:focus-visible:not(:hover){
   background: transparent !important;
   box-shadow: none !important;
 }
 html[data-ui-theme="dark"] body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-long:not(:hover):not(:active):not(.is-active):not(:focus):not(:focus-visible),
-html[data-ui-theme="dark"] body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-short:not(:hover):not(:active):not(.is-active):not(:focus):not(:focus-visible) {
+html[data-ui-theme="dark"] body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-short:not(:hover):not(:active):not(.is-active):not(:focus):not(:focus-visible){
   background: transparent !important;
   background-color: transparent !important;
   background-image: none !important;
@@ -1484,282 +919,209 @@ html[data-ui-theme="dark"] body .drawing-toolbar .drawing-trade-tools > button.d
   box-shadow: none !important;
   outline: none !important;
 }
-html[data-ui-theme="dark"] body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-long:not(:hover) {
+html[data-ui-theme="dark"] body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-long:not(:hover){
   color: #16a34a !important;
 }
-html[data-ui-theme="dark"] body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-short:not(:hover) {
+html[data-ui-theme="dark"] body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-short:not(:hover){
   color: #dc2626 !important;
-}
-html[data-ui-theme="dark"] body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-long:hover,
-html[data-ui-theme="dark"] body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-long:active {
+}html[data-ui-theme="dark"] body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-long:hover,
+html[data-ui-theme="dark"] body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-long:active{
   background: rgba(34,197,94,.18) !important; background-color: rgba(34,197,94,.18) !important;
   background-image:none !important; border-color:transparent !important; color:#22c55e !important;
   filter:none !important; box-shadow:none !important; outline:none !important;
-}
-html[data-ui-theme="dark"] body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-short:hover,
-html[data-ui-theme="dark"] body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-short:active {
+}html[data-ui-theme="dark"] body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-short:hover,
+html[data-ui-theme="dark"] body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-short:active{
   background: rgba(240,82,96,.18) !important; background-color: rgba(240,82,96,.18) !important;
   background-image:none !important; border-color:transparent !important; color:#f05260 !important;
   filter:none !important; box-shadow:none !important; outline:none !important;
-}
-html[data-ui-theme="dark"] body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-long:hover svg { color:#22c55e !important; }
-html[data-ui-theme="dark"] body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-short:hover svg { color:#f05260 !important; }
-html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-long:focus-visible:not(:hover):not(:active),
-html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-short:focus-visible:not(:hover):not(:active) {
+}html[data-ui-theme="dark"] body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-long:hover svg{ color:#22c55e !important; }html[data-ui-theme="dark"] body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-short:hover svg{ color:#f05260 !important; }html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-long:focus-visible:not(:hover):not(:active),
+html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-short:focus-visible:not(:hover):not(:active){
   background:transparent !important; background-color:transparent !important; box-shadow:none !important; outline:none !important; filter:none !important;
-}
-html[data-ui-theme="dark"] body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-long:hover,
-html[data-ui-theme="dark"] body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-long:active {
+}html[data-ui-theme="dark"] body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-long:hover,
+html[data-ui-theme="dark"] body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-long:active{
   color: #22c55e !important;
   opacity: 1 !important;
   filter: none !important;
-}
-html[data-ui-theme="dark"] body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-short:hover,
-html[data-ui-theme="dark"] body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-short:active {
+}html[data-ui-theme="dark"] body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-short:hover,
+html[data-ui-theme="dark"] body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-short:active{
   color: #f05260 !important;
   opacity: 1 !important;
   filter: none !important;
-}
-html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool:hover svg,
-html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool:active svg {
+}html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool:hover svg,
+html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool:active svg{
   color: inherit !important;
   opacity: 1 !important;
   filter: none !important;
-}
-html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool:hover svg text,
-html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool:active svg text {
+}html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool:hover svg text,
+html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool:active svg text{
   fill: currentColor !important;
-}
-
-
-/* Long/Short toolbar: lock the icon artwork colors in every interaction state.
-   Hover changes only the translucent button surface; SVG strokes and letter fills
-   stay green/red and can never inherit a dark/black foreground from button styles. */
-html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-long,
+}html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-long,
 html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-long:hover,
 html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-long:active,
 html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-long:focus,
-html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-long:focus-visible {
+html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-long:focus-visible{
   color: #16a34a !important;
   opacity: 1 !important;
   filter: none !important;
-}
-html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-short,
+}html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-short,
 html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-short:hover,
 html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-short:active,
 html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-short:focus,
-html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-short:focus-visible {
+html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-short:focus-visible{
   color: #dc2626 !important;
   opacity: 1 !important;
   filter: none !important;
-}
-html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-long svg,
+}html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-long svg,
 html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-long:hover svg,
 html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-long:active svg,
 html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-short svg,
 html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-short:hover svg,
-html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-short:active svg {
+html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-short:active svg{
   color: inherit !important;
   opacity: 1 !important;
   filter: none !important;
-}
-html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-long svg *,
+}html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-long svg *,
 html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-long:hover svg *,
-html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-long:active svg * {
+html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-long:active svg *{
   stroke: #16a34a !important;
-}
-html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-long svg text,
+}html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-long svg text,
 html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-long:hover svg text,
-html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-long:active svg text {
+html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-long:active svg text{
   fill: #16a34a !important;
   stroke: none !important;
-}
-html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-short svg *,
+}html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-short svg *,
 html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-short:hover svg *,
-html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-short:active svg * {
+html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-short:active svg *{
   stroke: #dc2626 !important;
-}
-html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-short svg text,
+}html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-short svg text,
 html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-short:hover svg text,
-html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-short:active svg text {
+html body .drawing-toolbar .drawing-trade-tools > button.drawing-trade-tool.drawing-trade-short:active svg text{
   fill: #dc2626 !important;
   stroke: none !important;
-}
-
-/* CSV import actions stay pinned at the bottom while long settings scroll. */
-.data-import-modal-footer {
+}.data-import-modal-footer{
   border-top: 1px solid #2a2e39 !important;
   background: #131722 !important;
-}
-.data-import-modal-content {
+}.data-import-modal-content{
   overscroll-behavior: contain;
   scrollbar-gutter: stable;
-}
-
-html[data-ui-theme="dark"] body .replay-speed-menu {
+}html[data-ui-theme="dark"] body .replay-speed-menu{
   background: #1e222d !important;
   background-color: #1e222d !important;
   color: #e5e7eb !important;
   border-color: #2a2e39 !important;
-}
-html[data-ui-theme="dark"] body .replay-speed-menu > div {
+}html[data-ui-theme="dark"] body .replay-speed-menu > div{
   background: #1e222d !important;
   color: #9ca3af !important;
   border-color: #2a2e39 !important;
-}
-html[data-ui-theme="dark"] body .replay-speed-menu .replay-speed-option {
+}html[data-ui-theme="dark"] body .replay-speed-menu .replay-speed-option{
   background: transparent !important;
   background-color: transparent !important;
   color: #e5e7eb !important;
   border-color: transparent !important;
-}
-html[data-ui-theme="dark"] body .replay-speed-menu .replay-speed-option:hover:not([aria-checked="true"]),
-html[data-ui-theme="dark"] body .replay-speed-menu .replay-speed-option:focus-visible:not([aria-checked="true"]) {
+}html[data-ui-theme="dark"] body .replay-speed-menu .replay-speed-option:hover:not([aria-checked="true"]),
+html[data-ui-theme="dark"] body .replay-speed-menu .replay-speed-option:focus-visible:not([aria-checked="true"]){
   background: #2a2e39 !important;
   background-color: #2a2e39 !important;
   color: #f3f4f6 !important;
   outline: none !important;
   box-shadow: none !important;
-}
-html[data-ui-theme="dark"] body .replay-speed-menu .replay-speed-option[aria-checked="true"],
-html[data-ui-theme="dark"] body .replay-speed-menu .replay-speed-option[aria-checked="true"]:hover {
+}html[data-ui-theme="dark"] body .replay-speed-menu .replay-speed-option[aria-checked="true"],
+html[data-ui-theme="dark"] body .replay-speed-menu .replay-speed-option[aria-checked="true"]:hover{
   background: rgb(37 99 235 / 24%) !important;
   background-color: rgb(37 99 235 / 24%) !important;
   color: #bfdbfe !important;
-}
-html[data-ui-theme="dark"] body .replay-speed-menu .replay-speed-option > span {
+}html[data-ui-theme="dark"] body .replay-speed-menu .replay-speed-option > span{
   color: inherit !important;
-}
-
-html[data-ui-theme="dark"] body .timeframe-menu {
+}html[data-ui-theme="dark"] body .timeframe-menu{
   background: #1e222d !important;
   color: #e5e7eb !important;
   border-color: #2a2e39 !important;
-}
-html[data-ui-theme="dark"] body .timeframe-menu-heading {
+}html[data-ui-theme="dark"] body .timeframe-menu-heading{
   background: #1e222d !important;
   color: #9ca3af !important;
   border-color: #2a2e39 !important;
-}
-html[data-ui-theme="dark"] body .timeframe-menu-option {
+}html[data-ui-theme="dark"] body .timeframe-menu-option{
   background: #1e222d !important;
   color: #e5e7eb !important;
-}
-html[data-ui-theme="dark"] body .timeframe-menu-option:hover {
+}html[data-ui-theme="dark"] body .timeframe-menu-option:hover{
   background: #2a2e39 !important;
   color: #e5e7eb !important;
-}
-html[data-ui-theme="dark"] body .timeframe-menu-option.is-selected,
-html[data-ui-theme="dark"] body .timeframe-menu-option.is-selected:hover {
+}html[data-ui-theme="dark"] body .timeframe-menu-option.is-selected,
+html[data-ui-theme="dark"] body .timeframe-menu-option.is-selected:hover{
   background: rgb(37 99 235 / 24%) !important;
   color: #e5e7eb !important;
-}
-
-
-/* Secondary-chart indicator timeframe menus: portal outside the scrollable
-   settings panel{
-  background: #ffffff !important;
-  color: #334155 !important;
-  border-color: #dbe2ea !important;
-  box-shadow: 0 12px 30px rgb(15 23 42 / 16%) !important;
-}
-html[data-ui-theme="dark"] body .indicator-select-menu {
+}html[data-ui-theme="dark"] body .indicator-select-menu{
   background: #1e222d !important;
   color: #e5e7eb !important;
   border-color: #2a2e39 !important;
   box-shadow: 0 12px 30px rgb(0 0 0 / 35%) !important;
-}
-html[data-ui-theme="dark"] body .indicator-select-heading {
+}html[data-ui-theme="dark"] body .indicator-select-heading{
   background: #1e222d !important;
   color: #9ca3af !important;
   border-color: #2a2e39 !important;
-}
-html[data-ui-theme="dark"] body .indicator-select-option {
+}html[data-ui-theme="dark"] body .indicator-select-option{
   background: #1e222d !important;
   color: #e5e7eb !important;
-}
-html[data-ui-theme="dark"] body .indicator-select-option:hover,
-html[data-ui-theme="dark"] body .indicator-select-option:focus-visible {
+}html[data-ui-theme="dark"] body .indicator-select-option:hover,
+html[data-ui-theme="dark"] body .indicator-select-option:focus-visible{
   background: #2a2e39 !important;
   color: #93c5fd !important;
   outline: none !important;
-}
-html[data-ui-theme="dark"] body .indicator-select-option[aria-selected="true"],
-html[data-ui-theme="dark"] body .indicator-select-option[aria-selected="true"]:hover {
+}html[data-ui-theme="dark"] body .indicator-select-option[aria-selected="true"],
+html[data-ui-theme="dark"] body .indicator-select-option[aria-selected="true"]:hover{
   background: rgb(37 99 235 / 24%) !important;
   color: #bfdbfe !important;
-}
-html[data-ui-theme="dark"] .indicators-panel-header {
+}html[data-ui-theme="dark"] .indicators-panel-header{
   background: #131722 !important;
   border-color: #2a2e39 !important;
-}
-html[data-ui-theme="dark"] body .jump-session-menu {
+}html[data-ui-theme="dark"] body .jump-session-menu{
   background: #1e222d !important;
   color: #e5e7eb !important;
   border-color: #2a2e39 !important;
   box-shadow: 0 12px 30px rgb(0 0 0 / 35%) !important;
-}
-html[data-ui-theme="dark"] body .jump-session-heading {
+}html[data-ui-theme="dark"] body .jump-session-heading{
   background: #1e222d !important;
   color: #9ca3af !important;
   border-color: #2a2e39 !important;
-}
-html[data-ui-theme="dark"] body .jump-session-row {
+}html[data-ui-theme="dark"] body .jump-session-row{
   background: #1e222d !important;
-}
-html[data-ui-theme="dark"] body .jump-session-row:hover {
+}html[data-ui-theme="dark"] body .jump-session-row:hover{
   background: #2a2e39 !important;
-}
-html[data-ui-theme="dark"] body .jump-session-label {
+}html[data-ui-theme="dark"] body .jump-session-label{
   color: #e5e7eb !important;
-}
-html[data-ui-theme="dark"] body .jump-session-row:hover .jump-session-label {
+}html[data-ui-theme="dark"] body .jump-session-row:hover .jump-session-label{
   color: #93c5fd !important;
-}
-html[data-ui-theme="dark"] body .jump-session-menu input[type="number"] {
+}html[data-ui-theme="dark"] body .jump-session-menu input[type="number"]{
   background: #131722 !important;
   color: #e5e7eb !important;
   border-color: #2a2e39 !important;
-}
-
-
-/* Dedicated pure-black appearance. The original "dark" theme above remains
-   unchanged; every floating menu and tool panel follows the pure-black palette. */
-html[data-ui-theme="pure-black"] body,
-html[data-ui-theme="pure-black"] body #root {
+}html[data-ui-theme="pure-black"] body,
+html[data-ui-theme="pure-black"] body #root{
   background: #000000 !important;
   color: #e5e7eb;
-}
-html[data-ui-theme="pure-black"] body .app-header,
+}html[data-ui-theme="pure-black"] body .app-header,
 html[data-ui-theme="pure-black"] body .tradepast-bottom-toolbar,
 html[data-ui-theme="pure-black"] body .drawing-toolbar,
 html[data-ui-theme="pure-black"] body .order-modal-dock,
 html[data-ui-theme="pure-black"] body .order-modal-shell,
-html[data-ui-theme="pure-black"] body .order-modal-shell > div:first-child {
+html[data-ui-theme="pure-black"] body .order-modal-shell > div:first-child{
   background: #000000 !important;
   background-image: none !important;
   border-color: #171717 !important;
   box-shadow: none !important;
-}
-html[data-ui-theme="pure-black"] body .order-modal-shell [class*="bg-[#1e222d]"],
+}html[data-ui-theme="pure-black"] body .order-modal-shell [class*="bg-[#1e222d]"],
 html[data-ui-theme="pure-black"] body .order-modal-shell [class*="bg-[#131722]"],
 html[data-ui-theme="pure-black"] body .order-modal-shell [class*="bg-[#0d1725]"],
 html[data-ui-theme="pure-black"] body .order-modal-shell input,
 html[data-ui-theme="pure-black"] body .order-modal-shell select,
-html[data-ui-theme="pure-black"] body .order-modal-shell textarea {
+html[data-ui-theme="pure-black"] body .order-modal-shell textarea{
   background: #080808 !important;
   background-color: #080808 !important;
   border-color: #242424 !important;
-}
-html[data-ui-theme="pure-black"] body .drawing-toolbar {
+}html[data-ui-theme="pure-black"] body .drawing-toolbar{
   border-left: 0 !important;
   border-right: 1px solid #171717 !important;
-}
-html[data-ui-theme="pure-black"] body .app-header { border-bottom-color: #171717 !important; }
-html[data-ui-theme="pure-black"] body .tradepast-bottom-toolbar { border-top-color: #171717 !important; }
-
-/* Dropdowns, popovers, context menus and indicator controls. */
-html[data-ui-theme="pure-black"] body .theme-menu-surface,
+}html[data-ui-theme="pure-black"] body .app-header{ border-bottom-color: #171717 !important; }html[data-ui-theme="pure-black"] body .tradepast-bottom-toolbar{ border-top-color: #171717 !important; }html[data-ui-theme="pure-black"] body .theme-menu-surface,
 html[data-ui-theme="pure-black"] body .replay-speed-menu,
 html[data-ui-theme="pure-black"] body .timeframe-menu,
 html[data-ui-theme="pure-black"] body .indicators-panel,
@@ -1771,26 +1133,23 @@ html[data-ui-theme="pure-black"] body [role="menu"],
 html[data-ui-theme="pure-black"] body [role="listbox"],
 html[data-ui-theme="pure-black"] body [data-radix-popper-content-wrapper] > *,
 html[data-ui-theme="pure-black"] body .dropdown-menu,
-html[data-ui-theme="pure-black"] body .popover-panel {
+html[data-ui-theme="pure-black"] body .popover-panel{
   background-color: #000000 !important;
   background-image: none !important;
   border-color: #242424 !important;
   box-shadow: 0 12px 30px rgb(0 0 0 / 55%) !important;
   color: #e5e7eb !important;
-}
-html[data-ui-theme="pure-black"] body .indicators-panel *,
+}html[data-ui-theme="pure-black"] body .indicators-panel *,
 html[data-ui-theme="pure-black"] body .theme-menu-surface *,
 html[data-ui-theme="pure-black"] body [role="menu"] *,
-html[data-ui-theme="pure-black"] body [role="listbox"] * {
+html[data-ui-theme="pure-black"] body [role="listbox"] *{
   border-color: #242424;
-}
-html[data-ui-theme="pure-black"] body select,
-html[data-ui-theme="pure-black"] body select option {
+}html[data-ui-theme="pure-black"] body select,
+html[data-ui-theme="pure-black"] body select option{
   color-scheme: dark !important;
   background-color: #000000 !important;
   color: #e5e7eb !important;
-}
-html[data-ui-theme="pure-black"] body .ui-theme-select {
+}html[data-ui-theme="pure-black"] body .ui-theme-select{
   appearance: none;
   -webkit-appearance: none;
   width: 92px;
@@ -1803,8 +1162,7 @@ html[data-ui-theme="pure-black"] body .ui-theme-select {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239ca3af' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") !important;
   background-repeat: no-repeat !important;
   background-position: right 7px center !important;
-}
-html[data-ui-theme="dark"] body .ui-theme-select {
+}html[data-ui-theme="dark"] body .ui-theme-select{
   appearance: none;
   -webkit-appearance: none;
   width: 92px;
@@ -1817,53 +1175,38 @@ html[data-ui-theme="dark"] body .ui-theme-select {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239ca3af' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") !important;
   background-repeat: no-repeat !important;
   background-position: right 7px center !important;
-}
-
-
-/* Pure-black indicator dialog: explicit component-scoped override for the
-   portal-rendered panel and every nested control surface. */
-html[data-ui-theme="pure-black"] body .indicators-panel.pure-black-indicators,
+}html[data-ui-theme="pure-black"] body .indicators-panel.pure-black-indicators,
 html[data-ui-theme="pure-black"] body .indicators-panel.pure-black-indicators .indicators-panel-header,
 html[data-ui-theme="pure-black"] body .indicators-panel.pure-black-indicators [class*="bg-[#1e222d]"],
 html[data-ui-theme="pure-black"] body .indicators-panel.pure-black-indicators [class*="bg-[#131722]"],
 html[data-ui-theme="pure-black"] body .indicators-panel.pure-black-indicators [class*="bg-[#0b0e11]"],
 html[data-ui-theme="pure-black"] body .indicators-panel.pure-black-indicators .indicator-option:not(.indicator-option-selected),
-html[data-ui-theme="pure-black"] body .indicators-panel.pure-black-indicators label.rounded {
+html[data-ui-theme="pure-black"] body .indicators-panel.pure-black-indicators label.rounded{
   background: #000000 !important;
   background-color: #000000 !important;
   background-image: none !important;
-}
-html[data-ui-theme="pure-black"] body .indicators-panel.pure-black-indicators {
+}html[data-ui-theme="pure-black"] body .indicators-panel.pure-black-indicators{
   border-color: #242424 !important;
   color: #e5e7eb !important;
-}
-html[data-ui-theme="pure-black"] body .indicators-panel.pure-black-indicators .indicators-panel-header {
+}html[data-ui-theme="pure-black"] body .indicators-panel.pure-black-indicators .indicators-panel-header{
   border-color: #242424 !important;
-}
-html[data-ui-theme="pure-black"] body .indicators-panel.pure-black-indicators .indicator-option:not(.indicator-option-selected):hover {
+}html[data-ui-theme="pure-black"] body .indicators-panel.pure-black-indicators .indicator-option:not(.indicator-option-selected):hover{
   background: #111111 !important;
-}
-html[data-ui-theme="pure-black"] body .indicators-panel.pure-black-indicators input:not([type="checkbox"]):not([type="color"]),
+}html[data-ui-theme="pure-black"] body .indicators-panel.pure-black-indicators input:not([type="checkbox"]):not([type="color"]),
 html[data-ui-theme="pure-black"] body .indicators-panel.pure-black-indicators select,
-html[data-ui-theme="pure-black"] body .indicator-select-menu {
+html[data-ui-theme="pure-black"] body .indicator-select-menu{
   background: #000000 !important;
   background-color: #000000 !important;
   color: #e5e7eb !important;
   border-color: #242424 !important;
-}
-html[data-ui-theme="pure-black"] body .indicator-select-menu .indicator-select-heading,
-html[data-ui-theme="pure-black"] body .indicator-select-menu .indicator-select-option {
+}html[data-ui-theme="pure-black"] body .indicator-select-menu .indicator-select-heading,
+html[data-ui-theme="pure-black"] body .indicator-select-menu .indicator-select-option{
   background: #000000 !important;
   color: #e5e7eb !important;
-}
-html[data-ui-theme="pure-black"] body .indicator-select-menu .indicator-select-option:hover,
-html[data-ui-theme="pure-black"] body .indicator-select-menu .indicator-select-option:focus-visible {
+}html[data-ui-theme="pure-black"] body .indicator-select-menu .indicator-select-option:hover,
+html[data-ui-theme="pure-black"] body .indicator-select-menu .indicator-select-option:focus-visible{
   background: #171717 !important;
-}
-
-
-/* Theme switcher uses the same compact menu treatment as timeframe/replay speed. */
-.theme-switcher-trigger {
+}.theme-switcher-trigger{
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -1877,188 +1220,134 @@ html[data-ui-theme="pure-black"] body .indicator-select-menu .indicator-select-o
   color: inherit;
   font-size: 11px;
   font-weight: 600;
-}
-.theme-switcher-trigger:hover,
-.theme-switcher-trigger:focus-visible {
+}.theme-switcher-trigger:hover,
+.theme-switcher-trigger:focus-visible{
   color: #f3f4f6;
   background: transparent !important;
-}
-html[data-ui-theme="pure-black"] body .theme-switcher-menu,
+}html[data-ui-theme="pure-black"] body .theme-switcher-menu,
 html[data-ui-theme="pure-black"] body .theme-switcher-menu .timeframe-menu-heading,
-html[data-ui-theme="pure-black"] body .theme-switcher-menu .timeframe-menu-option {
+html[data-ui-theme="pure-black"] body .theme-switcher-menu .timeframe-menu-option{
   background-color: #000000 !important;
   color: #e5e7eb !important;
   border-color: #242424 !important;
-}
-html[data-ui-theme="pure-black"] body .theme-switcher-menu .timeframe-menu-option:hover,
-html[data-ui-theme="pure-black"] body .theme-switcher-menu .timeframe-menu-option:focus-visible {
+}html[data-ui-theme="pure-black"] body .theme-switcher-menu .timeframe-menu-option:hover,
+html[data-ui-theme="pure-black"] body .theme-switcher-menu .timeframe-menu-option:focus-visible{
   background-color: #171717 !important;
-}
-html[data-ui-theme="pure-black"] body .theme-switcher-menu .timeframe-menu-option.is-selected,
-html[data-ui-theme="pure-black"] body .theme-switcher-menu .timeframe-menu-option.is-selected:hover {
+}html[data-ui-theme="pure-black"] body .theme-switcher-menu .timeframe-menu-option.is-selected,
+html[data-ui-theme="pure-black"] body .theme-switcher-menu .timeframe-menu-option.is-selected:hover{
   background-color: rgb(37 99 235 / 24%) !important;
   color: #bfdbfe !important;
-}
-html[data-ui-theme="dark"] body .theme-switcher-menu .timeframe-menu-option.is-selected,
-html[data-ui-theme="dark"] body .theme-switcher-menu .timeframe-menu-option.is-selected:hover {
+}html[data-ui-theme="dark"] body .theme-switcher-menu .timeframe-menu-option.is-selected,
+html[data-ui-theme="dark"] body .theme-switcher-menu .timeframe-menu-option.is-selected:hover{
   background-color: rgb(37 99 235 / 24%) !important;
   color: #bfdbfe !important;
-}
-
-/* The indicator timeframe popover heading inherited the browser's light
-   default border color. Explicitly theme its divider so no white hairline
-   appears against the black popup. */
-html[data-ui-theme="pure-black"] body .indicator-select-heading {
+}html[data-ui-theme="pure-black"] body .indicator-select-heading{
   border: 0 !important;
   border-bottom: 1px solid #242424 !important;
   box-shadow: none !important;
-}
-html[data-ui-theme="dark"] body .indicator-select-heading {
+}html[data-ui-theme="dark"] body .indicator-select-heading{
   border: 0 !important;
   border-bottom: 1px solid #2a2e39 !important;
   box-shadow: none !important;
-}
-
-
-/* Pure-black dropdown hover feedback: match the original dark-theme behavior
-   while keeping the selected option visibly blue. */
-html[data-ui-theme="pure-black"] body .replay-speed-menu .replay-speed-option,
-html[data-ui-theme="pure-black"] body .timeframe-menu .timeframe-menu-option {
+}html[data-ui-theme="pure-black"] body .replay-speed-menu .replay-speed-option,
+html[data-ui-theme="pure-black"] body .timeframe-menu .timeframe-menu-option{
   background-color: transparent !important;
   color: #e5e7eb !important;
   transition: background-color 100ms ease, color 100ms ease;
-}
-html[data-ui-theme="pure-black"] body .replay-speed-menu .replay-speed-option:hover:not([aria-checked="true"]),
+}html[data-ui-theme="pure-black"] body .replay-speed-menu .replay-speed-option:hover:not([aria-checked="true"]),
 html[data-ui-theme="pure-black"] body .replay-speed-menu .replay-speed-option:focus-visible:not([aria-checked="true"]),
 html[data-ui-theme="pure-black"] body .timeframe-menu .timeframe-menu-option:hover:not(.is-selected),
-html[data-ui-theme="pure-black"] body .timeframe-menu .timeframe-menu-option:focus-visible:not(.is-selected) {
+html[data-ui-theme="pure-black"] body .timeframe-menu .timeframe-menu-option:focus-visible:not(.is-selected){
   background: #171717 !important;
   background-color: #171717 !important;
   color: #ffffff !important;
   outline: none !important;
   box-shadow: none !important;
-}
-html[data-ui-theme="pure-black"] body .replay-speed-menu .replay-speed-option[aria-checked="true"],
+}html[data-ui-theme="pure-black"] body .replay-speed-menu .replay-speed-option[aria-checked="true"],
 html[data-ui-theme="pure-black"] body .replay-speed-menu .replay-speed-option[aria-checked="true"]:hover,
 html[data-ui-theme="pure-black"] body .timeframe-menu .timeframe-menu-option.is-selected,
-html[data-ui-theme="pure-black"] body .timeframe-menu .timeframe-menu-option.is-selected:hover {
+html[data-ui-theme="pure-black"] body .timeframe-menu .timeframe-menu-option.is-selected:hover{
   background: rgb(37 99 235 / 24%) !important;
   background-color: rgb(37 99 235 / 24%) !important;
   color: #bfdbfe !important;
-}
-html[data-ui-theme="pure-black"] body .jump-session-menu .jump-session-row {
+}html[data-ui-theme="pure-black"] body .jump-session-menu .jump-session-row{
   background: #000000 !important;
   transition: background-color 100ms ease;
-}
-html[data-ui-theme="pure-black"] body .jump-session-menu .jump-session-row:hover,
-html[data-ui-theme="pure-black"] body .jump-session-menu .jump-session-row:focus-within {
+}html[data-ui-theme="pure-black"] body .jump-session-menu .jump-session-row:hover,
+html[data-ui-theme="pure-black"] body .jump-session-menu .jump-session-row:focus-within{
   background: #171717 !important;
   background-color: #171717 !important;
-}
-html[data-ui-theme="pure-black"] body .jump-session-menu .jump-session-row:hover .jump-session-label {
+}html[data-ui-theme="pure-black"] body .jump-session-menu .jump-session-row:hover .jump-session-label{
   color: #93c5fd !important;
-}
-
-
-/* Header navigation hover: keep labels readable instead of inheriting black text. */
-.app-header .header-primary-controls .header-utility-action:hover,
+}.app-header .header-primary-controls .header-utility-action:hover,
 .app-header .header-primary-controls .header-utility-action:focus-visible,
 .app-header .header-primary-controls .header-timeframe-trigger:hover,
 .app-header .header-primary-controls .header-timeframe-trigger:focus-visible,
 .app-header .header-primary-controls .header-chart-type:hover,
-.app-header .header-primary-controls .header-chart-type:focus-visible {
+.app-header .header-primary-controls .header-chart-type:focus-visible{
   color: #e5e7eb !important;
   -webkit-text-fill-color: #e5e7eb !important;
   background-color: #202633 !important;
   outline: none !important;
-}
-html[data-ui-theme="pure-black"] .app-header .header-primary-controls .header-utility-action:hover,
+}html[data-ui-theme="pure-black"] .app-header .header-primary-controls .header-utility-action:hover,
 html[data-ui-theme="pure-black"] .app-header .header-primary-controls .header-utility-action:focus-visible,
 html[data-ui-theme="pure-black"] .app-header .header-primary-controls .header-timeframe-trigger:hover,
 html[data-ui-theme="pure-black"] .app-header .header-primary-controls .header-timeframe-trigger:focus-visible,
 html[data-ui-theme="pure-black"] .app-header .header-primary-controls .header-chart-type:hover,
-html[data-ui-theme="pure-black"] .app-header .header-primary-controls .header-chart-type:focus-visible {
+html[data-ui-theme="pure-black"] .app-header .header-primary-controls .header-chart-type:focus-visible{
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
   background-color: #171717 !important;
-}
-.app-header .header-primary-controls .header-utility-action:hover *,
+}.app-header .header-primary-controls .header-utility-action:hover *,
 .app-header .header-primary-controls .header-utility-action:focus-visible *,
 .app-header .header-primary-controls .header-timeframe-trigger:hover *,
-.app-header .header-primary-controls .header-chart-type:hover * {
+.app-header .header-primary-controls .header-chart-type:hover *{
   color: inherit !important;
   -webkit-text-fill-color: inherit !important;
-}
-
-
-/* Bottom PLACE ORDER action: use the requested solid blue active state in every theme. */
-.tradepast-bottom-toolbar .place-order-primary:not(:disabled),
-.tradepast-bottom-toolbar .place-order-primary:not(:disabled):visited {
+}.tradepast-bottom-toolbar .place-order-primary:not(:disabled),
+.tradepast-bottom-toolbar .place-order-primary:not(:disabled):visited{
   background: #2563eb !important;
   background-color: #2563eb !important;
   color: #ffffff !important;
   border: 0 !important;
   outline: 0 !important;
   box-shadow: none !important;
-}
-.tradepast-bottom-toolbar .place-order-primary:not(:disabled):hover,
+}.tradepast-bottom-toolbar .place-order-primary:not(:disabled):hover,
 .tradepast-bottom-toolbar .place-order-primary:not(:disabled):focus,
-.tradepast-bottom-toolbar .place-order-primary:not(:disabled):focus-visible {
+.tradepast-bottom-toolbar .place-order-primary:not(:disabled):focus-visible{
   background: #1d4ed8 !important;
   background-color: #1d4ed8 !important;
   color: #ffffff !important;
   border: 0 !important;
   outline: 0 !important;
   box-shadow: none !important;
-}
-
-
-/* Pure-black header utility hover: the New Backtest label lives in the status-controls group. */
-html[data-ui-theme="pure-black"] .app-header .header-status-controls .header-utility-action:hover,
-html[data-ui-theme="pure-black"] .app-header .header-status-controls .header-utility-action:focus-visible {
+}html[data-ui-theme="pure-black"] .app-header .header-status-controls .header-utility-action:hover,
+html[data-ui-theme="pure-black"] .app-header .header-status-controls .header-utility-action:focus-visible{
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
   background-color: #171717 !important;
   opacity: 1 !important;
-}
-html[data-ui-theme="pure-black"] .app-header .header-status-controls .header-utility-action:hover *,
-html[data-ui-theme="pure-black"] .app-header .header-status-controls .header-utility-action:focus-visible * {
+}html[data-ui-theme="pure-black"] .app-header .header-status-controls .header-utility-action:hover *,
+html[data-ui-theme="pure-black"] .app-header .header-status-controls .header-utility-action:focus-visible *{
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
   opacity: 1 !important;
-}
-
-/* Keep the active-indicator count legible on its blue badge in every theme. */
-.indicators-panel-trigger .indicator-count-badge,
+}.indicators-panel-trigger .indicator-count-badge,
 .indicators-panel-trigger .indicator-count-badge *{
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
-}
-
-
-/* Secondary chart indicator control: subtle neutral hover, never cyan{
-  background-color: #eef1f5 !important;
-  color: #334155 !important;
-  -webkit-text-fill-color: #334155 !important;
-  border-color: transparent !important;
-  box-shadow: none !important;
-}
-
-/* The count badge is rendered inside .header-timeframe-trigger. */
-.header-timeframe-trigger .indicator-count-badge,
+}.header-timeframe-trigger .indicator-count-badge,
 .header-timeframe-trigger .indicator-count-badge *{
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
-}
-#header-indicators-slot .indicator-count-badge,
+}#header-indicators-slot .indicator-count-badge,
 #header-indicators-slot .indicator-count-badge *{
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
-}
-html[data-ui-theme="dark"] body .mini-chart-controls .header-timeframe-trigger,
+}html[data-ui-theme="dark"] body .mini-chart-controls .header-timeframe-trigger,
 html[data-ui-theme="dark"] body .mini-chart-controls .mini-chart-timeframe-button,
 html[data-ui-theme="pure-black"] body .mini-chart-controls .header-timeframe-trigger,
-html[data-ui-theme="pure-black"] body .mini-chart-controls .mini-chart-timeframe-button {
+html[data-ui-theme="pure-black"] body .mini-chart-controls .mini-chart-timeframe-button{
   background: transparent !important;
   background-color: transparent !important;
   background-image: none !important;
@@ -2066,43 +1355,35 @@ html[data-ui-theme="pure-black"] body .mini-chart-controls .mini-chart-timeframe
   box-shadow: none !important;
   border-radius: 5px !important;
   transition: background-color 120ms ease, color 120ms ease !important;
-}
-html[data-ui-theme="dark"] body .mini-chart-controls .header-timeframe-trigger:hover,
+}html[data-ui-theme="dark"] body .mini-chart-controls .header-timeframe-trigger:hover,
 html[data-ui-theme="dark"] body .mini-chart-controls .header-timeframe-trigger:focus-visible,
 html[data-ui-theme="dark"] body .mini-chart-controls .mini-chart-timeframe-button:hover,
 html[data-ui-theme="dark"] body .mini-chart-controls .mini-chart-timeframe-button:focus-visible,
 html[data-ui-theme="pure-black"] body .mini-chart-controls .header-timeframe-trigger:hover,
 html[data-ui-theme="pure-black"] body .mini-chart-controls .header-timeframe-trigger:focus-visible,
 html[data-ui-theme="pure-black"] body .mini-chart-controls .mini-chart-timeframe-button:hover,
-html[data-ui-theme="pure-black"] body .mini-chart-controls .mini-chart-timeframe-button:focus-visible {
+html[data-ui-theme="pure-black"] body .mini-chart-controls .mini-chart-timeframe-button:focus-visible{
   background: #252b36 !important;
   background-color: #252b36 !important;
   background-image: none !important;
   border-color: transparent !important;
   box-shadow: none !important;
   outline: none !important;
-}
-html[data-ui-theme="dark"] body .mini-chart-controls,
-html[data-ui-theme="pure-black"] body .mini-chart-controls {
+}html[data-ui-theme="dark"] body .mini-chart-controls,
+html[data-ui-theme="pure-black"] body .mini-chart-controls{
   background: transparent !important;
   background-color: transparent !important;
   border-color: transparent !important;
   box-shadow: none !important;
-}
-html[data-ui-theme="dark"] body .mini-chart-controls .header-timeframe-trigger:hover,
+}html[data-ui-theme="dark"] body .mini-chart-controls .header-timeframe-trigger:hover,
 html[data-ui-theme="dark"] body .mini-chart-controls .mini-chart-timeframe-button:hover,
 html[data-ui-theme="pure-black"] body .mini-chart-controls .header-timeframe-trigger:hover,
-html[data-ui-theme="pure-black"] body .mini-chart-controls .mini-chart-timeframe-button:hover {
+html[data-ui-theme="pure-black"] body .mini-chart-controls .mini-chart-timeframe-button:hover{
   background: #252b36 !important;
   background-color: #252b36 !important;
   border-color: transparent !important;
   box-shadow: none !important;
-}
-
-
-/* Pure Black theme — Place Order controls use one quiet, consistent outline.
-   Focus must not introduce the browser's bright white ring. */
-html[data-ui-theme="pure-black"] body .order-modal-shell .order-price-input {
+}html[data-ui-theme="pure-black"] body .order-modal-shell .order-price-input{
   background: #080808 !important;
   background-color: #080808 !important;
   border: 1px solid #242424 !important;
@@ -2110,112 +1391,79 @@ html[data-ui-theme="pure-black"] body .order-modal-shell .order-price-input {
   box-shadow: none !important;
   -webkit-appearance: none;
   appearance: none;
-}
-html[data-ui-theme="pure-black"] body .order-modal-shell .order-price-input:focus,
+}html[data-ui-theme="pure-black"] body .order-modal-shell .order-price-input:focus,
 html[data-ui-theme="pure-black"] body .order-modal-shell .order-price-input:focus-visible,
-html[data-ui-theme="pure-black"] body .order-modal-shell .order-price-input:active {
+html[data-ui-theme="pure-black"] body .order-modal-shell .order-price-input:active{
   background: #080808 !important;
   background-color: #080808 !important;
   border: 1px solid #242424 !important;
   outline: none !important;
   box-shadow: none !important;
-}
-html[data-ui-theme="pure-black"] body .order-modal-shell .order-risk-preset-button:not(.bg-blue-600) {
+}html[data-ui-theme="pure-black"] body .order-modal-shell .order-risk-preset-button:not(.bg-blue-600){
   background: #080808 !important;
   background-color: #080808 !important;
   border: 1px solid #242424 !important;
   outline: none !important;
   box-shadow: none !important;
-}
-html[data-ui-theme="pure-black"] body .order-modal-shell .order-risk-preset-button:not(.bg-blue-600):hover,
+}html[data-ui-theme="pure-black"] body .order-modal-shell .order-risk-preset-button:not(.bg-blue-600):hover,
 html[data-ui-theme="pure-black"] body .order-modal-shell .order-risk-preset-button:not(.bg-blue-600):focus,
-html[data-ui-theme="pure-black"] body .order-modal-shell .order-risk-preset-button:not(.bg-blue-600):focus-visible {
+html[data-ui-theme="pure-black"] body .order-modal-shell .order-risk-preset-button:not(.bg-blue-600):focus-visible{
   background: #080808 !important;
   background-color: #080808 !important;
   border: 1px solid #242424 !important;
   outline: none !important;
   box-shadow: none !important;
-}
-
-
-/* Analytics calendar: seamless, square day cells with theme-aware grid lines. */
-.analytics-calendar-grid {
+}.analytics-calendar-grid{
   border-top: 1px solid #2a2e39;
   border-left: 1px solid #2a2e39;
-}
-.analytics-calendar-grid .analytics-calendar-day,
-.analytics-calendar-grid .analytics-calendar-empty {
+}.analytics-calendar-grid .analytics-calendar-day,
+.analytics-calendar-grid .analytics-calendar-empty{
   border-radius: 0 !important;
-}
-
-
-/* Analytics: soften loss red to roughly half the previous visual intensity.
-   Keep loss states readable while reducing the neon/bright red appearance. */
-html[data-ui-theme="dark"] .analytics-modal-shell .text-red-400,
+}html[data-ui-theme="dark"] .analytics-modal-shell .text-red-400,
 html[data-ui-theme="dark"] .analytics-modal-shell [style*="#f05252"],
 html[data-ui-theme="pure-black"] .analytics-modal-shell .text-red-400,
-html[data-ui-theme="pure-black"] .analytics-modal-shell [style*="#f05252"] {
+html[data-ui-theme="pure-black"] .analytics-modal-shell [style*="#f05252"]{
   color: #b45a62 !important;
   -webkit-text-fill-color: #b45a62 !important;
-}
-html[data-ui-theme="dark"] .analytics-modal-shell .bg-red-500,
-html[data-ui-theme="pure-black"] .analytics-modal-shell .bg-red-500 {
+}html[data-ui-theme="dark"] .analytics-modal-shell .bg-red-500,
+html[data-ui-theme="pure-black"] .analytics-modal-shell .bg-red-500{
   background-color: #a63d49 !important;
-}
-html[data-ui-theme="dark"] .analytics-modal-shell .analytics-calendar-day.analytics-day-negative,
-html[data-ui-theme="pure-black"] .analytics-modal-shell .analytics-calendar-day.analytics-day-negative {
+}html[data-ui-theme="dark"] .analytics-modal-shell .analytics-calendar-day.analytics-day-negative,
+html[data-ui-theme="pure-black"] .analytics-modal-shell .analytics-calendar-day.analytics-day-negative{
   background-color: #301b22 !important;
   border-color: rgba(180, 76, 88, 0.5) !important;
-}
-html[data-ui-theme="dark"] .analytics-modal-shell .analytics-calendar-day.analytics-day-negative .text-red-400,
-html[data-ui-theme="pure-black"] .analytics-modal-shell .analytics-calendar-day.analytics-day-negative .text-red-400 {
+}html[data-ui-theme="dark"] .analytics-modal-shell .analytics-calendar-day.analytics-day-negative .text-red-400,
+html[data-ui-theme="pure-black"] .analytics-modal-shell .analytics-calendar-day.analytics-day-negative .text-red-400{
   color: #b45a62 !important;
-}
-
-
-/* Analytics palette: muted semantic colors for dark and pure-black themes.
-   Apply consistently to metric text, balance values, result bars and calendar cells. */
-html[data-ui-theme="dark"] .analytics-modal-shell .text-red-400,
-html[data-ui-theme="pure-black"] .analytics-modal-shell .text-red-400 {
+}html[data-ui-theme="dark"] .analytics-modal-shell .text-red-400,
+html[data-ui-theme="pure-black"] .analytics-modal-shell .text-red-400{
   color: #b45a62 !important;
   -webkit-text-fill-color: #b45a62 !important;
-}
-html[data-ui-theme="dark"] .analytics-modal-shell .text-emerald-400,
-html[data-ui-theme="pure-black"] .analytics-modal-shell .text-emerald-400 {
+}html[data-ui-theme="dark"] .analytics-modal-shell .text-emerald-400,
+html[data-ui-theme="pure-black"] .analytics-modal-shell .text-emerald-400{
   color: #48a889 !important;
   -webkit-text-fill-color: #48a889 !important;
-}
-html[data-ui-theme="dark"] .analytics-modal-shell .bg-red-500,
-html[data-ui-theme="pure-black"] .analytics-modal-shell .bg-red-500 {
+}html[data-ui-theme="dark"] .analytics-modal-shell .bg-red-500,
+html[data-ui-theme="pure-black"] .analytics-modal-shell .bg-red-500{
   background-color: #a63d49 !important;
-}
-html[data-ui-theme="dark"] .analytics-modal-shell .bg-emerald-500,
-html[data-ui-theme="pure-black"] .analytics-modal-shell .bg-emerald-500 {
+}html[data-ui-theme="dark"] .analytics-modal-shell .bg-emerald-500,
+html[data-ui-theme="pure-black"] .analytics-modal-shell .bg-emerald-500{
   background-color: #287b62 !important;
-}
-html[data-ui-theme="dark"] .analytics-modal-shell .analytics-calendar-day.analytics-day-negative,
-html[data-ui-theme="pure-black"] .analytics-modal-shell .analytics-calendar-day.analytics-day-negative {
+}html[data-ui-theme="dark"] .analytics-modal-shell .analytics-calendar-day.analytics-day-negative,
+html[data-ui-theme="pure-black"] .analytics-modal-shell .analytics-calendar-day.analytics-day-negative{
   background-color: #301b22 !important;
   border-color: rgba(180, 90, 98, 0.38) !important;
-}
-html[data-ui-theme="dark"] .analytics-modal-shell .analytics-calendar-day.analytics-day-positive,
-html[data-ui-theme="pure-black"] .analytics-modal-shell .analytics-calendar-day.analytics-day-positive {
+}html[data-ui-theme="dark"] .analytics-modal-shell .analytics-calendar-day.analytics-day-positive,
+html[data-ui-theme="pure-black"] .analytics-modal-shell .analytics-calendar-day.analytics-day-positive{
   background-color: #15342d !important;
   border-color: rgba(72, 168, 137, 0.38) !important;
-}
-html[data-ui-theme="dark"] .analytics-modal-shell .analytics-calendar-day.analytics-day-negative .text-red-400,
-html[data-ui-theme="pure-black"] .analytics-modal-shell .analytics-calendar-day.analytics-day-negative .text-red-400 {
+}html[data-ui-theme="dark"] .analytics-modal-shell .analytics-calendar-day.analytics-day-negative .text-red-400,
+html[data-ui-theme="pure-black"] .analytics-modal-shell .analytics-calendar-day.analytics-day-negative .text-red-400{
   color: #b45a62 !important;
-}
-html[data-ui-theme="dark"] .analytics-modal-shell .analytics-calendar-day.analytics-day-positive .text-emerald-400,
-html[data-ui-theme="pure-black"] .analytics-modal-shell .analytics-calendar-day.analytics-day-positive .text-emerald-400 {
+}html[data-ui-theme="dark"] .analytics-modal-shell .analytics-calendar-day.analytics-day-positive .text-emerald-400,
+html[data-ui-theme="pure-black"] .analytics-modal-shell .analytics-calendar-day.analytics-day-positive .text-emerald-400{
   color: #48a889 !important;
-}
-
-
-/* TradePast unified semantic palette — one muted tone for each result/action
-   across the workspace, Analytics, calendars, dialogs and chart overlays. */
-:root {
+}:root{
   --tp-profit: #4F987F;
   --tp-loss: #B86B73;
   --tp-blue: #6486B5;
@@ -2223,133 +1471,92 @@ html[data-ui-theme="pure-black"] .analytics-modal-shell .analytics-calendar-day.
   --tp-loss-bg: #302126;
   --tp-profit-border: #35604F;
   --tp-loss-border: #70434A;
-}
-html body [class*="text-emerald-"], html body [class*="text-green-"] {
+}html body [class*="text-emerald-"], html body [class*="text-green-"]{
   color: var(--tp-profit) !important;
   -webkit-text-fill-color: var(--tp-profit) !important;
-}
-html body [class*="text-red-"], html body [class*="text-rose-"] {
+}html body [class*="text-red-"], html body [class*="text-rose-"]{
   color: var(--tp-loss) !important;
   -webkit-text-fill-color: var(--tp-loss) !important;
-}
-html body [class*="text-blue-"] {
+}html body [class*="text-blue-"]{
   color: var(--tp-blue) !important;
   -webkit-text-fill-color: var(--tp-blue) !important;
-}
-html body [class~="bg-emerald-500"], html body [class~="bg-green-500"] {
+}html body [class~="bg-emerald-500"], html body [class~="bg-green-500"]{
   background-color: var(--tp-profit) !important;
-}
-html body [class~="bg-red-500"], html body [class~="bg-rose-500"] {
+}html body [class~="bg-red-500"], html body [class~="bg-rose-500"]{
   background-color: var(--tp-loss) !important;
-}
-html body [class~="bg-blue-400"], html body [class~="bg-blue-500"],
-html body [class~="bg-blue-600"], html body [class~="bg-blue-700"] {
+}html body [class~="bg-blue-400"], html body [class~="bg-blue-500"],
+html body [class~="bg-blue-600"], html body [class~="bg-blue-700"]{
   background-color: var(--tp-blue) !important;
-}
-html body .analytics-modal-shell .analytics-calendar-day.analytics-day-positive {
+}html body .analytics-modal-shell .analytics-calendar-day.analytics-day-positive{
   background: var(--tp-profit-bg) !important;
   border-color: var(--tp-profit-border) !important;
-}
-html body .analytics-modal-shell .analytics-calendar-day.analytics-day-negative {
+}html body .analytics-modal-shell .analytics-calendar-day.analytics-day-negative{
   background: var(--tp-loss-bg) !important;
   border-color: var(--tp-loss-border) !important;
-}
-html body .analytics-modal-shell .analytics-calendar-day.analytics-day-positive .text-emerald-400 {
+}html body .analytics-modal-shell .analytics-calendar-day.analytics-day-positive .text-emerald-400{
   color: var(--tp-profit) !important;
-}
-html body .analytics-modal-shell .analytics-calendar-day.analytics-day-negative .text-red-400 {
+}html body .analytics-modal-shell .analytics-calendar-day.analytics-day-negative .text-red-400{
   color: var(--tp-loss) !important;
-}
-
-
-/* Final theme-specific semantic overrides keep the palette identical even
-   where older light/dark component rules have higher selector specificity. */
-html[data-ui-theme] body [class*="text-emerald-"],
-html[data-ui-theme] body [class*="text-green-"] {
+}html[data-ui-theme] body [class*="text-emerald-"],
+html[data-ui-theme] body [class*="text-green-"]{
   color: var(--tp-profit) !important;
   -webkit-text-fill-color: var(--tp-profit) !important;
-}
-html[data-ui-theme] body [class*="text-red-"],
-html[data-ui-theme] body [class*="text-rose-"] {
+}html[data-ui-theme] body [class*="text-red-"],
+html[data-ui-theme] body [class*="text-rose-"]{
   color: var(--tp-loss) !important;
   -webkit-text-fill-color: var(--tp-loss) !important;
-}
-html[data-ui-theme] body [class*="text-blue-"] {
+}html[data-ui-theme] body [class*="text-blue-"]{
   color: var(--tp-blue) !important;
   -webkit-text-fill-color: var(--tp-blue) !important;
-}
-html[data-ui-theme] body .analytics-modal-shell .analytics-calendar-day.analytics-day-positive {
+}html[data-ui-theme] body .analytics-modal-shell .analytics-calendar-day.analytics-day-positive{
   background: var(--tp-profit-bg) !important;
   border-color: var(--tp-profit-border) !important;
-}
-html[data-ui-theme] body .analytics-modal-shell .analytics-calendar-day.analytics-day-negative {
+}html[data-ui-theme] body .analytics-modal-shell .analytics-calendar-day.analytics-day-negative{
   background: var(--tp-loss-bg) !important;
   border-color: var(--tp-loss-border) !important;
-}
-html[data-ui-theme] body .analytics-modal-shell [class*="text-emerald-"] {
+}html[data-ui-theme] body .analytics-modal-shell [class*="text-emerald-"]{
   color: var(--tp-profit) !important;
   -webkit-text-fill-color: var(--tp-profit) !important;
-}
-html[data-ui-theme] body .analytics-modal-shell [class*="text-red-"] {
+}html[data-ui-theme] body .analytics-modal-shell [class*="text-red-"]{
   color: var(--tp-loss) !important;
   -webkit-text-fill-color: var(--tp-loss) !important;
-}
-
-
-/* Keep the selected risk preset identical to the primary PLACE ORDER blue.
-   Scope this override to the active preset so the shared semantic palette and
-   the inactive risk buttons remain unchanged in every UI theme. */
-html[data-ui-theme] body .order-modal-shell .order-risk-preset-button.bg-blue-600,
+}html[data-ui-theme] body .order-modal-shell .order-risk-preset-button.bg-blue-600,
 html[data-ui-theme] body .order-modal-shell .order-risk-preset-button.bg-blue-600:hover,
 html[data-ui-theme] body .order-modal-shell .order-risk-preset-button.bg-blue-600:focus,
 html[data-ui-theme] body .order-modal-shell .order-risk-preset-button.bg-blue-600:focus-visible,
-html[data-ui-theme] body .order-modal-shell .order-risk-preset-button.bg-blue-600:active {
+html[data-ui-theme] body .order-modal-shell .order-risk-preset-button.bg-blue-600:active{
   background: #2563eb !important;
   background-color: #2563eb !important;
   border-color: #2563eb !important;
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
   box-shadow: none !important;
-}
-
-
-/* User-requested primary controls only: consistent TradePast blue with white labels.
-   Deliberately scoped to the circled controls; other buttons retain their existing styles. */
-.tp-highlight-blue,
+}.tp-highlight-blue,
 .tp-highlight-blue:hover,
 .tp-highlight-blue:focus,
 .tp-highlight-blue:focus-visible,
-.tp-highlight-blue:active {
+.tp-highlight-blue:active{
   background: #2563eb !important;
   background-color: #2563eb !important;
   border-color: #2563eb !important;
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
   opacity: 1 !important;
-}
-.tp-highlight-blue *,
+}.tp-highlight-blue *,
 .tp-highlight-blue:hover *,
 .tp-highlight-blue:focus *,
 .tp-highlight-blue:focus-visible *,
-.tp-highlight-blue:active * {
+.tp-highlight-blue:active *{
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
-}
-.tp-highlight-blue:hover,
-.tp-highlight-blue:focus-visible {
+}.tp-highlight-blue:hover,
+.tp-highlight-blue:focus-visible{
   background: #1d4ed8 !important;
   background-color: #1d4ed8 !important;
   border-color: #1d4ed8 !important;
-}
-.tp-highlight-blue:disabled {
+}.tp-highlight-blue:disabled{
   cursor: not-allowed !important;
-}
-
-/* Targeted primary-blue correction.
-   The shared semantic palette above intentionally softens ordinary blue
-   controls; these explicitly marked primary actions must retain the same
-   vivid blue as PLACE ORDER, with white foreground in every UI theme. */
-html[data-ui-theme] body .tp-highlight-blue,
+}html[data-ui-theme] body .tp-highlight-blue,
 html[data-ui-theme] body .tp-highlight-blue:hover,
 html[data-ui-theme] body .tp-highlight-blue:focus,
 html[data-ui-theme] body .tp-highlight-blue:focus-visible,
@@ -2358,7 +1565,7 @@ html[data-ui-theme] body .order-modal-shell .order-risk-preset-button.bg-blue-60
 html[data-ui-theme] body .order-modal-shell .order-risk-preset-button.bg-blue-600:hover,
 html[data-ui-theme] body .order-modal-shell .order-risk-preset-button.bg-blue-600:focus,
 html[data-ui-theme] body .order-modal-shell .order-risk-preset-button.bg-blue-600:focus-visible,
-html[data-ui-theme] body .order-modal-shell .order-risk-preset-button.bg-blue-600:active {
+html[data-ui-theme] body .order-modal-shell .order-risk-preset-button.bg-blue-600:active{
   background: #2563eb !important;
   background-color: #2563eb !important;
   background-image: none !important;
@@ -2367,92 +1574,63 @@ html[data-ui-theme] body .order-modal-shell .order-risk-preset-button.bg-blue-60
   -webkit-text-fill-color: #ffffff !important;
   opacity: 1 !important;
   box-shadow: none !important;
-}
-html[data-ui-theme] body .tp-highlight-blue *,
+}html[data-ui-theme] body .tp-highlight-blue *,
 html[data-ui-theme] body .tp-highlight-blue:hover *,
 html[data-ui-theme] body .tp-highlight-blue:focus *,
 html[data-ui-theme] body .tp-highlight-blue:focus-visible *,
 html[data-ui-theme] body .tp-highlight-blue:active *,
 html[data-ui-theme] body .order-modal-shell .order-risk-preset-button.bg-blue-600 *,
-html[data-ui-theme] body .order-modal-shell .order-risk-preset-button.bg-blue-600:hover * {
+html[data-ui-theme] body .order-modal-shell .order-risk-preset-button.bg-blue-600:hover *{
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
-}
-html[data-ui-theme] body .tp-highlight-blue:hover,
+}html[data-ui-theme] body .tp-highlight-blue:hover,
 html[data-ui-theme] body .tp-highlight-blue:focus-visible,
 html[data-ui-theme] body .order-modal-shell .order-risk-preset-button.bg-blue-600:hover,
-html[data-ui-theme] body .order-modal-shell .order-risk-preset-button.bg-blue-600:focus-visible {
+html[data-ui-theme] body .order-modal-shell .order-risk-preset-button.bg-blue-600:focus-visible{
   background: #1d4ed8 !important;
   background-color: #1d4ed8 !important;
   border-color: #1d4ed8 !important;
-}
-
-/* Keep the CSV import progress indicator on the vivid blue accent.
-   This scoped rule intentionally overrides the global muted blue palette. */
-html body .data-import-modal-shell .data-import-progress-track > .data-import-progress-fill {
+}html body .data-import-modal-shell .data-import-progress-track > .data-import-progress-fill{
   background: #2563eb !important;
   background-color: #2563eb !important;
   opacity: 1 !important;
-}
-
-
-/* Selected drawing-tool buttons: vivid blue fill and pure-white foreground.
-   This scoped rule overrides the shared muted semantic-blue palette and the
-   dark-theme text softening without changing inactive toolbar items. */
-html[data-ui-theme] body .drawing-toolbar button.tp-selected-toolbar-item,
+}html[data-ui-theme] body .drawing-toolbar button.tp-selected-toolbar-item,
 html[data-ui-theme] body .drawing-toolbar button.tp-selected-toolbar-item:hover,
 html[data-ui-theme] body .drawing-toolbar button.tp-selected-toolbar-item:focus,
 html[data-ui-theme] body .drawing-toolbar button.tp-selected-toolbar-item:focus-visible,
-html[data-ui-theme] body .drawing-toolbar button.tp-selected-toolbar-item:active {
+html[data-ui-theme] body .drawing-toolbar button.tp-selected-toolbar-item:active{
   background: #2563eb !important;
   background-color: #2563eb !important;
   border-color: #2563eb !important;
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
   opacity: 1 !important;
-}
-html[data-ui-theme] body .drawing-toolbar button.tp-selected-toolbar-item *,
-html[data-ui-theme] body .drawing-toolbar button.tp-selected-toolbar-item svg {
+}html[data-ui-theme] body .drawing-toolbar button.tp-selected-toolbar-item *,
+html[data-ui-theme] body .drawing-toolbar button.tp-selected-toolbar-item svg{
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
   stroke: #ffffff !important;
-}
-html[data-ui-theme] body .drawing-toolbar button.tp-selected-toolbar-item:hover,
-html[data-ui-theme] body .drawing-toolbar button.tp-selected-toolbar-item:focus-visible {
+}html[data-ui-theme] body .drawing-toolbar button.tp-selected-toolbar-item:hover,
+html[data-ui-theme] body .drawing-toolbar button.tp-selected-toolbar-item:focus-visible{
   background: #1d4ed8 !important;
   background-color: #1d4ed8 !important;
   border-color: #1d4ed8 !important;
-}
-
-/* Desktop replay Place Order button: remove every outer border/ring state.
-   Keep the existing enabled/disabled fill colors and interaction behavior. */
-.tradepast-bottom-toolbar .bottom-trade-actions .place-order-primary,
+}.tradepast-bottom-toolbar .bottom-trade-actions .place-order-primary,
 .tradepast-bottom-toolbar .bottom-trade-actions .place-order-primary:hover,
 .tradepast-bottom-toolbar .bottom-trade-actions .place-order-primary:active,
 .tradepast-bottom-toolbar .bottom-trade-actions .place-order-primary:focus,
 .tradepast-bottom-toolbar .bottom-trade-actions .place-order-primary:focus-visible,
-.tradepast-bottom-toolbar .bottom-trade-actions .place-order-primary:disabled {
+.tradepast-bottom-toolbar .bottom-trade-actions .place-order-primary:disabled{
   border: 0 !important;
   outline: 0 !important;
   box-shadow: none !important;
   -webkit-appearance: none;
   appearance: none;
-}
-.tradepast-bottom-toolbar .bottom-trade-actions .place-order-primary:focus,
-.tradepast-bottom-toolbar .bottom-trade-actions .place-order-primary:focus-visible {
+}.tradepast-bottom-toolbar .bottom-trade-actions .place-order-primary:focus,
+.tradepast-bottom-toolbar .bottom-trade-actions .place-order-primary:focus-visible{
   outline: none !important;
   box-shadow: none !important;
-}
-
-/* Light theme: keep the Place Order cancel hover neutral{
-  background:#e2e8f0 !important;
-  color:#334155 !important;
-  outline:0 !important;
-  box-shadow:none !important;
-}
-
-/* Remove the unwanted outline around the green Place Order action. */
-.tradepast-bottom-toolbar .place-order-primary,
+}.tradepast-bottom-toolbar .place-order-primary,
 .tradepast-bottom-toolbar .place-order-primary:hover,
 .tradepast-bottom-toolbar .place-order-primary:focus,
 .tradepast-bottom-toolbar .place-order-primary:focus-visible{
