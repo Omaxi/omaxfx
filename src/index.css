@@ -4635,3 +4635,141 @@ html[data-ui-theme] body .drawing-toolbar button.tp-selected-toolbar-item:focus-
   outline: none !important;
   box-shadow: none !important;
 }
+
+/* ============================================================
+   TradePast AI themes — centralized palette overrides only.
+   No layout, spacing, sizing, typography or component structure.
+   ============================================================ */
+html[data-ui-theme="dark-ai-01"] {
+  color-scheme: dark;
+  --tp-bg: #101722;
+  --tp-surface: #172231;
+  --tp-surface-raised: #1d2a3b;
+  --tp-border: #2b3a4d;
+  --tp-text: #e8eef6;
+  --tp-muted: #91a0b4;
+  --tp-primary: #3978e8;
+  --tp-primary-hover: #2d66cc;
+  --tp-positive: #20b889;
+  --tp-negative: #e45b64;
+  --tp-warning: #e5a64b;
+  --tp-info: #58a6e7;
+  --tp-selected: #244a7e;
+  --tp-hover: #243448;
+  --tp-grid: #263344;
+}
+html[data-ui-theme="light-ai-02"] {
+  color-scheme: light;
+  --tp-bg: #f3f6fa;
+  --tp-surface: #ffffff;
+  --tp-surface-raised: #eaf0f7;
+  --tp-border: #d5deea;
+  --tp-text: #1d2a3a;
+  --tp-muted: #68788d;
+  --tp-primary: #2866d7;
+  --tp-primary-hover: #1f55b8;
+  --tp-positive: #138b69;
+  --tp-negative: #cf454f;
+  --tp-warning: #a96a16;
+  --tp-info: #286fbd;
+  --tp-selected: #dce9fb;
+  --tp-hover: #edf2f8;
+  --tp-grid: #e1e7ef;
+}
+
+/* Unified surfaces, borders and text on every page. */
+html[data-ui-theme="dark-ai-01"] body,
+html[data-ui-theme="dark-ai-01"] #root { background: var(--tp-bg) !important; color: var(--tp-text) !important; }
+html[data-ui-theme="light-ai-02"] body,
+html[data-ui-theme="light-ai-02"] #root { background: var(--tp-bg) !important; color: var(--tp-text) !important; }
+html[data-ui-theme="dark-ai-01"] .app-header,
+html[data-ui-theme="dark-ai-01"] .tradepast-bottom-toolbar,
+html[data-ui-theme="dark-ai-01"] .live-information-panel,
+html[data-ui-theme="dark-ai-01"] .theme-menu-surface,
+html[data-ui-theme="dark-ai-01"] [class*="bg-[#131722]"],
+html[data-ui-theme="dark-ai-01"] [class*="bg-[#171a27]"],
+html[data-ui-theme="dark-ai-01"] [class*="bg-[#1e222d]"],
+html[data-ui-theme="dark-ai-01"] [class*="bg-[#0b0e11]"] { background-color: var(--tp-surface) !important; color: var(--tp-text) !important; }
+html[data-ui-theme="light-ai-02"] .app-header,
+html[data-ui-theme="light-ai-02"] .tradepast-bottom-toolbar,
+html[data-ui-theme="light-ai-02"] .live-information-panel,
+html[data-ui-theme="light-ai-02"] .theme-menu-surface,
+html[data-ui-theme="light-ai-02"] [class*="bg-[#131722]"],
+html[data-ui-theme="light-ai-02"] [class*="bg-[#171a27]"],
+html[data-ui-theme="light-ai-02"] [class*="bg-[#1e222d]"],
+html[data-ui-theme="light-ai-02"] [class*="bg-[#0b0e11]"] { background-color: var(--tp-surface) !important; color: var(--tp-text) !important; }
+html[data-ui-theme="dark-ai-01"] [class*="border-[#2a2e39]"],
+html[data-ui-theme="dark-ai-01"] [class*="border-[#343b49]"],
+html[data-ui-theme="dark-ai-01"] .app-header,
+html[data-ui-theme="dark-ai-01"] .tradepast-bottom-toolbar { border-color: var(--tp-border) !important; }
+html[data-ui-theme="light-ai-02"] [class*="border-[#2a2e39]"],
+html[data-ui-theme="light-ai-02"] [class*="border-[#343b49]"],
+html[data-ui-theme="light-ai-02"] .app-header,
+html[data-ui-theme="light-ai-02"] .tradepast-bottom-toolbar { border-color: var(--tp-border) !important; }
+html[data-ui-theme="dark-ai-01"] .text-white,
+html[data-ui-theme="dark-ai-01"] .text-gray-100,
+html[data-ui-theme="dark-ai-01"] .text-gray-200 { color: var(--tp-text) !important; }
+html[data-ui-theme="dark-ai-01"] .text-gray-300,
+html[data-ui-theme="dark-ai-01"] .text-gray-400,
+html[data-ui-theme="dark-ai-01"] .text-gray-500 { color: var(--tp-muted) !important; }
+html[data-ui-theme="light-ai-02"] .text-white,
+html[data-ui-theme="light-ai-02"] .text-gray-50,
+html[data-ui-theme="light-ai-02"] .text-gray-100,
+html[data-ui-theme="light-ai-02"] .text-gray-200,
+html[data-ui-theme="light-ai-02"] .text-gray-300 { color: var(--tp-text) !important; }
+html[data-ui-theme="light-ai-02"] .text-gray-400,
+html[data-ui-theme="light-ai-02"] .text-gray-500 { color: var(--tp-muted) !important; }
+
+/* Same semantic colors everywhere: primary actions, profit and loss. */
+html[data-ui-theme="dark-ai-01"] button[class*="bg-blue-"],
+html[data-ui-theme="dark-ai-01"] .tp-highlight-blue { background: var(--tp-primary) !important; border-color: var(--tp-primary) !important; color: #fff !important; }
+html[data-ui-theme="light-ai-02"] button[class*="bg-blue-"],
+html[data-ui-theme="light-ai-02"] .tp-highlight-blue { background: var(--tp-primary) !important; border-color: var(--tp-primary) !important; color: #fff !important; }
+html[data-ui-theme="dark-ai-01"] button[class*="bg-blue-"]:hover,
+html[data-ui-theme="dark-ai-01"] .tp-highlight-blue:hover,
+html[data-ui-theme="light-ai-02"] button[class*="bg-blue-"]:hover,
+html[data-ui-theme="light-ai-02"] .tp-highlight-blue:hover { background: var(--tp-primary-hover) !important; border-color: var(--tp-primary-hover) !important; }
+html[data-ui-theme="dark-ai-01"] .text-green-400,
+html[data-ui-theme="dark-ai-01"] .text-green-500,
+html[data-ui-theme="dark-ai-01"] .text-emerald-400,
+html[data-ui-theme="dark-ai-01"] .text-emerald-500,
+html[data-ui-theme="dark-ai-01"] .text-lime-400 { color: var(--tp-positive) !important; }
+html[data-ui-theme="light-ai-02"] .text-green-400,
+html[data-ui-theme="light-ai-02"] .text-green-500,
+html[data-ui-theme="light-ai-02"] .text-emerald-400,
+html[data-ui-theme="light-ai-02"] .text-emerald-500,
+html[data-ui-theme="light-ai-02"] .text-lime-400 { color: var(--tp-positive) !important; }
+html[data-ui-theme="dark-ai-01"] .text-red-400,
+html[data-ui-theme="dark-ai-01"] .text-red-500,
+html[data-ui-theme="dark-ai-01"] .text-rose-400 { color: var(--tp-negative) !important; }
+html[data-ui-theme="light-ai-02"] .text-red-400,
+html[data-ui-theme="light-ai-02"] .text-red-500,
+html[data-ui-theme="light-ai-02"] .text-rose-400 { color: var(--tp-negative) !important; }
+html[data-ui-theme="dark-ai-01"] .bg-green-600,
+html[data-ui-theme="dark-ai-01"] .bg-emerald-600 { background-color: var(--tp-positive) !important; }
+html[data-ui-theme="light-ai-02"] .bg-green-600,
+html[data-ui-theme="light-ai-02"] .bg-emerald-600 { background-color: var(--tp-positive) !important; }
+html[data-ui-theme="dark-ai-01"] .bg-red-600,
+html[data-ui-theme="dark-ai-01"] .bg-rose-600 { background-color: var(--tp-negative) !important; }
+html[data-ui-theme="light-ai-02"] .bg-red-600,
+html[data-ui-theme="light-ai-02"] .bg-rose-600 { background-color: var(--tp-negative) !important; }
+
+/* Form controls, menus and selected states inherit the same palette. */
+html[data-ui-theme="dark-ai-01"] select,
+html[data-ui-theme="dark-ai-01"] input,
+html[data-ui-theme="dark-ai-01"] textarea { color-scheme: dark; background-color: var(--tp-surface) !important; color: var(--tp-text) !important; border-color: var(--tp-border) !important; }
+html[data-ui-theme="light-ai-02"] select,
+html[data-ui-theme="light-ai-02"] input,
+html[data-ui-theme="light-ai-02"] textarea { color-scheme: light; background-color: var(--tp-surface) !important; color: var(--tp-text) !important; border-color: var(--tp-border) !important; }
+html[data-ui-theme="dark-ai-01"] .theme-menu-surface button[aria-checked="true"],
+html[data-ui-theme="dark-ai-01"] .theme-menu-surface button[aria-selected="true"],
+html[data-ui-theme="dark-ai-01"] .theme-menu-surface button[aria-pressed="true"] { background: var(--tp-selected) !important; color: var(--tp-text) !important; }
+html[data-ui-theme="light-ai-02"] .theme-menu-surface button[aria-checked="true"],
+html[data-ui-theme="light-ai-02"] .theme-menu-surface button[aria-selected="true"],
+html[data-ui-theme="light-ai-02"] .theme-menu-surface button[aria-pressed="true"] { background: var(--tp-selected) !important; color: var(--tp-primary) !important; }
+html[data-ui-theme="dark-ai-01"] .ui-mode-toggle:hover,
+html[data-ui-theme="dark-ai-01"] button:hover { --tw-ring-color: var(--tp-primary); }
+html[data-ui-theme="light-ai-02"] .ui-mode-toggle:hover,
+html[data-ui-theme="light-ai-02"] button:hover { --tw-ring-color: var(--tp-primary); }
+html[data-ui-theme="dark-ai-01"] * { scrollbar-color: #40516a #172231; }
+html[data-ui-theme="light-ai-02"] * { scrollbar-color: #bdc9d8 #f3f6fa; }
