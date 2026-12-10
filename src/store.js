@@ -458,7 +458,7 @@ export const useStore = create((set, get) => ({
   setChartOptions: (patch) => set((state) => ({ chartOptions: { ...state.chartOptions, ...patch } })),
 
   uiMode: 'dark',
-  setUiMode: (mode) => set({ uiMode: ['light', 'pure-black', 'dark-ai-01', 'light-ai-02', 'dark-ai-03', 'light-ai-03'].includes(mode) ? mode : 'dark' }),
+  setUiMode: (mode) => set({ uiMode: ['light', 'dark'].includes(mode) ? mode : 'dark' }),
 
   theme: { ...DEFAULT_THEME },
   setTheme: (patch) => set((state) => ({ theme: { ...state.theme, ...patch } })),
