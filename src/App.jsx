@@ -424,7 +424,7 @@ function App() {
             <button onClick={openAnalytics} className="header-utility-action px-2.5 py-1.5 rounded border border-[#2a2e39] bg-[#1e222d] text-[10px] font-semibold text-gray-200 hover:bg-[#2a2e39]">Analytics</button>
             <button onClick={() => window.dispatchEvent(new Event('omaxfx:reset-chart'))} className="header-utility-action px-2.5 py-1.5 rounded border border-[#2a2e39] bg-[#1e222d] text-[10px] font-semibold text-gray-200 hover:bg-[#2a2e39]">Reset Chart</button>
           </div>
-          <div className="header-chart-tools flex items-center gap-3 flex-shrink-0">
+          {(!isMobileViewport || activeMobileTab === 'play') && <div className="header-chart-tools flex items-center gap-3 flex-shrink-0">
             <button
               type="button"
               className="mobile-header-place-order"
@@ -446,7 +446,7 @@ function App() {
               {chartType === "candle" ? <CandlestickChart size={19}/> : <ChartLine size={19}/>}
             </button>
             <div id="header-indicators-slot" className="flex items-center flex-shrink-0" aria-label="Chart indicators" />
-          </div>
+          </div>}
           <div className="hidden md:flex items-center gap-1 flex-shrink-0" aria-label="Chart layout">
             {[{ value: 1, label: 'Single chart', Icon: Square }, { value: 2, label: 'Two charts', Icon: Columns2 }, { value: 3, label: 'Three charts', Icon: ThreeChartLayoutIcon }].map(({ value, label, Icon }) => (
               <button key={value} type="button" onClick={() => useStore.getState().setChartLayout(value)} title={label} aria-label={label} aria-pressed={useStore.getState().chartLayout === value}
