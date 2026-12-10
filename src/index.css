@@ -4635,3 +4635,26 @@ html[data-ui-theme] body .drawing-toolbar button.tp-selected-toolbar-item:focus-
   outline: none !important;
   box-shadow: none !important;
 }
+
+/* Light theme: keep the Place Order cancel hover neutral, never pure white. */
+html[data-ui-theme="light"] .order-modal-shell .order-modal-cancel-button:hover,
+html[data-ui-theme="light"] .order-modal-shell .order-modal-cancel-button:focus-visible {
+  background:#e2e8f0 !important;
+  color:#334155 !important;
+  outline:0 !important;
+  box-shadow:none !important;
+}
+html[data-ui-theme="light"] .order-modal-shell .order-modal-cancel-button:active {
+  background:#cbd5e1 !important;
+  color:#1e293b !important;
+}
+
+/* Remove the unwanted outline around the green Place Order action. */
+.tradepast-bottom-toolbar .place-order-primary,
+.tradepast-bottom-toolbar .place-order-primary:hover,
+.tradepast-bottom-toolbar .place-order-primary:focus,
+.tradepast-bottom-toolbar .place-order-primary:focus-visible,
+html[data-ui-theme="light"] .tradepast-bottom-toolbar .place-order-primary:not(:disabled) {
+  outline:0 !important;
+  border:0 !important;
+}
