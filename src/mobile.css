@@ -1463,3 +1463,50 @@ html[data-ui-theme="light"] .tp-mobile-calendar-grid .day-cell.empty {
     outline: 0 !important;
   }
 }
+
+
+/* Mobile replay: keep the X-axis inside the visible chart area and reserve
+   a stable toolbar slot so timeframe text length cannot shift Place Order. */
+@media (max-width: 767px), (pointer: coarse) and (max-height: 600px) {
+  /* Lightweight Charts draws its time labels at the very bottom of the chart.
+     Lift the chart canvas slightly so the complete date/time labels are visible
+     above the replay control bar instead of being clipped by the viewport edge. */
+  .chart-root > .chart-no-touch {
+    bottom: 10px !important;
+  }
+
+  /* Fixed-width slots make the Place Order button stay in the same position
+     when the selected timeframe changes (1m, 15m, 1H, 1D, etc.). */
+  .app-header .header-chart-tools {
+    display: flex !important;
+    align-items: center !important;
+    flex: 0 0 auto !important;
+    gap: 5px !important;
+  }
+  .app-header .mobile-header-place-order {
+    flex: 0 0 84px !important;
+    width: 84px !important;
+    min-width: 84px !important;
+    max-width: 84px !important;
+    box-sizing: border-box !important;
+    white-space: nowrap !important;
+  }
+  .app-header .header-timeframe-trigger {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 0 0 48px !important;
+    width: 48px !important;
+    min-width: 48px !important;
+    max-width: 48px !important;
+    box-sizing: border-box !important;
+    gap: 3px !important;
+    white-space: nowrap !important;
+  }
+  .app-header .header-timeframe-trigger > span {
+    display: inline-block !important;
+    min-width: 22px !important;
+    text-align: center !important;
+    font-variant-numeric: tabular-nums !important;
+  }
+}
