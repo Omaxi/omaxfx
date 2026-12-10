@@ -23,7 +23,11 @@ export default function SettingsModal({ open, onClose, onThemeChange, enableFire
   if (!open) return null;
 
   const reset = () => {
-    if (uiMode === 'dark-ai-01') {
+    if (uiMode === 'dark-ai-03') {
+      setTheme({ background: '#0A0E15', upBody: '#26A69A', downBody: '#EF5350', upWick: '#26A69A', downWick: '#EF5350' });
+    } else if (uiMode === 'light-ai-03') {
+      setTheme({ background: '#FCFCFE', upBody: '#1F9E8F', downBody: '#D94452', upWick: '#1F9E8F', downWick: '#D94452' });
+    } else if (uiMode === 'dark-ai-01') {
       setTheme({ background: '#111827', upBody: '#22c997', downBody: '#f06468', upWick: '#22c997', downWick: '#f06468' });
     } else if (uiMode === 'light-ai-02') {
       setTheme({ background: '#f4f7fb', upBody: '#149b78', downBody: '#dc5258', upWick: '#149b78', downWick: '#dc5258' });
@@ -54,7 +58,7 @@ export default function SettingsModal({ open, onClose, onThemeChange, enableFire
             <div className="rounded-lg bg-[#1e222d] p-3">
               <div className="mb-2 text-xs font-semibold text-gray-200">Color theme</div>
               <div className="grid grid-cols-3 gap-2">
-                {[{ label: 'Pure black', value: 'pure-black' }, { label: 'Dark', value: 'dark' }, { label: 'Light', value: 'light' }, { label: 'Dark-AI-Theme-01', value: 'dark-ai-01' }, { label: 'Light-AI-Theme-02', value: 'light-ai-02' }].map(option => (
+                {[{ label: 'Pure black', value: 'pure-black' }, { label: 'Dark', value: 'dark' }, { label: 'Light', value: 'light' }, { label: 'Dark-AI-Theme-01', value: 'dark-ai-01' }, { label: 'Light-AI-Theme-02', value: 'light-ai-02' }, { label: 'Dark-AI-Theme-03', value: 'dark-ai-03' }, { label: 'Light-AI-Theme-03', value: 'light-ai-03' }].map(option => (
                   <button key={option.value} type="button" aria-pressed={uiMode === option.value} onClick={() => onThemeChange?.(option.value)}
                     className={`rounded-md border px-2 py-2 text-xs font-semibold transition-colors ${uiMode === option.value ? 'border-blue-500 bg-blue-600/20 text-blue-300' : 'border-[#343b49] bg-[#0b0e11] text-gray-300 hover:bg-[#2a2e39] hover:text-white'}`}>
                     {option.label}
