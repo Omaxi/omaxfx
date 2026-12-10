@@ -87,7 +87,7 @@ function App() {
     return () => { window.removeEventListener('tradepast:placement-toast', showToast); window.clearTimeout(showToast.timer); };
   }, []);
   const applyUiMode = (nextMode) => {
-    if (!['pure-black', 'dark', 'light', 'dark-ai-01', 'light-ai-02'].includes(nextMode) || nextMode === uiMode) return;
+    if (!['pure-black', 'dark', 'light', 'dark-ai-01', 'light-ai-02', 'dark-ai-03', 'light-ai-03'].includes(nextMode) || nextMode === uiMode) return;
     const currentTheme = useStore.getState().theme || {};
     try { localStorage.setItem(`tradepast-chart-palette-${uiMode}`, JSON.stringify(currentTheme)); } catch {}
 
@@ -102,6 +102,10 @@ function App() {
         nextTheme = { background: '#111827', upBody: '#22c997', downBody: '#f06468', upWick: '#22c997', downWick: '#f06468' };
       } else if (nextMode === 'light-ai-02') {
         nextTheme = { background: '#f4f7fb', upBody: '#149b78', downBody: '#dc5258', upWick: '#149b78', downWick: '#dc5258' };
+      } else if (nextMode === 'dark-ai-03') {
+        nextTheme = { background: '#0A0E15', upBody: '#26A69A', downBody: '#EF5350', upWick: '#26A69A', downWick: '#EF5350' };
+      } else if (nextMode === 'light-ai-03') {
+        nextTheme = { background: '#FCFCFE', upBody: '#1F9E8F', downBody: '#D94452', upWick: '#1F9E8F', downWick: '#D94452' };
       } else {
         nextTheme = { background: '#f8fafc', upBody: '#16a34a', downBody: '#ef4444', upWick: '#16a34a', downWick: '#ef4444' };
       }
@@ -150,7 +154,7 @@ function App() {
       const isMobileViewport = window.matchMedia?.('(max-width: 767px)').matches;
       const mobileSavedMode = isMobileViewport ? localStorage.getItem('tradepast-mobile-ui-mode') : null;
       const savedMode = isMobileViewport ? (mobileSavedMode || 'light') : localStorage.getItem('tradepast-ui-mode');
-      if (['light', 'dark', 'pure-black', 'dark-ai-01', 'light-ai-02'].includes(savedMode)) {
+      if (['light', 'dark', 'pure-black', 'dark-ai-01', 'light-ai-02', 'dark-ai-03', 'light-ai-03'].includes(savedMode)) {
         setUiMode(savedMode);
         if (isMobileViewport && !mobileSavedMode && savedMode === 'light') {
           setTheme({ background: '#f8fafc', upBody: '#16a34a', downBody: '#ef4444', upWick: '#16a34a', downWick: '#ef4444' });
@@ -167,7 +171,7 @@ function App() {
 
   useEffect(() => {
     document.documentElement.dataset.uiTheme = uiMode;
-    document.documentElement.style.colorScheme = (uiMode === 'light' || uiMode === 'light-ai-02') ? 'light' : 'dark';
+    document.documentElement.style.colorScheme = (uiMode === 'light' || uiMode === 'light-ai-02' || uiMode === 'light-ai-03') ? 'light' : 'dark';
     try {
       localStorage.setItem('tradepast-ui-mode', uiMode);
       if (window.matchMedia?.('(max-width: 767px)').matches) localStorage.setItem('tradepast-mobile-ui-mode', uiMode);
@@ -375,7 +379,7 @@ function App() {
   }, 0);
 
   return (
-    <div className={`flex flex-col h-dvh overflow-hidden ${isInfoOpen ? 'quick-guide-open' : ''}`} style={{ backgroundColor: theme.background, color: (uiMode === 'light' || uiMode === 'light-ai-02') ? '#1d2a3a' : '#e8eef6' }}>
+    <div className={`flex flex-col h-dvh overflow-hidden ${isInfoOpen ? 'quick-guide-open' : ''}`} style={{ backgroundColor: theme.background, color: (uiMode === 'light' || uiMode === 'light-ai-02' || uiMode === 'light-ai-03') ? '#1B2233' : '#E6EAF2' }}>
       {/* Hidden audio element — preloaded by the browser at page load. */}
       <audio
         id="sfx-tphit"
