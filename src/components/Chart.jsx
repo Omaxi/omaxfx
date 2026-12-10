@@ -588,13 +588,17 @@ export default function Chart({ chartId = 'main' }) {
         timeFormatter: (time) => formatMarketDateTime(time),
       },
       grid: { vertLines: { visible: useStore.getState().chartOptions?.gridVisible ?? false, color: uiMode === 'light' ? '#e8edf3' : '#202433' }, horzLines: { visible: useStore.getState().chartOptions?.gridVisible ?? false, color: uiMode === 'light' ? '#e8edf3' : '#202433' } },
-      timeScale: { 
-        visible: !isCompactMobileChart,
-        timeVisible: true, secondsVisible: false,
-        borderVisible: true,
+      timeScale: {
+        // Keep the time scale mounted so Lightweight Charts retains its normal
+        // pane layout on mobile. Only suppress the bottom tick labels there.
+        visible: true,
+        timeVisible: !isCompactMobileChart,
+        secondsVisible: false,
+        ticksVisible: !isCompactMobileChart,
+        borderVisible: !isCompactMobileChart,
         borderColor: uiMode === 'light' ? '#dbe2ea' : '#2a2e39',
         barSpacing: 6, rightOffset: 60,
-        tickMarkFormatter: (time, tickMarkType) => formatMarketTick(time, tickMarkType),
+        tickMarkFormatter: (time, tickMarkType) => isCompactMobileChart ? '' : formatMarketTick(time, tickMarkType),
       },
       rightPriceScale: { borderVisible: true, borderColor: uiMode === 'light' ? '#dbe2ea' : '#2a2e39' },
       crosshair: {
