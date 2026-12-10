@@ -458,7 +458,7 @@ export const useStore = create((set, get) => ({
   setChartOptions: (patch) => set((state) => ({ chartOptions: { ...state.chartOptions, ...patch } })),
 
   uiMode: 'dark',
-  setUiMode: (mode) => set({ uiMode: ['light', 'dark'].includes(mode) ? mode : 'dark' }),
+  setUiMode: () => set({ uiMode: 'dark' }),
 
   theme: { ...DEFAULT_THEME },
   setTheme: (patch) => set((state) => ({ theme: { ...state.theme, ...patch } })),
@@ -691,7 +691,7 @@ export const useStore = create((set, get) => ({
       sessionLabelsVisible: typeof snapshot.sessionLabelsVisible === 'boolean' ? snapshot.sessionLabelsVisible : current.sessionLabelsVisible,
       drawingStyles: snapshot.drawingStyles || current.drawingStyles,
       theme: snapshot.theme || current.theme,
-      uiMode: snapshot.uiMode || current.uiMode,
+      uiMode: 'dark',
       contractSpecs,
       isPlaying: false,
       sessionId: null,
