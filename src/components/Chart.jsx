@@ -500,7 +500,7 @@ export default function Chart({ chartId = 'main' }) {
     rawData, displayData, currentIndex, positions, pendingOrders,
     draftPosition, timeframe, cancelPendingOrder, closePosition, activeDrawingTool,
     isDrawingMode, isPlaying, togglePlay, stepForward, removeDrawing, gameStarted,
-    theme, uiMode, snapshotDrawings, recenterToken, drawings,
+    theme, snapshotDrawings, recenterToken, drawings,
     isPencilMode, pencilColor, setPencilColor,
     chartType, symbol, contractSpecs, sessionTimes, sessionEndTimes, chartOptions
   } = useStore();
@@ -570,11 +570,11 @@ export default function Chart({ chartId = 'main' }) {
       layout: {
         // Transparent chart surface lets the dedicated trade-fill canvas sit behind candles.
       background: { type: 'solid', color: 'rgba(0, 0, 0, 0)' },
-        textColor: uiMode === 'light' ? '#64748b' : '#6b7280',
+        textColor: #6b7280,
         fontSize: 9,
         attributionLogo: false,
         panes: {
-          separatorColor: uiMode === 'light' ? '#dbe2ea' : '#2a2e39',
+          separatorColor: #2a2e39,
           separatorHoverColor: '#3b82f6',
           enableResize: true,
         },
@@ -586,15 +586,15 @@ export default function Chart({ chartId = 'main' }) {
         locale: 'en-GB',
         timeFormatter: (time) => formatMarketDateTime(time),
       },
-      grid: { vertLines: { visible: useStore.getState().chartOptions?.gridVisible ?? false, color: uiMode === 'light' ? '#e8edf3' : '#202433' }, horzLines: { visible: useStore.getState().chartOptions?.gridVisible ?? false, color: uiMode === 'light' ? '#e8edf3' : '#202433' } },
+      grid: { vertLines: { visible: useStore.getState().chartOptions?.gridVisible ?? false, color: #202433 }, horzLines: { visible: useStore.getState().chartOptions?.gridVisible ?? false, color: #202433 } },
       timeScale: { 
         timeVisible: true, secondsVisible: false,
         borderVisible: true,
-        borderColor: uiMode === 'light' ? '#dbe2ea' : '#2a2e39',
+        borderColor: #2a2e39,
         barSpacing: 6, rightOffset: 60,
         tickMarkFormatter: (time, tickMarkType) => formatMarketTick(time, tickMarkType),
       },
-      rightPriceScale: { borderVisible: true, borderColor: uiMode === 'light' ? '#dbe2ea' : '#2a2e39' },
+      rightPriceScale: { borderVisible: true, borderColor: #2a2e39 },
       crosshair: {
         mode: 1,
         vertLine: { visible: false, labelVisible: false },
@@ -677,26 +677,10 @@ export default function Chart({ chartId = 'main' }) {
     } catch (e) {}
   }, [symbol, contractSpecs]);
 
-  useEffect(() => {
-    if (!chartRef.current) return;
-    const light = uiMode === 'light';
-    const palette = { text: light ? '#64748b' : '#6b7280', border: light ? '#dbe2ea' : '#2a2e39', grid: light ? '#e8edf3' : '#202433' };
-    try {
-      chartRef.current.applyOptions({
-        layout: { textColor: palette.text, panes: { separatorColor: palette.border } },
-        rightPriceScale: { borderVisible: true, borderColor: palette.border },
-        timeScale: { borderVisible: true, borderColor: palette.border },
-        grid: {
-          vertLines: { visible: chartOptions?.gridVisible ?? false, color: palette.grid },
-          horzLines: { visible: chartOptions?.gridVisible ?? false, color: palette.grid },
-        },
-      });
-    } catch (e) {}
-  }, [uiMode]);
 
   useEffect(() => {
     if (!chartRef.current) return;
-    const gridColor = uiMode === 'light' ? '#e2e8f0' : '#202433';
+    const gridColor = #202433;
     try {
       chartRef.current.applyOptions({
         grid: {
@@ -705,13 +689,13 @@ export default function Chart({ chartId = 'main' }) {
         },
         layout: {
           panes: {
-            separatorColor: uiMode === 'light' ? '#dbe2ea' : '#2a2e39',
+            separatorColor: #2a2e39,
             separatorHoverColor: '#3b82f6',
           },
         },
       });
     } catch (e) {}
-  }, [chartOptions?.gridVisible, uiMode]);
+  }, [chartOptions?.gridVisible]);
 
   useEffect(() => {
     if (!chartRef.current) return;
@@ -725,18 +709,17 @@ export default function Chart({ chartId = 'main' }) {
   useEffect(() => {
     if (!seriesRef.current || !lineSeriesRef.current) return;
     try {
-      const light = uiMode === 'light';
-      const upColor = light ? '#16a34a' : theme.upBody;
-      const downColor = light ? '#ef4444' : theme.downBody;
+      const upColor = theme.upBody;
+      const downColor = theme.downBody;
       seriesRef.current.applyOptions({
         upColor,
         downColor,
-        wickUpColor: light ? '#16a34a' : theme.upWick,
-        wickDownColor: light ? '#ef4444' : theme.downWick,
+        wickUpColor: theme.upWick,
+        wickDownColor: theme.downWick,
       });
       lineSeriesRef.current.applyOptions({ color: upColor });
     } catch (e) {}
-  }, [theme, uiMode]);
+  }, [theme]);
 
   useEffect(() => {
     if (!seriesRef.current || !lineSeriesRef.current) return;
@@ -992,7 +975,7 @@ export default function Chart({ chartId = 'main' }) {
           ctx.lineTo(badgeX, badgeY + radius);
           ctx.quadraticCurveTo(badgeX, badgeY, badgeX + radius, badgeY);
           ctx.closePath();
-          ctx.fillStyle = uiMode === 'light' ? 'rgba(255, 255, 255, 0.96)' : 'rgba(0, 0, 0, 0.92)';
+          ctx.fillStyle = 'rgba(0, 0, 0, 0.92)';
           ctx.fill();
           ctx.strokeStyle = level.color;
           ctx.lineWidth = 1;
@@ -1116,7 +1099,7 @@ export default function Chart({ chartId = 'main' }) {
         const tagX = paneW + 1;
         const tagWidth = Math.max(0, axisWidth - 2);
         ctx.save();
-        ctx.fillStyle = uiMode === 'light' ? '#ffffff' : '#000000';
+        ctx.fillStyle = #000000;
         ctx.strokeStyle = color;
         ctx.lineWidth = 1;
         ctx.fillRect(tagX, y - tagHeight / 2, tagWidth, tagHeight);
