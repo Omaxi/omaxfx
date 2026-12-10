@@ -589,16 +589,15 @@ export default function Chart({ chartId = 'main' }) {
       },
       grid: { vertLines: { visible: useStore.getState().chartOptions?.gridVisible ?? false, color: uiMode === 'light' ? '#e8edf3' : '#202433' }, horzLines: { visible: useStore.getState().chartOptions?.gridVisible ?? false, color: uiMode === 'light' ? '#e8edf3' : '#202433' } },
       timeScale: {
-        // Keep the time scale mounted so Lightweight Charts retains its normal
-        // pane layout on mobile. Only suppress the bottom tick labels there.
+        // Keep date/time labels visible on the mobile replay chart as well.
         visible: true,
-        timeVisible: !isCompactMobileChart,
+        timeVisible: true,
         secondsVisible: false,
-        ticksVisible: !isCompactMobileChart,
-        borderVisible: !isCompactMobileChart,
+        ticksVisible: true,
+        borderVisible: true,
         borderColor: uiMode === 'light' ? '#dbe2ea' : '#2a2e39',
         barSpacing: 6, rightOffset: 60,
-        tickMarkFormatter: (time, tickMarkType) => isCompactMobileChart ? '' : formatMarketTick(time, tickMarkType),
+        tickMarkFormatter: (time, tickMarkType) => formatMarketTick(time, tickMarkType),
       },
       rightPriceScale: { borderVisible: true, borderColor: uiMode === 'light' ? '#dbe2ea' : '#2a2e39' },
       crosshair: {
