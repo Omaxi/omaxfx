@@ -962,11 +962,6 @@ export default function Chart({ chartId = 'main' }) {
           ctx.strokeStyle = level.color;
           ctx.lineWidth = 1;
           ctx.setLineDash(level.dash);
-          ctx.beginPath();
-          ctx.moveTo(0, y);
-          ctx.lineTo(paneW, y);
-          ctx.stroke();
-
           const levelPnl = level.type === 'sl' || level.type === 'tp' ? pnlAt(level.price) : null;
           const badgeText = level.type === 'entry'
             ? `${formatSize}  |  ${level.label}`
@@ -977,6 +972,13 @@ export default function Chart({ chartId = 'main' }) {
           const sideLabelWidth = level.type === 'entry' ? 48 : 0;
           const badgeX = Math.max(4, paneW - badgeWidth - 4); // Anchor trade labels to the right edge, immediately beside the price scale.
           const badgeY = Math.max(2, Math.min(paneH - badgeHeight - 2, y - badgeHeight / 2));
+          // Stop each dotted level before its circular cancel/stop control so
+          // the line never runs underneath the button.
+          const actionButtonX = badgeX - sideLabelWidth - 4 - TRADE_ACTION_SIZE - (level.type === 'entry' ? 0 : 2);
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(Math.max(0, actionButtonX - 4), y);
+          ctx.stroke();
           const radius = 5;
           ctx.setLineDash([]);
           ctx.beginPath();
