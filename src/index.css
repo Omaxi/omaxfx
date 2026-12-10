@@ -148,15 +148,15 @@ html[data-ui-theme="dark"] .period-preset-selected *{
   color: #fff !important;
   stroke: #fff !important;
 }.equity-report-capture{
-  color-scheme: light !important;
-  background: #ffffff !important;
-  color: #172033 !important;
+  color-scheme: dark !important;
+  background: #131722 !important;
+  color: #e5e7eb !important;
 }.equity-report-capture .recharts-cartesian-grid line{
-  stroke: #e2e8f0 !important;
+  stroke: #374151 !important;
 }.equity-report-capture .recharts-text{
-  fill: #64748b !important;
+  fill: #9ca3af !important;
 }.equity-report-capture .recharts-tooltip-wrapper{
-  color-scheme: light !important;
+  color-scheme: dark !important;
 }html[data-ui-theme="dark"] .equity-report-capture{
   color-scheme: dark !important;
   background: #131722 !important;
