@@ -87,7 +87,7 @@ function App() {
     return () => { window.removeEventListener('tradepast:placement-toast', showToast); window.clearTimeout(showToast.timer); };
   }, []);
   const applyUiMode = (nextMode) => {
-    if (!['pure-black', 'dark', 'light'].includes(nextMode) || nextMode === uiMode) return;
+    if (!['pure-black', 'dark', 'light', 'dark-ai-01', 'light-ai-02'].includes(nextMode) || nextMode === uiMode) return;
     const currentTheme = useStore.getState().theme || {};
     try { localStorage.setItem(`tradepast-chart-palette-${uiMode}`, JSON.stringify(currentTheme)); } catch {}
 
@@ -98,6 +98,10 @@ function App() {
         nextTheme = { background: '#000000', upBody: '#53B483', downBody: '#CD3636', upWick: '#53B483', downWick: '#CD3636' };
       } else if (nextMode === 'dark') {
         nextTheme = { background: '#000000', upBody: '#089981', downBody: '#f23645', upWick: '#089981', downWick: '#f23645' };
+      } else if (nextMode === 'dark-ai-01') {
+        nextTheme = { background: '#111827', upBody: '#22c997', downBody: '#f06468', upWick: '#22c997', downWick: '#f06468' };
+      } else if (nextMode === 'light-ai-02') {
+        nextTheme = { background: '#f4f7fb', upBody: '#149b78', downBody: '#dc5258', upWick: '#149b78', downWick: '#dc5258' };
       } else {
         nextTheme = { background: '#f8fafc', upBody: '#16a34a', downBody: '#ef4444', upWick: '#16a34a', downWick: '#ef4444' };
       }
@@ -146,7 +150,7 @@ function App() {
       const isMobileViewport = window.matchMedia?.('(max-width: 767px)').matches;
       const mobileSavedMode = isMobileViewport ? localStorage.getItem('tradepast-mobile-ui-mode') : null;
       const savedMode = isMobileViewport ? (mobileSavedMode || 'light') : localStorage.getItem('tradepast-ui-mode');
-      if (savedMode === 'light' || savedMode === 'dark' || savedMode === 'pure-black') {
+      if (['light', 'dark', 'pure-black', 'dark-ai-01', 'light-ai-02'].includes(savedMode)) {
         setUiMode(savedMode);
         if (isMobileViewport && !mobileSavedMode && savedMode === 'light') {
           setTheme({ background: '#f8fafc', upBody: '#16a34a', downBody: '#ef4444', upWick: '#16a34a', downWick: '#ef4444' });
@@ -163,7 +167,7 @@ function App() {
 
   useEffect(() => {
     document.documentElement.dataset.uiTheme = uiMode;
-    document.documentElement.style.colorScheme = uiMode === 'light' ? 'light' : 'dark';
+    document.documentElement.style.colorScheme = (uiMode === 'light' || uiMode === 'light-ai-02') ? 'light' : 'dark';
     try {
       localStorage.setItem('tradepast-ui-mode', uiMode);
       if (window.matchMedia?.('(max-width: 767px)').matches) localStorage.setItem('tradepast-mobile-ui-mode', uiMode);
