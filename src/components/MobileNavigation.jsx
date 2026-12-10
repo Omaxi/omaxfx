@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Home, CandlestickChart, BookOpen, ChartNoAxesCombined, MoreHorizontal, Play, Pause, SkipForward, ChevronDown, CalendarDays, Settings, Sun, Moon, X } from 'lucide-react';
+import { Home, CandlestickChart, BookOpen, ChartNoAxesCombined, MoreHorizontal, Play, Pause, SkipForward, ChevronDown, CalendarDays, Settings, Sun, Moon, X, ArrowUpDown } from 'lucide-react';
 import { useStore } from '../store';
 
 const tabs = [
@@ -10,8 +10,15 @@ const tabs = [
   { id: 'more', label: 'More', Icon: MoreHorizontal },
 ];
 
+const JUMP_SESSIONS = [
+  { key: 'asian', label: 'Asia' },
+  { key: 'london', label: 'London' },
+  { key: 'newyork', label: 'New York' },
+];
+
 export default function MobileNavigation({ activeTab, onTabChange, onCalendar, onSettings, onThemeToggle }) {
   const [moreOpen, setMoreOpen] = useState(false);
+  const [jumpOpen, setJumpOpen] = useState(false);
   const isPlaying = useStore(state => state.isPlaying);
   const togglePlay = useStore(state => state.togglePlay);
   const stepForward = useStore(state => state.stepForward);
@@ -21,11 +28,10 @@ export default function MobileNavigation({ activeTab, onTabChange, onCalendar, o
   const isDrawingMode = useStore(state => state.isDrawingMode);
   const drawingStep = useStore(state => state.drawingStep);
   const openOrderModal = useStore(state => state.openOrderModal);
-  const timeframe = useStore(state => state.timeframe);
-  const setTimeframe = useStore(state => state.setTimeframe);
+  const timezone = useStore(state => state.timezone);
+  const jumpToSession = useStore(state => state.jumpToSession);
   const hasCompletePosition = Boolean(draftPosition && ['entry', 'sl', 'tp'].every(key => draftPosition[key] != null && Number.isFinite(Number(draftPosition[key])) && Number(draftPosition[key]) > 0) && ['buy', 'sell'].includes(draftPosition.type));
   const symbol = useStore(state => state.symbol);
-  const currentPrice = useStore(state => state.rawData[state.currentIndex]?.close || 0);
   const uiMode = useStore(state => state.uiMode);
   const isDark = uiMode !== 'light';
   const placeDraft = () => {
@@ -35,20 +41,50 @@ export default function MobileNavigation({ activeTab, onTabChange, onCalendar, o
 
   return (
     <div className="tp-mobile-shell" data-mobile-theme={isDark ? 'dark' : 'light'} data-mobile-tab={activeTab}>
-      <div className="tp-mobile-replaybar">
-        <div className="tp-mobile-market"><strong>{symbol || 'MARKET'}</strong><span>{currentPrice ? Number(currentPrice).toFixed(2) : '—'}</span></div>
-        <label className="tp-mobile-timeframe">
-          <select value={timeframe} onChange={event => setTimeframe(Number(event.target.value))} aria-label="Chart timeframe">
-            {[1,5,15,30,60,240,1440,10080].map(value => <option key={value} value={value}>{({1:'1m',5:'5m',15:'15m',30:'30m',60:'1h',240:'4h',1440:'1D',10080:'1W'})[value]}</option>)}
-          </select><ChevronDown size={11}/>
-        </label>
-        <div className="tp-mobile-replay-actions">
-          <button type="button" onClick={togglePlay} aria-label={isPlaying ? 'Pause replay' : 'Play replay'} className="tp-mobile-play-button">{isPlaying ? <Pause size={19} fill="currentColor"/> : <Play size={19} fill="currentColor"/>}</button>
-          <button type="button" onClick={() => stepForward()} aria-label="Next candle" className="tp-mobile-step-button"><SkipForward size={19}/></button>
-          <label className="tp-mobile-speed"><select value={String(replaySpeed)} onChange={event => setReplaySpeed(Number(event.target.value))} aria-label="Replay speed">{[1,5,10,50,100,500].map(speed => <option key={speed} value={speed}>{speed}x</option>)}</select><ChevronDown size={12}/></label>
+      {activeTab === 'play' && (
+        <div className="tp-mobile-replaybar">
+          <div className="tp-mobile-market" aria-label="Market and timezone">
+            <strong>{symbol || 'MARKET'}</strong>
+            <span>{timezone || 'UTC+3'}</span>
+          </div>
+          <div className="tp-mobile-playback-tools">
+            <label className="tp-mobile-speed">
+              <span>Speed</span>
+              <select value={String(replaySpeed)} onChange={event => setReplaySpeed(Number(event.target.value))} aria-label="Replay speed">
+                {[1,5,10,50,100,500].map(speed => <option key={speed} value={speed}>{speed}x</option>)}
+              </select>
+              <ChevronDown size={11}/>
+            </label>
+            <span className="tp-mobile-toolbar-divider" aria-hidden="true" />
+            <div className="tp-mobile-replay-actions">
+              <button type="button" onClick={togglePlay} aria-label={isPlaying ? 'Pause replay' : 'Play replay'} className="tp-mobile-play-button">{isPlaying ? <Pause size={18} fill="currentColor"/> : <Play size={18} fill="currentColor"/>}</button>
+              <button type="button" onClick={() => stepForward()} aria-label="Next candle" className="tp-mobile-step-button"><SkipForward size={18}/></button>
+            </div>
+            <span className="tp-mobile-toolbar-divider" aria-hidden="true" />
+            <div className="tp-mobile-jump-wrap">
+              <button type="button" className="tp-mobile-jump-button" onClick={() => setJumpOpen(value => !value)} aria-expanded={jumpOpen} aria-haspopup="menu">
+                <ArrowUpDown size={13}/><span>Jump</span><ChevronDown size={11}/>
+              </button>
+              {jumpOpen && (
+                <>
+                  <button type="button" className="tp-mobile-jump-backdrop" aria-label="Close jump menu" onClick={() => setJumpOpen(false)} />
+                  <div className="tp-mobile-jump-menu" role="menu" aria-label="Jump to session">
+                    <strong>Jump to session <small>UTC+3</small></strong>
+                    {JUMP_SESSIONS.map(session => (
+                      <button key={session.key} type="button" role="menuitem" onClick={() => { jumpToSession(session.key); setJumpOpen(false); }}>
+                        {session.label}<span>Jump</span>
+                      </button>
+                    ))}
+                  </div>
+                </>
+              )}
+            </div>
+          </div>
+          <button type="button" onClick={placeDraft} disabled={!hasCompletePosition || isDrawingMode} className="tp-mobile-confirm-order" aria-label="Review order">
+            {hasCompletePosition ? 'Review Order' : drawingStep ? 'Set ' + drawingStep.toUpperCase() : 'Draw Position'}
+          </button>
         </div>
-        <button type="button" onClick={placeDraft} disabled={!hasCompletePosition || isDrawingMode} className="tp-mobile-confirm-order">{hasCompletePosition ? 'Review Order' : drawingStep ? 'Set ' + drawingStep.toUpperCase() : 'Draw Position'}</button>
-      </div>
+      )}
       <nav className="tp-mobile-tabbar" aria-label="Mobile app navigation">
         {tabs.map(({ id, label, Icon }) => <button key={id} type="button" onClick={() => id === 'more' ? setMoreOpen(value => !value) : onTabChange(id)} className={(activeTab === id || (id === 'more' && moreOpen)) ? 'is-active' : ''} aria-current={activeTab === id ? 'page' : undefined}><Icon size={20} strokeWidth={activeTab === id ? 2.4 : 1.8}/><span>{label}</span></button>)}
       </nav>
