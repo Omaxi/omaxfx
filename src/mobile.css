@@ -1546,3 +1546,42 @@ html[data-ui-theme="light"] .tp-mobile-calendar-grid .day-cell.empty {
     border-bottom-color:rgba(148,163,184,.18) !important;
   }
 }
+
+/* Option 2 — TradingView-style flush replay dock.
+   Remove the floating-card inset and outer corners; keep only clean dividers. */
+@media (max-width: 767px), (pointer: coarse) and (max-height: 600px) {
+  .tp-mobile-shell {
+    left:0 !important;
+    right:0 !important;
+    width:100% !important;
+    margin:0 !important;
+    box-sizing:border-box !important;
+    border:0 !important;
+    border-top:1px solid #e5e9f1 !important;
+    border-radius:0 !important;
+    box-shadow:none !important;
+    background:#fff !important;
+    overflow:visible !important;
+  }
+  .tp-mobile-replaybar {
+    border:0 !important;
+    border-bottom:1px solid #e9edf3 !important;
+    border-radius:0 !important;
+    background:transparent !important;
+  }
+  .tp-mobile-tabbar {
+    border:0 !important;
+    border-radius:0 !important;
+    background:transparent !important;
+  }
+  html[data-ui-theme="dark"] .tp-mobile-shell,
+  html:not([data-ui-theme="light"]) .tp-mobile-shell {
+    background:#111a28 !important;
+    border-top-color:rgba(148,163,184,.2) !important;
+    box-shadow:none !important;
+  }
+  html[data-ui-theme="dark"] .tp-mobile-replaybar,
+  html:not([data-ui-theme="light"]) .tp-mobile-replaybar {
+    border-bottom-color:rgba(148,163,184,.18) !important;
+  }
+}
