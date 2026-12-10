@@ -2860,17 +2860,7 @@ export default function Chart({ chartId = 'main' }) {
             <div className="flex items-center justify-between"><span className="text-gray-500">Open time</span><span className="text-right text-white tabular-nums">{htfDashboard.openTime || '—'}</span></div>
             <div className="mt-1 font-sans text-[11px] font-semibold text-green-400">{htfDashboard.countdown} left</div>
           </div>}
-          {indicatorDashboard.length > 0 && <div className="mt-2 border-t border-[#2a2e39] pt-2">
-            <div className="live-information-indicators-title mb-1 font-sans text-[11px] font-bold tracking-wide">INDICATORS</div>
-            <div className="grid grid-cols-[1fr_auto] gap-x-3 gap-y-0.5">
-              {indicatorDashboard.map(item => (
-                <div key={item.key} className="contents">
-                  <span className="truncate" style={{ color: item.color }}>{item.label}</span>
-                  <span className="text-right text-white tabular-nums">{item.unit === 'pips' ? `${Number(item.value).toFixed(2)} pips` : Number(item.value).toFixed(Number.isInteger(item.decimals) ? item.decimals : 2)}</span>
-                </div>
-              ))}
-            </div>
-          </div>}
+
         </>}
       </div>}
 
