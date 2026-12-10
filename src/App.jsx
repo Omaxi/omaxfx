@@ -73,7 +73,8 @@ function startWithHistoricalContext(state) {
 
 function App() {
   const { 
-    isPlaying, stepForward, currentIndex, rawData, replaySpeed, balance, positions, 
+    isPlaying, stepForward, currentIndex, rawData, replaySpeed, balance, positions,
+    draftPosition, isDrawingMode,
     musicEnabled, gameStarted,
     gameState,
     loadingState, isInfoOpen, openInfo, openHistory, openAnalytics, theme,
@@ -424,7 +425,19 @@ function App() {
             <button onClick={() => window.dispatchEvent(new Event('omaxfx:reset-chart'))} className="header-utility-action px-2.5 py-1.5 rounded border border-[#2a2e39] bg-[#1e222d] text-[10px] font-semibold text-gray-200 hover:bg-[#2a2e39]">Reset Chart</button>
           </div>
           <div className="header-chart-tools flex items-center gap-3 flex-shrink-0">
-            <button type="button" className="mobile-header-place-order" onClick={() => useStore.getState().openOrderModal(useStore.getState().draftPosition?.type || "buy")} aria-label="Place order">Place Order</button>
+            <button
+              type="button"
+              className="mobile-header-place-order"
+              disabled={isDrawingMode || !draftPosition || !['buy', 'sell'].includes(draftPosition.type) || !['entry', 'sl', 'tp'].every(key => draftPosition[key] != null && Number.isFinite(Number(draftPosition[key])) && Number(draftPosition[key]) > 0)}
+              onClick={() => {
+                const state = useStore.getState();
+                const draft = state.draftPosition;
+                const complete = !state.isDrawingMode && draft && ['buy', 'sell'].includes(draft.type) &&
+                  ['entry', 'sl', 'tp'].every(key => draft[key] != null && Number.isFinite(Number(draft[key])) && Number(draft[key]) > 0);
+                if (complete) state.openOrderModal(draft.type);
+              }}
+              aria-label="Place order"
+            >Place Order</button>
             <button ref={timeframeButtonRef} type="button" className="header-timeframe-trigger" onClick={openTimeframeMenu} aria-haspopup="menu" aria-expanded={timeframeMenuOpen} aria-label="Select chart timeframe">
               <span>{{1:"1m",5:"5m",15:"15m",30:"30m",60:"1h",240:"4h",1440:"1D",10080:"1W"}[timeframe] || "1m"}</span>
               <ChevronDown size={12} className={timeframeMenuOpen ? "rotate-180" : ""}/>
