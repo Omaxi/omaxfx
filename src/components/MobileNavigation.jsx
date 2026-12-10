@@ -19,6 +19,7 @@ const JUMP_SESSIONS = [
 export default function MobileNavigation({ activeTab, onTabChange, onCalendar, onSettings, onThemeToggle }) {
   const [moreOpen, setMoreOpen] = useState(false);
   const [jumpOpen, setJumpOpen] = useState(false);
+  const [speedOpen, setSpeedOpen] = useState(false);
   const isPlaying = useStore(state => state.isPlaying);
   const togglePlay = useStore(state => state.togglePlay);
   const stepForward = useStore(state => state.stepForward);
@@ -48,13 +49,27 @@ export default function MobileNavigation({ activeTab, onTabChange, onCalendar, o
             <span>{timezone || 'UTC+3'}</span>
           </div>
           <div className="tp-mobile-playback-tools">
-            <label className="tp-mobile-speed">
+            <div className="tp-mobile-speed">
               <span>Speed</span>
-              <select value={String(replaySpeed)} onChange={event => setReplaySpeed(Number(event.target.value))} aria-label="Replay speed">
-                {[1,5,10,50,100,500].map(speed => <option key={speed} value={speed}>{speed}x</option>)}
-              </select>
-              <ChevronDown size={11}/>
-            </label>
+              <div className="tp-mobile-speed-select-wrap">
+                <button type="button" className="tp-mobile-speed-trigger" onClick={() => setSpeedOpen(value => !value)} aria-label="Replay speed" aria-haspopup="menu" aria-expanded={speedOpen}>
+                  <span>{replaySpeed}x</span><ChevronDown size={12} className={speedOpen ? "rotate-180" : ""}/>
+                </button>
+                {speedOpen && (
+                  <>
+                    <button type="button" className="tp-mobile-speed-backdrop" aria-label="Close speed menu" onClick={() => setSpeedOpen(false)} />
+                    <div className="tp-mobile-speed-menu theme-menu-surface replay-speed-menu timeframe-menu" role="menu" aria-label="Replay speed">
+                      <div className="timeframe-menu-heading">Speed</div>
+                      {[1,5,10,50,100,500].map(speed => (
+                        <button key={speed} type="button" role="menuitemradio" aria-checked={replaySpeed === speed} className={"replay-speed-option timeframe-menu-option" + (replaySpeed === speed ? " is-selected" : "")} onClick={() => { setReplaySpeed(speed); setSpeedOpen(false); }}>
+                          <span>{speed}x</span>
+                        </button>
+                      ))}
+                    </div>
+                  </>
+                )}
+              </div>
+            </div>
             <span className="tp-mobile-toolbar-divider" aria-hidden="true" />
             <div className="tp-mobile-replay-actions">
               <button type="button" onClick={togglePlay} aria-label={isPlaying ? 'Pause replay' : 'Play replay'} className="tp-mobile-play-button">{isPlaying ? <Pause size={18} fill="currentColor"/> : <Play size={18} fill="currentColor"/>}</button>
